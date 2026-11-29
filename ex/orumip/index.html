@@ -3,296 +3,312 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>오름잎 ORUMIP | 제주 노지 알로에 주스</title>
-<meta name="description" content="제주 노지 알로에의 속살만 담은 아침 주스, 오름잎">
+<title>가벼운 아침, 맑은 하루 | 오름잎 ORUMIP</title>
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{--ink:#2b2f27;--sub:#6b6f63;--line:#e3e0d6;--bg:#faf8f3;--cream:#f1ece1;--leaf:#4f6b3a;--leaf2:#7d9460}
+:root{--g:#1d3a29;--g2:#244634;--leaf:#a9c98a;--cream:#f4f0e6;--sage:#e3e8dc;--ink:#1f2a22;--sub:#6c7468}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.7;letter-spacing:-.01em}
+html{scroll-behavior:smooth}
+body{font-family:Pretendard,-apple-system,sans-serif;color:var(--ink);background:var(--cream);letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-.serif{font-family:"Gowun Batang",serif}
+.arrow{font-family:system-ui;font-size:.9em;margin-left:10px}
 
-/* top bar + header */
-.topbar{background:var(--leaf);color:#eef0e6;font-size:12px;text-align:center;padding:7px 10px}
-header{position:sticky;top:0;z-index:20;background:rgba(250,248,243,.97);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;height:68px;gap:40px}
-.logo{display:flex;flex-direction:column;line-height:1.05}
-.logo b{font-family:"Gowun Batang",serif;font-size:24px;font-weight:700;letter-spacing:.02em}
-.logo small{font-size:10px;letter-spacing:.32em;color:var(--sub)}
-nav.gnb{display:flex;gap:34px;font-size:14px;font-weight:500}
-nav.gnb a:hover{color:var(--leaf)}
-.util{margin-left:auto;display:flex;gap:18px;font-size:13px;color:var(--sub)}
-.util a:hover{color:var(--ink)}
-.menu-btn{display:none;margin-left:auto;background:none;border:0;font-size:13px;color:var(--ink)}
+/* header */
+.sample{position:relative;z-index:60;background:#fff6cf;color:#6a5714;font-size:12px;text-align:center;padding:5px}
+header{position:fixed;left:0;right:0;top:0;z-index:50;height:72px;display:flex;align-items:center;padding:0 64px;color:#fff;transition:background .4s,box-shadow .4s}
+header.solid{background:var(--g);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;letter-spacing:.06em}
+.logo svg{width:20px;height:20px}
+nav{margin-left:auto;margin-right:auto;display:flex;gap:30px;font-size:14px;font-weight:500;transform:translateX(60px)}
+nav a{opacity:.85}nav a:hover{opacity:1}
+.icons{display:flex;gap:18px;font-size:13px;opacity:.9}
 
-/* hero */
-.hero{position:relative;height:min(78vh,640px);overflow:hidden}
-.hero img{width:100%;height:100%;object-fit:cover}
-.hero .cap{position:absolute;left:0;right:0;bottom:56px}
-.hero .cap .wrap>div{max-width:470px;background:rgba(250,248,243,.92);padding:30px 34px}
-.hero p.k{font-size:12px;letter-spacing:.2em;color:var(--leaf);margin-bottom:10px}
-.hero h1{font-family:"Gowun Batang",serif;font-size:30px;line-height:1.45;font-weight:700;margin-bottom:12px}
-.hero .d{color:var(--sub);font-size:14px;margin-bottom:20px}
-.btn{display:inline-block;border:1px solid var(--ink);padding:10px 22px;font-size:13px;font-weight:500}
-.btn:hover{background:var(--ink);color:#fff}
-.btn.fill{background:var(--leaf);border-color:var(--leaf);color:#fff}
-.btn.fill:hover{background:#3e5530}
+/* side index */
+.side{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:11px;color:#fff;mix-blend-mode:difference}
+.side .num{font-weight:600}
+.side i{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.4;transition:all .3s}
+.side i.on{opacity:1;height:16px;border-radius:2px}
 
-section{padding:96px 0}
-.sec-h{display:flex;align-items:end;justify-content:space-between;margin-bottom:34px;border-bottom:1px solid var(--line);padding-bottom:14px}
-.sec-h h2{font-family:"Gowun Batang",serif;font-size:26px;font-weight:700}
-.sec-h a{font-size:13px;color:var(--sub)}
+/* pinned scenes */
+.pin{position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}
 
-/* 3 points */
-.points{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.points div{padding:30px 28px;border-left:1px solid var(--line)}
-.points div:first-child{border-left:0}
-.points em{font-style:normal;font-family:"Gowun Batang",serif;color:var(--leaf);font-size:13px}
-.points h3{font-size:17px;margin:6px 0 6px}
-.points p{color:var(--sub);font-size:14px}
+/* 1 hero */
+#hero{height:260vh;background:var(--g)}
+#hero .bg{position:absolute;inset:-4%;background:url(farm.jpg) center/cover;filter:brightness(.38) saturate(.7) hue-rotate(10deg);will-change:transform}
+#hero .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,38,26,.85) 0%,rgba(18,38,26,.35) 60%,rgba(18,38,26,.6) 100%)}
+#hero .txt{position:absolute;left:8vw;top:50%;transform:translateY(-46%);color:#fff;will-change:transform,opacity}
+.eyebrow{font-size:12px;letter-spacing:.24em;font-weight:500;opacity:.75;margin-bottom:26px}
+#hero h1{font-weight:300;font-size:clamp(52px,8.4vw,150px);line-height:1.08;letter-spacing:-.04em}
+#hero h1 span{display:block}
+#hero h1 .l2{color:var(--leaf)}
+#hero .d{margin-top:36px;font-size:16px;line-height:1.8;opacity:.8}
+.line-link{display:inline-flex;align-items:center;margin-top:34px;font-size:14px;padding-bottom:8px;border-bottom:1px solid currentColor;gap:60px}
+#hero .bottle{position:absolute;right:13vw;top:50%;height:74vh;transform:translateY(-50%);will-change:transform;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
+#hero .scroll{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:11px;letter-spacing:.22em;color:#fff;opacity:.7}
 
-/* products */
-.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.prod .ph{background:var(--cream);aspect-ratio:1/1;overflow:hidden;position:relative}
-.prod .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
-.prod:hover .ph img{transform:scale(1.03)}
-.prod .tag{position:absolute;left:12px;top:12px;background:#fff;font-size:11px;padding:3px 8px;border:1px solid var(--line)}
-.prod.b .ph img{filter:hue-rotate(-12deg) saturate(1.15)}
-.prod.c .ph img{filter:brightness(1.04) saturate(.9)}
-.prod h3{font-size:16px;font-weight:500;margin-top:14px}
-.prod .vol{font-size:12px;color:var(--sub)}
-.prod p{font-size:13px;color:var(--sub);margin:6px 0 8px}
-.prod .price{font-weight:700;font-size:16px}
-.prod .price s{font-weight:400;color:#a9a69b;font-size:13px;margin-left:6px}
+/* 2 shop */
+#shop{position:relative;height:100vh;min-height:640px;background:#ece5d8 url(stretch.jpg) 70% center/cover}
+#shop .cp{position:absolute;left:8vw;top:50%;transform:translateY(-50%);width:min(560px,46vw)}
+#shop .k{font-size:clamp(20px,1.9vw,30px);font-weight:400;color:#33402f}
+#shop h2{font-size:clamp(44px,5.6vw,96px);font-weight:600;color:var(--g);letter-spacing:-.045em;line-height:1.15;margin:6px 0 28px}
+#shop p{font-size:15px;color:var(--sub);line-height:1.8}
+#shop .price{font-size:26px;font-weight:700;margin:12px 0 26px}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:60px;background:var(--g);color:#fff;font-size:14px;padding:16px 22px}
+.btn:hover{background:#13291c}
 
-/* story */
-.story{display:grid;grid-template-columns:1.15fr 1fr;gap:0;background:#fff;border:1px solid var(--line)}
-.story img{width:100%;height:100%;object-fit:cover;min-height:420px}
-.story .t{padding:56px 50px;align-self:center}
-.story .t p.k{font-size:12px;letter-spacing:.2em;color:var(--leaf);margin-bottom:12px}
-.story h2{font-family:"Gowun Batang",serif;font-size:26px;line-height:1.5;margin-bottom:18px}
-.story .t p{color:#4c5046;font-size:14.5px;margin-bottom:12px}
-.story .sign{font-family:"Gowun Batang",serif;margin-top:20px;color:var(--sub);font-size:13px}
+/* 3 story */
+#story{height:230vh;background:var(--g)}
+#story .stage{color:#fff}
+#story .big{position:absolute;left:0;white-space:nowrap;font-weight:300;font-size:clamp(56px,9vw,168px);letter-spacing:-.045em;will-change:transform}
+#story .b1{top:16vh}
+#story .b2{top:calc(16vh + 1.05em);color:rgba(255,255,255,.88)}
+#story .b2 em{font-style:normal;color:var(--leaf)}
+#story .body{position:absolute;left:8vw;bottom:13vh;max-width:430px;will-change:opacity,transform}
+#story .body h3{font-size:19px;font-weight:500;line-height:1.7;margin-bottom:18px}
+#story .body p{font-size:14px;line-height:1.9;opacity:.72}
+#story .bottle{position:absolute;right:10vw;bottom:-20vh;height:80vh;will-change:transform;filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))}
 
-/* routine */
-.routine{position:relative}
-.routine .img{height:460px;overflow:hidden}
-.routine .img img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
-.routine .box{max-width:520px;margin:-120px 0 0 auto;position:relative;background:var(--bg);padding:36px 40px;border-top:3px solid var(--leaf)}
-.routine h2{font-family:"Gowun Batang",serif;font-size:24px;margin-bottom:10px}
-.routine ol{margin:14px 0 0 18px;color:#4c5046;font-size:14px}
-.routine li{margin-bottom:6px}
+/* 4 ingredients */
+#ing{background:var(--cream);padding:150px 8vw 130px}
+#ing .head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:80px}
+#ing h2{font-size:clamp(38px,4.4vw,76px);font-weight:500;letter-spacing:-.045em;line-height:1.2}
+#ing .head p{max-width:330px;color:var(--sub);font-size:14px;line-height:1.9}
+.rows{border-top:1px solid #d9d2c2}
+.row{display:grid;grid-template-columns:80px 1.1fr 1.4fr 220px;align-items:center;gap:30px;padding:34px 0;border-bottom:1px solid #d9d2c2}
+.row .n{font-size:13px;color:var(--sub)}
+.row h4{font-size:30px;font-weight:500;letter-spacing:-.03em}
+.row h4 small{display:block;font-size:11px;letter-spacing:.2em;color:var(--sub);font-weight:500;margin-top:4px}
+.row p{font-size:14px;line-height:1.85;color:#4d554a}
+.row .ph{height:120px;overflow:hidden}
+.row .ph img{width:100%;height:100%;object-fit:cover}
 
-/* notice board */
-.board{width:100%;border-collapse:collapse;font-size:14px}
-.board th{font-weight:500;color:var(--sub);font-size:12px;text-align:left;padding:10px 8px;border-bottom:1px solid var(--ink)}
-.board td{padding:15px 8px;border-bottom:1px solid var(--line)}
-.board td.n,.board th.n{width:70px;text-align:center;color:var(--sub)}
-.board td.d,.board th.d{width:120px;color:var(--sub);text-align:right}
-.board tr:hover td{background:#fff}
-.cat{font-size:11px;border:1px solid var(--line);padding:1px 6px;margin-right:8px;color:var(--leaf)}
+/* 5 routine */
+#routine{background:var(--sage);display:grid;grid-template-columns:1.15fr 1fr;min-height:100vh;align-items:center}
+#routine .ph{height:100vh;overflow:hidden}
+#routine .ph img{width:100%;height:112%;object-fit:cover;will-change:transform}
+#routine .t{padding:0 8vw 0 7vw}
+#routine h2{font-size:clamp(38px,4.2vw,72px);font-weight:400;letter-spacing:-.045em;line-height:1.25;margin-bottom:28px}
+#routine p{font-size:15px;color:var(--sub);line-height:1.9}
+#routine .line-link{color:var(--ink)}
 
-/* info strip */
-.info{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--cream)}
-.info div{padding:26px 24px;border-left:1px solid #e0d9c8;font-size:13px;color:#4c5046}
-.info div:first-child{border-left:0}
-.info b{display:block;font-size:14px;color:var(--ink);margin-bottom:4px}
+/* 6 final */
+#final{position:relative;min-height:100vh;background:var(--g);color:#fff;display:grid;grid-template-columns:1.6fr 1fr;overflow:hidden}
+#final .l{padding:150px 0 60px 8vw;display:flex;flex-direction:column}
+#final h2{font-size:clamp(60px,9vw,170px);font-weight:300;letter-spacing:-.05em;line-height:1.08;margin-top:26px}
+#final .foot{margin-top:auto;font-size:14px;opacity:.75}
+#final .r{position:relative;background:url(morning.jpg) 30% center/cover}
+#final .r:before{content:"";position:absolute;inset:0;background:rgba(18,38,26,.55)}
+#final .card{position:absolute;left:44px;right:44px;top:30%;color:#fff}
+#final .card small{font-size:12px;opacity:.8}
+#final .card b{display:block;font-size:34px;font-weight:600;margin:6px 0 22px}
+#final .card .btn{background:#f4f0e6;color:var(--g);width:100%}
+#final .card .btn:hover{background:#fff}
+#final .partner{position:absolute;left:44px;right:44px;bottom:60px;display:flex;justify-content:space-between;font-size:13px;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:10px}
 
-footer{background:#2b2f27;color:#bfc2b5;font-size:12.5px;padding:46px 0 60px;margin-top:0}
-footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px}
-footer b{color:#fff}
-footer .logo b{color:#fff}
-footer .logo small{color:#9da191}
-footer p{margin-top:4px}
-footer .copy{grid-column:1/-1;border-top:1px solid #444a3e;padding-top:18px;margin-top:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.sample{background:#fff7d6;color:#6b5a14;font-size:12px;text-align:center;padding:6px}
+/* footer */
+footer{background:var(--cream);padding:70px 8vw 40px;display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:40px;font-size:13px;color:#5d655a;line-height:1.9}
+footer .logo{color:var(--g);margin-bottom:16px}
+footer h5{font-size:11px;letter-spacing:.22em;color:var(--ink);margin-bottom:12px}
+footer .mail{font-size:28px;font-weight:600;color:var(--g);letter-spacing:-.02em}
+footer .copy{grid-column:1/-1;display:flex;justify-content:space-between;border-top:1px solid #d9d2c2;padding-top:20px;font-size:12px}
 
-/* chat widget */
-.chat-tip{position:fixed;right:24px;bottom:92px;background:#fff;border:1px solid var(--line);font-size:13px;padding:8px 14px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
-.chat-btn{position:fixed;right:24px;bottom:28px;width:54px;height:54px;border-radius:50%;background:var(--leaf);color:#fff;border:0;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15)}
-.chat{position:fixed;right:24px;bottom:94px;width:330px;max-width:calc(100vw - 32px);background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.12);display:none;flex-direction:column;z-index:30}
-.chat.open{display:flex}
-.chat .h{background:var(--leaf);color:#fff;padding:12px 16px;font-size:14px;display:flex;justify-content:space-between}
-.chat .h button{background:none;border:0;color:#fff;font-size:16px;cursor:pointer}
-.chat .body{padding:14px;max-height:300px;overflow:auto;font-size:13px}
-.msg{background:var(--cream);padding:9px 12px;margin-bottom:8px;max-width:88%}
-.msg.me{background:#e5ecdb;margin-left:auto}
-.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 12px}
-.chips button{border:1px solid var(--line);background:#fff;font-size:12px;padding:5px 10px;cursor:pointer;font-family:inherit}
-.chips button:hover{border-color:var(--leaf);color:var(--leaf)}
-.chat .note{font-size:11px;color:var(--sub);padding:0 14px 12px}
+/* reveal (차분한 페이드만) */
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
+.rv.in{opacity:1;transform:none}
+
+/* chat */
+.ctip{position:fixed;right:96px;bottom:34px;z-index:45;background:#fff;border-radius:10px;padding:10px 32px 10px 14px;font-size:12px;line-height:1.5;box-shadow:0 6px 24px rgba(0,0,0,.15)}
+.ctip b{display:block;font-size:13px}
+.ctip button{position:absolute;right:8px;top:6px;border:0;background:none;cursor:pointer;color:#888}
+.cbtn{position:fixed;right:28px;bottom:28px;z-index:45;width:56px;height:56px;border-radius:50%;border:0;background:var(--g);color:#fff;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.chat{position:fixed;right:28px;bottom:96px;z-index:46;width:340px;max-width:calc(100vw - 32px);background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.2);display:none}
+.chat.open{display:block}
+.chat .h{background:var(--g);color:#fff;padding:18px 18px 16px}
+.chat .h small{font-size:10px;letter-spacing:.2em;opacity:.7}
+.chat .h b{display:block;font-size:16px;margin-top:4px}
+.chat .body{padding:14px;max-height:260px;overflow:auto;font-size:13px;line-height:1.6}
+.m{background:#f1efe8;border-radius:10px;padding:9px 12px;margin-bottom:8px;max-width:88%}
+.m.me{background:var(--g);color:#fff;margin-left:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
+.chips button{border:1px solid #dcd8cc;background:#fff;border-radius:999px;padding:6px 11px;font-size:12px;cursor:pointer;font-family:inherit}
+.chips button:hover{border-color:var(--g);color:var(--g)}
+.chat .note{font-size:11px;color:#999;padding:0 14px 14px}
 
 @media(max-width:860px){
- nav.gnb,.util{display:none}.menu-btn{display:block}
- header .wrap{height:58px}
- .hero{height:70vh}.hero .cap{bottom:20px}.hero .cap .wrap>div{padding:22px}
- .hero h1{font-size:23px}
- section{padding:64px 0}
- .points,.prods,.info{grid-template-columns:1fr}
- .points div,.info div{border-left:0;border-top:1px solid var(--line)}
- .story{grid-template-columns:1fr}.story .t{padding:34px 24px}.story img{min-height:260px}
- .routine .img{height:300px}.routine .box{margin:-60px 16px 0;padding:26px 22px}
- .board td.n,.board th.n{display:none}
- footer .wrap{grid-template-columns:1fr}
- .chat-tip{display:none}
+ header{padding:0 20px;height:60px}nav,.icons{display:none}.side{display:none}
+ #hero .txt{left:24px;right:24px;top:18vh;transform:none}
+ #hero .bottle{right:50%;top:auto;bottom:5vh;height:36vh;transform:translateX(50%)}
+ #shop{background-position:78% center}#shop .cp{left:24px;right:24px;width:auto;top:auto;bottom:40px;transform:none;background:rgba(244,240,230,.9);padding:24px}
+ #story .body{left:24px;right:24px;bottom:auto;top:46vh}
+ #story .bottle{right:-6vw;height:50vh}
+ #ing{padding:90px 24px}#ing .head{display:block}#ing .head p{margin-top:16px}
+ .row{grid-template-columns:40px 1fr;gap:10px 16px}.row p,.row .ph{grid-column:2}
+ #routine,#final{grid-template-columns:1fr}#routine .ph{height:52vh}#routine .t{padding:50px 24px 70px}
+ #final .l{padding:110px 24px 40px}#final .r{min-height:60vh}
+ footer{grid-template-columns:1fr;padding:50px 24px}
+ .ctip{display:none}
 }
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
 <div class="sample">찰칵홈 제작 샘플 사이트입니다 · 브랜드와 상품은 예시예요</div>
-<div class="topbar">3만 원 이상 구매 시 무료배송 · 평일 오후 2시 이전 주문 당일 출고 (아이스박스 포장)</div>
-<header>
- <div class="wrap">
-  <a class="logo" href="#"><b>오름잎</b><small>ORUMIP</small></a>
-  <nav class="gnb"><a href="#about">About</a><a href="#shop">Shop</a><a href="#news">News</a><a href="#contact">Contact</a></nav>
-  <div class="util"><a href="#">로그인</a><a href="#">마이페이지</a><a href="#">장바구니 (0)</a></div>
-  <button class="menu-btn" onclick="location.hash='shop'">메뉴</button>
- </div>
+
+<header id="hd">
+ <a class="logo" href="#hero"><svg viewBox="0 0 24 24" fill="none"><path d="M12 22c0-7 2-13 8-19-7 2-11 6-12 12-1-3-3-5-6-6 1 6 4 10 10 13z" fill="#a9c98a"/></svg>ORUMIP</a>
+ <nav><a href="#story">About</a><a href="#shop">Shop</a><a href="../v1/#news">News</a><a href="#final">Contact</a></nav>
+ <div class="icons"><a href="#">MY</a><a href="#">CART</a></div>
 </header>
 
-<div class="hero">
- <img src="hero.jpg" alt="나무 식탁 위 유리병에 담긴 알로에 주스와 알로에 잎">
- <div class="cap"><div class="wrap"><div>
-  <p class="k">JEJU ALOE · MORNING JUICE</p>
-  <h1>껍질은 덜어내고,<br>제주 알로에의 맑은 속살만.</h1>
-  <p class="d">바쁜 아침, 물 대신 가볍게 마시는 한 잔.<br>설탕과 향료 없이 알로에 그대로의 맛을 담았어요.</p>
-  <a class="btn fill" href="#shop">상품 보러 가기</a>
- </div></div></div>
-</div>
+<div class="side" id="side"><span class="num" id="sn">01</span><i></i><i></i><i></i><i></i><i></i><i></i><span class="num">06</span></div>
 
-<section style="padding-bottom:0">
- <div class="wrap">
-  <div class="points">
-   <div><em>01</em><h3>제주 노지에서 자란 알로에</h3><p>바닷바람 부는 돌담 밭에서 키운 알로에를 이른 아침에 거둡니다.</p></div>
-   <div><em>02</em><h3>손으로 깎아낸 속살만</h3><p>쓴맛이 나는 겉껍질은 하나씩 손으로 깎고, 투명한 속살만 골라 담아요.</p></div>
-   <div><em>03</em><h3>더하지 않은 맛</h3><p>설탕, 향료 없이 알로에 속살과 정제수만. 씹히는 과육이 그대로 남아 있어요.</p></div>
+<!-- 1 HERO (pinned scrub) -->
+<section id="hero" class="pin" data-sec>
+ <div class="stage">
+  <div class="bg" id="hbg"></div><div class="veil"></div>
+  <div class="txt" id="htxt">
+   <p class="eyebrow">FROM JEJU, EVERY MORNING</p>
+   <h1><span>가벼운 아침.</span><span class="l2">맑은 하루.</span></h1>
+   <p class="d">바쁜 아침에도, 물 대신 가볍게.<br>제주 알로에의 속살만 담았습니다.</p>
+   <a class="line-link" href="#shop">오름잎 만나보기 <span class="arrow">↗</span></a>
   </div>
+  <img class="bottle" id="hbt" src="bottle.png" alt="오름잎 알로에 주스 한 병">
+  <div class="scroll" id="hsc">SCROLL TO DISCOVER ↓</div>
  </div>
 </section>
 
-<section id="shop">
- <div class="wrap">
-  <div class="sec-h"><h2>Shop</h2><a href="#">전체 상품 보기 →</a></div>
-  <div class="prods">
-   <a class="prod" href="#"><div class="ph"><span class="tag">BEST</span><img src="product.jpg" alt="알로에 속살 오리지널"></div>
-    <h3>제주 알로에 속살 오리지널</h3><div class="vol">250ml × 6병</div>
-    <p>알로에 속살과 정제수만으로 깔끔하게 담은 기본 주스</p>
-    <div class="price">19,800원</div></a>
-   <a class="prod b" href="#"><div class="ph"><span class="tag">겨울 한정</span><img src="product.jpg" alt="알로에 청귤 블렌드"></div>
-    <h3>제주 알로에 &amp; 청귤 블렌드</h3><div class="vol">250ml × 6병</div>
-    <p>제주 청귤 착즙을 더해 은은한 산미를 살린 아침 주스</p>
-    <div class="price">21,600원</div></a>
-   <a class="prod c" href="#"><div class="ph"><span class="tag">정기배송</span><img src="product.jpg" alt="아침 루틴 2주 패키지"></div>
-    <h3>아침 루틴 2주 패키지</h3><div class="vol">250ml × 14병 (오리지널 10 + 청귤 4)</div>
-    <p>평일 출근 전, 냉장고에서 바로 꺼내 마시는 2주 세트</p>
-    <div class="price">42,000원 <s>46,800원</s></div></a>
+<!-- 2 SHOP -->
+<section id="shop" data-sec>
+ <div class="cp">
+  <p class="k rv">바쁜 아침을 보낸 당신에게</p>
+  <h2 class="rv">맑은 한 잔을</h2>
+  <p class="rv">설탕과 향료 없이, 손으로 깎은 알로에 속살과 물만.<br>250mL 유리병 여섯 병</p>
+  <p class="price rv">19,800원</p>
+  <a class="btn rv" href="../v1/#shop">구성 선택하고 구매하기 <span class="arrow">↗</span></a>
+ </div>
+</section>
+
+<!-- 3 STORY (pinned: 글자가 좌우로 흐름) -->
+<section id="story" class="pin" data-sec>
+ <div class="stage">
+  <div class="big b1" id="b1">오름 아래 밭에서,</div>
+  <div class="big b2" id="b2">아침의 <em>한 잔</em>으로.</div>
+  <div class="body" id="sbody">
+   <h3>바닷바람 부는 돌담 밭.<br>이른 아침에 거둔 잎으로 만듭니다.</h3>
+   <p>오름잎은 제주 노지에서 자란 알로에를 씁니다. 씁쓸한 겉껍질은 하나씩 손으로 깎아내고, 투명한 속살만 골라 담았어요. 진한 단맛으로 가리지 않아서, 알로에 본래의 풀향과 씹히는 과육이 그대로 남아 있습니다.</p>
+   <a class="line-link" href="#ing">우리의 이야기 <span class="arrow">↗</span></a>
   </div>
+  <img class="bottle" id="sbt" src="bottle.png" alt="">
  </div>
 </section>
 
-<section id="about" style="padding-top:0">
- <div class="wrap">
-  <div class="story">
-   <img src="farm.jpg" alt="아침 이슬이 맺힌 제주 알로에 밭과 돌담">
-   <div class="t">
-    <p class="k">OUR STORY</p>
-    <h2>오름 아래 밭에서,<br>아침에 거둔 잎으로.</h2>
-    <p>제주의 바닷바람과 돌담 사이, 노지에서 묵묵히 자란 알로에를 이른 아침에 수확합니다.</p>
-    <p>씁쓸한 겉껍질은 하나하나 손으로 깎아내고, 투명하고 탱글한 속살만 골라냈어요. 진한 당분이나 향으로 맛을 가리지 않아 알로에 본래의 풀향과 아삭한 과육이 그대로 살아 있습니다.</p>
-    <p>분주한 식탁 위에서도 부담 없이 마실 수 있는, 정직한 아침 한 잔을 만들고 싶었습니다.</p>
-    <p class="sign">— 오름잎 농가에서</p>
-   </div>
+<!-- 4 INGREDIENTS -->
+<section id="ing" data-sec>
+ <div class="head">
+  <h2 class="rv">좋은 아침을 위한<br>원료에 대한 생각.</h2>
+  <p class="rv">많이 넣기보다, 덜어내는 쪽을 택했습니다. 오름잎에 들어가는 것은 이것뿐이에요.</p>
+ </div>
+ <div class="rows">
+  <div class="row rv"><span class="n">01</span><h4>알로에 속살<small>ALOE VERA GEL</small></h4><p>제주 노지에서 3년 이상 키운 잎을 아침에 수확해, 겉껍질을 손으로 깎고 속살만 씁니다.</p><div class="ph"><img src="farm.jpg" alt="제주 알로에 밭"></div></div>
+  <div class="row rv"><span class="n">02</span><h4>제주 청귤<small>GREEN TANGERINE</small></h4><p>겨울 한정 블렌드에만 들어가요. 덜 익은 풋귤을 짜서 은은한 산미만 더했습니다.</p><div class="ph"><img src="hero.jpg" alt=""></div></div>
+  <div class="row rv"><span class="n">03</span><h4>정제수<small>PURIFIED WATER</small></h4><p>속살의 식감이 살도록 물은 최소한으로. 그 밖의 설탕, 향료, 색소는 넣지 않았어요.</p><div class="ph"><img src="product.jpg" alt=""></div></div>
+ </div>
+</section>
+
+<!-- 5 ROUTINE -->
+<section id="routine" data-sec>
+ <div class="ph"><img id="rimg" src="hero.jpg" alt="창가 식탁 위 알로에 주스"></div>
+ <div class="t">
+  <h2 class="rv">어디에서든,<br>당신의 아침 가까이.</h2>
+  <p class="rv">냉장고에서 꺼내 가볍게 흔들어 한 잔.<br>출근 가방 속에도 쏙 들어가는 250mL.</p>
+  <a class="line-link rv" href="../v1/#contact">섭취 · 보관 안내 <span class="arrow">↗</span></a>
+ </div>
+</section>
+
+<!-- 6 FINAL -->
+<section id="final" data-sec>
+ <div class="l">
+  <p class="eyebrow">MAKE ROOM FOR A CLEAR MORNING</p>
+  <h2 class="rv">다음 아침도,<br>오름잎.</h2>
+  <p class="foot">제주 노지 알로에 · 속살만 담은 아침 주스</p>
+ </div>
+ <div class="r">
+  <div class="card">
+   <small>오름잎 오리지널 250mL × 6</small>
+   <b>19,800원</b>
+   <a class="btn" href="../v1/#shop">구성 선택하고 구매하기 <span class="arrow">↗</span></a>
   </div>
+  <a class="partner" href="#">함께할 새로운 가능성. 유통 · 제휴 문의 <span class="arrow">↗</span></a>
  </div>
 </section>
-
-<section class="routine" style="padding-top:0;padding-bottom:30px">
- <div class="img"><img src="morning.jpg" alt="출근 전 창가에서 알로에 주스를 든 손"></div>
- <div class="wrap">
-  <div class="box">
-   <h2>이렇게 드시면 좋아요</h2>
-   <p style="color:var(--sub);font-size:14px">차갑게 보관했다가 아침에 바로 드세요.</p>
-   <ol>
-    <li>받으신 날 바로 냉장 보관해 주세요 (0~10℃).</li>
-    <li>과육이 가라앉아 있으니 가볍게 흔들어서 드세요.</li>
-    <li>개봉 후에는 그날 안에 드시는 게 가장 맛있어요.</li>
-   </ol>
-  </div>
- </div>
-</section>
-
-<section id="news">
- <div class="wrap">
-  <div class="sec-h"><h2>News</h2><a href="#">더보기 →</a></div>
-  <table class="board">
-   <thead><tr><th class="n">번호</th><th>제목</th><th class="d">등록일</th></tr></thead>
-   <tbody>
-    <tr><td class="n">3</td><td><span class="cat">공지</span>12월 연말 배송 일정 안내</td><td class="d">2026.11.28</td></tr>
-    <tr><td class="n">2</td><td><span class="cat">소식</span>겨울 한정 '알로에 &amp; 청귤 블렌드' 출시</td><td class="d">2026.11.20</td></tr>
-    <tr><td class="n">1</td><td><span class="cat">공지</span>오름잎 온라인 스토어를 열었습니다</td><td class="d">2026.11.10</td></tr>
-   </tbody>
-  </table>
- </div>
-</section>
-
-<div class="info" id="contact">
- <div><b>배송 안내</b>평일 오후 2시 이전 주문 당일 출고<br>아이스박스 + 아이스팩 포장</div>
- <div><b>교환 · 반품</b>신선식품 특성상 단순 변심 반품은 어려워요. 파손 시 사진과 함께 문의해 주세요.</div>
- <div><b>유통 · 제휴</b>카페, 사무실 납품과 제휴 문의를 받고 있어요.</div>
- <div><b>고객센터</b>평일 10:00 ~ 17:00<br>점심 12:00 ~ 13:00</div>
-</div>
 
 <footer>
- <div class="wrap">
-  <div>
-   <div class="logo"><b>오름잎</b><small>ORUMIP</small></div>
-   <p style="margin-top:12px">제주 노지 알로에의 속살만 담은 아침 주스</p>
-  </div>
-  <div>
-   <b>COMPANY</b>
-   <p>상호 (예시) 오름잎 · 대표 홍길동</p>
-   <p>사업자등록번호 000-00-00000</p>
-   <p>통신판매업 제0000-제주-0000호</p>
-   <p>제주특별자치도 (샘플 주소)</p>
-  </div>
-  <div>
-   <b>CS</b>
-   <p>hello@orumip.example</p>
-   <p>평일 10:00 ~ 17:00</p>
-  </div>
-  <div class="copy"><span>© 2026 ORUMIP. All rights reserved.</span><span>이용약관 · 개인정보처리방침</span></div>
+ <div>
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" width="20" height="20"><path d="M12 22c0-7 2-13 8-19-7 2-11 6-12 12-1-3-3-5-6-6 1 6 4 10 10 13z" fill="#1d3a29"/></svg>ORUMIP</div>
+  <p>제주 노지 알로에의 속살만 담은 아침 주스</p>
+  <p>상호 (예시) 오름잎 · 대표 홍길동<br>사업자등록번호 000-00-00000 · 통신판매업 제0000-제주-0000호</p>
  </div>
+ <div><h5>ORUMIP</h5><p><a href="#story">About</a><br><a href="#shop">Shop</a><br><a href="../v1/#news">News</a><br><a href="#final">Contact</a></p></div>
+ <div><h5>CONTACT</h5><p class="mail">hello@orumip.example</p><p>평일 10:00 ~ 17:00 · 점심 12:00 ~ 13:00</p></div>
+ <div class="copy"><span>© 2026 ORUMIP. All rights reserved.</span><span>이용약관 · 개인정보처리방침</span></div>
 </footer>
 
-<div class="chat-tip" id="tip">오름잎이 궁금하세요?</div>
-<button class="chat-btn" id="cbtn" aria-label="상담 열기">상담</button>
-<div class="chat" id="chat" role="dialog" aria-label="오름잎 상담">
- <div class="h"><span>오름잎 상담</span><button id="cx" aria-label="닫기">×</button></div>
- <div class="body" id="cb"><div class="msg">안녕하세요, 오름잎이에요. 궁금한 걸 아래에서 골라 주세요.</div></div>
+<div class="ctip" id="ctip"><b>오름잎이 궁금하세요?</b>제품, 구매, 보관 방법을 알려드려요.<button id="ctx" aria-label="닫기">×</button></div>
+<button class="cbtn" id="cbtn">AI 상담</button>
+<div class="chat" id="chat">
+ <div class="h"><small>HELLO, ORUMIP</small><b>안녕하세요. 오름잎 상담봇이에요.</b></div>
+ <div class="body" id="cb"><div class="m">어떤 내용이 궁금하세요?</div></div>
  <div class="chips" id="chips"></div>
  <div class="note">개인정보는 입력하지 마세요.</div>
 </div>
 
 <script>
-const A={
- "제품 안내":"오리지널, 청귤 블렌드, 2주 패키지 세 가지가 있어요. 모두 250ml 유리병이에요.",
- "가격 · 구매":"오리지널 6병 19,800원부터예요. 3만 원 이상이면 무료배송이에요.",
- "섭취 · 보관":"받으신 날 바로 냉장 보관하시고, 가볍게 흔들어 드세요. 개봉 후엔 그날 안에 드시는 걸 권해요.",
- "배송 · 교환":"평일 오후 2시 전 주문은 당일 출고돼요. 파손 시 사진과 함께 문의해 주세요.",
- "유통 · 제휴":"카페나 사무실 납품 문의는 hello@orumip.example 로 보내 주세요."
-};
-const cb=document.getElementById('cb'),chat=document.getElementById('chat');
-const chips=document.getElementById('chips');
-Object.keys(A).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{
- cb.insertAdjacentHTML('beforeend','<div class="msg me"></div><div class="msg"></div>');
- const m=cb.querySelectorAll('.msg');m[m.length-2].textContent=k;m[m.length-1].textContent=A[k];cb.scrollTop=cb.scrollHeight};chips.appendChild(b)});
-document.getElementById('cbtn').onclick=()=>{chat.classList.toggle('open');document.getElementById('tip').style.display='none'};
-document.getElementById('cx').onclick=()=>chat.classList.remove('open');
+// ---- 스크롤 연동 (sticky 장면을 스크롤 진행률로 움직임) ----
+const $=id=>document.getElementById(id);
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+function prog(el){const r=el.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight))}
+const secs=[...document.querySelectorAll('[data-sec]')],dots=[...document.querySelectorAll('#side i')];
+const mob=()=>innerWidth<860;
+function tick(){
+ const y=scrollY,vh=innerHeight;
+ $('hd').classList.toggle('solid',y>vh*.6);
+ // hero
+ const p=ease(prog($('hero')));
+ $('hbg').style.transform=`scale(${1+p*.12})`;
+ $('htxt').style.opacity=1-clamp(p*1.6);
+ $('htxt').style.transform=mob()?`translateY(${-p*80}px)`:`translateY(calc(-46% - ${p*120}px))`;
+ $('hsc').style.opacity=.7-p*2;
+ if(!mob())$('hbt').style.transform=`translate(${-p*28}vw,calc(-50% + ${-p*4}vh)) rotate(${-p*14}deg) scale(${1+p*.22})`;
+ else $('hbt').style.transform=`translateX(50%) translateY(${-p*14}vh) rotate(${-p*10}deg)`;
+ // story
+ const s=prog($('story'));
+ $('b1').style.transform=`translateX(${-20+s*45}vw)`;
+ $('b2').style.transform=`translateX(${30-s*55}vw)`;
+ $('sbody').style.opacity=clamp((s-.15)*3);
+ $('sbody').style.transform=`translateY(${(1-clamp((s-.15)*3))*30}px)`;
+ $('sbt').style.transform=`translateY(${-s*55}vh) rotate(${16-s*26}deg)`;
+ // routine parallax
+ const r=$('rimg').parentElement.getBoundingClientRect();
+ $('rimg').style.transform=`translateY(${clamp((r.top)/vh,-1,1)*-6}%)`;
+ // side index
+ let cur=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<vh*.5)cur=i});
+ dots.forEach((d,i)=>d.classList.toggle('on',i===cur));$('sn').textContent='0'+(cur+1);
+}
+let raf;addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)},{passive:true});
+addEventListener('resize',tick);tick();
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// ---- 상담봇 ----
+const A={"제품 안내":"오리지널과 겨울 한정 청귤 블렌드, 2주 패키지가 있어요. 모두 250mL 유리병이에요.","가격 · 구매":"오리지널 6병 19,800원부터예요. 3만 원 이상 무료배송이에요.","섭취 · 보관":"받은 날 바로 냉장 보관하고, 가볍게 흔들어 드세요. 개봉 후엔 그날 안에 드시는 걸 권해요.","배송 · 교환":"평일 오후 2시 전 주문은 당일 출고돼요. 파손 시 사진과 함께 문의해 주세요.","유통 · 제휴":"카페, 사무실 납품 문의는 hello@orumip.example 로 보내 주세요."};
+Object.keys(A).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{const cb=$('cb');const q=document.createElement('div');q.className='m me';q.textContent=k;const a=document.createElement('div');a.className='m';a.textContent=A[k];cb.append(q,a);cb.scrollTop=cb.scrollHeight};$('chips').appendChild(b)});
+$('cbtn').onclick=()=>{$('chat').classList.toggle('open');$('ctip').style.display='none'};
+$('ctx').onclick=()=>$('ctip').style.display='none';
 </script>
 </body>
 </html>

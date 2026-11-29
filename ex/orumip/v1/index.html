@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오름잎 ORUMIP | 제주 노지 알로에 주스</title>
+<meta name="description" content="제주 노지 알로에의 속살만 담은 아침 주스, 오름잎">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2f27;--sub:#6b6f63;--line:#e3e0d6;--bg:#faf8f3;--cream:#f1ece1;--leaf:#4f6b3a;--leaf2:#7d9460}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.7;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.serif{font-family:"Gowun Batang",serif}
+
+/* top bar + header */
+.topbar{background:var(--leaf);color:#eef0e6;font-size:12px;text-align:center;padding:7px 10px}
+header{position:sticky;top:0;z-index:20;background:rgba(250,248,243,.97);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;height:68px;gap:40px}
+.logo{display:flex;flex-direction:column;line-height:1.05}
+.logo b{font-family:"Gowun Batang",serif;font-size:24px;font-weight:700;letter-spacing:.02em}
+.logo small{font-size:10px;letter-spacing:.32em;color:var(--sub)}
+nav.gnb{display:flex;gap:34px;font-size:14px;font-weight:500}
+nav.gnb a:hover{color:var(--leaf)}
+.util{margin-left:auto;display:flex;gap:18px;font-size:13px;color:var(--sub)}
+.util a:hover{color:var(--ink)}
+.menu-btn{display:none;margin-left:auto;background:none;border:0;font-size:13px;color:var(--ink)}
+
+/* hero */
+.hero{position:relative;height:min(78vh,640px);overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero .cap{position:absolute;left:0;right:0;bottom:56px}
+.hero .cap .wrap>div{max-width:470px;background:rgba(250,248,243,.92);padding:30px 34px}
+.hero p.k{font-size:12px;letter-spacing:.2em;color:var(--leaf);margin-bottom:10px}
+.hero h1{font-family:"Gowun Batang",serif;font-size:30px;line-height:1.45;font-weight:700;margin-bottom:12px}
+.hero .d{color:var(--sub);font-size:14px;margin-bottom:20px}
+.btn{display:inline-block;border:1px solid var(--ink);padding:10px 22px;font-size:13px;font-weight:500}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.fill{background:var(--leaf);border-color:var(--leaf);color:#fff}
+.btn.fill:hover{background:#3e5530}
+
+section{padding:96px 0}
+.sec-h{display:flex;align-items:end;justify-content:space-between;margin-bottom:34px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.sec-h h2{font-family:"Gowun Batang",serif;font-size:26px;font-weight:700}
+.sec-h a{font-size:13px;color:var(--sub)}
+
+/* 3 points */
+.points{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.points div{padding:30px 28px;border-left:1px solid var(--line)}
+.points div:first-child{border-left:0}
+.points em{font-style:normal;font-family:"Gowun Batang",serif;color:var(--leaf);font-size:13px}
+.points h3{font-size:17px;margin:6px 0 6px}
+.points p{color:var(--sub);font-size:14px}
+
+/* products */
+.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.prod .ph{background:var(--cream);aspect-ratio:1/1;overflow:hidden;position:relative}
+.prod .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.prod:hover .ph img{transform:scale(1.03)}
+.prod .tag{position:absolute;left:12px;top:12px;background:#fff;font-size:11px;padding:3px 8px;border:1px solid var(--line)}
+.prod.b .ph img{filter:hue-rotate(-12deg) saturate(1.15)}
+.prod.c .ph img{filter:brightness(1.04) saturate(.9)}
+.prod h3{font-size:16px;font-weight:500;margin-top:14px}
+.prod .vol{font-size:12px;color:var(--sub)}
+.prod p{font-size:13px;color:var(--sub);margin:6px 0 8px}
+.prod .price{font-weight:700;font-size:16px}
+.prod .price s{font-weight:400;color:#a9a69b;font-size:13px;margin-left:6px}
+
+/* story */
+.story{display:grid;grid-template-columns:1.15fr 1fr;gap:0;background:#fff;border:1px solid var(--line)}
+.story img{width:100%;height:100%;object-fit:cover;min-height:420px}
+.story .t{padding:56px 50px;align-self:center}
+.story .t p.k{font-size:12px;letter-spacing:.2em;color:var(--leaf);margin-bottom:12px}
+.story h2{font-family:"Gowun Batang",serif;font-size:26px;line-height:1.5;margin-bottom:18px}
+.story .t p{color:#4c5046;font-size:14.5px;margin-bottom:12px}
+.story .sign{font-family:"Gowun Batang",serif;margin-top:20px;color:var(--sub);font-size:13px}
+
+/* routine */
+.routine{position:relative}
+.routine .img{height:460px;overflow:hidden}
+.routine .img img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.routine .box{max-width:520px;margin:-120px 0 0 auto;position:relative;background:var(--bg);padding:36px 40px;border-top:3px solid var(--leaf)}
+.routine h2{font-family:"Gowun Batang",serif;font-size:24px;margin-bottom:10px}
+.routine ol{margin:14px 0 0 18px;color:#4c5046;font-size:14px}
+.routine li{margin-bottom:6px}
+
+/* notice board */
+.board{width:100%;border-collapse:collapse;font-size:14px}
+.board th{font-weight:500;color:var(--sub);font-size:12px;text-align:left;padding:10px 8px;border-bottom:1px solid var(--ink)}
+.board td{padding:15px 8px;border-bottom:1px solid var(--line)}
+.board td.n,.board th.n{width:70px;text-align:center;color:var(--sub)}
+.board td.d,.board th.d{width:120px;color:var(--sub);text-align:right}
+.board tr:hover td{background:#fff}
+.cat{font-size:11px;border:1px solid var(--line);padding:1px 6px;margin-right:8px;color:var(--leaf)}
+
+/* info strip */
+.info{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--cream)}
+.info div{padding:26px 24px;border-left:1px solid #e0d9c8;font-size:13px;color:#4c5046}
+.info div:first-child{border-left:0}
+.info b{display:block;font-size:14px;color:var(--ink);margin-bottom:4px}
+
+footer{background:#2b2f27;color:#bfc2b5;font-size:12.5px;padding:46px 0 60px;margin-top:0}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px}
+footer b{color:#fff}
+footer .logo b{color:#fff}
+footer .logo small{color:#9da191}
+footer p{margin-top:4px}
+footer .copy{grid-column:1/-1;border-top:1px solid #444a3e;padding-top:18px;margin-top:10px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.sample{background:#fff7d6;color:#6b5a14;font-size:12px;text-align:center;padding:6px}
+
+/* chat widget */
+.chat-tip{position:fixed;right:24px;bottom:92px;background:#fff;border:1px solid var(--line);font-size:13px;padding:8px 14px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.chat-btn{position:fixed;right:24px;bottom:28px;width:54px;height:54px;border-radius:50%;background:var(--leaf);color:#fff;border:0;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.chat{position:fixed;right:24px;bottom:94px;width:330px;max-width:calc(100vw - 32px);background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.12);display:none;flex-direction:column;z-index:30}
+.chat.open{display:flex}
+.chat .h{background:var(--leaf);color:#fff;padding:12px 16px;font-size:14px;display:flex;justify-content:space-between}
+.chat .h button{background:none;border:0;color:#fff;font-size:16px;cursor:pointer}
+.chat .body{padding:14px;max-height:300px;overflow:auto;font-size:13px}
+.msg{background:var(--cream);padding:9px 12px;margin-bottom:8px;max-width:88%}
+.msg.me{background:#e5ecdb;margin-left:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 12px}
+.chips button{border:1px solid var(--line);background:#fff;font-size:12px;padding:5px 10px;cursor:pointer;font-family:inherit}
+.chips button:hover{border-color:var(--leaf);color:var(--leaf)}
+.chat .note{font-size:11px;color:var(--sub);padding:0 14px 12px}
+
+@media(max-width:860px){
+ nav.gnb,.util{display:none}.menu-btn{display:block}
+ header .wrap{height:58px}
+ .hero{height:70vh}.hero .cap{bottom:20px}.hero .cap .wrap>div{padding:22px}
+ .hero h1{font-size:23px}
+ section{padding:64px 0}
+ .points,.prods,.info{grid-template-columns:1fr}
+ .points div,.info div{border-left:0;border-top:1px solid var(--line)}
+ .story{grid-template-columns:1fr}.story .t{padding:34px 24px}.story img{min-height:260px}
+ .routine .img{height:300px}.routine .box{margin:-60px 16px 0;padding:26px 22px}
+ .board td.n,.board th.n{display:none}
+ footer .wrap{grid-template-columns:1fr}
+ .chat-tip{display:none}
+}
+</style>
+</head>
+<body>
+<div class="sample">찰칵홈 제작 샘플 사이트입니다 · 브랜드와 상품은 예시예요</div>
+<div class="topbar">3만 원 이상 구매 시 무료배송 · 평일 오후 2시 이전 주문 당일 출고 (아이스박스 포장)</div>
+<header>
+ <div class="wrap">
+  <a class="logo" href="#"><b>오름잎</b><small>ORUMIP</small></a>
+  <nav class="gnb"><a href="#about">About</a><a href="#shop">Shop</a><a href="#news">News</a><a href="#contact">Contact</a></nav>
+  <div class="util"><a href="#">로그인</a><a href="#">마이페이지</a><a href="#">장바구니 (0)</a></div>
+  <button class="menu-btn" onclick="location.hash='shop'">메뉴</button>
+ </div>
+</header>
+
+<div class="hero">
+ <img src="../hero.jpg" alt="나무 식탁 위 유리병에 담긴 알로에 주스와 알로에 잎">
+ <div class="cap"><div class="wrap"><div>
+  <p class="k">JEJU ALOE · MORNING JUICE</p>
+  <h1>껍질은 덜어내고,<br>제주 알로에의 맑은 속살만.</h1>
+  <p class="d">바쁜 아침, 물 대신 가볍게 마시는 한 잔.<br>설탕과 향료 없이 알로에 그대로의 맛을 담았어요.</p>
+  <a class="btn fill" href="#shop">상품 보러 가기</a>
+ </div></div></div>
+</div>
+
+<section style="padding-bottom:0">
+ <div class="wrap">
+  <div class="points">
+   <div><em>01</em><h3>제주 노지에서 자란 알로에</h3><p>바닷바람 부는 돌담 밭에서 키운 알로에를 이른 아침에 거둡니다.</p></div>
+   <div><em>02</em><h3>손으로 깎아낸 속살만</h3><p>쓴맛이 나는 겉껍질은 하나씩 손으로 깎고, 투명한 속살만 골라 담아요.</p></div>
+   <div><em>03</em><h3>더하지 않은 맛</h3><p>설탕, 향료 없이 알로에 속살과 정제수만. 씹히는 과육이 그대로 남아 있어요.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="shop">
+ <div class="wrap">
+  <div class="sec-h"><h2>Shop</h2><a href="#">전체 상품 보기 →</a></div>
+  <div class="prods">
+   <a class="prod" href="#"><div class="ph"><span class="tag">BEST</span><img src="../product.jpg" alt="알로에 속살 오리지널"></div>
+    <h3>제주 알로에 속살 오리지널</h3><div class="vol">250ml × 6병</div>
+    <p>알로에 속살과 정제수만으로 깔끔하게 담은 기본 주스</p>
+    <div class="price">19,800원</div></a>
+   <a class="prod b" href="#"><div class="ph"><span class="tag">겨울 한정</span><img src="../product.jpg" alt="알로에 청귤 블렌드"></div>
+    <h3>제주 알로에 &amp; 청귤 블렌드</h3><div class="vol">250ml × 6병</div>
+    <p>제주 청귤 착즙을 더해 은은한 산미를 살린 아침 주스</p>
+    <div class="price">21,600원</div></a>
+   <a class="prod c" href="#"><div class="ph"><span class="tag">정기배송</span><img src="../product.jpg" alt="아침 루틴 2주 패키지"></div>
+    <h3>아침 루틴 2주 패키지</h3><div class="vol">250ml × 14병 (오리지널 10 + 청귤 4)</div>
+    <p>평일 출근 전, 냉장고에서 바로 꺼내 마시는 2주 세트</p>
+    <div class="price">42,000원 <s>46,800원</s></div></a>
+  </div>
+ </div>
+</section>
+
+<section id="about" style="padding-top:0">
+ <div class="wrap">
+  <div class="story">
+   <img src="../farm.jpg" alt="아침 이슬이 맺힌 제주 알로에 밭과 돌담">
+   <div class="t">
+    <p class="k">OUR STORY</p>
+    <h2>오름 아래 밭에서,<br>아침에 거둔 잎으로.</h2>
+    <p>제주의 바닷바람과 돌담 사이, 노지에서 묵묵히 자란 알로에를 이른 아침에 수확합니다.</p>
+    <p>씁쓸한 겉껍질은 하나하나 손으로 깎아내고, 투명하고 탱글한 속살만 골라냈어요. 진한 당분이나 향으로 맛을 가리지 않아 알로에 본래의 풀향과 아삭한 과육이 그대로 살아 있습니다.</p>
+    <p>분주한 식탁 위에서도 부담 없이 마실 수 있는, 정직한 아침 한 잔을 만들고 싶었습니다.</p>
+    <p class="sign">— 오름잎 농가에서</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="routine" style="padding-top:0;padding-bottom:30px">
+ <div class="img"><img src="../morning.jpg" alt="출근 전 창가에서 알로에 주스를 든 손"></div>
+ <div class="wrap">
+  <div class="box">
+   <h2>이렇게 드시면 좋아요</h2>
+   <p style="color:var(--sub);font-size:14px">차갑게 보관했다가 아침에 바로 드세요.</p>
+   <ol>
+    <li>받으신 날 바로 냉장 보관해 주세요 (0~10℃).</li>
+    <li>과육이 가라앉아 있으니 가볍게 흔들어서 드세요.</li>
+    <li>개봉 후에는 그날 안에 드시는 게 가장 맛있어요.</li>
+   </ol>
+  </div>
+ </div>
+</section>
+
+<section id="news">
+ <div class="wrap">
+  <div class="sec-h"><h2>News</h2><a href="#">더보기 →</a></div>
+  <table class="board">
+   <thead><tr><th class="n">번호</th><th>제목</th><th class="d">등록일</th></tr></thead>
+   <tbody>
+    <tr><td class="n">3</td><td><span class="cat">공지</span>12월 연말 배송 일정 안내</td><td class="d">2026.11.28</td></tr>
+    <tr><td class="n">2</td><td><span class="cat">소식</span>겨울 한정 '알로에 &amp; 청귤 블렌드' 출시</td><td class="d">2026.11.20</td></tr>
+    <tr><td class="n">1</td><td><span class="cat">공지</span>오름잎 온라인 스토어를 열었습니다</td><td class="d">2026.11.10</td></tr>
+   </tbody>
+  </table>
+ </div>
+</section>
+
+<div class="info" id="contact">
+ <div><b>배송 안내</b>평일 오후 2시 이전 주문 당일 출고<br>아이스박스 + 아이스팩 포장</div>
+ <div><b>교환 · 반품</b>신선식품 특성상 단순 변심 반품은 어려워요. 파손 시 사진과 함께 문의해 주세요.</div>
+ <div><b>유통 · 제휴</b>카페, 사무실 납품과 제휴 문의를 받고 있어요.</div>
+ <div><b>고객센터</b>평일 10:00 ~ 17:00<br>점심 12:00 ~ 13:00</div>
+</div>
+
+<footer>
+ <div class="wrap">
+  <div>
+   <div class="logo"><b>오름잎</b><small>ORUMIP</small></div>
+   <p style="margin-top:12px">제주 노지 알로에의 속살만 담은 아침 주스</p>
+  </div>
+  <div>
+   <b>COMPANY</b>
+   <p>상호 (예시) 오름잎 · 대표 홍길동</p>
+   <p>사업자등록번호 000-00-00000</p>
+   <p>통신판매업 제0000-제주-0000호</p>
+   <p>제주특별자치도 (샘플 주소)</p>
+  </div>
+  <div>
+   <b>CS</b>
+   <p>hello@orumip.example</p>
+   <p>평일 10:00 ~ 17:00</p>
+  </div>
+  <div class="copy"><span>© 2026 ORUMIP. All rights reserved.</span><span>이용약관 · 개인정보처리방침</span></div>
+ </div>
+</footer>
+
+<div class="chat-tip" id="tip">오름잎이 궁금하세요?</div>
+<button class="chat-btn" id="cbtn" aria-label="상담 열기">상담</button>
+<div class="chat" id="chat" role="dialog" aria-label="오름잎 상담">
+ <div class="h"><span>오름잎 상담</span><button id="cx" aria-label="닫기">×</button></div>
+ <div class="body" id="cb"><div class="msg">안녕하세요, 오름잎이에요. 궁금한 걸 아래에서 골라 주세요.</div></div>
+ <div class="chips" id="chips"></div>
+ <div class="note">개인정보는 입력하지 마세요.</div>
+</div>
+
+<script>
+const A={
+ "제품 안내":"오리지널, 청귤 블렌드, 2주 패키지 세 가지가 있어요. 모두 250ml 유리병이에요.",
+ "가격 · 구매":"오리지널 6병 19,800원부터예요. 3만 원 이상이면 무료배송이에요.",
+ "섭취 · 보관":"받으신 날 바로 냉장 보관하시고, 가볍게 흔들어 드세요. 개봉 후엔 그날 안에 드시는 걸 권해요.",
+ "배송 · 교환":"평일 오후 2시 전 주문은 당일 출고돼요. 파손 시 사진과 함께 문의해 주세요.",
+ "유통 · 제휴":"카페나 사무실 납품 문의는 hello@orumip.example 로 보내 주세요."
+};
+const cb=document.getElementById('cb'),chat=document.getElementById('chat');
+const chips=document.getElementById('chips');
+Object.keys(A).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{
+ cb.insertAdjacentHTML('beforeend','<div class="msg me"></div><div class="msg"></div>');
+ const m=cb.querySelectorAll('.msg');m[m.length-2].textContent=k;m[m.length-1].textContent=A[k];cb.scrollTop=cb.scrollHeight};chips.appendChild(b)});
+document.getElementById('cbtn').onclick=()=>{chat.classList.toggle('open');document.getElementById('tip').style.display='none'};
+document.getElementById('cx').onclick=()=>chat.classList.remove('open');
+</script>
+</body>
+</html>
