@@ -110,6 +110,36 @@ footer .copy{grid-column:1/-1;display:flex;justify-content:space-between;border-
 .chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 14px}
 .chips button{border:1px solid #d7d4c6;background:#fff;border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;font-family:inherit}
 .chat .note{font-size:12px;color:#888;padding:0 16px 16px}
+/* FILM (CF) : 스크롤하면 화면이 커지며 영상이 꽉 참 */
+#film{height:220vh;background:#0f241a}
+#film .stage{display:flex;align-items:center;justify-content:center}
+#film .ttl{position:absolute;left:12.2vw;top:12vh;color:var(--cream);z-index:2;will-change:opacity}
+#film .ttl h2{font-size:4.4vw;font-weight:400;letter-spacing:-.06em;line-height:1.2}
+#film .frame{position:relative;width:100vw;height:100vh;will-change:clip-path;clip-path:inset(30vh 30vw 12vh 30vw round 18px);overflow:hidden}
+#film video{width:100%;height:100%;object-fit:cover;display:block}
+#film .ctl{position:absolute;right:28px;bottom:28px;z-index:3;display:flex;gap:8px}
+#film .ctl button{border:1px solid rgba(244,242,233,.6);background:rgba(15,36,26,.45);color:#f4f2e9;border-radius:999px;padding:9px 16px;font:500 13px Pretendard,sans-serif;cursor:pointer;backdrop-filter:blur(6px)}
+#film .cap{position:absolute;left:12.2vw;bottom:9vh;color:#f4f2e9;font-size:14px;letter-spacing:.18em;opacity:.8}
+/* PROCESS : 세로 스크롤 → 가로로 흐르는 4단계 */
+#proc{height:400vh;background:var(--cream)}
+#proc .stage{display:flex;flex-direction:column;justify-content:center}
+#proc .ph{position:absolute;left:12.2vw;top:11vh}
+#proc .ph h2{font-size:3.4vw;font-weight:500;letter-spacing:-.06em;line-height:1.2}
+#proc .ph small{display:block;font-size:14px;letter-spacing:.2em;color:var(--sub);margin-bottom:12px}
+#proc .bar{position:absolute;left:12.2vw;right:12.2vw;bottom:8vh;height:2px;background:#d7d4c6}
+#proc .bar i{display:block;height:100%;width:0;background:var(--g)}
+.track{display:flex;gap:3vw;padding-left:12.2vw;margin-top:22vh;will-change:transform}
+.stp{flex:none;width:44vw}
+.stp .im{height:44vh;overflow:hidden;border-radius:6px}
+.stp .im img{width:100%;height:100%;object-fit:cover}
+.stp .t{display:flex;gap:22px;align-items:baseline;margin-top:22px}
+.stp .t b{font-size:15px;font-weight:600;color:var(--sub)}
+.stp .t h3{font-size:30px;font-weight:500;letter-spacing:-.04em}
+.stp .t p{font-size:16px;color:var(--sub);margin-top:6px;line-height:1.7}
+@media(max-width:860px){
+ #film .ttl{left:22px;top:12vh}#film .ttl h2{font-size:9vw}#film .cap{left:22px}
+ #proc .ph{left:22px}#proc .ph h2{font-size:8vw}.track{padding-left:22px;gap:16px}.stp{width:78vw}.stp .im{height:42vh}#proc .bar{left:22px;right:22px}
+}
 @media(max-width:860px){
  header{padding:0 20px;height:64px}header.solid{height:60px}nav,.side{display:none}.logo{font-size:26px}.icons a{width:34px;height:34px}
  .copy1{left:22px;right:22px;top:15vh}.copy1 h1{font-size:15vw}.copy1 p{font-size:15px}
@@ -135,7 +165,7 @@ footer .copy{grid-column:1/-1;display:flex;justify-content:space-between;border-
  <nav><a href="#story">About</a><a href="#shop">Shop</a><a href="v1/#news">News</a><a href="#final">Contact</a></nav>
  <div class="icons"><a href="#" aria-label="마이페이지"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a><a href="#" aria-label="장바구니"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h2l2.4 11h11L21 7H6"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg></a></div>
 </header>
-<div class="side" id="side"><span id="sn">01</span><span class="sl">/</span><span>07</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="side" id="side"><span id="sn">01</span><span class="sl">/</span><span>09</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
 <section id="hero" class="pin" data-sec>
  <div class="stage">
@@ -177,6 +207,32 @@ footer .copy{grid-column:1/-1;display:flex;justify-content:space-between;border-
    <a class="ulink" href="#ing">우리의 이야기 <span class="ar">↗</span></a>
   </div>
   <img class="prod" id="sp" src="bottle_l.png" alt="">
+ </div>
+</section>
+
+<!-- FILM : 제미나이 장면으로 만든 18초 CF -->
+<section id="film" class="pin" data-sec>
+ <div class="stage">
+  <div class="ttl" id="fttl"><p class="label">ORUMIP FILM</p><h2>오름잎의 아침,<br>18초.</h2></div>
+  <div class="frame" id="ffr">
+   <video id="cfv" src="cf.mp4" poster="cfposter.jpg" muted playsinline loop preload="metadata"></video>
+  </div>
+  <p class="cap" id="fcap">JEJU · DAWN · HARVEST · BOTTLE · MORNING</p>
+  <div class="ctl"><button id="cfp">❚❚ 일시정지</button><button id="cfr">↺ 처음부터</button></div>
+ </div>
+</section>
+
+<!-- PROCESS : 가로로 흐르는 4단계 -->
+<section id="proc" class="pin" data-sec data-light>
+ <div class="stage">
+  <div class="ph"><small>HOW IT'S MADE</small><h2>밭에서 병까지,<br>네 번의 손길.</h2></div>
+  <div class="track" id="trk">
+   <div class="stp"><div class="im"><img src="cf1.jpg" alt="새벽 제주 알로에 밭"></div><div class="t"><b>01</b><div><h3>새벽의 밭</h3><p>오름 아래 노지에서 해가 뜨기 전 밭을 둘러봐요.</p></div></div></div>
+   <div class="stp"><div class="im"><img src="cf2.jpg" alt="알로에 잎 수확"></div><div class="t"><b>02</b><div><h3>이슬 마르기 전 수확</h3><p>잘 자란 바깥 잎만 하나씩 손으로 거둬요.</p></div></div></div>
+   <div class="stp"><div class="im"><img src="cf3.jpg" alt="알로에 껍질 손질"></div><div class="t"><b>03</b><div><h3>손으로 깎은 속살</h3><p>쓴 겉껍질은 칼로 얇게, 투명한 속살만 남겨요.</p></div></div></div>
+   <div class="stp"><div class="im"><img src="cf4.jpg" alt="알로에 주스 병입"></div><div class="t"><b>04</b><div><h3>그날 바로 한 병에</h3><p>설탕과 향료 없이 250mL 유리병에 담아요.</p></div></div></div>
+  </div>
+  <div class="bar"><i id="pbar"></i></div>
  </div>
 </section>
 
@@ -240,6 +296,9 @@ const seg=(p,a,b)=>sm(cl((p-a)/(b-a)));
 const prog=el=>{const r=el.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
 const secs=[...document.querySelectorAll('[data-sec]')],dots=[...document.querySelectorAll('#side i')];
 const mob=()=>innerWidth<860;
+const cfv=document.getElementById('cfv');let userPaused=false;
+document.getElementById('cfp').onclick=()=>{if(cfv.paused){userPaused=false;cfv.play();cfp.textContent='❚❚ 일시정지'}else{userPaused=true;cfv.pause();cfp.textContent='▶ 재생'}};
+document.getElementById('cfr').onclick=()=>{cfv.currentTime=0;userPaused=false;cfv.play();cfp.textContent='❚❚ 일시정지'};
 function tick(){
  const vh=innerHeight;
  $('hd').classList.toggle('solid',scrollY>40);
@@ -263,6 +322,16 @@ function tick(){
  $('l2').style.setProperty('--f',(seg(s,.12,.55)*106)+'%');
  const bb=seg(s,.35,.6);$('sb').style.opacity=bb;$('sb').style.transform=`translateY(${(1-bb)*40}px)`;
  const q=seg(s,.25,.9);$('sp').style.transform=`translateY(${(1-q)*70}vh) rotate(${24-q*16}deg)`;
+ // FILM: 작은 창에서 화면 전체로 커짐
+ const fp=prog($('film')),fe=seg(fp,0,.6);
+ const ins=mob()?`${(1-fe)*24}vh ${(1-fe)*8}vw ${(1-fe)*14}vh ${(1-fe)*8}vw`:`${(1-fe)*30}vh ${(1-fe)*30}vw ${(1-fe)*12}vh ${(1-fe)*30}vw`;
+ $('ffr').style.clipPath=`inset(${ins} round ${(1-fe)*18}px)`;
+ $('fttl').style.opacity=1-seg(fp,.2,.45);$('fcap').style.opacity=.8*(1-seg(fp,.2,.45));
+ const fr0=$('film').getBoundingClientRect(),vis=fr0.top<vh&&fr0.bottom>0;
+ if(vis&&!userPaused&&cfv.paused)cfv.play().catch(()=>{});if(!vis&&!cfv.paused)cfv.pause();
+ // PROCESS: 가로 이동
+ const pp=prog($('proc')),tw=$('trk').scrollWidth-innerWidth+(mob()?22:innerWidth*.122);
+ $('trk').style.transform=`translateX(${-sm(pp)*tw}px)`;$('pbar').style.width=(pp*100)+'%';
  // 05, 06
  const rr=$('ri').parentElement.getBoundingClientRect();$('ri').style.transform=`translateY(${cl(rr.top/vh,-1,1)*-7}%)`;
  const fr=$('final').getBoundingClientRect();$('fbg').style.transform=`scale(${1.1-cl(1-fr.top/vh)*.1})`;
