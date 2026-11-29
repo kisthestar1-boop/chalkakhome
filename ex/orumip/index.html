@@ -326,7 +326,7 @@ function tick(){
  const fp=prog($('film')),fe=seg(fp,0,.6);
  const ins=mob()?`${(1-fe)*24}vh ${(1-fe)*8}vw ${(1-fe)*14}vh ${(1-fe)*8}vw`:`${(1-fe)*30}vh ${(1-fe)*30}vw ${(1-fe)*12}vh ${(1-fe)*30}vw`;
  $('ffr').style.clipPath=`inset(${ins} round ${(1-fe)*18}px)`;
- $('fttl').style.opacity=1-seg(fp,.2,.45);$('fcap').style.opacity=.8*(1-seg(fp,.2,.45));
+ $('fttl').style.opacity=1-seg(fp,.02,.16);$('fcap').style.opacity=.8*(1-seg(fp,.02,.16));
  const fr0=$('film').getBoundingClientRect(),vis=fr0.top<vh&&fr0.bottom>0;
  if(vis&&!userPaused&&cfv.paused)cfv.play().catch(()=>{});if(!vis&&!cfv.paused)cfv.pause();
  // PROCESS: 가로 이동
