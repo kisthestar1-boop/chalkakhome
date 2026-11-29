@@ -7,306 +7,276 @@
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{--g:#1d3a29;--g2:#244634;--leaf:#a9c98a;--cream:#f4f0e6;--sage:#e3e8dc;--ink:#1f2a22;--sub:#6c7468}
+:root{--g:#163a29;--leaf:#c8d8ac;--cream:#f4f2e9;--sage:#e4e8dc;--sub:#56694e}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Pretendard,-apple-system,sans-serif;color:var(--ink);background:var(--cream);letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
+body{font-family:Pretendard,-apple-system,"Noto Sans KR",sans-serif;color:var(--g);background:var(--cream);letter-spacing:-.025em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
-.arrow{font-family:system-ui;font-size:.9em;margin-left:10px}
-
-/* header */
-.sample{position:relative;z-index:60;background:#fff6cf;color:#6a5714;font-size:12px;text-align:center;padding:5px}
-header{position:fixed;left:0;right:0;top:0;z-index:50;height:72px;display:flex;align-items:center;padding:0 64px;color:#fff;transition:background .4s,box-shadow .4s}
-header.solid{background:var(--g);box-shadow:0 1px 0 rgba(255,255,255,.06)}
-.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px;letter-spacing:.06em}
-.logo svg{width:20px;height:20px}
-nav{margin-left:auto;margin-right:auto;display:flex;gap:30px;font-size:14px;font-weight:500;transform:translateX(60px)}
-nav a{opacity:.85}nav a:hover{opacity:1}
-.icons{display:flex;gap:18px;font-size:13px;opacity:.9}
-
-/* side index */
-.side{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:11px;color:#fff;mix-blend-mode:difference}
-.side .num{font-weight:600}
-.side i{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.4;transition:all .3s}
-.side i.on{opacity:1;height:16px;border-radius:2px}
-
-/* pinned scenes */
+.ar{font-size:1.4em;line-height:1;font-weight:300}
+.sample{position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff6cf;color:#6a5714;font-size:11px;text-align:center;padding:3px}
+header{position:fixed;left:0;right:0;top:0;z-index:50;height:96px;display:flex;align-items:center;padding:0 8vw;color:#fff;transition:background .45s,height .45s}
+header.solid{background:var(--g);height:76px}
+.logo{display:flex;align-items:flex-end;gap:2px;font-weight:900;font-size:34px;letter-spacing:.01em;line-height:1}
+.logo svg{width:18px;height:18px;margin-bottom:18px}
+nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:32px;font-size:17px;font-weight:600}
+.icons{margin-left:auto;display:flex;gap:10px}
+.icons a{width:40px;height:40px;border:1px solid rgba(255,255,255,.55);border-radius:50%;display:grid;place-items:center}
+.icons svg{width:17px;height:17px}
+.side{position:fixed;right:28px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;align-items:center;gap:15px;font-size:14px;color:#f4f2e9;transition:color .3s}
+.side.dark{color:var(--g)}
+.side .sl{opacity:.6}
+.side i{width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.35;transition:opacity .3s,transform .3s}
+.side i.on{opacity:1;transform:scale(1.5)}
 .pin{position:relative}
 .stage{position:sticky;top:0;height:100vh;overflow:hidden}
-
-/* 1 hero */
-#hero{height:260vh;background:var(--g)}
-#hero .bg{position:absolute;inset:-4%;background:url(farm.jpg) center/cover;filter:brightness(.38) saturate(.7) hue-rotate(10deg);will-change:transform}
-#hero .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,38,26,.85) 0%,rgba(18,38,26,.35) 60%,rgba(18,38,26,.6) 100%)}
-#hero .txt{position:absolute;left:8vw;top:50%;transform:translateY(-46%);color:#fff;will-change:transform,opacity}
-.eyebrow{font-size:12px;letter-spacing:.24em;font-weight:500;opacity:.75;margin-bottom:26px}
-#hero h1{font-weight:300;font-size:clamp(52px,8.4vw,150px);line-height:1.08;letter-spacing:-.04em}
-#hero h1 span{display:block}
-#hero h1 .l2{color:var(--leaf)}
-#hero .d{margin-top:36px;font-size:16px;line-height:1.8;opacity:.8}
-.line-link{display:inline-flex;align-items:center;margin-top:34px;font-size:14px;padding-bottom:8px;border-bottom:1px solid currentColor;gap:60px}
-#hero .bottle{position:absolute;right:13vw;top:50%;height:74vh;transform:translateY(-50%);will-change:transform;filter:drop-shadow(0 30px 40px rgba(0,0,0,.35))}
-#hero .scroll{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:11px;letter-spacing:.22em;color:#fff;opacity:.7}
-
-/* 2 shop */
-#shop{position:relative;height:100vh;min-height:640px;background:#ece5d8 url(stretch.jpg) 70% center/cover}
-#shop .cp{position:absolute;left:8vw;top:50%;transform:translateY(-50%);width:min(560px,46vw)}
-#shop .k{font-size:clamp(20px,1.9vw,30px);font-weight:400;color:#33402f}
-#shop h2{font-size:clamp(44px,5.6vw,96px);font-weight:600;color:var(--g);letter-spacing:-.045em;line-height:1.15;margin:6px 0 28px}
-#shop p{font-size:15px;color:var(--sub);line-height:1.8}
-#shop .price{font-size:26px;font-weight:700;margin:12px 0 26px}
-.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:60px;background:var(--g);color:#fff;font-size:14px;padding:16px 22px}
-.btn:hover{background:#13291c}
-
-/* 3 story */
-#story{height:230vh;background:var(--g)}
-#story .stage{color:#fff}
-#story .big{position:absolute;left:0;white-space:nowrap;font-weight:300;font-size:clamp(56px,9vw,168px);letter-spacing:-.045em;will-change:transform}
-#story .b1{top:16vh}
-#story .b2{top:calc(16vh + 1.05em);color:rgba(255,255,255,.88)}
-#story .b2 em{font-style:normal;color:var(--leaf)}
-#story .body{position:absolute;left:8vw;bottom:13vh;max-width:430px;will-change:opacity,transform}
-#story .body h3{font-size:19px;font-weight:500;line-height:1.7;margin-bottom:18px}
-#story .body p{font-size:14px;line-height:1.9;opacity:.72}
-#story .bottle{position:absolute;right:10vw;bottom:-20vh;height:80vh;will-change:transform;filter:drop-shadow(0 30px 40px rgba(0,0,0,.4))}
-
-/* 4 ingredients */
-#ing{background:var(--cream);padding:150px 8vw 130px}
-#ing .head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:80px}
-#ing h2{font-size:clamp(38px,4.4vw,76px);font-weight:500;letter-spacing:-.045em;line-height:1.2}
-#ing .head p{max-width:330px;color:var(--sub);font-size:14px;line-height:1.9}
-.rows{border-top:1px solid #d9d2c2}
-.row{display:grid;grid-template-columns:80px 1.1fr 1.4fr 220px;align-items:center;gap:30px;padding:34px 0;border-bottom:1px solid #d9d2c2}
-.row .n{font-size:13px;color:var(--sub)}
-.row h4{font-size:30px;font-weight:500;letter-spacing:-.03em}
-.row h4 small{display:block;font-size:11px;letter-spacing:.2em;color:var(--sub);font-weight:500;margin-top:4px}
-.row p{font-size:14px;line-height:1.85;color:#4d554a}
-.row .ph{height:120px;overflow:hidden}
-.row .ph img{width:100%;height:100%;object-fit:cover}
-
-/* 5 routine */
-#routine{background:var(--sage);display:grid;grid-template-columns:1.15fr 1fr;min-height:100vh;align-items:center}
-#routine .ph{height:100vh;overflow:hidden}
-#routine .ph img{width:100%;height:112%;object-fit:cover;will-change:transform}
-#routine .t{padding:0 8vw 0 7vw}
-#routine h2{font-size:clamp(38px,4.2vw,72px);font-weight:400;letter-spacing:-.045em;line-height:1.25;margin-bottom:28px}
-#routine p{font-size:15px;color:var(--sub);line-height:1.9}
-#routine .line-link{color:var(--ink)}
-
-/* 6 final */
-#final{position:relative;min-height:100vh;background:var(--g);color:#fff;display:grid;grid-template-columns:1.6fr 1fr;overflow:hidden}
-#final .l{padding:150px 0 60px 8vw;display:flex;flex-direction:column}
-#final h2{font-size:clamp(60px,9vw,170px);font-weight:300;letter-spacing:-.05em;line-height:1.08;margin-top:26px}
-#final .foot{margin-top:auto;font-size:14px;opacity:.75}
-#final .r{position:relative;background:url(morning.jpg) 30% center/cover}
-#final .r:before{content:"";position:absolute;inset:0;background:rgba(18,38,26,.55)}
-#final .card{position:absolute;left:44px;right:44px;top:30%;color:#fff}
-#final .card small{font-size:12px;opacity:.8}
-#final .card b{display:block;font-size:34px;font-weight:600;margin:6px 0 22px}
-#final .card .btn{background:#f4f0e6;color:var(--g);width:100%}
-#final .card .btn:hover{background:#fff}
-#final .partner{position:absolute;left:44px;right:44px;bottom:60px;display:flex;justify-content:space-between;font-size:13px;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:10px}
-
-/* footer */
-footer{background:var(--cream);padding:70px 8vw 40px;display:grid;grid-template-columns:1.4fr 1fr 1.2fr;gap:40px;font-size:13px;color:#5d655a;line-height:1.9}
-footer .logo{color:var(--g);margin-bottom:16px}
-footer h5{font-size:11px;letter-spacing:.22em;color:var(--ink);margin-bottom:12px}
-footer .mail{font-size:28px;font-weight:600;color:var(--g);letter-spacing:-.02em}
-footer .copy{grid-column:1/-1;display:flex;justify-content:space-between;border-top:1px solid #d9d2c2;padding-top:20px;font-size:12px}
-
-/* reveal (차분한 페이드만) */
-.rv{opacity:0;transform:translateY(24px);transition:opacity 1s ease,transform 1s ease}
-.rv.in{opacity:1;transform:none}
-
-/* chat */
-.ctip{position:fixed;right:96px;bottom:34px;z-index:45;background:#fff;border-radius:10px;padding:10px 32px 10px 14px;font-size:12px;line-height:1.5;box-shadow:0 6px 24px rgba(0,0,0,.15)}
-.ctip b{display:block;font-size:13px}
-.ctip button{position:absolute;right:8px;top:6px;border:0;background:none;cursor:pointer;color:#888}
-.cbtn{position:fixed;right:28px;bottom:28px;z-index:45;width:56px;height:56px;border-radius:50%;border:0;background:var(--g);color:#fff;font-size:11px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
-.chat{position:fixed;right:28px;bottom:96px;z-index:46;width:340px;max-width:calc(100vw - 32px);background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.2);display:none}
+.bgimg{position:absolute;inset:0;background-size:cover;background-position:center;will-change:transform}
+#hero{height:300vh;background:var(--g)}
+#hero .bgimg{background-image:url(farm.jpg);filter:brightness(.42) saturate(.75) hue-rotate(8deg)}
+#hero .shade{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 40%,rgba(22,58,41,.1),rgba(16,40,28,.75) 75%)}
+.wordmark{position:absolute;top:50%;left:0;transform:translateY(-50%);white-space:nowrap;font-size:24vw;font-weight:800;letter-spacing:-.04em;color:rgba(244,242,233,.06);will-change:transform;pointer-events:none}
+.copy1{position:absolute;left:13.5vw;top:21vh;color:var(--cream);will-change:transform,opacity}
+.label{font-size:15px;font-weight:500;letter-spacing:.09em;color:var(--leaf);margin-bottom:22px}
+.copy1 h1{font-size:7.9vw;font-weight:500;letter-spacing:-.075em;line-height:1.1}
+.copy1 h1 span{display:block}
+.copy1 h1 .c2{color:var(--leaf)}
+.copy1 p{font-size:20px;line-height:1.75;color:#e7eddf;margin-top:26px}
+.ulink{display:inline-flex;align-items:center;gap:56px;margin-top:30px;font-size:17px;font-weight:500;padding:12px 0;border-bottom:1px solid currentColor}
+.prod{position:absolute;left:52vw;top:8vh;height:83vh;will-change:transform;filter:drop-shadow(0 40px 50px rgba(0,0,0,.35))}
+.copy2{position:absolute;right:9vw;top:28vh;width:34vw;color:var(--cream);opacity:0;will-change:opacity,transform}
+.copy2 h2{font-size:5.4vw;font-weight:500;letter-spacing:-.07em;line-height:1.15}
+.scrolltip{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:12px;letter-spacing:.2em;color:#e7eddf;display:flex;gap:16px;opacity:.85}
+#shop{position:relative;height:108vh;overflow:hidden;background:#e9e1d3}
+#shop .bgimg{background-image:url(stretch.jpg);background-position:68% center}
+#shop .cp{position:absolute;left:8vw;top:50%;transform:translateY(-38%);width:min(600px,40vw)}
+#shop h2{font-size:5.45vw;font-weight:500;letter-spacing:-.07em;line-height:1.1;color:var(--g)}
+#shop h2 small{display:block;font-size:.4em;font-weight:400;letter-spacing:-.04em;margin-bottom:12px;color:#3f5542}
+#shop p{font-size:18px;color:#3f5542;margin-top:20px}
+#shop .price{font-size:32px;font-weight:500;color:var(--g);margin:4px 0 26px}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:70px;background:#163f2b;color:#fffdf6;font-size:17px;font-weight:500;padding:16px 24px;min-width:280px}
+.btn:hover{background:#0e2c1e}
+#story{height:260vh;background:var(--g)}
+#story .bgimg{background-image:url(farm.jpg);filter:brightness(.3) saturate(.6) blur(2px);transform:scale(1.1)}
+.st-h{position:absolute;left:12.2vw;top:17vh;color:var(--cream);font-size:6.1vw;font-weight:400;letter-spacing:-.07em;line-height:1.2}
+.st-h .ln{display:block;white-space:nowrap;will-change:transform;background:linear-gradient(90deg,#f4f2e9 var(--f,0%),rgba(244,242,233,.38) calc(var(--f,0%) + 6%));-webkit-background-clip:text;background-clip:text;color:transparent}
+.st-b{position:absolute;left:12.2vw;top:56vh;width:500px;color:var(--cream);will-change:opacity,transform}
+.st-b .a{font-size:24px;line-height:1.85;color:#e3e9d8}
+.st-b .b{font-size:18px;line-height:1.85;color:rgba(202,216,192,.73);margin-top:14px}
+#story .prod{left:auto;right:-4vw;top:auto;bottom:-10vh;height:86vh}
+#ing{background:var(--cream);padding:150px 12.2vw 120px}
+#ing .head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px}
+#ing h2{font-size:4.2vw;font-weight:500;letter-spacing:-.07em;line-height:1.2}
+#ing .head p{width:262px;font-size:18px;line-height:1.75;color:var(--sub)}
+.rw{display:grid;grid-template-columns:1fr 1fr 66px;align-items:center;gap:40px;padding:32px 15px;border-top:1px solid #d7d4c6}
+.rw:last-of-type{border-bottom:1px solid #d7d4c6}
+.rw h3{font-size:40px;font-weight:500;letter-spacing:-.05em;line-height:1.1}
+.rw h3 small{display:block;font-size:13px;font-weight:500;letter-spacing:.14em;color:var(--sub);margin-top:8px}
+.rw p{font-size:17px;line-height:1.75;color:var(--sub)}
+.rw img{width:66px;height:66px;border-radius:50%;object-fit:cover}
+#ing .note{font-size:15px;color:var(--sub);margin-top:26px}
+#routine{background:var(--sage);display:flex;align-items:center;gap:15vw;padding:120px 8vw 120px 11.5vw;min-height:100vh}
+#routine .ph{width:35vw;height:27vw;min-height:380px;overflow:hidden;flex:none}
+#routine .ph img{width:100%;height:115%;object-fit:cover;will-change:transform}
+#routine h2{font-size:4.4vw;font-weight:500;letter-spacing:-.07em;line-height:1.2}
+#routine p{font-size:19px;line-height:1.8;color:var(--sub);margin-top:30px}
+#final{position:relative;height:108vh;overflow:hidden;color:var(--cream)}
+#final .bgimg{background-image:url(morning.jpg);filter:brightness(.35) saturate(.6) sepia(.25) hue-rotate(50deg)}
+#final .wrap{position:absolute;inset:0;padding:0 12.2vw;display:flex;align-items:center;justify-content:space-between}
+#final h2{font-size:8.8vw;font-weight:400;letter-spacing:-.07em;line-height:1.08}
+#final .card{width:390px}
+#final .card p{font-size:18px;color:#d2dfc3}
+#final .card strong{display:block;font-size:38px;font-weight:500;margin:6px 0 24px}
+#final .card .btn{background:var(--cream);color:#103e2a;width:100%;padding:20px 24px}
+#final .partner{position:absolute;right:12.2vw;bottom:13vh;font-size:18px;display:flex;gap:30px;padding-bottom:8px;border-bottom:1px solid rgba(244,242,233,.5)}
+footer{background:var(--cream);padding:80px 8vw 50px;display:grid;grid-template-columns:1.5fr 1fr 1.3fr;gap:40px;font-size:14px;color:#56694e;line-height:1.9}
+footer .logo{color:var(--g);font-size:28px;margin-bottom:18px}
+footer h5{font-size:12px;letter-spacing:.2em;color:var(--g);margin-bottom:12px}
+footer .mail{font-size:30px;font-weight:600;color:var(--g);letter-spacing:-.03em}
+footer .copy{grid-column:1/-1;display:flex;justify-content:space-between;border-top:1px solid #d7d4c6;padding-top:22px;font-size:12px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s ease,transform 1.1s ease}
+.rv.on{opacity:1;transform:none}
+.ctip{position:fixed;right:110px;bottom:42px;z-index:45;background:#fffdf6;border-radius:12px 12px 0 12px;padding:16px 46px 16px 20px;font-size:14px;line-height:1.6;color:#4d5a48;box-shadow:0 8px 30px rgba(0,0,0,.18)}
+.ctip b{display:block;font-size:17px;font-weight:500;color:#1b2a1f}
+.ctip button{position:absolute;right:12px;top:10px;border:0;background:none;cursor:pointer;font-size:18px;color:#333}
+.cbtn{position:fixed;right:28px;bottom:32px;z-index:45;width:72px;height:66px;border-radius:16px;border:0;background:#163f2b;color:#fff;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-family:inherit}
+.cbtn svg{width:22px;height:22px}
+.chat{position:fixed;right:28px;bottom:110px;z-index:46;width:360px;max-width:calc(100vw - 32px);background:#fffdf6;border-radius:16px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.25);display:none}
 .chat.open{display:block}
-.chat .h{background:var(--g);color:#fff;padding:18px 18px 16px}
-.chat .h small{font-size:10px;letter-spacing:.2em;opacity:.7}
-.chat .h b{display:block;font-size:16px;margin-top:4px}
-.chat .body{padding:14px;max-height:260px;overflow:auto;font-size:13px;line-height:1.6}
-.m{background:#f1efe8;border-radius:10px;padding:9px 12px;margin-bottom:8px;max-width:88%}
-.m.me{background:var(--g);color:#fff;margin-left:auto}
-.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}
-.chips button{border:1px solid #dcd8cc;background:#fff;border-radius:999px;padding:6px 11px;font-size:12px;cursor:pointer;font-family:inherit}
-.chips button:hover{border-color:var(--g);color:var(--g)}
-.chat .note{font-size:11px;color:#999;padding:0 14px 14px}
-
+.chat .h{background:#163f2b;color:#fff;padding:20px}
+.chat .h small{font-size:11px;letter-spacing:.2em;color:var(--leaf)}
+.chat .h b{display:block;font-size:17px;font-weight:500;margin-top:6px;line-height:1.5}
+.chat .body{padding:16px;max-height:260px;overflow:auto;font-size:14px;line-height:1.6}
+.m{background:#efece2;border-radius:12px;padding:10px 13px;margin-bottom:8px;max-width:88%}
+.m.me{background:#163f2b;color:#fff;margin-left:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 14px}
+.chips button{border:1px solid #d7d4c6;background:#fff;border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+.chat .note{font-size:12px;color:#888;padding:0 16px 16px}
 @media(max-width:860px){
- header{padding:0 20px;height:60px}nav,.icons{display:none}.side{display:none}
- #hero .txt{left:24px;right:24px;top:18vh;transform:none}
- #hero .bottle{right:50%;top:auto;bottom:5vh;height:36vh;transform:translateX(50%)}
- #shop{background-position:78% center}#shop .cp{left:24px;right:24px;width:auto;top:auto;bottom:40px;transform:none;background:rgba(244,240,230,.9);padding:24px}
- #story .body{left:24px;right:24px;bottom:auto;top:46vh}
- #story .bottle{right:-6vw;height:50vh}
- #ing{padding:90px 24px}#ing .head{display:block}#ing .head p{margin-top:16px}
- .row{grid-template-columns:40px 1fr;gap:10px 16px}.row p,.row .ph{grid-column:2}
- #routine,#final{grid-template-columns:1fr}#routine .ph{height:52vh}#routine .t{padding:50px 24px 70px}
- #final .l{padding:110px 24px 40px}#final .r{min-height:60vh}
- footer{grid-template-columns:1fr;padding:50px 24px}
+ header{padding:0 20px;height:64px}header.solid{height:60px}nav,.side{display:none}.logo{font-size:26px}.icons a{width:34px;height:34px}
+ .copy1{left:22px;right:22px;top:15vh}.copy1 h1{font-size:15vw}.copy1 p{font-size:15px}
+ .prod{left:28vw;top:auto;bottom:8vh;height:40vh}
+ .copy2{left:22px;right:22px;width:auto;top:16vh}.copy2 h2{font-size:12vw}
+ #shop .bgimg{background-position:80% center}#shop .cp{left:20px;right:20px;width:auto;top:auto;bottom:6vh;transform:none;background:rgba(244,242,233,.92);padding:24px}#shop h2{font-size:11vw}
+ .st-h{left:22px;font-size:11.5vw;top:14vh}.st-b{left:22px;right:22px;width:auto;top:44vh}.st-b .a{font-size:17px}.st-b .b{font-size:14px}
+ #story .prod{height:44vh;right:-10vw}
+ #ing{padding:90px 22px}#ing .head{display:block}#ing h2{font-size:9vw}#ing .head p{width:auto;margin-top:14px;font-size:15px}
+ .rw{grid-template-columns:1fr 56px;gap:12px}.rw p{grid-column:1/-1;grid-row:2;font-size:15px}.rw h3{font-size:28px}.rw img{width:56px;height:56px}
+ #routine{flex-direction:column;gap:40px;padding:80px 22px}#routine .ph{width:100%;height:60vw;min-height:0}#routine h2{font-size:9.5vw}
+ #final .wrap{flex-direction:column;justify-content:center;align-items:flex-start;gap:40px;padding:0 22px}#final h2{font-size:15vw}#final .card{width:100%}#final .partner{left:22px;right:auto;bottom:8vh;font-size:15px}
+ footer{grid-template-columns:1fr;padding:60px 22px 70px}
  .ctip{display:none}
 }
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="sample">찰칵홈 제작 샘플 사이트입니다 · 브랜드와 상품은 예시예요</div>
-
+<div class="sample">찰칵홈 제작 샘플 · 구조 연구용 예시 사이트</div>
 <header id="hd">
- <a class="logo" href="#hero"><svg viewBox="0 0 24 24" fill="none"><path d="M12 22c0-7 2-13 8-19-7 2-11 6-12 12-1-3-3-5-6-6 1 6 4 10 10 13z" fill="#a9c98a"/></svg>ORUMIP</a>
- <nav><a href="#story">About</a><a href="#shop">Shop</a><a href="../v1/#news">News</a><a href="#final">Contact</a></nav>
- <div class="icons"><a href="#">MY</a><a href="#">CART</a></div>
+ <a class="logo" href="#hero">ORUMIP<svg viewBox="0 0 24 24"><path d="M12 22c0-7 2-13 8-19-7 2-11 6-12 12-1-3-3-5-6-6 1 6 4 10 10 13z" fill="#fff"/></svg></a>
+ <nav><a href="#story">About</a><a href="#shop">Shop</a><a href="v1/#news">News</a><a href="#final">Contact</a></nav>
+ <div class="icons"><a href="#" aria-label="마이페이지"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a><a href="#" aria-label="장바구니"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 4h2l2.4 11h11L21 7H6"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg></a></div>
 </header>
+<div class="side" id="side"><span id="sn">01</span><span class="sl">/</span><span>07</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-<div class="side" id="side"><span class="num" id="sn">01</span><i></i><i></i><i></i><i></i><i></i><i></i><span class="num">06</span></div>
-
-<!-- 1 HERO (pinned scrub) -->
 <section id="hero" class="pin" data-sec>
  <div class="stage">
-  <div class="bg" id="hbg"></div><div class="veil"></div>
-  <div class="txt" id="htxt">
-   <p class="eyebrow">FROM JEJU, EVERY MORNING</p>
-   <h1><span>가벼운 아침.</span><span class="l2">맑은 하루.</span></h1>
-   <p class="d">바쁜 아침에도, 물 대신 가볍게.<br>제주 알로에의 속살만 담았습니다.</p>
-   <a class="line-link" href="#shop">오름잎 만나보기 <span class="arrow">↗</span></a>
+  <div class="bgimg" id="hbg"></div><div class="shade"></div>
+  <div class="wordmark" id="wm">ORUMIP ORUMIP</div>
+  <div class="copy1" id="c1">
+   <p class="label">A CLEAR MORNING BEGINS</p>
+   <h1><span>가벼운 아침.</span><span class="c2">맑은 하루.</span></h1>
+   <p>바쁜 아침의 시작에도,<br>당신의 하루는 가볍게 이어지니까</p>
+   <a class="ulink" href="#shop">오름잎 만나보기 <span class="ar">↗</span></a>
   </div>
-  <img class="bottle" id="hbt" src="bottle.png" alt="오름잎 알로에 주스 한 병">
-  <div class="scroll" id="hsc">SCROLL TO DISCOVER ↓</div>
+  <img class="prod" id="hp" src="bottle.png" alt="오름잎 알로에 주스">
+  <div class="copy2" id="c2">
+   <p class="label">FOR YOUR NEXT MORNING</p>
+   <h2>내일 아침도,<br>오름잎.</h2>
+   <a class="ulink" href="#shop">오름잎 만나보기 <span class="ar">↗</span></a>
+  </div>
+  <div class="scrolltip" id="tip">SCROLL TO DISCOVER <span>↓</span></div>
  </div>
 </section>
 
-<!-- 2 SHOP -->
-<section id="shop" data-sec>
+<section id="shop" data-sec data-light>
+ <div class="bgimg" id="sbg"></div>
  <div class="cp">
-  <p class="k rv">바쁜 아침을 보낸 당신에게</p>
-  <h2 class="rv">맑은 한 잔을</h2>
-  <p class="rv">설탕과 향료 없이, 손으로 깎은 알로에 속살과 물만.<br>250mL 유리병 여섯 병</p>
+  <h2 class="rv"><small>바쁜 아침을 보낸 당신에게</small>맑은 한 잔을</h2>
+  <p class="rv">제주 알로에 속살 그대로, 당신의 아침 가까이에.</p>
   <p class="price rv">19,800원</p>
-  <a class="btn rv" href="../v1/#shop">구성 선택하고 구매하기 <span class="arrow">↗</span></a>
+  <a class="btn rv" href="v1/#shop">구성 선택하고 구매하기 <span class="ar">↗</span></a>
  </div>
 </section>
 
-<!-- 3 STORY (pinned: 글자가 좌우로 흐름) -->
 <section id="story" class="pin" data-sec>
  <div class="stage">
-  <div class="big b1" id="b1">오름 아래 밭에서,</div>
-  <div class="big b2" id="b2">아침의 <em>한 잔</em>으로.</div>
-  <div class="body" id="sbody">
-   <h3>바닷바람 부는 돌담 밭.<br>이른 아침에 거둔 잎으로 만듭니다.</h3>
-   <p>오름잎은 제주 노지에서 자란 알로에를 씁니다. 씁쓸한 겉껍질은 하나씩 손으로 깎아내고, 투명한 속살만 골라 담았어요. 진한 단맛으로 가리지 않아서, 알로에 본래의 풀향과 씹히는 과육이 그대로 남아 있습니다.</p>
-   <a class="line-link" href="#ing">우리의 이야기 <span class="arrow">↗</span></a>
+  <div class="bgimg"></div>
+  <h2 class="st-h"><span class="ln" id="l1">오름 아래 밭에서,</span><span class="ln" id="l2">아침의 한 잔으로.</span></h2>
+  <div class="st-b" id="sb">
+   <p class="a">바닷바람 부는 돌담 밭의 아침.<br>그리고 가볍게 시작하고 싶은 하루.</p>
+   <p class="b">오름잎은 제주 노지에서 자란 알로에를 씁니다.<br>쓴 겉껍질은 손으로 깎아내고 속살만 골라,<br>설탕과 향료 없이 한 병에 담았습니다.</p>
+   <a class="ulink" href="#ing">우리의 이야기 <span class="ar">↗</span></a>
   </div>
-  <img class="bottle" id="sbt" src="bottle.png" alt="">
+  <img class="prod" id="sp" src="bottle.png" alt="">
  </div>
 </section>
 
-<!-- 4 INGREDIENTS -->
-<section id="ing" data-sec>
+<section id="ing" data-sec data-light>
  <div class="head">
   <h2 class="rv">좋은 아침을 위한<br>원료에 대한 생각.</h2>
-  <p class="rv">많이 넣기보다, 덜어내는 쪽을 택했습니다. 오름잎에 들어가는 것은 이것뿐이에요.</p>
+  <p class="rv">익숙한 원료를 깊이 이해하고,<br>덜어내는 쪽을 고민합니다.</p>
  </div>
- <div class="rows">
-  <div class="row rv"><span class="n">01</span><h4>알로에 속살<small>ALOE VERA GEL</small></h4><p>제주 노지에서 3년 이상 키운 잎을 아침에 수확해, 겉껍질을 손으로 깎고 속살만 씁니다.</p><div class="ph"><img src="farm.jpg" alt="제주 알로에 밭"></div></div>
-  <div class="row rv"><span class="n">02</span><h4>제주 청귤<small>GREEN TANGERINE</small></h4><p>겨울 한정 블렌드에만 들어가요. 덜 익은 풋귤을 짜서 은은한 산미만 더했습니다.</p><div class="ph"><img src="hero.jpg" alt=""></div></div>
-  <div class="row rv"><span class="n">03</span><h4>정제수<small>PURIFIED WATER</small></h4><p>속살의 식감이 살도록 물은 최소한으로. 그 밖의 설탕, 향료, 색소는 넣지 않았어요.</p><div class="ph"><img src="product.jpg" alt=""></div></div>
- </div>
+ <div class="rw rv"><h3>알로에 속살<small>ALOE VERA GEL</small></h3><p>제주 노지에서 키운 잎을 아침에 거두고,<br>겉껍질을 손으로 깎아 속살만 씁니다.</p><img src="farm.jpg" alt=""></div>
+ <div class="rw rv"><h3>제주 청귤<small>GREEN TANGERINE</small></h3><p>겨울 한정 블렌드에만 넣습니다.<br>덜 익은 풋귤을 짜 은은한 산미만 더했어요.</p><img src="hero.jpg" alt=""></div>
+ <div class="rw rv"><h3>정제수<small>PURIFIED WATER</small></h3><p>속살의 식감이 살도록 물은 최소한으로.<br>설탕, 향료, 색소는 넣지 않았습니다.</p><img src="product.jpg" alt=""></div>
+ <p class="note">원료 소개는 브랜드 예시 자료이며, 효능·효과를 뜻하지 않습니다.</p>
 </section>
 
-<!-- 5 ROUTINE -->
-<section id="routine" data-sec>
- <div class="ph"><img id="rimg" src="hero.jpg" alt="창가 식탁 위 알로에 주스"></div>
- <div class="t">
-  <h2 class="rv">어디에서든,<br>당신의 아침 가까이.</h2>
-  <p class="rv">냉장고에서 꺼내 가볍게 흔들어 한 잔.<br>출근 가방 속에도 쏙 들어가는 250mL.</p>
-  <a class="line-link rv" href="../v1/#contact">섭취 · 보관 안내 <span class="arrow">↗</span></a>
- </div>
-</section>
-
-<!-- 6 FINAL -->
-<section id="final" data-sec>
- <div class="l">
-  <p class="eyebrow">MAKE ROOM FOR A CLEAR MORNING</p>
-  <h2 class="rv">다음 아침도,<br>오름잎.</h2>
-  <p class="foot">제주 노지 알로에 · 속살만 담은 아침 주스</p>
- </div>
- <div class="r">
-  <div class="card">
-   <small>오름잎 오리지널 250mL × 6</small>
-   <b>19,800원</b>
-   <a class="btn" href="../v1/#shop">구성 선택하고 구매하기 <span class="arrow">↗</span></a>
-  </div>
-  <a class="partner" href="#">함께할 새로운 가능성. 유통 · 제휴 문의 <span class="arrow">↗</span></a>
- </div>
-</section>
-
-<footer>
+<section id="routine" data-sec data-light>
+ <div class="ph"><img id="ri" src="hero.jpg" alt="창가 식탁 위 알로에 주스"></div>
  <div>
-  <div class="logo"><svg viewBox="0 0 24 24" fill="none" width="20" height="20"><path d="M12 22c0-7 2-13 8-19-7 2-11 6-12 12-1-3-3-5-6-6 1 6 4 10 10 13z" fill="#1d3a29"/></svg>ORUMIP</div>
-  <p>제주 노지 알로에의 속살만 담은 아침 주스</p>
-  <p>상호 (예시) 오름잎 · 대표 홍길동<br>사업자등록번호 000-00-00000 · 통신판매업 제0000-제주-0000호</p>
+  <h2 class="rv">어디에서든,<br>당신의 아침 가까이.</h2>
+  <p class="rv">가방 속 작은 한 병.<br>하루의 다음 장면을 함께 생각합니다.</p>
+  <a class="ulink rv" href="v1/#contact">섭취·보관 안내 <span class="ar">↗</span></a>
  </div>
- <div><h5>ORUMIP</h5><p><a href="#story">About</a><br><a href="#shop">Shop</a><br><a href="../v1/#news">News</a><br><a href="#final">Contact</a></p></div>
- <div><h5>CONTACT</h5><p class="mail">hello@orumip.example</p><p>평일 10:00 ~ 17:00 · 점심 12:00 ~ 13:00</p></div>
+</section>
+
+<section id="final" data-sec>
+ <div class="bgimg" id="fbg"></div>
+ <div class="wrap">
+  <div><p class="label rv">MAKE ROOM FOR A CLEAR MORNING</p><h2 class="rv">다음 아침도,<br>오름잎.</h2></div>
+  <div class="card rv">
+   <p>오름잎 250mL × 6</p>
+   <strong>19,800원</strong>
+   <a class="btn" href="v1/#shop">구성 선택하고 구매하기 <span class="ar">↗</span></a>
+  </div>
+ </div>
+ <a class="partner" href="#">유통·대량구매·브랜드 제휴 <span class="ar">↗</span></a>
+</section>
+
+<footer data-sec data-light>
+ <div>
+  <div class="logo">ORUMIP</div>
+  <p>제주 노지 알로에의 속살만 담은 아침 주스</p>
+  <p>상호 (예시) 오름잎 · 대표 홍길동<br>사업자등록번호 000-00-00000<br>제주특별자치도 (샘플 주소)</p>
+ </div>
+ <div><h5>ORUMIP</h5><p><a href="#story">About</a><br><a href="#shop">Shop</a><br><a href="v1/#news">News</a><br><a href="#final">Contact</a></p></div>
+ <div><h5>CONTACT</h5><p class="mail">hello@orumip.example</p><p>제품, 유통, 제휴 문의는 메일로 남겨 주세요.</p></div>
  <div class="copy"><span>© 2026 ORUMIP. All rights reserved.</span><span>이용약관 · 개인정보처리방침</span></div>
 </footer>
 
-<div class="ctip" id="ctip"><b>오름잎이 궁금하세요?</b>제품, 구매, 보관 방법을 알려드려요.<button id="ctx" aria-label="닫기">×</button></div>
-<button class="cbtn" id="cbtn">AI 상담</button>
+<div class="ctip" id="ctip"><b>오름잎이 궁금하세요?</b>제품·구매 상담을 도와드려요.<button id="ctx" aria-label="닫기">×</button></div>
+<button class="cbtn" id="cbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h.01M12 10h.01M15 10h.01" stroke-linecap="round" stroke-width="2.4"/></svg>AI 챗봇</button>
 <div class="chat" id="chat">
- <div class="h"><small>HELLO, ORUMIP</small><b>안녕하세요. 오름잎 상담봇이에요.</b></div>
+ <div class="h"><small>HELLO, ORUMIP</small><b>안녕하세요.<br>오름잎 AI 챗봇입니다.</b></div>
  <div class="body" id="cb"><div class="m">어떤 내용이 궁금하세요?</div></div>
  <div class="chips" id="chips"></div>
  <div class="note">개인정보는 입력하지 마세요.</div>
 </div>
 
 <script>
-// ---- 스크롤 연동 (sticky 장면을 스크롤 진행률로 움직임) ----
-const $=id=>document.getElementById(id);
-const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
-const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
-function prog(el){const r=el.getBoundingClientRect();return clamp(-r.top/(r.height-innerHeight))}
+const $=id=>document.getElementById(id),cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const sm=t=>t*t*(3-2*t);
+const seg=(p,a,b)=>sm(cl((p-a)/(b-a)));
+const prog=el=>{const r=el.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
 const secs=[...document.querySelectorAll('[data-sec]')],dots=[...document.querySelectorAll('#side i')];
 const mob=()=>innerWidth<860;
 function tick(){
- const y=scrollY,vh=innerHeight;
- $('hd').classList.toggle('solid',y>vh*.6);
- // hero
- const p=ease(prog($('hero')));
- $('hbg').style.transform=`scale(${1+p*.12})`;
- $('htxt').style.opacity=1-clamp(p*1.6);
- $('htxt').style.transform=mob()?`translateY(${-p*80}px)`:`translateY(calc(-46% - ${p*120}px))`;
- $('hsc').style.opacity=.7-p*2;
- if(!mob())$('hbt').style.transform=`translate(${-p*28}vw,calc(-50% + ${-p*4}vh)) rotate(${-p*14}deg) scale(${1+p*.22})`;
- else $('hbt').style.transform=`translateX(50%) translateY(${-p*14}vh) rotate(${-p*10}deg)`;
- // story
- const s=prog($('story'));
- $('b1').style.transform=`translateX(${-20+s*45}vw)`;
- $('b2').style.transform=`translateX(${30-s*55}vw)`;
- $('sbody').style.opacity=clamp((s-.15)*3);
- $('sbody').style.transform=`translateY(${(1-clamp((s-.15)*3))*30}px)`;
- $('sbt').style.transform=`translateY(${-s*55}vh) rotate(${16-s*26}deg)`;
- // routine parallax
- const r=$('rimg').parentElement.getBoundingClientRect();
- $('rimg').style.transform=`translateY(${clamp((r.top)/vh,-1,1)*-6}%)`;
- // side index
- let cur=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<vh*.5)cur=i});
+ const vh=innerHeight;
+ $('hd').classList.toggle('solid',scrollY>40);
+ // 01 HERO: 배경 확대, 첫 문구 퇴장, 제품이 돌며 왼쪽으로, 둘째 문구 등장, 워드마크 흐름
+ const p=prog($('hero'));
+ $('hbg').style.transform=`scale(${1+p*.75})`;
+ const a=seg(p,.02,.3),b=seg(p,.18,.55),c=seg(p,.4,.7);
+ $('c1').style.opacity=1-a;$('c1').style.transform=`translateY(${-a*90}px)`;
+ $('tip').style.opacity=.85*(1-a);
+ $('wm').style.transform=`translate(${-p*50}vw,-50%)`;$('wm').style.opacity=.4+b*.6;
+ if(!mob())$('hp').style.transform=`translateX(${-b*40}vw) translateY(${b*2}vh) rotate(${7-b*32+c*10}deg) scale(${1-b*.08})`;
+ else $('hp').style.transform=`translateY(${-b*6}vh) rotate(${6-b*22}deg)`;
+ $('c2').style.opacity=c;$('c2').style.transform=`translateY(${(1-c)*40}px)`;
+ // 02 SHOP
+ const sr=$('shop').getBoundingClientRect();$('sbg').style.transform=`scale(${1.08-cl(1-sr.top/vh)*.08})`;
+ // 03 STORY: 두 줄이 엇갈려 들어와 정렬, 글자 밝기가 왼쪽부터 차오름, 제품이 아래에서 떠오름
+ const s=prog($('story')),m=seg(s,0,.55);
+ $('l1').style.transform=`translateX(${(1-m)*(mob()?18:16)}vw)`;
+ $('l2').style.transform=`translateX(${-(1-m)*(mob()?24:20)}vw)`;
+ $('l1').style.setProperty('--f',(seg(s,0,.4)*106)+'%');
+ $('l2').style.setProperty('--f',(seg(s,.12,.55)*106)+'%');
+ const bb=seg(s,.35,.6);$('sb').style.opacity=bb;$('sb').style.transform=`translateY(${(1-bb)*40}px)`;
+ const q=seg(s,.25,.9);$('sp').style.transform=`translateY(${(1-q)*70}vh) rotate(${24-q*16}deg)`;
+ // 05, 06
+ const rr=$('ri').parentElement.getBoundingClientRect();$('ri').style.transform=`translateY(${cl(rr.top/vh,-1,1)*-7}%)`;
+ const fr=$('final').getBoundingClientRect();$('fbg').style.transform=`scale(${1.1-cl(1-fr.top/vh)*.1})`;
+ // 장면 번호
+ let cur=0;secs.forEach((x,i)=>{if(x.getBoundingClientRect().top<vh*.5)cur=i});
  dots.forEach((d,i)=>d.classList.toggle('on',i===cur));$('sn').textContent='0'+(cur+1);
+ $('side').classList.toggle('dark',secs[cur].hasAttribute('data-light'));
 }
 let raf;addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)},{passive:true});
 addEventListener('resize',tick);tick();
-// reveal
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-
-// ---- 상담봇 ----
-const A={"제품 안내":"오리지널과 겨울 한정 청귤 블렌드, 2주 패키지가 있어요. 모두 250mL 유리병이에요.","가격 · 구매":"오리지널 6병 19,800원부터예요. 3만 원 이상 무료배송이에요.","섭취 · 보관":"받은 날 바로 냉장 보관하고, 가볍게 흔들어 드세요. 개봉 후엔 그날 안에 드시는 걸 권해요.","배송 · 교환":"평일 오후 2시 전 주문은 당일 출고돼요. 파손 시 사진과 함께 문의해 주세요.","유통 · 제휴":"카페, 사무실 납품 문의는 hello@orumip.example 로 보내 주세요."};
-Object.keys(A).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{const cb=$('cb');const q=document.createElement('div');q.className='m me';q.textContent=k;const a=document.createElement('div');a.className='m';a.textContent=A[k];cb.append(q,a);cb.scrollTop=cb.scrollHeight};$('chips').appendChild(b)});
+const A={"제품 안내":"오리지널과 겨울 한정 청귤 블렌드가 있어요. 모두 250mL 유리병이에요.","가격·구매":"오리지널 6병 19,800원부터예요. 3만 원 이상 무료배송이에요.","섭취·보관":"받은 날 바로 냉장 보관하고, 가볍게 흔들어 드세요.","배송·교환":"평일 오후 2시 전 주문은 당일 출고돼요. 파손 시 사진과 함께 문의해 주세요.","유통·제휴":"카페·사무실 납품 문의는 hello@orumip.example 로 보내 주세요.","고객문의":"메일로 남겨 주시면 평일 안에 답변드려요."};
+Object.keys(A).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>{const q=document.createElement('div');q.className='m me';q.textContent=k;const a=document.createElement('div');a.className='m';a.textContent=A[k];$('cb').append(q,a);$('cb').scrollTop=1e6};$('chips').appendChild(b)});
 $('cbtn').onclick=()=>{$('chat').classList.toggle('open');$('ctip').style.display='none'};
 $('ctx').onclick=()=>$('ctip').style.display='none';
 </script>
