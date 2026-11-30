@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>카페 사장님을 위한 음악 — 무드온</title>
+<meta name="description" content="오늘도 우리 카페에 좋은 음악이 흐르고 있나요? 카페를 위해 AI가 만든 음악, 광고 없이 무제한 월 3,000원.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+/* 카페 사장님 랜딩 — 햇살 드는 오후 카페 톤: 귀리빛 바탕 · 원두 갈색 글씨 · 세이지 포인트 · 블러시 하이라이트 */
+:root{--bg:#F6F1EA;--bg2:#EFE7DC;--card:#FFFDF9;--ink:#2F2620;--mute:#7C6F65;--line:#E2D7C9;--sage:#5E7B66;--sage2:#4C6754;--blush:#EED6CB;--latte:#B98B67;
+--serif:"Gowun Batang","Noto Serif KR",serif;--sans:Pretendard,-apple-system,"Noto Sans KR",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.w{max-width:1080px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left));padding-right:max(22px,env(safe-area-inset-right))}
+:focus-visible{outline:2px solid var(--sage);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-weight:700;font-size:1rem;border-radius:999px;padding:16px 30px;transition:transform .25s,background .25s;white-space:nowrap}
+.btn.p{background:var(--sage);color:#fff;box-shadow:0 12px 30px -14px rgba(76,103,84,.8)}
+.btn.p:hover{background:var(--sage2);transform:translateY(-1px)}
+.btn.l{background:rgba(255,253,249,.85);color:var(--ink);border:1px solid var(--line)}
+.serif{font-family:var(--serif)}
+.mark{background:linear-gradient(transparent 58%,var(--blush) 58%)}
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;transition:background .4s,box-shadow .4s}
+.nav.s{background:rgba(246,241,234,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.nav .w{display:flex;align-items:center;height:64px;gap:20px}
+.logo{font-weight:900;font-size:1.4rem;letter-spacing:-.05em;color:var(--ink)}
+.logo small{font-size:.66rem;font-weight:600;color:var(--mute);margin-left:6px;letter-spacing:0}
+.nav .btn{margin-left:auto;padding:10px 20px;font-size:.88rem}
+.nav:not(.s) .logo,.nav:not(.s) .logo small{color:#fff}
+/* hero */
+.hero{position:relative;min-height:92vh;min-height:92svh;display:flex;align-items:flex-end;overflow:hidden;color:#fff}
+.hero .bg{position:absolute;inset:0;background:url(cafe.jpg) center 60%/cover no-repeat;transform:scale(1.06);transition:transform 1.8s ease-out}
+.hero.ld .bg{transform:scale(1)}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,28,20,.35),rgba(40,28,20,.15) 35%,rgba(40,28,20,.55) 72%,rgba(246,241,234,1) 100%)}
+.hero .w{position:relative;padding-bottom:120px;width:100%}
+.hero .chip{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);font-size:.84rem;font-weight:600}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.1rem,5.6vw,4rem);line-height:1.35;letter-spacing:-.02em;margin:20px 0 18px;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.hero p{max-width:540px;font-size:1.08rem;color:#f6efe6;margin-bottom:30px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+/* sections */
+section{padding:110px 0;position:relative}
+.eyebrow{display:block;font-size:.8rem;font-weight:700;letter-spacing:.18em;color:var(--sage);margin-bottom:14px}
+h2{font-family:var(--serif);font-weight:700;font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.4;letter-spacing:-.02em;text-wrap:balance}
+.lead{color:var(--mute);font-size:1.05rem;margin-top:16px;max-width:560px}
+.c{text-align:center}.c .lead{margin-left:auto;margin-right:auto}
+.fd{opacity:0;transform:translateY(18px);transition:opacity 1.1s ease,transform 1.1s ease}
+.fd.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.fd{opacity:1;transform:none}.hero .bg{transform:none}}
+/* day timeline */
+.day{margin-top:56px;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+@media(max-width:900px){.day{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.day{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-22px;margin-right:-22px;padding:0 22px 8px}.day .mo{flex:0 0 70%;scroll-snap-align:start}}
+.mo{position:relative;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer;text-align:left;padding:0;transition:transform .35s,box-shadow .35s}
+.mo:hover{transform:translateY(-3px);box-shadow:0 18px 40px -24px rgba(60,40,25,.5)}
+.mo .ph{aspect-ratio:4/5;background-size:cover;background-position:center;position:relative}
+.mo .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(30,20,14,.75))}
+.mo .tm{position:absolute;left:14px;top:12px;z-index:1;font-size:.74rem;font-weight:700;color:#fff;background:rgba(0,0,0,.28);padding:3px 10px;border-radius:999px;backdrop-filter:blur(6px)}
+.mo .nm{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;color:#fff}
+.mo .nm b{display:block;font-family:var(--serif);font-size:1.15rem}
+.mo .nm small{font-size:.76rem;opacity:.85}
+.mo .pl{position:absolute;right:12px;bottom:14px;z-index:2;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--sage2);display:grid;place-items:center;font-size:.85rem}
+.mo.on{border-color:var(--sage);box-shadow:0 0 0 2px var(--sage)}
+.mo.on .pl{background:var(--sage);color:#fff}
+.eqs{display:none;gap:2px;align-items:flex-end;height:14px}
+.mo.on .eqs{display:inline-flex}
+.eqs i{width:3px;background:#fff;border-radius:2px;animation:e 1s ease-in-out infinite}
+.eqs i:nth-child(2){animation-delay:.2s}.eqs i:nth-child(3){animation-delay:.4s}
+@keyframes e{0%,100%{height:3px}50%{height:14px}}
+.nowbar{margin:22px auto 0;display:flex;align-items:center;justify-content:center;gap:10px;font-size:.9rem;color:var(--mute);min-height:24px}
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.split.r .tx{order:2}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:36px}.split.r .tx{order:0}}
+.photo{position:relative}
+.photo img{border-radius:28px;width:100%;aspect-ratio:4/5;object-fit:cover;box-shadow:0 30px 60px -30px rgba(60,40,25,.55)}
+.note{position:absolute;background:var(--card);border-radius:18px;padding:14px 18px;box-shadow:0 18px 40px -20px rgba(60,40,25,.5);font-size:.86rem;line-height:1.5;max-width:230px}
+.note b{display:block;font-size:.95rem}
+.note.a{left:-22px;bottom:40px}.note.b{right:-18px;top:36px}
+@media(max-width:860px){.note.a{left:10px}.note.b{right:10px}}
+.pts{display:grid;gap:14px;margin-top:30px}
+.pt{display:flex;gap:16px;align-items:flex-start}
+.pt .ic{flex:none;width:44px;height:44px;border-radius:14px;background:var(--blush);display:grid;place-items:center;font-size:1.2rem}
+.pt b{display:block;font-size:1.05rem}
+.pt p{color:var(--mute);font-size:.94rem}
+.alt{background:var(--bg2)}
+/* phone mock */
+.phone{width:min(300px,80%);margin:0 auto;border-radius:38px;padding:12px;background:#2b2420;box-shadow:0 40px 80px -40px rgba(40,25,15,.7)}
+.phone .sc{border-radius:28px;overflow:hidden;background:#0c0a09;color:#fff;aspect-ratio:9/17;display:flex;flex-direction:column}
+.phone .art{flex:1;background:url(barista.jpg) center 30%/cover;position:relative}
+.phone .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,#0c0a09)}
+.phone .in{padding:16px 18px 22px}
+.phone small{font-size:.7rem;color:#e9d9c4}
+.phone b{display:block;font-size:1.05rem;margin:2px 0 12px}
+.phone .bt{display:flex;justify-content:space-around;align-items:center}
+.phone .bt span{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:.8rem}
+.phone .bt span.m{width:52px;height:52px;background:var(--sage);font-size:1rem}
+/* quote / ai */
+.quote{max-width:760px;margin:0 auto;text-align:center}
+.quote p.q{font-family:var(--serif);font-size:clamp(1.3rem,3vw,1.9rem);line-height:1.6}
+.quote .src{display:block;margin-top:18px;color:var(--mute);font-size:.82rem}
+.news{display:inline-flex;align-items:center;gap:12px;margin-top:28px;padding:12px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:.9rem;text-align:left}
+.news .r{font-family:var(--serif);font-size:1.8rem;font-weight:700;color:var(--latte);line-height:1}
+/* price */
+.pricebox{max-width:560px;margin:50px auto 0;border-radius:32px;background:var(--card);border:1px solid var(--line);padding:44px 36px;text-align:center;box-shadow:0 30px 60px -40px rgba(60,40,25,.5)}
+.pricebox .cup{font-size:2.2rem}
+.pricebox .n{font-family:var(--serif);font-size:3.6rem;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:8px 0}
+.pricebox .n small{font-size:1.1rem;color:var(--mute);font-family:var(--sans);font-weight:500}
+.pricebox ul{list-style:none;display:grid;gap:8px;margin:22px 0 28px;color:#4d4239;font-size:.96rem}
+.pricebox li::before{content:"♪";color:var(--sage);margin-right:8px}
+.pricebox .tiny{font-size:.8rem;color:var(--mute);margin-top:14px}
+/* final */
+.final{position:relative;padding:130px 0;text-align:center;color:#fff;overflow:hidden}
+.final .bg{position:absolute;inset:0;background:url(owner.jpg) center 30%/cover}
+.final .bg::after{content:"";position:absolute;inset:0;background:rgba(43,32,24,.62)}
+.final .w{position:relative}
+.final h2{color:#fff}
+.final p{color:#f1e6d8;margin:14px 0 30px}
+footer{padding:40px 0 60px;font-size:.82rem;color:var(--mute)}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(40,28,20,.5);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
+.modal[hidden]{display:none}
+.mb{width:100%;max-width:420px;background:var(--card);border-radius:26px;padding:32px;position:relative}
+.mb h3{font-family:var(--serif);font-size:1.5rem}
+.mb .x{position:absolute;top:14px;right:16px;background:none;border:0;color:#999;font-size:1.3rem;cursor:pointer}
+.mb form{display:grid;gap:12px;margin-top:18px}
+.mb label{display:grid;gap:5px;font-size:.86rem;font-weight:600}
+.mb input{font:inherit;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.mb input:focus{outline:2px solid var(--sage);border-color:transparent}
+.big{font-family:var(--serif);font-size:3rem;font-weight:700;letter-spacing:.3em;color:var(--sage2);text-align:center;margin:14px 0}
+</style>
+</head>
+<body>
+<header class="nav" id="nav"><div class="w"><a class="logo" href="index.html">moodon<small>카페 음악</small></a><button class="btn p" data-trial>14일 무료로 틀어 보기</button></div></header>
+
+<section class="hero" id="hero" style="padding:0">
+  <div class="bg" role="img" aria-label="햇살 드는 동네 카페"></div>
+  <div class="w">
+    <span class="chip">☕ 카페를 위해 AI가 만든 음악 · 월 3,000원 무제한</span>
+    <h1>오늘도 우리 카페에<br>좋은 음악이 흐르고 있나요?</h1>
+    <p>아침엔 햇살 같은 어쿠스틱, 오후엔 나른한 보사노바, 비 오는 날엔 감성 피아노. 사장님 대신 무드온이 하루 종일 골라 드려요.</p>
+    <div class="cta"><button class="btn p" data-trial>14일 무료로 틀어 보기</button><a class="btn l" href="#day">먼저 들어 볼게요 ↓</a></div>
+  </div>
+</section>
+
+<section id="day">
+  <div class="w c">
+    <span class="eyebrow fd">A DAY AT THE CAFE</span>
+    <h2 class="fd">카페의 하루를, <span class="mark">음악으로</span> 채워요</h2>
+    <p class="lead fd">시간이 흐르면 음악도 자연스럽게 바뀌어요. 사진을 누르면 미리 들어 볼 수 있어요.</p>
+    <div class="day fd" id="dayrow"></div>
+    <div class="nowbar" id="nb">♪ 듣고 싶은 시간을 눌러 보세요</div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="w split">
+    <div class="photo fd"><img src="owner.jpg" alt="카운터에서 태블릿으로 음악을 고르는 카페 사장님"><div class="note a"><b>☀️ 오전 9:00</b>오픈 준비 · 산뜻한 어쿠스틱으로 바뀌었어요</div><div class="note b"><b>광고 0번</b>오늘 하루 한 번도 안 끊겼어요</div></div>
+    <div class="tx">
+      <span class="eyebrow fd">FOR 사장님</span>
+      <h2 class="fd">사장님은 커피에만<br>집중하세요</h2>
+      <p class="lead fd">플레이리스트 찾고, 광고 건너뛰고, 저작권 걱정하던 시간. 이제 그 시간은 손님에게 쓰세요.</p>
+      <div class="pts fd">
+        <div class="pt"><span class="ic">🔕</span><div><b>광고가 끼어들지 않아요</b><p>손님 앞에서 갑자기 광고가 나와 민망할 일이 없어요.</p></div></div>
+        <div class="pt"><span class="ic">🧾</span><div><b>별도 저작권료 걱정 없이</b><p>직접 만든 음원이라, 등록 매장에서 공식 플레이어로 틀 때 따로 내는 돈이 없어요.</p></div></div>
+        <div class="pt"><span class="ic">🌱</span><div><b>매달 새 곡이 와요</b><p>단골손님도, 사장님도 질리지 않게 계속 새 음악이 더해져요.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="w split r">
+    <div class="tx">
+      <span class="eyebrow fd">FOR 알바생</span>
+      <h2 class="fd">알바생도<br><span class="mark">버튼 하나면 끝</span></h2>
+      <p class="lead fd">출근하면 가게 폰을 열고 재생만 누르세요. 아이돌 노래를 틀까 고민할 필요도, 선곡 눈치 볼 필요도 없어요.</p>
+      <div class="pts fd">
+        <div class="pt"><span class="ic">📱</span><div><b>앱 설치 없이 폰으로</b><p>주소를 열고 매장 코드 4자리만 넣으면 바로 재생돼요.</p></div></div>
+        <div class="pt"><span class="ic">☀︎</span><div><b>화면이 꺼지지 않게</b><p>'화면 켜 두기' 한 번이면 마감까지 음악이 이어져요.</p></div></div>
+        <div class="pt"><span class="ic">💗</span><div><b>좋아요 누르면 더 자주</b><p>사장님과 알바생이 좋아한 곡을 기억해서 더 자주 틀어 줘요.</p></div></div>
+      </div>
+    </div>
+    <div class="fd"><div class="phone"><div class="sc"><div class="art"></div><div class="in"><small>☕ 카페 · 오후 분위기</small><b>나른한 오후의 보사노바</b><div class="bt"><span>♡</span><span class="m">❚❚</span><span>⏭</span></div></div></div></div></div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="w">
+    <div class="quote fd">
+      <span class="eyebrow">AI MUSIC</span>
+      <p class="q">"손님이 '이 노래 뭐예요?' 하고 물어보는 카페.<br>그 노래가 AI가 우리 카페를 위해 만든 곡이라면요."</p>
+      <div class="news"><span class="r">1</span><span>올해 11월, AI가 작곡하고 노래한 곡이<br><b>멜론 TOP100 1위</b>에 올랐어요.</span></div>
+      <span class="src">출처: 주간경향 2026.11.13 보도 · 무드온은 같은 최신 AI 작곡 기술로 카페 음악을 만들어요</span>
+    </div>
+  </div>
+</section>
+
+<section id="price">
+  <div class="w c">
+    <span class="eyebrow fd">PRICE</span>
+    <h2 class="fd">아메리카노 한 잔보다<br>가볍게</h2>
+    <div class="pricebox fd">
+      <div class="cup">☕</div>
+      <div class="n">3,000원<small> / 월</small></div>
+      <div style="color:var(--mute);font-size:.9rem">카페 음악 무제한 · 매장 1곳 · 부가세 포함</div>
+      <ul><li>아침·오후·저녁 분위기 자동 전환</li><li>광고 없음 · 별도 저작권료 없음</li><li>감성 피아노 · 보사노바 · 재즈 · 어쿠스틱</li><li>매달 새 카페 곡 추가</li></ul>
+      <button class="btn p" data-trial style="width:100%">14일 무료로 틀어 보기</button>
+      <div class="tiny">카드 등록 없이 시작 · 체험이 끝나면 자동으로 멈춰요</div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="bg" role="img" aria-label="카페 카운터의 사장님"></div>
+  <div class="w">
+    <h2 class="fd">오늘 오후 3시,<br>우리 카페에 어떤 음악이 흐를까요?</h2>
+    <p class="fd">14일 동안 무료로 틀어 보고, 손님 반응을 보고 결정하세요.</p>
+    <button class="btn p fd" data-trial>무료 체험 시작하기</button>
+  </div>
+</section>
+
+<footer><div class="w"><span><b style="color:var(--ink)">moodon</b> · AI가 만든 우리 가게 음악 · kisthestar1@gmail.com</span><span><a href="index.html">무드온 전체 소개</a> · <a href="player.html">매장 로그인</a></span></div></footer>
+
+<div class="modal" id="m" hidden><div class="mb">
+  <button class="x" data-close aria-label="닫기">✕</button>
+  <div id="f1"><h3>14일 무료로 틀어 보기</h3><p style="color:var(--mute);font-size:.9rem;margin-top:4px">카드 등록 없이, 1분이면 시작해요.</p>
+  <form id="ft"><label for="cn">카페 이름<input id="cn" required maxlength="30" placeholder="예: 장유 소소커피"></label><label for="cp">연락처<input id="cp" required maxlength="20" inputmode="tel" placeholder="010-0000-0000"></label><button class="btn p" type="submit">체험 시작하기</button></form></div>
+  <div id="f2" hidden style="text-align:center"></div>
+</div></div>
+
+<script src="tracks.js"></script>
+<script src="engine.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const DAY=[["09:00","오픈 준비","산뜻한 어쿠스틱","c2.jpg",0,1],["12:00","브런치 타임","보사노바","c11.jpg",0,3],["15:00","나른한 오후","재즈 피아노","c1.jpg",0,5],["비 오는 날","창가 자리","감성 피아노","c3.jpg",6,1],["19:00","저녁 감성","로파이 · 칠","c5.jpg",7,1]];
+$("dayrow").innerHTML=DAY.map((d,i)=>`<button class="mo" data-m="${i}"><div class="ph" style="background-image:url(${d[3]})"><span class="tm">${d[0]}</span><div class="nm"><b>${d[1]}</b><small>${d[2]}</small></div><span class="pl">▶</span></div></button>`).join("");
+let cur=-1;
+function stop(){GS.stop();document.querySelectorAll(".mo").forEach(m=>{m.classList.remove("on");m.querySelector(".pl").textContent="▶"});$("nb").textContent="♪ 듣고 싶은 시간을 눌러 보세요";cur=-1}
+document.addEventListener("click",e=>{
+  const m=e.target.closest(".mo");if(m){const i=+m.dataset.m;if(i===cur){stop();return}stop();cur=i;m.classList.add("on");m.querySelector(".pl").innerHTML='<span class="eqs"><i></i><i></i><i></i></span>';GS.play(DAY[i][4],DAY[i][5]);$("nb").textContent=`♪ ${DAY[i][1]} · ${DAY[i][2]} 재생 중`;return}
+  if(e.target.closest("[data-trial]")){$("m").hidden=false;$("f1").hidden=false;$("f2").hidden=true;return}
+  if(e.target.closest("[data-close]")||e.target===$("m"))$("m").hidden=true});
+$("ft").onsubmit=e=>{e.preventDefault();const s=GS.addStore($("cn").value.trim(),0,$("cp").value.trim());s.plan="basic";GS.save();$("f1").hidden=true;const d=$("f2");d.hidden=false;d.innerHTML=`<h3 class="serif" style="font-family:var(--serif)">체험이 시작됐어요 ☕</h3><p style="color:var(--mute);font-size:.9rem;margin-top:6px">매장 코드</p><div class="big">${s.code}</div><p style="color:var(--mute);font-size:.86rem;margin-bottom:18px">가게 폰에서 플레이어를 열고 이 코드를 넣어 주세요.</p><a class="btn p" style="width:100%" href="player.html?c=${s.code}">플레이어 열기</a>`};
+addEventListener("keydown",e=>{if(e.key==="Escape")$("m").hidden=true});
+addEventListener("scroll",()=>$("nav").classList.toggle("s",scrollY>40),{passive:true});
+addEventListener("load",()=>$("hero").classList.add("ld"));
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".fd").forEach(x=>io.observe(x));
+setTimeout(()=>document.querySelectorAll(".fd").forEach(x=>x.classList.add("in")),3000);
+if(window.Lenis&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const l=new Lenis({duration:1.35,easing:t=>1-Math.pow(1-t,3),smoothWheel:true});function raf(t){l.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const t=document.querySelector(a.getAttribute("href"));if(t){e.preventDefault();l.scrollTo(t,{offset:-60})}}))}
+</script>
+</body>
+</html>
