@@ -76,9 +76,9 @@ input:focus{outline:2px solid var(--a1);border-color:transparent}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
 .panel h3{font-size:.9rem;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
 .panel h3 small{color:var(--mute);font-weight:500}
-.pre{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pre{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;min-width:0}
 @media(max-width:820px){.pre{display:flex;flex-wrap:wrap;gap:8px}.pre::-webkit-scrollbar{display:none}.pre button{flex:none}}
-.pre button{border:1px solid var(--line);background:#0c0c0e;color:#ddd;border-radius:12px;padding:11px 12px;font-weight:700;font-size:.86rem;cursor:pointer;white-space:nowrap}
+.pre button{min-width:0;overflow:hidden;text-overflow:ellipsis;border:1px solid var(--line);background:#0c0c0e;color:#ddd;border-radius:12px;padding:11px 12px;font-weight:700;font-size:.86rem;cursor:pointer;white-space:nowrap}
 .pre button.on{border-color:var(--a1);background:rgba(255,181,71,.1);color:var(--a1)}
 .q div{display:flex;justify-content:space-between;padding:10px;border-radius:10px;font-size:.88rem;color:#cfccc6}
 .q div.cur{background:#1d1810;color:var(--a1);font-weight:700}
@@ -183,7 +183,7 @@ td.c{font-weight:800;letter-spacing:.15em;color:var(--a1)}
 <div class="np"><span>♪ 지금 나오는 곡</span><b id="tvSong"></b><span class="st" id="tvStore"></span></div><button class="x" id="tvX">✕ 닫기</button></div>
 
 <script src="tracks.js"></script>
-<script src="playlists.js?v=4"></script>
+<script src="playlists.js?v=6"></script>
 <script src="stores.js?v=1"></script>
 <script src="engine.js"></script>
 <script>
@@ -251,8 +251,8 @@ const SIT=[["☀️","오픈 준비",0,"c_morning.jpg"],["🥐","브런치 타�
 const isCafe=()=>me&&me.type===0&&window.MoodonPlay;
 function cafeUI(){if(!isCafe())return false;const s=MoodonPlay.state();try{$("pre").parentNode.querySelector("h3").firstChild.textContent="지금 어떤 시간인가요? "}catch(_){}
   $("pp").innerHTML=s.playing?IC.pause:IC.play;$("title").textContent=s.on?s.title:SIT[SI][1]+" 음악";$("mood").textContent=GI>=0?`☕ 카페 · 장르 ${(MoodonPlay.state().list||"")}`:`☕ 카페 · ${SIT[SI][0]} ${SIT[SI][1]}`;
-  $("art").style.backgroundImage=`url(${s.on?s.cover:SIT[SI][3]})`;$("tm").textContent="지금 상황에 맞게 골라 주세요";
-  $("pre").innerHTML=SIT.map((x,i)=>`<button data-sit="${i}" class="${i===SI&&GI<0?"on":""}">${x[0]} ${x[1]}</button>`).join("")+'<div style="grid-column:1/-1;flex-basis:100%;font-size:.78rem;opacity:.6;margin:8px 0 0">장르로 고르기</div>'+(window.MOODON_GENRES||[]).map(g=>`<button data-gen="${g.i}" class="${g.i===GI?"on":""}">${g.ic} ${g.n}</button>`).join("")+'<button disabled style="opacity:.45">🎸 우쿨렐레 · 기타 (준비 중)</button><button disabled style="opacity:.45">🎻 현악 · 클래식 (준비 중)</button>';
+  $("art").style.backgroundImage=s.on?`url(${s.cover.replace("image_","image_large_")}),url(${s.cover})`:`url(${SIT[SI][3]})`;$("tm").textContent="지금 상황에 맞게 골라 주세요";
+  $("pre").innerHTML=SIT.map((x,i)=>`<button data-sit="${i}" class="${i===SI&&GI<0?"on":""}">${x[0]} ${x[1]}</button>`).join("")+'<div style="grid-column:1/-1;flex-basis:100%;font-size:.78rem;opacity:.6;margin:8px 0 0">장르로 고르기</div>'+(window.MOODON_GENRES||[]).map(g=>`<button data-gen="${g.i}" class="${g.i===GI?"on":""}">${g.ic} ${g.n}</button>`).join("")+'<button disabled style="opacity:.45">🎸 우쿨렐레 · 곧</button><button disabled style="opacity:.45">🎻 현악 · 곧</button>';
   $("q").innerHTML=s.on?s.next.map((t,j)=>`<div><span>${j+1}. ${esc(t)}</span><span></span></div>`).join(""):'<div><span>상황을 누르면 바로 재생돼요</span></div>';
   if("mediaSession" in navigator&&s.on){try{navigator.mediaSession.metadata=new MediaMetadata({title:s.title,artist:"무드온 · "+s.list,album:me?me.name:"무드온",artwork:[{src:s.cover,sizes:"512x512",type:"image/jpeg"}]})}catch(_){}}
   return true}

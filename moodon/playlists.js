@@ -10,7 +10,7 @@ const P=[
  {n:"무드온 카페 하루 종일",s:"오픈부터 마감까지, 고민 없이 한 번에",k:"ALL DAY",id:"889f6769-f5a6-41c1-8aa4-1b63377aa42c",t:S("b2238684-e751-4304-86e8-d42d470bd17f=207,aee1d91b-f962-4236-9349-a10165d56e4d=207,4f2f50d6-9300-43fc-a454-bf9d29fc76d3=192,b533721b-20c4-4cd2-b6f3-57061318d273=205,75cd31d1-a1de-4bee-a509-844a7165383c=196,3811a5f4-5e70-4cf1-8f97-af2ff33daf67=192,d8f15426-5a50-4be1-91e9-1555f4d6024e=192,bd9a1bdf-cdad-46f9-92e5-223add8b9dcf=233,92b86aea-03f6-4655-99ef-009a4690e9cd=197,665c0e45-1dd1-4844-bf52-0a06d0f3b0c8=212")}
 ];
 /* 장르별 리스트 (곡 파일이 있는 것만 재생, 새 곡은 추가되는 대로 여기에) */
-const GN=[["🎹","피아노",[2]],["🎷","재즈",[3]],["🌴","보사노바·어쿠스틱",[0,1]]];
+const GN=[["🎹","피아노",[2]],["🎷","재즈",[3]],["🌴","보사노바",[0,1]]];
 GN.forEach(([ic,n,from])=>{const seen=new Set(),t=[];from.forEach(k=>P[k].t.forEach(x=>{if(!seen.has(x[0])){seen.add(x[0]);t.push(x)}}));P.push({n:n+" 모음",s:"장르로 듣기",k:"GENRE",id:"",t,g:1,ic})});
 window.MOODON_PLAYLISTS=P;window.MOODON_GENRES=P.map((p,i)=>p.g?{i,ic:p.ic,n:p.n.replace(" 모음","")}:null).filter(Boolean);window.MOODON_COVER=C;
 const css=`.mpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
@@ -35,7 +35,7 @@ const css=`.mpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px
 #mpP .h b{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mpP .h small{display:block;font-size:.74rem;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #mpP .c{display:flex;align-items:center;gap:6px;flex:none}
-#mpP .c button{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:.95rem;color:#f5efe6}
+#mpP .c button{all:unset;flex:none;cursor:pointer;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:.95rem;color:#f5efe6}
 #mpP .c button.pp{width:46px;height:46px;background:linear-gradient(135deg,#FFC25C,#FF7A3D);color:#1b0f02;font-size:1.05rem}
 #mpP .bar{height:4px;border-radius:2px;background:rgba(255,255,255,.15);margin-top:10px;overflow:hidden;cursor:pointer}
 #mpP .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FFC25C,#FF7A3D)}
