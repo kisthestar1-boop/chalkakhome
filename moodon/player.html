@@ -184,6 +184,7 @@ td.c{font-weight:800;letter-spacing:.15em;color:var(--a1)}
 
 <script src="tracks.js"></script>
 <script src="playlists.js?v=3"></script>
+<script src="stores.js?v=1"></script>
 <script src="engine.js"></script>
 <script>
 const $=id=>document.getElementById(id),esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -200,9 +201,9 @@ function enter(s,keep){const x=GS.status(s);if(x.k==="end")return"체험 기간�
   me=s;P=s.type;N=1;if(keep)st(SK,s.code);$("store").textContent=s.name;$("st").innerHTML=`<span class="pill ${x.k}">${x.t}</span>`;
   $("vAuth").hidden=true;$("vApp").hidden=false;ui();return""}
 $("fPhone").onsubmit=e=>{e.preventDefault();const ph=digitsOnly($("lPhone").value),pw=$("lPw").value.trim();
-  const s=GS.stores().find(x=>x.code===pw&&digitsOnly(x.phone).slice(-4)===ph.slice(-4)&&(digitsOnly(x.phone).length<8||digitsOnly(x.phone)===ph||x.phone.includes("*")));
+  const s=GS.find(pw,ph);
   $("e1").textContent=s?enter(s,$("keep").checked):"휴대폰 번호나 매장 코드가 맞지 않아요."};
-$("fCode").onsubmit=e=>{e.preventDefault();const s=GS.stores().find(x=>x.code===ds.map(d=>d.value).join(""));$("e2").textContent=s?enter(s,false):"없는 코드예요. 4자리를 다시 확인해 주세요."};
+$("fCode").onsubmit=e=>{e.preventDefault();const s=GS.find(ds.map(d=>d.value).join(""));$("e2").textContent=s?enter(s,false):"없는 코드예요. 4자리를 다시 확인해 주세요."};
 $("out").onclick=()=>{GS.stop();relWake();st(SK);me=null;$("vApp").hidden=true;$("vAuth").hidden=false};
 // player
 $("bars").innerHTML="<i></i>".repeat(32);
@@ -264,7 +265,7 @@ $("tvBtn").addEventListener("click",e=>{if(!isCafe())return;e.stopImmediatePropa
   $("tv").hidden=false;tvI=0;tvShow();clearInterval(tvT);tvT=setInterval(()=>{tvShow();try{$("tvSong").textContent=MoodonPlay.state().title||""}catch(_){}},9000);if(!MoodonPlay.state().on){GS.stop();MoodonPlay.start(SIT[SI][2])}try{$("tvSong").textContent=MoodonPlay.state().title||""}catch(_){}try{$("tv").requestFullscreen&&$("tv").requestFullscreen().catch(()=>{})}catch(_){}},true);
 // auto login
 const qc=new URLSearchParams(location.search).get("c");const saved=gt(SK);
-const auto=GS.stores().find(x=>x.code===(qc||saved));
+const auto=(qc||saved)?GS.find(qc||saved):null;
 if(qc&&/^\d{4}$/.test(qc)){document.querySelectorAll(".tabs button")[1].click();qc.split("").forEach((c,i)=>ds[i].value=c)}
 else if(auto)enter(auto,true);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});

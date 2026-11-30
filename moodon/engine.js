@@ -34,6 +34,12 @@ if(!Array.isArray(S))S=[
   {name:"율하 헤어살롱(예시)",type:3,code:"5108",phone:"010-****-3381",start:addDays(today(),-30),paid:true,plan:"basic"},
   {name:"내외동 바삭치킨(예시)",type:2,code:"9033",phone:"010-****-7765",start:addDays(today(),-3),paid:false,plan:"plus"}];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}};
+/* 서버 매장 장부(stores.js): 어느 기기에서든 로그인 — 코드는 해시로만 보관 */
+const fnv=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36)};
+const RM=(window.MOODON_REMOTE||[]).map(r=>({name:r.n,type:r.t,start:r.start,paid:!!r.paid,plan:r.plan||"basic",hc:r.hc,hp:r.hp,remote:true,phone:"010-****-"+(r.l4||"")}));
+function findStore(code,phone){code=String(code||"");const l4=String(phone||"").replace(/\D/g,"").slice(-4);
+  const r=RM.find(x=>x.hc===fnv(code)&&(!phone||x.hp===fnv(code+l4)));if(r)return Object.assign({},r,{code});
+  return S.find(x=>x.code===code&&(!phone||String(x.phone).replace(/\D/g,"").slice(-4)===l4))||null}
 window.GS={PRESETS,NAMES,mood,today,addDays,PRICE:3000,PLUS:5900,TRIAL:14,
   get playing(){return !!timer||aOn},
   set onTick(f){onTick=f},set onEnd(f){onEnd=f},
@@ -44,7 +50,7 @@ window.GS={PRESETS,NAMES,mood,today,addDays,PRICE:3000,PLUS:5900,TRIAL:14,
   setVol(v){vol=v;if(master)master.gain.value=v;if(AUD)AUD.volume=v},
   name(p,n){const t=aFail?null:track(p,n);return t?t.t:NAMES[(n*7+p*3)%NAMES.length]},
   get audio(){return AUD},
-  stores:()=>S,save,
+  stores:()=>S.concat(RM.map(r=>Object.assign({},r,{code:"서버"}))),save,find:findStore,fnv,
   addStore(name,type,phone){let code;do{code=String(1000+Math.floor(Math.random()*9000))}while(S.some(s=>s.code===code));const s={name,type,code,phone,start:today(),paid:false};S.push(s);save();return s},
   status(s){if(s.paid)return{k:"paid",t:"유료 이용 중"};const left=14-Math.floor((new Date(today())-new Date(s.start))/864e5);return left>0?{k:"trial",t:`체험 ${left}일 남음`}:{k:"end",t:"체험 끝남"}}
 };
