@@ -264,7 +264,9 @@ const CSL=[["GOOD MORNING","오늘의 첫 잔,<br>따뜻하게 내려 드릴게�
 $("tvBtn").addEventListener("click",e=>{if(!isCafe())return;e.stopImmediatePropagation();SL.splice(0,SL.length,...CSL);const im=["c_morning.jpg","dessert.jpg","c_brunch.jpg","c_afternoon.jpg"];document.querySelectorAll("#tv .sl").forEach((x,i)=>{x.style.backgroundImage=`url(${im[i%im.length]})`;x.style.backgroundPosition="center"});
   $("tv").hidden=false;tvI=0;tvShow();clearInterval(tvT);tvT=setInterval(()=>{tvShow();try{$("tvSong").textContent=MoodonPlay.state().title||""}catch(_){}},9000);if(!MoodonPlay.state().on){GS.stop();MoodonPlay.start(SIT[SI][2])}try{$("tvSong").textContent=MoodonPlay.state().title||""}catch(_){}try{$("tv").requestFullscreen&&$("tv").requestFullscreen().catch(()=>{})}catch(_){}},true);
 // auto login
-const qc=new URLSearchParams(location.search).get("c");const saved=gt(SK);
+const qc=new URLSearchParams(location.search).get("c");let saved=gt(SK);
+/* 사장님 전용 링크: player.html?k=… → 바로 우리 매장 플레이어 */
+(()=>{const k=new URLSearchParams(location.search).get("k");if(!k)return;try{const d=atob(k.replace(/-/g,"+").replace(/_/g,"/")).split("").reverse().join("");const [c,l]=d.split(":");const s=GS.find(c,l);if(s){st(SK,c);saved=c;document.title=s.name+" · 무드온";history.replaceState(null,"","player.html")}}catch(_){}})();
 const auto=(qc||saved)?GS.find(qc||saved):null;
 if(qc&&/^\d{4}$/.test(qc)){document.querySelectorAll(".tabs button")[1].click();qc.split("").forEach((c,i)=>ds[i].value=c)}
 else if(auto)enter(auto,true);
