@@ -76,7 +76,7 @@ h2{font-size:clamp(1.9rem,4.4vw,3rem);text-align:center;letter-spacing:-.035em;l
 h2 .ac{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 h2 .gr{color:var(--green)}
 .sub{text-align:center;color:var(--mute);margin:16px auto 60px;max-width:600px;font-size:1.02rem}
-.rv{opacity:0;transition:opacity .9s ease}.rv.in{opacity:1}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1}.btn.p::after,.badge i,.playing .eq i{animation:none}}
 
 /* ── AI story ── */
@@ -488,7 +488,7 @@ LIB.forEach(([id,arr])=>{$(id).innerHTML=arr.map(([img,t,p],k)=>`<button class="
 // hero demo chips
 $("chips").innerHTML=GS.PRESETS.map((p,i)=>`<button class="chip" data-chip="${i}">${p[0]}</button>`).join("");
 let cur=null;
-function embPlay(p,n){const t=GS.track(p,n);if(!t)return false;GS.stop();$("embF").src="https://suno.com/embed/"+t.id;$("embA").href="https://suno.com/song/"+t.id;$("embT").textContent=t.t;$("embS").textContent=" · "+GS.PRESETS[p][0]+" · ▶를 눌러 재생";$("emb").hidden=false;return true}
+function embPlay(p,n){const t=GS.track(p,n);if(!t)return false;GS.stop();$("embF").src="https://suno.com/embed/"+t.id+"?autoplay=true";$("embA").href="https://suno.com/song/"+t.id;$("embT").textContent=t.t;$("embS").textContent=" · "+GS.PRESETS[p][0]+"";$("emb").hidden=false;return true}
 function stopAll(){$("emb").hidden=true;$("embF").src="about:blank";GS.stop();document.querySelectorAll(".cv.on,.chip.on").forEach(x=>x.classList.remove("on"));document.querySelectorAll(".cv .pl span").forEach(s=>s.innerHTML=PLAY);$("demo").classList.remove("playing");document.querySelectorAll(".cv").forEach(c=>c.classList.remove("playing"));$("dtx").textContent="업종을 고르면 재생돼요";cur=null}
 document.addEventListener("click",e=>{
   const c=e.target.closest(".cv,.chip");if(c){if(cur===c){stopAll();return}stopAll();cur=c;c.classList.add("on");
@@ -509,9 +509,11 @@ $("fTrial").addEventListener("submit",e=>{e.preventDefault();
 addEventListener("keydown",e=>{if(e.key==="Escape")$("mTrial").hidden=true});
 addEventListener("scroll",()=>$("nav").classList.toggle("s",scrollY>30),{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{rootMargin:"0px 0px -10% 0px"});
-document.querySelectorAll(".rv").forEach(x=>io.observe(x));
-setTimeout(()=>document.querySelectorAll(".rv").forEach(x=>x.classList.add("in")),2500);
+document.querySelectorAll("section:not(.hero) .w > *").forEach((x,i)=>{x.classList.add("rv")});document.querySelectorAll(".rv").forEach(x=>io.observe(x));
+if(!("IntersectionObserver" in window))document.querySelectorAll(".rv").forEach(x=>x.classList.add("in"));
 </script>
 <script src="playlists.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>if(window.Lenis&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const l=new Lenis({duration:.85,easing:t=>1-Math.pow(2,-10*t),smoothWheel:true,wheelMultiplier:1.1});(function raf(t){l.raf(t);requestAnimationFrame(raf)})(0);document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const t=document.querySelector(a.getAttribute("href"));if(t){e.preventDefault();l.scrollTo(t,{offset:-60})}}))}</script>
 </body>
 </html>
