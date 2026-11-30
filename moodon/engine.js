@@ -1,4 +1,4 @@
-/* 가게소리 엔진 — 시험 음원(브라우저 합성) + 매장 데이터(데모: 브라우저 저장)
+/* 무드온 엔진 — 시험 음원(브라우저 합성) + 매장 데이터(데모: 브라우저 저장)
    실제 서비스: GS.play → Suno 음원 파일 재생, 저장 → 서버 DB 로 교체 */
 (function(){
 const PRESETS=[ // [업종, 템포, 음색, 화음(반음)]
@@ -21,16 +21,16 @@ function tick(){const p=PRESETS[P],beat=60/(p[1]*mood()[1]),ch=p[3][Math.floor(s
   note(root*Math.pow(2,(ch[(step*3+N)%ch.length]+12)/12),t,beat*.9,"sine",.045);
   if(p[1]>90&&step%2===0)note(55*Math.pow(2,ch[0]/12),t,beat*.5,"triangle",.11);
   onTick&&onTick();step++;if(step>=64){step=0;onEnd&&onEnd();return}timer=setTimeout(tick,beat*1000)}
-const KEY="gagesori_stores_v2";
+const KEY="moodon_stores_v1";
 const today=()=>new Date().toISOString().slice(0,10);
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
 let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(_){}
 if(!Array.isArray(S))S=[
   {name:"장유 브런치하우스(예시)",type:0,code:"2741",phone:"010-****-1201",start:addDays(today(),-2),paid:false},
-  {name:"율하 헤어살롱(예시)",type:3,code:"5108",phone:"010-****-3381",start:addDays(today(),-20),paid:true},
-  {name:"내외동 바삭치킨(예시)",type:2,code:"9033",phone:"010-****-7765",start:addDays(today(),-3),paid:false}];
+  {name:"율하 헤어살롱(예시)",type:3,code:"5108",phone:"010-****-3381",start:addDays(today(),-30),paid:true,plan:"basic"},
+  {name:"내외동 바삭치킨(예시)",type:2,code:"9033",phone:"010-****-7765",start:addDays(today(),-3),paid:false,plan:"plus"}];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}};
-window.GS={PRESETS,NAMES,mood,today,addDays,PRICE:4900,TRIAL:7,
+window.GS={PRESETS,NAMES,mood,today,addDays,PRICE:3900,PLUS:8900,TRIAL:14,
   get playing(){return !!timer},
   set onTick(f){onTick=f},set onEnd(f){onEnd=f},
   play(p,n){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.connect(AC.destination)}master.gain.value=vol;AC.resume();clearTimeout(timer);P=p;N=n;step=0;tick()},
@@ -39,6 +39,6 @@ window.GS={PRESETS,NAMES,mood,today,addDays,PRICE:4900,TRIAL:7,
   name(p,n){return NAMES[(n*7+p*3)%NAMES.length]},
   stores:()=>S,save,
   addStore(name,type,phone){let code;do{code=String(1000+Math.floor(Math.random()*9000))}while(S.some(s=>s.code===code));const s={name,type,code,phone,start:today(),paid:false};S.push(s);save();return s},
-  status(s){if(s.paid)return{k:"paid",t:"유료 이용 중"};const left=7-Math.floor((new Date(today())-new Date(s.start))/864e5);return left>0?{k:"trial",t:`체험 ${left}일 남음`}:{k:"end",t:"체험 끝남"}}
+  status(s){if(s.paid)return{k:"paid",t:"유료 이용 중"};const left=14-Math.floor((new Date(today())-new Date(s.start))/864e5);return left>0?{k:"trial",t:`체험 ${left}일 남음`}:{k:"end",t:"체험 끝남"}}
 };
 })();

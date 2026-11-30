@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>무드온 — AI가 만든 우리 가게 음악</title>
+<meta name="description" content="업종만 고르면 하루 종일 알아서. 광고 없는 AI 매장음악과 매장 TV 화면을 월 3,900원부터.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#060606;--bg2:#0a0a0b;--card:#0e0e10;--card2:#141417;--line:#26262b;--fg:#F5F3EF;--mute:#9d9a95;--dim:#6d6a66;
+--a1:#FFB547;--a2:#FF7A3D;--grad:linear-gradient(95deg,#FFC25C,#FF7A3D);--ink:#1b0f02;--green:#3DDC97;--red:#FF5D52}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:Pretendard,-apple-system,"Noto Sans KR",sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:keep-all}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font-family:inherit}
+.w{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+:focus-visible{outline:2px solid var(--a1);outline-offset:3px;border-radius:6px}
+
+/* ── nav ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(6,6,6,.55);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.06);transition:background .3s}
+.nav.s{background:rgba(6,6,6,.88)}
+.nav .w{display:flex;align-items:center;gap:26px;height:66px}
+.logo{display:flex;align-items:baseline;gap:2px;font-weight:900;font-size:1.55rem;letter-spacing:-.05em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{font-size:.62rem;font-weight:700;letter-spacing:.02em;color:var(--mute);-webkit-text-fill-color:var(--mute);margin-left:6px}
+.menu{display:flex;gap:24px;margin-left:auto;font-size:.88rem;color:#c9c6c0}
+.menu a{position:relative;padding:4px 0}
+.menu a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:var(--grad);transform:scaleX(0);transition:transform .25s}
+.menu a:hover{color:#fff}.menu a:hover::after{transform:scaleX(1)}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-weight:700;font-size:1rem;border-radius:14px;padding:15px 28px;transition:transform .2s,box-shadow .2s;white-space:nowrap}
+.btn.p{background:var(--grad);color:var(--ink);box-shadow:0 0 34px -8px rgba(255,140,60,.75)}
+.btn.p::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:sweep 4.5s ease-in-out infinite}
+@keyframes sweep{0%,70%{left:-60%}100%{left:130%}}
+.btn.p:hover{transform:translateY(-1px);box-shadow:0 0 44px -6px rgba(255,140,60,.9)}
+.btn.g{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.16)}
+.btn.g:hover{background:rgba(255,255,255,.1)}
+.btn.sm{padding:9px 18px;font-size:.86rem;border-radius:11px}
+.btn svg{width:18px;height:18px}
+@media(max-width:900px){.menu{display:none}.nav .btn.sm{margin-left:auto}}
+
+/* ── hero ── */
+.hero{position:relative;overflow:hidden;text-align:center;padding:150px 0 70px}
+.hero .bg{position:absolute;inset:0;background:url(hero.jpg) center 40%/cover no-repeat;transform:scale(1.03)}
+.hero .bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 42%,rgba(6,6,6,.45),rgba(6,6,6,.82)),linear-gradient(180deg,rgba(6,6,6,.4) 0%,transparent 30%,rgba(6,6,6,.7) 75%,#060606 100%)}
+.hero .w{position:relative}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(20,20,22,.7);border:1px solid rgba(255,255,255,.14);font-size:.8rem;font-weight:600;color:#ece8e1}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:blink 2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.hero h1{font-size:clamp(2.4rem,6.2vw,4.5rem);line-height:1.2;letter-spacing:-.035em;font-weight:800;margin:26px 0 24px;text-wrap:balance}
+.hero h1 .yt{color:#FF3B30}
+.hero h1 .ac{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{max-width:640px;margin:0 auto 34px;color:#d9d5ce;font-size:1.12rem}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+/* instant demo */
+.demo{margin:56px auto 0;max-width:820px;padding:18px;border-radius:22px;background:rgba(14,14,16,.78);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(12px)}
+.demo .t{display:flex;align-items:center;justify-content:center;gap:10px;font-size:.86rem;color:#cfcbc4;margin-bottom:14px}
+.demo .t b{color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:#121215;color:#e7e3dc;font-weight:600;font-size:.92rem;cursor:pointer;transition:border-color .2s,background .2s}
+.chip:hover{border-color:#4a4038}
+.chip.on{border-color:var(--a1);background:rgba(255,181,71,.12);color:var(--a1)}
+.now{display:flex;align-items:center;gap:12px;justify-content:center;margin-top:14px;min-height:28px;font-size:.88rem;color:var(--mute)}
+.eq{display:inline-flex;gap:3px;align-items:flex-end;height:18px}
+.eq i{width:3px;height:4px;border-radius:2px;background:var(--a1)}
+.playing .eq i{animation:eq 1s ease-in-out infinite}
+@keyframes eq{0%,100%{height:4px}50%{height:18px}}
+
+/* ── common section ── */
+section{padding:120px 0;position:relative}
+.alt{background:var(--bg2)}
+.eyebrow{display:block;text-align:center;font-size:.74rem;letter-spacing:.24em;color:var(--a1);font-weight:800;margin-bottom:14px}
+.eyebrow.g{color:var(--green)}.eyebrow.r{color:var(--red)}
+h2{font-size:clamp(1.9rem,4.4vw,3rem);text-align:center;letter-spacing:-.035em;line-height:1.25;font-weight:800;text-wrap:balance}
+h2 .ac{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2 .gr{color:var(--green)}
+.sub{text-align:center;color:var(--mute);margin:16px auto 60px;max-width:600px;font-size:1.02rem}
+.rv{opacity:0;transition:opacity .9s ease}.rv.in{opacity:1}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1}.btn.p::after,.badge i,.playing .eq i{animation:none}}
+
+/* ── AI story ── */
+.news{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:stretch}
+@media(max-width:860px){.news{grid-template-columns:1fr}}
+.nc{border-radius:22px;padding:34px;background:linear-gradient(160deg,#1b1209,#0e0e10 60%);border:1px solid #3a2a18;position:relative;overflow:hidden}
+.nc .chart{display:flex;align-items:center;gap:14px;margin:22px 0 18px;padding:16px;border-radius:16px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08)}
+.nc .rank{font-size:2.6rem;font-weight:900;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:56px;text-align:center}
+.nc .song b{display:block;font-size:1.06rem}
+.nc .song small{color:var(--mute);font-size:.82rem}
+.nc .up{margin-left:auto;font-size:.76rem;font-weight:800;color:var(--green);background:rgba(61,220,151,.12);padding:4px 10px;border-radius:999px}
+.nc h3{font-size:1.5rem;letter-spacing:-.02em;line-height:1.35}
+.nc p{color:#cbc7c0;font-size:.95rem}
+.nc .src{display:block;margin-top:14px;font-size:.76rem;color:var(--dim)}
+.flow{display:grid;gap:10px}
+.fl{display:flex;gap:16px;align-items:flex-start;padding:20px 22px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.fl .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.85rem;color:var(--a1);background:rgba(255,181,71,.1);border:1px solid rgba(255,181,71,.3)}
+.fl b{display:block;margin-bottom:2px}
+.fl p{color:var(--mute);font-size:.9rem}
+.fl.hl{border-color:rgba(255,181,71,.45);background:linear-gradient(180deg,#1a140b,#0e0e10)}
+
+/* ── features ── */
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.feats{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.feats{grid-template-columns:1fr}}
+.feat{padding:30px 26px;border-radius:20px;background:var(--card);border:1px solid var(--line);transition:border-color .25s,transform .25s}
+.feat:hover{border-color:#4a3e30;transform:translateY(-2px)}
+.feat .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#1a1612;border:1px solid #33291d;margin-bottom:18px}
+.feat .ic svg{width:22px;height:22px;stroke:var(--a1);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.feat b{font-size:1.1rem;display:block;margin-bottom:6px}
+.feat p{color:var(--mute);font-size:.92rem}
+.feat .new{font-size:.68rem;font-weight:800;color:var(--ink);background:var(--grad);padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
+
+/* ── library ── */
+.row{margin-bottom:46px}
+.row h3{text-align:center;font-size:1.12rem;margin-bottom:18px}
+.covers{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;max-width:900px;margin:0 auto}
+@media(max-width:860px){.covers{grid-template-columns:repeat(3,1fr)}}
+.cv{cursor:pointer;text-align:center;font-size:.84rem;font-weight:700;color:#e2ded7;border:0;background:none}
+.cv .im{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;margin-bottom:10px;border:1px solid var(--line);transition:border-color .2s,box-shadow .2s}
+.cv .im img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .3s}
+.cv:hover .im img{transform:scale(1.06)}
+.cv .pl{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.3);opacity:0;transition:opacity .2s}
+.cv .pl span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.55);border:1.5px solid rgba(255,255,255,.85)}
+.cv .pl svg{width:18px;height:18px;fill:#fff}
+.cv:hover .pl,.cv.on .pl{opacity:1}
+.cv .st{position:absolute;left:8px;bottom:8px;display:none;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:var(--grad);color:var(--ink);font-size:.68rem;font-weight:800}
+.cv.on .st{display:inline-flex}
+.cv.on .im{border-color:var(--a1);box-shadow:0 0 0 1px var(--a1),0 0 30px -6px rgba(255,150,60,.7)}
+.cv.on{color:var(--a1)}
+.ai-tag{display:block;text-align:center;margin-top:6px;font-size:.78rem;color:var(--dim)}
+
+/* ── TV ── */
+.tvw{display:grid;grid-template-columns:1fr 1.25fr;gap:50px;align-items:center}
+@media(max-width:900px){.tvw{grid-template-columns:1fr}}
+.tvw h2,.tvw .sub{text-align:left;margin-left:0}
+.tvw .sub{margin-bottom:26px}
+.ticks{display:grid;gap:10px;font-size:.95rem;color:#ddd9d2}
+.ticks div{display:flex;gap:10px}.ticks div::before{content:"✓";color:var(--a1);font-weight:900}
+.tv{position:relative;border-radius:16px;padding:12px;background:#1a1a1d;border:1px solid #2e2e33;box-shadow:0 40px 80px -30px rgba(0,0,0,.9),0 0 80px -30px rgba(255,140,60,.35)}
+.tv::after{content:"";position:absolute;left:50%;bottom:-26px;width:120px;height:14px;transform:translateX(-50%);border-radius:0 0 10px 10px;background:#141416}
+.scr{position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000}
+.scr .sl{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.6s}
+.scr .sl.on{opacity:1}
+.scr .sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78),rgba(0,0,0,.1) 65%)}
+.scr .tx{position:absolute;left:6%;top:50%;transform:translateY(-50%);max-width:58%}
+.scr .tx small{color:var(--a1);font-weight:800;font-size:clamp(.5rem,1.1vw,.75rem);letter-spacing:.2em}
+.scr .tx b{display:block;font-size:clamp(1rem,2.6vw,1.9rem);line-height:1.2;letter-spacing:-.03em;margin:6px 0;transition:opacity .5s}
+.scr .tx p{font-size:clamp(.6rem,1.1vw,.82rem);color:#ddd}
+.scr .np{position:absolute;left:6%;bottom:7%;display:flex;gap:8px;align-items:center;font-size:clamp(.55rem,1vw,.72rem);color:#eee}
+.scr .np b{color:var(--a1)}
+
+/* ── problem ── */
+.pb{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:900px;margin:0 auto}
+@media(max-width:800px){.pb{grid-template-columns:1fr}}
+.box{border-radius:20px;padding:28px;background:rgba(14,14,16,.92);border:1px solid var(--line)}
+.box h4{font-size:1rem;margin-bottom:14px}
+.ln{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.92rem;color:#bdb9b2}
+.ln b{color:#fff}
+.ln.tot{border:0;padding-top:16px;font-size:1.05rem}
+.ln.tot b{color:var(--red)}
+.warn{background:linear-gradient(180deg,#22120f,#140c0b);border-color:#4a221d}
+.warn h4{color:var(--red);display:flex;gap:8px;align-items:center}
+.warn .in{padding:16px;border-radius:12px;background:rgba(255,93,82,.07);border:1px solid rgba(255,93,82,.2);font-size:.9rem;color:#dcc9c5;margin-bottom:14px}
+.warn small{display:block;padding-left:12px;border-left:2px solid #4a221d;color:#a8908b;font-size:.8rem}
+.bgimg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.16;filter:grayscale(.4)}
+.bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,transparent 25%,transparent 75%,var(--bg) 100%)}
+section>.w{position:relative}
+
+/* ── solution ── */
+.sol{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:980px;margin:0 auto}
+@media(max-width:860px){.sol{grid-template-columns:1fr}}
+.terms h4{display:flex;gap:8px;align-items:center;font-size:1rem;margin-bottom:12px}
+.terms h4 svg{width:18px;height:18px;stroke:var(--green);fill:none;stroke-width:2}
+.terms p{color:#bdb9b2;font-size:.9rem;margin-bottom:16px}
+.ck{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:12px;background:#121215;border:1px solid var(--line);font-size:.9rem;margin-top:8px}
+.ck::before{content:"✓";flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;font-weight:900;color:var(--green);border:1.5px solid var(--green)}
+.cmp{display:flex;flex-direction:column;justify-content:center;gap:12px;background:radial-gradient(ellipse at 50% 0%,#2a1d0e,#0e0e10 70%)}
+.cmp .o{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-radius:14px;background:#0b0b0c;border:1px solid var(--line);font-size:.86rem;color:var(--mute)}
+.cmp .o b{color:#fff;font-size:1rem}
+.cmp .me{display:flex;justify-content:space-between;align-items:center;padding:22px 20px;border-radius:16px;background:var(--grad);color:var(--ink)}
+.cmp .me b{font-size:1.15rem}.cmp .me strong{font-size:1.7rem;font-weight:900;letter-spacing:-.02em}
+.cmp .me small{display:block;font-size:.72rem;opacity:.75;text-align:right}
+.cmp .pill{align-self:center;padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:700;color:var(--green);background:rgba(61,220,151,.1);border:1px solid rgba(61,220,151,.3)}
+
+/* ── pricing ── */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,320px));gap:18px;justify-content:center}
+@media(max-width:700px){.plans{grid-template-columns:1fr}}
+.plan{position:relative;padding:32px 28px;border-radius:22px;background:var(--card);border:1px solid var(--line)}
+.plan.best{border-color:rgba(255,181,71,.55);background:linear-gradient(180deg,#1c150b,#0e0e10 55%);box-shadow:0 0 60px -25px rgba(255,140,60,.6)}
+.plan .tag{position:absolute;top:-12px;right:20px;padding:4px 12px;border-radius:999px;background:var(--grad);color:var(--ink);font-size:.74rem;font-weight:800}
+.plan h3{font-size:1.15rem}
+.plan .pr{display:flex;align-items:baseline;gap:6px;margin:14px 0 4px}
+.plan .pr b{font-size:2.7rem;font-weight:900;letter-spacing:-.03em}
+.plan .pr span{color:var(--mute);font-size:.9rem}
+.plan .vat{color:var(--dim);font-size:.8rem;margin-bottom:20px}
+.plan ul{list-style:none;display:grid;gap:9px;margin-bottom:24px;font-size:.92rem;color:#d6d2cb}
+.plan li::before{content:"✓";color:var(--a1);font-weight:900;margin-right:8px}
+.plan .btn{width:100%}
+.zero{display:flex;align-items:center;justify-content:center;gap:10px;margin:26px auto 0;font-size:.92rem;color:#cfcbc4}
+.zero b{color:var(--green);font-size:1.3rem}
+
+/* ── steps ── */
+.stw{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+@media(max-width:860px){.stw{grid-template-columns:1fr}}
+.stw h2,.stw .sub{text-align:left;margin-left:0}
+.stp{display:flex;gap:18px;align-items:center;padding:22px 24px;border-radius:18px;background:rgba(14,14,16,.92);border:1px solid var(--line);margin-bottom:12px}
+.stp .ic{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#17130d;border:1px solid #3a2c1a}
+.stp .ic svg{width:22px;height:22px;stroke:var(--a1);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stp em{font-style:normal;font-size:.72rem;font-weight:800;letter-spacing:.12em;color:var(--a1)}
+.stp b{display:block;font-size:1.05rem}
+.stp p{color:var(--mute);font-size:.88rem}
+
+/* ── faq ── */
+.faq{max-width:780px;margin:0 auto;display:grid;gap:10px}
+.faq details{border-radius:16px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:700;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--a1);font-size:1.3rem;line-height:1;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 24px 20px;color:#bdb9b2;font-size:.94rem}
+
+/* ── final ── */
+.final{text-align:center;padding:130px 0;overflow:hidden}
+.final .bgimg{opacity:.45;filter:none}
+.final .bgimg::after{background:linear-gradient(135deg,rgba(80,35,5,.88),rgba(150,70,10,.75) 50%,rgba(40,18,4,.92))}
+.final h2{color:#fff}
+.final p{color:#f4e3cc;margin:16px 0 32px;font-size:1.05rem}
+.final .btn.p{background:#fff;color:var(--ink);box-shadow:0 10px 40px -10px rgba(0,0,0,.6)}
+.devs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.devs span{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:10px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.2);font-size:.84rem;font-weight:600}
+.devs svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:1.8}
+
+/* ── footer ── */
+footer{padding:64px 0 40px;background:#050505;border-top:1px solid var(--line);font-size:.84rem;color:var(--dim)}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:30px}
+@media(max-width:800px){.fg{grid-template-columns:1fr 1fr}}
+.fg h5{color:#e8e4dd;font-size:.86rem;margin-bottom:14px}
+.fg a{display:block;margin-bottom:9px}.fg a:hover{color:#fff}
+.kk{display:inline-flex;align-items:center;gap:6px;margin-top:14px;padding:6px 12px;border-radius:8px;background:#FEE500;color:#191600;font-weight:700;font-size:.78rem}
+.copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:.78rem}
+
+/* ── modal ── */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
+.modal[hidden]{display:none}
+.mb{width:100%;max-width:440px;background:#111113;border:1px solid var(--line);border-radius:22px;padding:30px;position:relative}
+.mb h3{font-size:1.35rem;margin-bottom:6px}
+.mb .x{position:absolute;top:14px;right:16px;background:none;border:0;color:#999;font-size:1.3rem;cursor:pointer}
+.mb form{display:grid;gap:12px;margin-top:18px}
+.mb label{display:grid;gap:5px;font-size:.84rem;font-weight:600;color:#d6d3cc}
+.mb input,.mb select{font:inherit;padding:12px 14px;border-radius:11px;border:1px solid #2c2c31;background:#0b0b0c;color:#fff}
+.mb input:focus,.mb select:focus{outline:2px solid var(--a1);border-color:transparent}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{display:block;cursor:pointer}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;padding:11px;border-radius:11px;border:1px solid #2c2c31;text-align:center;font-size:.86rem}
+.seg input:checked+span{border-color:var(--a1);color:var(--a1);background:rgba(255,181,71,.08)}
+.bigcode{font-size:3rem;font-weight:900;letter-spacing:.32em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center;margin:16px 0}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav"><div class="w">
+  <a class="logo" href="#top">moodon<small>무드온</small></a>
+  <nav class="menu" aria-label="메뉴"><a href="#features">서비스 소개</a><a href="#ai">AI 음악</a><a href="#library">미리 듣기</a><a href="#tv">매장 TV</a><a href="#pricing">요금 안내</a><a href="#faq">자주 묻는 질문</a><a href="player.html">웹 플레이어</a></nav>
+  <button class="btn p sm" data-trial>무료 체험</button>
+</div></header>
+
+<section class="hero" id="top">
+  <div class="bg" role="img" aria-label="저녁 카페 카운터 위의 스피커"></div>
+  <div class="w">
+    <span class="badge"><i></i>AI 매장음악 · 매장 TV 서비스</span>
+    <h1><span class="yt">유튜브</span> 틀어 놓고<br><span class="ac">광고 나올까 조마조마</span>하셨죠?</h1>
+    <p class="lead">무드온은 AI가 매장을 위해 직접 만든 음악을 업종·시간대에 맞춰 하루 종일 틀어 드려요. 광고 없이, 별도 저작권료 없이, 월 3,900원부터.</p>
+    <div class="cta"><button class="btn p" data-trial><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>14일 무료 체험 시작하기</button><a class="btn g" href="#ai">AI 음악 알아보기 ↓</a></div>
+    <div class="demo" id="demo">
+      <div class="t"><b>지금 바로 들어 보세요</b> · 우리 가게 업종을 누르면 음악이 흘러나와요</div>
+      <div class="chips" id="chips"></div>
+      <div class="now" id="dnow"><span class="eq"><i></i><i></i><i></i><i></i><i></i></span><span id="dtx">업종을 고르면 재생돼요</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="ai">
+  <div class="w">
+    <span class="eyebrow">AI MUSIC</span>
+    <h2>멜론 1위 곡도<br><span class="ac">AI가 만드는 시대</span></h2>
+    <p class="sub">이제 AI가 만든 노래가 음원 차트 1위에 오르는 시대예요. 무드온은 같은 최신 AI 작곡 기술로, 매장에 딱 맞는 음악만 골라 만들어요.</p>
+    <div class="news rv">
+      <div class="nc">
+        <span class="eyebrow" style="text-align:left;margin:0">NEWS · 2026.11.13</span>
+        <div class="chart"><div class="rank">1</div><div class="song"><b>꿈꾸던 어른이 되었나요?</b><small>머무르 · AI 작곡 · AI 보컬</small></div><span class="up">멜론 TOP100</span></div>
+        <h3>AI가 작곡하고 노래한 곡이<br>처음으로 멜론 1위에 올랐어요</h3>
+        <p style="margin-top:10px">사람들은 이제 'AI가 만든 음악'인지보다 '좋은 음악'인지를 먼저 들어요. 무드온은 그 기술을 우리 동네 가게에 가져왔어요.</p>
+        <span class="src">출처: 주간경향 2026.11.13 보도</span>
+      </div>
+      <div class="flow">
+        <div class="fl"><span class="n">1</span><div><b>요즘 트렌드부터 읽어요</b><p>시티팝·Y2K·어쿠스틱처럼 지금 사람들이 좋아하는 소리를 매달 살펴요.</p></div></div>
+        <div class="fl"><span class="n">2</span><div><b>AI가 업종별로 작곡해요</b><p>카페는 따뜻하게, 치킨집은 신나게. 업종과 시간대에 맞춰 곡을 만들어요.</p></div></div>
+        <div class="fl hl"><span class="n">3</span><div><b>사람 귀로 한 번 더 골라요</b><p>만든 곡을 모두 넣지 않아요. 매장에서 오래 틀어도 편한 곡만 남겨요.</p></div></div>
+        <div class="fl"><span class="n">4</span><div><b>매달 새 곡이 추가돼요</b><p>같은 노래만 돌아서 지겨울 일이 없어요.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="alt">
+  <div class="w">
+    <span class="eyebrow">FEATURES</span>
+    <h2>그냥 켜 두면 알아서 나옵니다</h2>
+    <p class="sub">사장님은 손님에게만 집중하세요. 선곡과 분위기는 무드온이 하루 종일 맡아요.</p>
+    <div class="feats rv">
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><b>업종 맞춤 자동 선곡</b><p>카페·식당·치킨집·미용실·헬스장 등 업종을 고르면 그 분위기에 맞는 곡이 바로 시작돼요.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><b>시간대 자동 전환</b><p>오픈엔 잔잔하게, 점심엔 산뜻하게, 저녁엔 따뜻하게. 시간에 맞춰 분위기가 바뀌어요.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></div><b>쓸수록 우리 가게 취향</b><p>넘긴 곡은 덜, 좋아요 누른 곡은 더 자주. 매장 반응을 배워서 선곡이 좋아져요.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><b>매장 TV 화면<span class="new">NEW</span></b><p>음악과 함께 오늘의 이벤트·메뉴·가격을 매장 TV에 띄워요. 놀던 TV가 광고판이 돼요.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M9 9v6l4-3M3 12a9 9 0 0 0 15 6.7M21 12A9 9 0 0 0 7.5 4.2"/></svg></div><b>광고 없음</b><p>유튜브처럼 중간에 광고가 끼어들지 않아요. 손님 앞에서 민망할 일이 없어요.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg></div><b>앱 설치 없이 바로</b><p>휴대폰·태블릿·PC·스마트 TV 브라우저에서 주소를 열고 매장 코드 4자리만 넣으면 끝.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="library">
+  <div class="w">
+    <span class="eyebrow">MUSIC LIBRARY</span>
+    <h2>직접 들어보세요</h2>
+    <p class="sub">매장 분위기별로 골라 들어 보세요. 사진을 누르면 재생되고, 한 번 더 누르면 멈춰요.</p>
+    <div class="row"><h3>따뜻한 감성</h3><div class="covers" id="r1"></div></div>
+    <div class="row" style="margin-bottom:0"><h3>활기찬 매장</h3><div class="covers" id="r2"></div></div>
+    <span class="ai-tag">미리 듣기는 시험 음원이에요 · 실제 서비스 곡은 매달 새로 추가돼요</span>
+  </div>
+</section>
+
+<section id="tv" class="alt">
+  <div class="w tvw">
+    <div>
+      <span class="eyebrow" style="text-align:left">STORE TV</span>
+      <h2>치킨집 TV가<br><span class="ac">광고판</span>이 됩니다</h2>
+      <p class="sub">손님이 기다리는 동안 보는 TV. 영화나 아무 영상 대신, 음악과 함께 우리 가게 이벤트를 띄워 보세요.</p>
+      <div class="ticks"><div>오늘의 이벤트 · 메뉴 · 가격을 휴대폰으로 바로 수정</div><div>지금 나오는 곡과 매장 이름이 화면 아래에</div><div>사진이 천천히 바뀌어 눈이 편해요</div><div>스마트 TV · 크롬캐스트 · 노트북 연결 모두 OK</div></div>
+    </div>
+    <div class="tv rv"><div class="scr" id="scr">
+      <div class="sl on" style="background-image:url(chicken.jpg)"></div><div class="sl" style="background-image:url(hero.jpg)"></div><div class="sh"></div>
+      <div class="tx"><small id="tk">TODAY EVENT</small><b id="th">오늘 저녁 6시~8시<br>반반치킨 2,000원 할인</b><p id="tp">포장 주문도 똑같이 할인돼요</p></div>
+      <div class="np">♪ 지금 나오는 곡 <b>펑키 그루브</b></div>
+    </div></div>
+  </div>
+</section>
+
+<section id="problem">
+  <div class="bgimg" style="background-image:url(hero.jpg)"></div>
+  <div class="w">
+    <span class="eyebrow r">PROBLEM</span>
+    <h2>매장음악 비용, 조건부터 확인하세요</h2>
+    <p class="sub">일반 음원 서비스로 매장에서 음악을 틀면 구독료 말고도 따로 생기는 비용이 있을 수 있어요.</p>
+    <div class="pb rv">
+      <div class="box"><h4>일반 매장음악 비용 확인</h4>
+        <div class="ln"><span>기본 구독료</span><b>서비스별 요금</b></div>
+        <div class="ln"><span>공연사용료 (음저협 등)</span><b>업종·면적별 확인</b></div>
+        <div class="ln"><span>공연보상금 (실연자·제작자)</span><b>적용 조건 확인</b></div>
+        <div class="ln tot"><span>한 달 합계</span><b>계약별로 달라짐</b></div>
+      </div>
+      <div class="box warn"><h4><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 2 21h20zM12 10v5M12 18h.01"/></svg>유튜브 · 개인 음원 앱 주의</h4>
+        <div class="in">개인용 음원 앱이나 유튜브를 매장에서 트는 것은 서비스 약관상 개인 감상 용도를 벗어날 수 있어요. 중간 광고도 막을 수 없고요.</div>
+        <small>공연사용료는 업종·매장 면적에 따라 면제되기도 해요. 실제 조건은 매장과 계약에 따라 다릅니다.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="solution" class="alt">
+  <div class="w">
+    <span class="eyebrow g">SOLUTION</span>
+    <h2>무드온 음악은<br><span class="gr">등록 매장에서 마음 편히</span></h2>
+    <p class="sub">모든 곡을 AI로 직접 제작해요. 등록한 매장에서 공식 플레이어로 틀 때는 별도 저작권료를 받지 않아요.</p>
+    <div class="sol rv">
+      <div class="box terms"><h4><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>이용약관 · 매장 재생 허용</h4>
+        <p>회원이 등록한 매장에서 영업 중 손님에게 무드온 음악을 틀 수 있어요. 기본 이용은 매장 1곳 · 동시 재생 1대 기준이에요.</p>
+        <div class="ck">등록 매장 손님 대상 재생 허용</div><div class="ck">공식 웹 플레이어 · 이용 기간 내 재생</div><div class="ck">매장 SNS 홍보 영상 배경음 사용 가능</div><div class="ck">음원 파일만 따로 다시 올리기는 안 돼요</div>
+      </div>
+      <div class="box cmp">
+        <div class="o"><span>다른 서비스 요금 · 계약</span><b>조건별 비교</b></div>
+        <div class="me"><b>♪ 무드온</b><div><small>월 요금 · 부가세 포함</small><strong>월 3,900원</strong></div></div>
+        <span class="pill">별도 저작권료 0원 · 광고 0번</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="w">
+    <span class="eyebrow">PRICING</span>
+    <h2>커피 한 잔 값보다 싸게</h2>
+    <p class="sub">필요한 만큼만 고르세요. 14일 무료 체험은 카드 등록이 필요 없어요.</p>
+    <div class="plans rv">
+      <div class="plan"><h3>베이직</h3><div class="pr"><b>3,900</b><span>원 / 월</span></div><div class="vat">매장 1곳 · 부가세 포함</div>
+        <ul><li>업종별 AI 음악 무제한</li><li>시간대 자동 전환</li><li>넘기기 · 좋아요 학습</li><li>광고 없음</li></ul><button class="btn g" data-trial data-plan="basic">14일 무료 체험</button></div>
+      <div class="plan best"><span class="tag">사장님 추천</span><h3>플러스 · 매장 TV</h3><div class="pr"><b>8,900</b><span>원 / 월</span></div><div class="vat">매장 1곳 · 부가세 포함</div>
+        <ul><li>베이직 기능 모두</li><li>매장 TV 화면 (이벤트·메뉴·가격)</li><li>휴대폰으로 TV 문구 바로 수정</li><li>매달 새 곡 우선 업데이트</li></ul><button class="btn p" data-trial data-plan="plus">14일 무료 체험</button></div>
+    </div>
+    <div class="zero">별도 저작권료 <b>₩0</b> · 등록 매장 · 공식 플레이어 이용 시</div>
+  </div>
+</section>
+
+<section id="how" class="alt">
+  <div class="bgimg" id="stbg" style="background-image:url(street.jpg)"></div>
+  <div class="w stw">
+    <div>
+      <span class="eyebrow" style="text-align:left">GET STARTED</span>
+      <h2>3단계로 오늘 바로 시작</h2>
+      <p class="sub">설치도, 복잡한 설정도 없어요. 신청하고 1분이면 매장에 음악이 흘러요.</p>
+    </div>
+    <div class="rv">
+      <div class="stp"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></svg></div><div><em>STEP 01</em><b>무료 체험 신청</b><p>매장 이름 · 업종 · 연락처만 적으면 끝</p></div></div>
+      <div class="stp"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div><em>STEP 02</em><b>매장 코드 4자리 받기</b><p>신청하자마자 화면에 바로 나와요</p></div></div>
+      <div class="stp"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z"/></svg></div><div><em>STEP 03</em><b>웹 플레이어에서 재생</b><p>코드를 넣으면 업종에 맞는 음악이 시작돼요</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="w">
+    <span class="eyebrow">FAQ</span>
+    <h2>자주 묻는 질문</h2>
+    <p class="sub">더 궁금한 점은 카카오톡 채널로 물어봐 주세요.</p>
+    <div class="faq">
+      <details><summary>AI가 만든 음악, 들어 보면 어색하지 않나요?</summary><p>최근엔 AI가 만든 곡이 멜론 1위에 오를 만큼 자연스러워졌어요. 무드온은 만든 곡을 사람이 한 번 더 들어 보고 매장에서 오래 틀어도 편한 곡만 담아요. 위의 미리 듣기로 직접 확인해 보세요.</p></details>
+      <details><summary>정말 저작권료를 따로 안 내도 되나요?</summary><p>무드온 곡은 직접 제작한 음원이라, 등록한 매장에서 공식 플레이어로 틀 때는 별도 저작권료를 받지 않아요. 다른 서비스나 개인 음원 앱의 곡을 함께 트는 경우는 포함되지 않아요.</p></details>
+      <details><summary>14일 체험이 끝나면 자동으로 결제되나요?</summary><p>아니요. 체험은 카드 등록 없이 시작하고, 끝나면 자동으로 멈춰요. 계속 쓰고 싶을 때만 직접 결제를 시작하시면 돼요.</p></details>
+      <details><summary>어떤 기기로 틀 수 있나요?</summary><p>인터넷 브라우저가 되는 기기면 다 돼요. 휴대폰 · 태블릿 · PC · 스마트 TV에서 주소를 열고 매장 코드만 넣으세요. 블루투스 스피커에 연결하면 더 좋아요.</p></details>
+      <details><summary>매장 TV 화면은 어떻게 쓰나요?</summary><p>플러스 요금제에서 플레이어의 'TV 화면' 버튼을 누르면 이벤트 · 메뉴 · 가격이 음악과 함께 TV에 나와요. 문구는 휴대폰에서 바로 고칠 수 있어요.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="bgimg" style="background-image:url(street.jpg)"></div>
+  <div class="w">
+    <h2>오늘 저녁부터, 무드온으로</h2>
+    <p>14일 동안 무료로 틀어 보고 결정하세요.</p>
+    <div class="cta"><button class="btn p" data-trial>14일 무료 체험 시작하기</button><a class="btn g" href="player.html">웹 플레이어 열기</a></div>
+    <div class="devs"><span><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/></svg>휴대폰</span><span><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/></svg>태블릿</span><span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M2 20h20"/></svg>PC</span><span><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/></svg>스마트 TV</span></div>
+  </div>
+</section>
+
+<footer><div class="w">
+  <div class="fg">
+    <div><span class="logo" style="font-size:1.4rem">moodon<small>무드온</small></span><p style="margin-top:12px">AI가 만든 우리 가게 음악.<br>광고 없이, 별도 저작권료 없이 월 3,900원부터.</p><p style="margin-top:14px;line-height:1.8">상호: 무드온 (프로그램 공방) · 서비스 준비 중<br>고객센터: kisthestar1@gmail.com</p><span class="kk">💬 무드온 카카오톡 채널</span></div>
+    <div><h5>서비스</h5><a href="#features">서비스 소개</a><a href="#pricing">요금 안내</a><a href="player.html">웹 플레이어</a><a href="#faq">자주 묻는 질문</a></div>
+    <div><h5>업종별 안내</h5><a href="#library">카페 · 베이커리</a><a href="#tv">치킨 · 호프</a><a href="#library">미용실 · 네일</a><a href="#library">헬스장 · 요가</a></div>
+    <div><h5>법적 고지</h5><a href="#solution">서비스 이용약관</a><a href="#solution">개인정보처리방침</a><a href="#faq">환불 정책</a><a href="#solution">음악 저작권 안내</a></div>
+  </div>
+  <div class="copy"><span>© 2026 moodon. All rights reserved.</span><span>시안 페이지 · 미리 듣기는 시험 음원</span></div>
+</div></footer>
+
+<div class="modal" id="mTrial" hidden><div class="mb">
+  <button class="x" data-close aria-label="닫기">✕</button>
+  <div id="tForm">
+    <h3>14일 무료 체험</h3><p style="color:var(--mute);font-size:.9rem">카드 등록 없이 바로 시작해요.</p>
+    <form id="fTrial">
+      <label for="tName">매장 이름<input id="tName" required maxlength="30" placeholder="예: 장유 브런치하우스"></label>
+      <label for="tType">업종<select id="tType"></select></label>
+      <div class="seg" role="radiogroup" aria-label="요금제"><label><input type="radio" name="plan" value="basic" id="pB"><span>베이직 3,900원</span></label><label><input type="radio" name="plan" value="plus" id="pP" checked><span>플러스 · TV 8,900원</span></label></div>
+      <label for="tPhone">연락처<input id="tPhone" required maxlength="20" placeholder="010-0000-0000"></label>
+      <button class="btn p" type="submit">체험 시작하기</button>
+    </form>
+  </div>
+  <div id="tDone" hidden style="text-align:center"></div>
+</div></div>
+
+<script src="engine.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+const LIB=[["r1",[["c1.jpg","따뜻한 재즈",0],["c2.jpg","어쿠스틱 카페",0],["c3.jpg","소프트 피아노",6],["c4.jpg","인디 포크",3],["c5.jpg","로파이 오후",7],["c6.jpg","감성 R&B",4]]],
+ ["r2",[["c7.jpg","시티팝",1],["c8.jpg","펑키 그루브",2],["c9.jpg","업비트 인디",5],["c10.jpg","신스팝",8],["c11.jpg","보사노바",0],["c12.jpg","네오 소울",4]]]];
+LIB.forEach(([id,arr])=>{$(id).innerHTML=arr.map(([img,t,p],k)=>`<button class="cv" data-t="${t}" data-p="${p}" data-n="${k+1}"><div class="im"><img src="${img}" alt="${t}" loading="lazy"><div class="pl"><span>${PLAY}</span></div><span class="st"><span class="eq"><i></i><i></i><i></i></span>재생 중</span></div>${t}</button>`).join("")});
+// hero demo chips
+$("chips").innerHTML=GS.PRESETS.map((p,i)=>`<button class="chip" data-chip="${i}">${p[0]}</button>`).join("");
+let cur=null;
+function stopAll(){GS.stop();document.querySelectorAll(".cv.on,.chip.on").forEach(x=>x.classList.remove("on"));document.querySelectorAll(".cv .pl span").forEach(s=>s.innerHTML=PLAY);$("demo").classList.remove("playing");document.querySelectorAll(".cv").forEach(c=>c.classList.remove("playing"));$("dtx").textContent="업종을 고르면 재생돼요";cur=null}
+document.addEventListener("click",e=>{
+  const c=e.target.closest(".cv,.chip");if(c){if(cur===c){stopAll();return}stopAll();cur=c;c.classList.add("on");
+    if(c.classList.contains("cv")){c.querySelector(".pl span").innerHTML=PAUSE;c.classList.add("playing");GS.play(+c.dataset.p,+c.dataset.n)}
+    else{const p=+c.dataset.chip;GS.play(p,1);$("demo").classList.add("playing");$("dtx").innerHTML=`<b style="color:#fff">${GS.PRESETS[p][0]}</b> · ${GS.mood()[0]} 분위기 · ${GS.name(p,1)} 재생 중 <span style="color:var(--dim)">(시험 음원)</span>`}return}
+  if(e.target.closest("[data-trial]")){const pl=e.target.closest("[data-trial]").dataset.plan;if(pl)$(pl==="basic"?"pB":"pP").checked=true;$("mTrial").hidden=false;$("tForm").hidden=false;$("tDone").hidden=true;return}
+  if(e.target.closest("[data-close]")||e.target===$("mTrial"))$("mTrial").hidden=true});
+// TV slides
+const TS=[["TODAY EVENT","오늘 저녁 6시~8시<br>반반치킨 2,000원 할인","포장 주문도 똑같이 할인돼요"],["MENU","후라이드 18,000<br>양념 19,000","반반 19,000 · 순살 +2,000"],["THANK YOU","리뷰 남겨 주시면<br>콜라 1.25L 서비스","찾아 주셔서 감사합니다"]];
+let ti=0;setInterval(()=>{ti++;const s=TS[ti%TS.length];document.querySelectorAll("#scr .sl").forEach((x,i)=>x.classList.toggle("on",i===ti%2));$("tk").textContent=s[0];$("th").innerHTML=s[1];$("tp").textContent=s[2]},6000);
+// trial
+$("tType").innerHTML=GS.PRESETS.map((p,i)=>`<option value="${i}">${p[0]}</option>`).join("");
+$("fTrial").addEventListener("submit",e=>{e.preventDefault();
+  const s=GS.addStore($("tName").value.trim(),+$("tType").value,$("tPhone").value.trim());s.plan=document.querySelector('[name=plan]:checked').value;GS.save();
+  $("tForm").hidden=true;const d=$("tDone");d.hidden=false;
+  d.innerHTML=`<h3>체험이 시작됐어요</h3><p style="color:var(--mute);font-size:.9rem">${s.name.replace(/</g,"&lt;")} 매장 코드</p><div class="bigcode">${s.code}</div><p style="color:var(--mute);font-size:.84rem;margin-bottom:18px">플레이어에서 이 코드를 넣으면 바로 재생돼요.<br>체험 기간: ${GS.addDays(s.start,GS.TRIAL-1)}까지</p><a class="btn p" href="player.html?c=${s.code}" style="width:100%">웹 플레이어 열기</a>`;e.target.reset()});
+addEventListener("keydown",e=>{if(e.key==="Escape")$("mTrial").hidden=true});
+addEventListener("scroll",()=>$("nav").classList.toggle("s",scrollY>30),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{rootMargin:"0px 0px -10% 0px"});
+document.querySelectorAll(".rv").forEach(x=>io.observe(x));
+setTimeout(()=>document.querySelectorAll(".rv").forEach(x=>x.classList.add("in")),2500);
+</script>
+</body>
+</html>

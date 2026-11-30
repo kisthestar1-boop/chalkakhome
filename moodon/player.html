@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>가게소리 웹 플레이어</title>
+<title>무드온 웹 플레이어</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{--bg:#070707;--card:#121214;--line:#232327;--fg:#F4F2EE;--mute:#9C9A96;--amber:#F2B544;--ink:#1a1306;--green:#4FD69C;--red:#FF6B5F}
+:root{--bg:#070707;--card:#121214;--line:#232327;--fg:#F4F2EE;--mute:#9C9A96;--amber:#FFB547;--ink:#1a1306;--green:#4FD69C;--red:#FF6B5F}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--fg);font-family:Pretendard,-apple-system,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
 .w{max-width:1040px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left)) 40px max(18px,env(safe-area-inset-right))}
@@ -85,7 +85,7 @@ td.c{font-weight:800;letter-spacing:.15em;color:var(--amber)}
 </head>
 <body>
 <div class="w">
-  <div class="top"><a class="logo" href="index.html"><i>♪</i>가게소리</a>
+  <div class="top"><a class="logo" href="index.html" style="background:linear-gradient(95deg,#FFC25C,#FF7A3D);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:900;letter-spacing:-.05em;font-size:1.4rem">moodon</a>
     <div class="tabs"><button class="on" data-tab="play">플레이어</button><button data-tab="admin">관리자</button></div></div>
 
   <div id="vPlay">
@@ -144,8 +144,8 @@ $("fCode").onsubmit=e=>{e.preventDefault();$("err").textContent="";login(ds.map(
 $("out").onclick=()=>{GS.stop();$("main").hidden=true;$("login").hidden=false;ds.forEach(d=>d.value="");ds[0].focus()};
 const qc=new URLSearchParams(location.search).get("c");if(qc&&/^\d{4}$/.test(qc)){qc.split("").forEach((c,i)=>ds[i].value=c)}
 function admin(){const S=GS.stores(),st=S.map(GS.status),paid=st.filter(x=>x.k==="paid").length;
-  $("kp").innerHTML=`<div><b>${S.length}</b><span>신청 매장</span></div><div><b>${st.filter(x=>x.k==="trial").length}</b><span>체험 중</span></div><div><b>${paid}</b><span>유료 매장</span></div><div><b>${(paid*GS.PRICE).toLocaleString()}</b><span>월 매출(원)</span></div>`;
-  $("rows").innerHTML=S.map((s,i)=>`<tr><td><b>${esc(s.name)}</b><br><span style="color:var(--mute);font-size:.78rem">${esc(s.phone)}</span></td><td>${GS.PRESETS[s.type][0]}</td><td class="c">${s.code}</td><td>${s.start}</td><td><span class="pill ${st[i].k}">${st[i].t}</span></td><td>${s.paid?GS.PRICE.toLocaleString()+"원":"—"}</td><td>${s.paid?`<button class="btn g sm" data-u="${i}">해지</button>`:`<button class="btn sm" data-y="${i}">유료 전환</button> <button class="btn g sm" data-e="${i}">+7일</button>`}</td></tr>`).join("")}
+  $("kp").innerHTML=`<div><b>${S.length}</b><span>신청 매장</span></div><div><b>${st.filter(x=>x.k==="trial").length}</b><span>체험 중</span></div><div><b>${paid}</b><span>유료 매장</span></div><div><b>${S.reduce((a,s)=>a+(s.paid?(s.plan==="plus"?GS.PLUS:GS.PRICE):0),0).toLocaleString()}</b><span>월 매출(원)</span></div>`;
+  $("rows").innerHTML=S.map((s,i)=>`<tr><td><b>${esc(s.name)}</b><br><span style="color:var(--mute);font-size:.78rem">${esc(s.phone)}</span></td><td>${GS.PRESETS[s.type][0]}</td><td class="c">${s.code}</td><td>${s.start}</td><td><span class="pill ${st[i].k}">${st[i].t}</span></td><td>${s.paid?(s.plan==="plus"?GS.PLUS:GS.PRICE).toLocaleString()+"원":"—"}</td><td>${s.paid?`<button class="btn g sm" data-u="${i}">해지</button>`:`<button class="btn sm" data-y="${i}">유료 전환</button> <button class="btn g sm" data-e="${i}">+7일</button>`}</td></tr>`).join("")}
 $("rows").onclick=e=>{const t=e.target,S=GS.stores();if(t.dataset.y)S[+t.dataset.y].paid=true;else if(t.dataset.u)S[+t.dataset.u].paid=false;else if(t.dataset.e){const s=S[+t.dataset.e];s.start=GS.addDays(s.start,7)}else return;GS.save();admin()};
 const SLIDES=[["TODAY EVENT","오늘 저녁 6시~8시<br>반반치킨 2,000원 할인","포장 주문도 똑같이 할인돼요"],["MENU","후라이드 18,000<br>양념 19,000","반반 19,000 · 순살 +2,000"],["NOTICE","생맥주 500cc<br>4,000원","치킨이랑 같이 드시면 더 맛있어요"],["THANK YOU","찾아 주셔서<br>감사합니다","리뷰 남겨 주시면 콜라 1.25L 서비스"]];
 let tvI=0,tvT=null;function tvShow(){const sl=[...document.querySelectorAll('#tv .sl')];sl.forEach((x,i)=>x.classList.toggle('on',i===tvI%sl.length));const s=SLIDES[tvI%SLIDES.length];$("tvK").textContent=s[0];$("tvH").innerHTML=s[1];$("tvP").textContent=s[2];$("tvSong").textContent=GS.name(P,N);$("tvStore").textContent=me?me.name:"";tvI++}
