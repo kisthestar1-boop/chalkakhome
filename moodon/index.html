@@ -453,7 +453,7 @@ footer{padding:64px 0 40px;background:#050505;border-top:1px solid var(--line);f
   <div class="copy"><span>© 2026 moodon. All rights reserved.</span><span>시안 페이지 · 미리 듣기는 시험 음원</span></div>
 </div></footer>
 
-<div class="emb" id="emb" hidden><div class="eh">♪ <b id="embT"></b><span id="embS"></span><button id="embX" aria-label="닫기">✕</button></div><iframe id="embF" allow="autoplay; encrypted-media" title="무드온 곡"></iframe></div>
+<div class="emb" id="emb" hidden><div class="eh">♪ <b id="embT"></b><span id="embS"></span><a id="embA" target="_blank" rel="noopener" style="margin-left:auto;font-size:.76rem;font-weight:700;color:inherit;text-decoration:underline">안 나오면 여기</a><button id="embX" aria-label="닫기" style="margin-left:6px">✕</button></div><iframe id="embF" allow="autoplay; encrypted-media" title="무드온 곡"></iframe></div>
 <div class="modal" id="mTrial" hidden><div class="mb">
   <button class="x" data-close aria-label="닫기">✕</button>
   <div id="tForm">
@@ -480,7 +480,7 @@ LIB.forEach(([id,arr])=>{$(id).innerHTML=arr.map(([img,t,p],k)=>`<button class="
 // hero demo chips
 $("chips").innerHTML=GS.PRESETS.map((p,i)=>`<button class="chip" data-chip="${i}">${p[0]}</button>`).join("");
 let cur=null;
-function embPlay(p,n){const t=GS.track(p,n);if(!t)return false;GS.stop();$("embF").src="https://suno.com/embed/"+t.id;$("embT").textContent=t.t;$("embS").textContent=" · "+GS.PRESETS[p][0]+" · ▶를 눌러 재생";$("emb").hidden=false;return true}
+function embPlay(p,n){const t=GS.track(p,n);if(!t)return false;GS.stop();$("embF").src="https://suno.com/embed/"+t.id;$("embA").href="https://suno.com/song/"+t.id;$("embT").textContent=t.t;$("embS").textContent=" · "+GS.PRESETS[p][0]+" · ▶를 눌러 재생";$("emb").hidden=false;return true}
 function stopAll(){$("emb").hidden=true;$("embF").src="about:blank";GS.stop();document.querySelectorAll(".cv.on,.chip.on").forEach(x=>x.classList.remove("on"));document.querySelectorAll(".cv .pl span").forEach(s=>s.innerHTML=PLAY);$("demo").classList.remove("playing");document.querySelectorAll(".cv").forEach(c=>c.classList.remove("playing"));$("dtx").textContent="업종을 고르면 재생돼요";cur=null}
 document.addEventListener("click",e=>{
   const c=e.target.closest(".cv,.chip");if(c){if(cur===c){stopAll();return}stopAll();cur=c;c.classList.add("on");
