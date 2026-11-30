@@ -161,6 +161,14 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
   </div>
 </section>
 
+<section id="moods">
+  <div class="w c">
+    <span class="eyebrow fd">PLAY ALL DAY</span>
+    <h2 class="fd">한 번 틀어 두면,<br>하루가 알아서 흘러가요</h2>
+    <p class="lead fd">사장님이 원하는 분위기 하나만 고르세요. 다음 곡은 무드온이 이어 갑니다.</p>
+    <div class="fd" data-moods></div>
+  </div>
+</section>
 <section class="alt">
   <div class="w split">
     <div class="photo fd"><img src="owner.jpg" alt="카운터에서 태블릿으로 음악을 고르는 카페 사장님"><div class="note a"><b>☀️ 오전 9:00</b>오픈 준비 · 산뜻한 어쿠스틱으로 바뀌었어요</div><div class="note b"><b>광고 0번</b>오늘 하루 한 번도 안 끊겼어요</div></div>
@@ -260,5 +268,6 @@ document.querySelectorAll(".fd").forEach(x=>io.observe(x));
 setTimeout(()=>document.querySelectorAll(".fd").forEach(x=>x.classList.add("in")),3000);
 if(window.Lenis&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const l=new Lenis({duration:1.35,easing:t=>1-Math.pow(1-t,3),smoothWheel:true});function raf(t){l.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const t=document.querySelector(a.getAttribute("href"));if(t){e.preventDefault();l.scrollTo(t,{offset:-60})}}))}
 </script>
+<script src="playlists.js" defer></script>
 </body>
 </html>

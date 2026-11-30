@@ -331,6 +331,14 @@ footer{padding:64px 0 40px;background:#050505;border-top:1px solid var(--line);f
   </div>
 </section>
 
+<section id="moods">
+  <div class="w">
+    <span class="eyebrow">PLAY ALL DAY</span>
+    <h2>한 번 틀면, 하루 종일 쭉</h2>
+    <p style="opacity:.7;margin:10px 0 22px">분위기 하나만 고르세요. 다음 곡은 무드온이 알아서 이어 갑니다.</p>
+    <div data-moods></div>
+  </div>
+</section>
 <section id="tv" class="alt">
   <div class="w tvw">
     <div>
@@ -504,5 +512,6 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.targ
 document.querySelectorAll(".rv").forEach(x=>io.observe(x));
 setTimeout(()=>document.querySelectorAll(".rv").forEach(x=>x.classList.add("in")),2500);
 </script>
+<script src="playlists.js" defer></script>
 </body>
 </html>
