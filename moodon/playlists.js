@@ -24,35 +24,48 @@ const css=`.mpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px
 .mpl .go{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;color:#f5efe6;font-size:.84rem;font-weight:700}
 .mpl .go i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#FFC25C,#FF7A3D);color:#1b0f02}
 .mpl-note{font-size:.8rem;opacity:.7;margin-top:10px}
-#mpP{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(560px,calc(100% - 24px));z-index:9999;background:rgba(18,15,12,.97);color:#f5efe6;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.45);padding:12px;font-family:Pretendard,sans-serif;backdrop-filter:blur(12px)}
+#mpP{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(560px,calc(100% - 24px));z-index:9999;background:rgba(18,15,12,.96);color:#f5efe6;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.45);padding:12px 14px;font-family:Pretendard,sans-serif;backdrop-filter:blur(12px)}
 #mpP[hidden]{display:none}
-#mpP .h{display:flex;align-items:center;gap:10px}
-#mpP .h img{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#333}
+#mpP .h{display:flex;align-items:center;gap:12px}
+#mpP .h img{width:52px;height:52px;border-radius:12px;object-fit:cover;background:#333;flex:none}
 #mpP .h div{flex:1;min-width:0}
-#mpP .h b{display:block;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#mpP .h small{display:block;font-size:.74rem;opacity:.7}
-#mpP .h button{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#2a2622;font-size:.9rem}
-#mpP iframe{width:100%;height:150px;border:0;border-radius:14px;margin-top:10px;background:#111}
-#mpP .hint{font-size:.74rem;opacity:.65;text-align:center;margin-top:6px}`;
+#mpP .h b{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mpP .h small{display:block;font-size:.74rem;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mpP .c{display:flex;align-items:center;gap:6px;flex:none}
+#mpP .c button{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:.95rem;color:#f5efe6}
+#mpP .c button.pp{width:46px;height:46px;background:linear-gradient(135deg,#FFC25C,#FF7A3D);color:#1b0f02;font-size:1.05rem}
+#mpP .bar{height:4px;border-radius:2px;background:rgba(255,255,255,.15);margin-top:10px;overflow:hidden;cursor:pointer}
+#mpP .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FFC25C,#FF7A3D)}
+#mpP .tm{display:flex;justify-content:space-between;font-size:.68rem;opacity:.6;margin-top:4px}`;
 const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
-let cur=-1,idx=0,tm=null,lock=null;const LS=[];const fire=()=>LS.forEach(f=>{try{f(state())}catch(_){}});function state(){if(cur<0)return{on:false};const[id]=P[cur].t[idx];return{on:true,cur,idx,id,title:nm(id)||P[cur].n,list:P[cur].n,cover:C(id),next:[1,2,3,4].map(k=>{const x=P[cur].t[(idx+k)%P[cur].t.length][0];return nm(x)||""})}}
+let cur=-1,idx=0,lock=null,order=[];const A=new Audio();A.preload="auto";const LS=[];
+const SRC=id=>(window.MOODON_BASE||"")+"m/"+id.slice(0,8)+".mp3";
 const nm=id=>{const t=(window.MOODON_TRACKS||[]).find(x=>x.id===id);return t?t.t:null};
+const fmt=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"0:00";
+function state(){if(cur<0)return{on:false,playing:false};const id=order[idx];return{on:true,playing:!A.paused,cur,idx,id,title:nm(id)||P[cur].n,list:P[cur].n,cover:C(id),next:[1,2,3,4].map(k=>nm(order[(idx+k)%order.length])||"")}}
+const fire=()=>{LS.forEach(f=>{try{f(state())}catch(_){}});paint()};
 function ui(){let p=document.getElementById("mpP");if(p)return p;p=document.createElement("div");p.id="mpP";p.hidden=true;
- p.innerHTML='<div class="h"><img id="mpC" alt=""><div><b id="mpT"></b><small id="mpS"></small></div><button id="mpN" aria-label="다음 곡">⏭</button><button id="mpX" aria-label="끄기">✕</button></div><iframe id="mpF" allow="autoplay; encrypted-media" title="무드온 플레이어"></iframe><div class="hint" id="mpH">다음 곡은 자동으로 이어져요 · 소리가 안 나면 위 ▶를 한 번 눌러 주세요</div>';
- document.body.appendChild(p);p.querySelector("#mpN").onclick=()=>go(idx+1);p.querySelector("#mpX").onclick=stop;return p}
-function go(i){const pl=P[cur];idx=(i+pl.t.length)%pl.t.length;const[id,d]=pl.t[idx];const p=ui();p.hidden=false;
- p.querySelector("#mpF").src="https://suno.com/embed/"+id+"?autoplay=true";p.querySelector("#mpC").src=C(id);
- p.querySelector("#mpT").textContent=nm(id)||(pl.n+" · "+(idx+1)+"번째 곡");p.querySelector("#mpS").textContent="♪ "+pl.n+" · "+(idx+1)+"/"+pl.t.length;
- clearTimeout(tm);tm=setTimeout(()=>go(idx+1),(d+3)*1000);fire()}
-function start(i){cur=i;document.querySelectorAll(".mpl button").forEach(b=>b.classList.toggle("on",+b.dataset.pl===i));
+ p.innerHTML='<div class="h"><img id="mpC" alt=""><div><b id="mpT"></b><small id="mpS"></small></div><div class="c"><button id="mpB" aria-label="이전 곡">⏮</button><button class="pp" id="mpPP" aria-label="재생/멈춤">❚❚</button><button id="mpN" aria-label="다음 곡">⏭</button><button id="mpX" aria-label="끄기" style="font-size:.8rem;opacity:.6">✕</button></div></div><div class="bar" id="mpBar"><i id="mpI"></i></div><div class="tm"><span id="mpT1">0:00</span><span id="mpT2">0:00</span></div>';
+ document.body.appendChild(p);p.querySelector("#mpN").onclick=()=>go(idx+1);p.querySelector("#mpB").onclick=()=>go(idx-1);p.querySelector("#mpX").onclick=stop;p.querySelector("#mpPP").onclick=toggle;
+ p.querySelector("#mpBar").onclick=e=>{const r=e.currentTarget.getBoundingClientRect();if(A.duration)A.currentTime=A.duration*(e.clientX-r.left)/r.width};return p}
+function paint(){const p=document.getElementById("mpP");if(!p)return;const s=state();if(!s.on){p.hidden=true;return}p.hidden=false;
+ p.querySelector("#mpC").src=s.cover;p.querySelector("#mpT").textContent=s.title;p.querySelector("#mpS").textContent="♪ "+s.list+" · "+(idx+1)+"/"+order.length+" · 다음 곡 자동";p.querySelector("#mpPP").textContent=s.playing?"❚❚":"▶"}
+A.addEventListener("timeupdate",()=>{const i=document.getElementById("mpI");if(i&&A.duration)i.style.width=(100*A.currentTime/A.duration)+"%";const a=document.getElementById("mpT1"),b=document.getElementById("mpT2");if(a){a.textContent=fmt(A.currentTime);b.textContent=fmt(A.duration)}});
+A.addEventListener("ended",()=>go(idx+1));A.addEventListener("play",fire);A.addEventListener("pause",fire);
+A.addEventListener("error",()=>{if(cur>=0)setTimeout(()=>go(idx+1),800)});
+function go(i){if(cur<0)return;idx=(i+order.length)%order.length;const id=order[idx];ui();A.src=SRC(id);A.play().catch(()=>{});
+ if("mediaSession" in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:nm(id)||P[cur].n,artist:"무드온 · "+P[cur].n,album:"moodon 카페 음악",artwork:[{src:C(id),sizes:"512x512",type:"image/jpeg"}]})}catch(_){}}
+ fire()}
+function toggle(){if(cur<0)return;A.paused?A.play().catch(()=>{}):A.pause()}
+function start(i){cur=i;const L=P[i].t.map(x=>x[0]);const k=Math.floor(Math.random()*L.length);order=L.slice(k).concat(L.slice(0,k));
+ document.querySelectorAll(".mpl button").forEach(b=>b.classList.toggle("on",+b.dataset.pl===i));
  try{window.GS&&GS.stop&&GS.stop()}catch(_){}try{const e=document.getElementById("emb");if(e){e.hidden=true;const f=document.getElementById("embF");if(f)f.src="about:blank"}}catch(_){}
- go(Math.floor(Math.random()*P[i].t.length));
- try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(l=>lock=l).catch(()=>{})}catch(_){}}
-function stop(){clearTimeout(tm);cur=-1;const p=document.getElementById("mpP");if(p){p.hidden=true;p.querySelector("#mpF").src="about:blank"}
- document.querySelectorAll(".mpl button").forEach(b=>b.classList.remove("on"));try{lock&&lock.release()}catch(_){}fire()}
-window.MoodonPlay={start,stop,next:()=>{if(cur>=0)go(idx+1)},prev:()=>{if(cur>=0)go(idx-1)},state,on:f=>LS.push(f)};
+ go(0);try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(l=>lock=l).catch(()=>{})}catch(_){}}
+function stop(){A.pause();cur=-1;document.querySelectorAll(".mpl button").forEach(b=>b.classList.remove("on"));try{lock&&lock.release()}catch(_){}fire()}
+if("mediaSession" in navigator){try{const ms=navigator.mediaSession;ms.setActionHandler("play",()=>A.play());ms.setActionHandler("pause",()=>A.pause());ms.setActionHandler("nexttrack",()=>go(idx+1));ms.setActionHandler("previoustrack",()=>go(idx-1))}catch(_){}}
+window.MoodonPlay={start,stop,toggle,next:()=>{if(cur>=0)go(idx+1)},prev:()=>{if(cur>=0)go(idx-1)},state,on:f=>LS.push(f)};
 window.renderMoods=function(el){if(typeof el==="string")el=document.getElementById(el);if(!el)return;
- el.innerHTML='<div class="mpl">'+P.map((p,i)=>`<button data-pl="${i}" aria-label="${p.n} 쭉 틀기"><div class="cv"><span class="k">${p.k}</span>${(p.t.length<4?p.t.concat(p.t):p.t).slice(0,4).map(([id])=>`<img src="${C(id)}" alt="" loading="lazy">`).join("")}<div class="nm"><b>${p.n}</b><small>${p.s}</small></div></div><div class="go">누르면 바로 쭉<i>▶</i></div></button>`).join("")+'</div><p class="mpl-note">분위기 하나만 누르세요. 다음 곡은 무드온이 알아서 이어 갑니다.</p>';
+ el.innerHTML='<div class="mpl">'+P.map((p,i)=>`<button data-pl="${i}" aria-label="${p.n} 쭉 틀기"><div class="cv"><span class="k">${p.k}</span>${(p.t.length<4?p.t.concat(p.t):p.t).slice(0,4).map(([id])=>`<img src="${C(id)}" alt="" loading="lazy">`).join("")}<div class="nm"><b>${p.n}</b><small>${p.s}</small></div></div><div class="go">누르면 바로 쭉<i>▶</i></div></button>`).join("")+'</div><p class="mpl-note">분위기 하나만 누르세요. 화면을 꺼도 다음 곡이 알아서 이어져요.</p>';
  el.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>+b.dataset.pl===cur?stop():start(+b.dataset.pl))};
 document.querySelectorAll("[data-moods]").forEach(e=>renderMoods(e));
 })();
