@@ -117,6 +117,7 @@ th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;whit
 th{color:var(--mute);font-size:.76rem;font-weight:600}
 td.c{font-weight:800;letter-spacing:.15em;color:var(--a1)}
 @media (prefers-reduced-motion:reduce){.tv .sl{animation:none}}
+#vPlay #mpP{position:static;transform:none;left:auto;bottom:auto;width:100%;margin-top:14px;box-shadow:none}
 </style>
 </head>
 <body>
@@ -161,7 +162,6 @@ td.c{font-weight:800;letter-spacing:.15em;color:var(--a1)}
     </div>
     <div class="side">
       <div class="install" id="inst"><span style="font-size:1.4rem">📲</span><div><b>홈 화면에 추가</b>하면 앱처럼 써요<br><span id="instHow" style="color:var(--mute);font-size:.78rem"></span></div><button class="x" id="instX" aria-label="닫기">✕</button></div>
-      <div class="panel"><h3>☕ 카페 플레이리스트 <small>한 번 누르면 쭉</small></h3><div data-moods></div></div>
       <div class="panel"><h3>업종 · 분위기 <small id="tm"></small></h3><div class="pre" id="pre"></div></div>
       <div class="panel"><h3>매장 운영</h3><div class="tools">
         <button id="wake"><span>☀︎ 화면 켜 두기</span><small id="wakeS">꺼짐 · 폰 화면이 안 꺼지게</small></button>
@@ -183,7 +183,7 @@ td.c{font-weight:800;letter-spacing:.15em;color:var(--a1)}
 <div class="np"><span>♪ 지금 나오는 곡</span><b id="tvSong"></b><span class="st" id="tvStore"></span></div><button class="x" id="tvX">✕ 닫기</button></div>
 
 <script src="tracks.js"></script>
-<script src="playlists.js" defer></script>
+<script src="playlists.js"></script>
 <script src="engine.js"></script>
 <script>
 const $=id=>document.getElementById(id),esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -244,6 +244,24 @@ function admin(){const S=GS.stores(),sx=S.map(GS.status),fee=s=>s.plan==="plus"?
 $("rows").onclick=e=>{const t=e.target,S=GS.stores();if(t.dataset.y)S[+t.dataset.y].paid=true;else if(t.dataset.u)S[+t.dataset.u].paid=false;else if(t.dataset.e){const s=S[+t.dataset.e];s.start=GS.addDays(s.start,7)}else return;GS.save();admin()};
 $("admBtn").onclick=()=>{GS.stop();ui();$("vPlay").hidden=true;$("vAdmin").hidden=false;admin()};
 $("back").onclick=()=>{$("vAdmin").hidden=true;$("vPlay").hidden=false};
+// ☕ 카페 모드: 상황 고르기 → 진짜 곡 연속 재생
+const SIT=[["☀️","오픈 준비",0,"c_morning.jpg"],["🥐","브런치 타임",4,"c_brunch.jpg"],["☕","나른한 오후",1,"c_afternoon.jpg"],["🌧","비 오는 날",2,"owner_cafe.jpg"],["🕯","저녁 감성",3,"cafe.jpg"]];let SI=0;
+const isCafe=()=>me&&me.type===0&&window.MoodonPlay;
+function cafeUI(){if(!isCafe())return false;const s=MoodonPlay.state();try{$("pre").parentNode.querySelector("h3").firstChild.textContent="지금 어떤 시간인가요? "}catch(_){}
+  $("pp").innerHTML=s.on?IC.pause:IC.play;$("title").textContent=s.on?s.title:SIT[SI][1]+" 음악";$("mood").textContent=`☕ 카페 · ${SIT[SI][0]} ${SIT[SI][1]}`;
+  $("art").style.backgroundImage=`url(${s.on?s.cover:SIT[SI][3]})`;$("tm").textContent="지금 상황에 맞게 골라 주세요";
+  $("pre").innerHTML=SIT.map((x,i)=>`<button data-sit="${i}" class="${i===SI?"on":""}">${x[0]} ${x[1]}</button>`).join("");
+  $("q").innerHTML=s.on?s.next.map((t,j)=>`<div><span>${j+1}. ${esc(t)}</span><span></span></div>`).join(""):'<div><span>상황을 누르면 바로 재생돼요</span></div>';
+  if("mediaSession" in navigator&&s.on){try{navigator.mediaSession.metadata=new MediaMetadata({title:s.title,artist:"무드온 · "+s.list,album:me?me.name:"무드온",artwork:[{src:s.cover,sizes:"512x512",type:"image/jpeg"}]})}catch(_){}}
+  return true}
+const _ui=ui;ui=function(){if(!cafeUI())_ui()};
+MoodonPlay&&MoodonPlay.on(()=>{const mp=$("mpP");if(mp&&!mp.closest("#vPlay"))$("art").parentNode.appendChild(mp);if(isCafe()){cafeUI();try{$("tvSong").textContent=MoodonPlay.state().title||""}catch(_){}}});
+$("pre").addEventListener("click",e=>{const b=e.target.closest("[data-sit]");if(!b)return;e.stopImmediatePropagation();SI=+b.dataset.sit;GS.stop();MoodonPlay.start(SIT[SI][2]);cafeUI()},true);
+$("pp").addEventListener("click",e=>{if(!isCafe())return;e.stopImmediatePropagation();GS.stop();MoodonPlay.state().on?MoodonPlay.stop():MoodonPlay.start(SIT[SI][2]);cafeUI()},true);
+$("sk").addEventListener("click",e=>{if(!isCafe())return;e.stopImmediatePropagation();MoodonPlay.state().on?MoodonPlay.next():MoodonPlay.start(SIT[SI][2])},true);
+const CSL=[["GOOD MORNING","오늘의 첫 잔,<br>따뜻하게 내려 드릴게요","아메리카노 4,000 · 카페라떼 4,500"],["NEW MENU","딸기 라떼<br>6,500원","생딸기를 듬뿍 갈아 넣었어요"],["DESSERT","오늘 구운<br>수제 쿠키 · 스콘","커피와 함께 드시면 더 맛있어요"],["THANK YOU","찾아 주셔서<br>감사합니다","리뷰 남겨 주시면 쿠키 하나 서비스 🍪"]];
+$("tvBtn").addEventListener("click",e=>{if(!isCafe())return;e.stopImmediatePropagation();SL.splice(0,SL.length,...CSL);const im=["c_morning.jpg","dessert.jpg","c_brunch.jpg","c_afternoon.jpg"];document.querySelectorAll("#tv .sl").forEach((x,i)=>{x.style.backgroundImage=`url(${im[i%im.length]})`;x.style.backgroundPosition="center"});
+  $("tv").hidden=false;tvI=0;tvShow();clearInterval(tvT);tvT=setInterval(()=>{tvShow();try{$("tvSong").textContent=MoodonPlay.state().title||""}catch(_){}},9000);if(!MoodonPlay.state().on){GS.stop();MoodonPlay.start(SIT[SI][2])}try{$("tvSong").textContent=MoodonPlay.state().title||""}catch(_){}try{$("tv").requestFullscreen&&$("tv").requestFullscreen().catch(()=>{})}catch(_){}},true);
 // auto login
 const qc=new URLSearchParams(location.search).get("c");const saved=gt(SK);
 const auto=GS.stores().find(x=>x.code===(qc||saved));

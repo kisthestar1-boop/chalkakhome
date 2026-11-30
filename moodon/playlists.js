@@ -35,7 +35,7 @@ const css=`.mpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px
 #mpP iframe{width:100%;height:150px;border:0;border-radius:14px;margin-top:10px;background:#111}
 #mpP .hint{font-size:.74rem;opacity:.65;text-align:center;margin-top:6px}`;
 const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
-let cur=-1,idx=0,tm=null,lock=null;
+let cur=-1,idx=0,tm=null,lock=null;const LS=[];const fire=()=>LS.forEach(f=>{try{f(state())}catch(_){}});function state(){if(cur<0)return{on:false};const[id]=P[cur].t[idx];return{on:true,cur,idx,id,title:nm(id)||P[cur].n,list:P[cur].n,cover:C(id),next:[1,2,3,4].map(k=>{const x=P[cur].t[(idx+k)%P[cur].t.length][0];return nm(x)||""})}}
 const nm=id=>{const t=(window.MOODON_TRACKS||[]).find(x=>x.id===id);return t?t.t:null};
 function ui(){let p=document.getElementById("mpP");if(p)return p;p=document.createElement("div");p.id="mpP";p.hidden=true;
  p.innerHTML='<div class="h"><img id="mpC" alt=""><div><b id="mpT"></b><small id="mpS"></small></div><button id="mpN" aria-label="다음 곡">⏭</button><button id="mpX" aria-label="끄기">✕</button></div><iframe id="mpF" allow="autoplay; encrypted-media" title="무드온 플레이어"></iframe><div class="hint" id="mpH">다음 곡은 자동으로 이어져요 · 소리가 안 나면 위 ▶를 한 번 눌러 주세요</div>';
@@ -43,14 +43,14 @@ function ui(){let p=document.getElementById("mpP");if(p)return p;p=document.crea
 function go(i){const pl=P[cur];idx=(i+pl.t.length)%pl.t.length;const[id,d]=pl.t[idx];const p=ui();p.hidden=false;
  p.querySelector("#mpF").src="https://suno.com/embed/"+id+"?autoplay=true";p.querySelector("#mpC").src=C(id);
  p.querySelector("#mpT").textContent=nm(id)||(pl.n+" · "+(idx+1)+"번째 곡");p.querySelector("#mpS").textContent="♪ "+pl.n+" · "+(idx+1)+"/"+pl.t.length;
- clearTimeout(tm);tm=setTimeout(()=>go(idx+1),(d+3)*1000)}
+ clearTimeout(tm);tm=setTimeout(()=>go(idx+1),(d+3)*1000);fire()}
 function start(i){cur=i;document.querySelectorAll(".mpl button").forEach(b=>b.classList.toggle("on",+b.dataset.pl===i));
  try{window.GS&&GS.stop&&GS.stop()}catch(_){}try{const e=document.getElementById("emb");if(e){e.hidden=true;const f=document.getElementById("embF");if(f)f.src="about:blank"}}catch(_){}
  go(Math.floor(Math.random()*P[i].t.length));
  try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(l=>lock=l).catch(()=>{})}catch(_){}}
 function stop(){clearTimeout(tm);cur=-1;const p=document.getElementById("mpP");if(p){p.hidden=true;p.querySelector("#mpF").src="about:blank"}
- document.querySelectorAll(".mpl button").forEach(b=>b.classList.remove("on"));try{lock&&lock.release()}catch(_){}}
-window.MoodonPlay={start,stop,next:()=>go(idx+1)};
+ document.querySelectorAll(".mpl button").forEach(b=>b.classList.remove("on"));try{lock&&lock.release()}catch(_){}fire()}
+window.MoodonPlay={start,stop,next:()=>{if(cur>=0)go(idx+1)},prev:()=>{if(cur>=0)go(idx-1)},state,on:f=>LS.push(f)};
 window.renderMoods=function(el){if(typeof el==="string")el=document.getElementById(el);if(!el)return;
  el.innerHTML='<div class="mpl">'+P.map((p,i)=>`<button data-pl="${i}" aria-label="${p.n} 쭉 틀기"><div class="cv"><span class="k">${p.k}</span>${(p.t.length<4?p.t.concat(p.t):p.t).slice(0,4).map(([id])=>`<img src="${C(id)}" alt="" loading="lazy">`).join("")}<div class="nm"><b>${p.n}</b><small>${p.s}</small></div></div><div class="go">누르면 바로 쭉<i>▶</i></div></button>`).join("")+'</div><p class="mpl-note">분위기 하나만 누르세요. 다음 곡은 무드온이 알아서 이어 갑니다.</p>';
  el.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>+b.dataset.pl===cur?stop():start(+b.dataset.pl))};
