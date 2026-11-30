@@ -161,6 +161,7 @@ td.c{font-weight:800;letter-spacing:.15em;color:var(--a1)}
     </div>
     <div class="side">
       <div class="install" id="inst"><span style="font-size:1.4rem">📲</span><div><b>홈 화면에 추가</b>하면 앱처럼 써요<br><span id="instHow" style="color:var(--mute);font-size:.78rem"></span></div><button class="x" id="instX" aria-label="닫기">✕</button></div>
+      <div class="panel"><h3>☕ 카페 플레이리스트 <small>한 번 누르면 쭉</small></h3><div data-moods></div></div>
       <div class="panel"><h3>업종 · 분위기 <small id="tm"></small></h3><div class="pre" id="pre"></div></div>
       <div class="panel"><h3>매장 운영</h3><div class="tools">
         <button id="wake"><span>☀︎ 화면 켜 두기</span><small id="wakeS">꺼짐 · 폰 화면이 안 꺼지게</small></button>
@@ -182,6 +183,7 @@ td.c{font-weight:800;letter-spacing:.15em;color:var(--a1)}
 <div class="np"><span>♪ 지금 나오는 곡</span><b id="tvSong"></b><span class="st" id="tvStore"></span></div><button class="x" id="tvX">✕ 닫기</button></div>
 
 <script src="tracks.js"></script>
+<script src="playlists.js" defer></script>
 <script src="engine.js"></script>
 <script>
 const $=id=>document.getElementById(id),esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

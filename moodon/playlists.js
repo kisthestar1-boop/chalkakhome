@@ -1,30 +1,58 @@
-/* 무드온 무드 플레이리스트 — 한 번 틀어 두면 쭉 이어서 재생 */
+/* 무드온 무드 플레이리스트 — 사장님은 한 번만 누르면, 다음 곡은 알아서 쭉 */
 (function(){
 const C=id=>"https://cdn2.suno.ai/image_"+id+".jpeg";
+const S=s=>s.split(",").map(x=>{const[a,b]=x.split("=");return[a,+b]});
 const P=[
- {n:"햇살 드는 아침 카페",s:"문을 열고 첫 잔을 내리는 시간",k:"OPEN · 09:00",id:"63a4531e-e417-4a12-bd09-399f811fa439",c:["b2238684-e751-4304-86e8-d42d470bd17f","aee1d91b-f962-4236-9349-a10165d56e4d","92b86aea-03f6-4655-99ef-009a4690e9cd"]},
- {n:"오후 세 시의 카페",s:"라떼 거품처럼 부드러운 오후",k:"AFTERNOON · 15:00",id:"e79282c9-345b-446c-a57d-efcfff210f0e",c:["b533721b-20c4-4cd2-b6f3-57061318d273","75cd31d1-a1de-4bee-a509-844a7165383c","3811a5f4-5e70-4cf1-8f97-af2ff33daf67","d8f15426-5a50-4be1-91e9-1555f4d6024e"]},
- {n:"마음이 쉬어 가는 피아노",s:"창가에 앉아 오래 머물고 싶은 선율",k:"PIANO · ALL DAY",id:"811a124c-f00d-4ab1-9b9c-57b5a9b11b65",c:["1dc4443d-55b5-4681-96c8-be5997e2b94b","289bee88-1b11-4675-a5af-b41ba41b8639","e3245a28-43f7-4ea1-831d-4cfda360d0bf","4cde57d3-36cf-4023-af5b-b0664b9f7c55"]},
- {n:"촛불 켜진 저녁 재즈",s:"하루를 닫기 전, 조금 느린 대화",k:"EVENING · 19:00",id:"b28c2259-9f00-4f2a-9819-f8fd3c5e6680",c:["3e508b14-5f32-42ee-b760-1f2263e2bf30","acb82479-c25e-4c8d-9985-9d55e8708718","91cef160-6450-4e54-9a85-d3be3a5536f3","9eeb53b4-a4f0-49cf-b02a-f11d1647dc7f"]},
- {n:"무드온 카페 하루 종일",s:"오픈부터 마감까지, 고민 없이 한 번에",k:"ALL DAY · 10곡",id:"889f6769-f5a6-41c1-8aa4-1b63377aa42c",c:["b2238684-e751-4304-86e8-d42d470bd17f","aee1d91b-f962-4236-9349-a10165d56e4d","4f2f50d6-9300-43fc-a454-bf9d29fc76d3","b533721b-20c4-4cd2-b6f3-57061318d273"]}
+ {n:"햇살 드는 아침 카페",s:"문을 열고 첫 잔을 내리는 시간",k:"OPEN · 09:00",id:"63a4531e-e417-4a12-bd09-399f811fa439",t:S("b2238684-e751-4304-86e8-d42d470bd17f=207,aee1d91b-f962-4236-9349-a10165d56e4d=207,92b86aea-03f6-4655-99ef-009a4690e9cd=197,4f2f50d6-9300-43fc-a454-bf9d29fc76d3=192,665c0e45-1dd1-4844-bf52-0a06d0f3b0c8=212")},
+ {n:"오후 세 시의 카페",s:"라떼 거품처럼 부드러운 오후",k:"AFTERNOON · 15:00",id:"e79282c9-345b-446c-a57d-efcfff210f0e",t:S("b533721b-20c4-4cd2-b6f3-57061318d273=205,75cd31d1-a1de-4bee-a509-844a7165383c=196,3811a5f4-5e70-4cf1-8f97-af2ff33daf67=192,d8f15426-5a50-4be1-91e9-1555f4d6024e=192,bd9a1bdf-cdad-46f9-92e5-223add8b9dcf=233")},
+ {n:"마음이 쉬어 가는 피아노",s:"창가에 앉아 오래 머물고 싶은 선율",k:"PIANO · ALL DAY",id:"811a124c-f00d-4ab1-9b9c-57b5a9b11b65",t:S("1dc4443d-55b5-4681-96c8-be5997e2b94b=214,289bee88-1b11-4675-a5af-b41ba41b8639=222,e3245a28-43f7-4ea1-831d-4cfda360d0bf=212,4cde57d3-36cf-4023-af5b-b0664b9f7c55=197,9391cf34-1355-4563-8d66-31d6bb54b6e4=224,2dbbf776-552e-4b77-b723-f1a7e5ba1dc2=229")},
+ {n:"촛불 켜진 저녁 재즈",s:"하루를 닫기 전, 조금 느린 대화",k:"EVENING · 19:00",id:"b28c2259-9f00-4f2a-9819-f8fd3c5e6680",t:S("3e508b14-5f32-42ee-b760-1f2263e2bf30=229,acb82479-c25e-4c8d-9985-9d55e8708718=220,91cef160-6450-4e54-9a85-d3be3a5536f3=208,9eeb53b4-a4f0-49cf-b02a-f11d1647dc7f=202,968d3856-8a92-4b6d-9251-fe343d60acf8=214,7621b636-a64a-4d97-9547-15f7d5dca078=198")},
+ {n:"무드온 카페 하루 종일",s:"오픈부터 마감까지, 고민 없이 한 번에",k:"ALL DAY",id:"889f6769-f5a6-41c1-8aa4-1b63377aa42c",t:S("b2238684-e751-4304-86e8-d42d470bd17f=207,aee1d91b-f962-4236-9349-a10165d56e4d=207,4f2f50d6-9300-43fc-a454-bf9d29fc76d3=192,b533721b-20c4-4cd2-b6f3-57061318d273=205,75cd31d1-a1de-4bee-a509-844a7165383c=196,3811a5f4-5e70-4cf1-8f97-af2ff33daf67=192,d8f15426-5a50-4be1-91e9-1555f4d6024e=192,bd9a1bdf-cdad-46f9-92e5-223add8b9dcf=233,92b86aea-03f6-4655-99ef-009a4690e9cd=197,665c0e45-1dd1-4844-bf52-0a06d0f3b0c8=212")}
 ];
 window.MOODON_PLAYLISTS=P;window.MOODON_COVER=C;
 const css=`.mpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.mpl a{display:block;text-decoration:none;color:inherit;border-radius:20px;overflow:hidden;background:#15120f;box-shadow:0 10px 30px rgba(0,0,0,.18);transition:transform .5s ease}
-.mpl a:hover{transform:translateY(-3px)}
-.mpl .cv{position:relative;aspect-ratio:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.mpl button{all:unset;cursor:pointer;display:block;border-radius:20px;overflow:hidden;background:#15120f;box-shadow:0 10px 30px rgba(0,0,0,.18);transition:transform .5s ease}
+.mpl button:hover{transform:translateY(-3px)}
+.mpl button.on{outline:3px solid #FFB547;outline-offset:2px}
+.mpl .cv{position:relative;aspect-ratio:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;background:#2a2420}
 .mpl .cv img{width:100%;height:100%;object-fit:cover;display:block}
-.mpl .cv img:only-child{grid-column:1/3;grid-row:1/3}
 .mpl .cv:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.72))}
-.mpl .k{position:absolute;left:14px;top:12px;z-index:1;font-size:.66rem;letter-spacing:.14em;color:#fff;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);padding:4px 9px;border-radius:99px}
-.mpl .nm{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;color:#fff}
+.mpl .k{position:absolute;left:12px;top:11px;z-index:1;font-size:.62rem;letter-spacing:.12em;color:#fff;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);padding:4px 9px;border-radius:99px}
+.mpl .nm{position:absolute;left:12px;right:12px;bottom:11px;z-index:1;color:#fff}
 .mpl .nm b{display:block;font-size:.98rem;letter-spacing:-.02em;font-family:'Gowun Batang',Pretendard,serif}
-.mpl .nm small{display:block;opacity:.85;font-size:.78rem;margin-top:3px}
-.mpl .go{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;color:#f5efe6;font-size:.84rem;font-weight:700}
+.mpl .nm small{display:block;opacity:.85;font-size:.76rem;margin-top:3px;line-height:1.4}
+.mpl .go{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;color:#f5efe6;font-size:.84rem;font-weight:700}
 .mpl .go i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#FFC25C,#FF7A3D);color:#1b0f02}
-.mpl-note{font-size:.8rem;opacity:.7;margin-top:10px}`;
+.mpl-note{font-size:.8rem;opacity:.7;margin-top:10px}
+#mpP{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(560px,calc(100% - 24px));z-index:9999;background:rgba(18,15,12,.97);color:#f5efe6;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.45);padding:12px;font-family:Pretendard,sans-serif;backdrop-filter:blur(12px)}
+#mpP[hidden]{display:none}
+#mpP .h{display:flex;align-items:center;gap:10px}
+#mpP .h img{width:44px;height:44px;border-radius:10px;object-fit:cover;background:#333}
+#mpP .h div{flex:1;min-width:0}
+#mpP .h b{display:block;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mpP .h small{display:block;font-size:.74rem;opacity:.7}
+#mpP .h button{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#2a2622;font-size:.9rem}
+#mpP iframe{width:100%;height:150px;border:0;border-radius:14px;margin-top:10px;background:#111}
+#mpP .hint{font-size:.74rem;opacity:.65;text-align:center;margin-top:6px}`;
 const st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+let cur=-1,idx=0,tm=null,lock=null;
+const nm=id=>{const t=(window.MOODON_TRACKS||[]).find(x=>x.id===id);return t?t.t:null};
+function ui(){let p=document.getElementById("mpP");if(p)return p;p=document.createElement("div");p.id="mpP";p.hidden=true;
+ p.innerHTML='<div class="h"><img id="mpC" alt=""><div><b id="mpT"></b><small id="mpS"></small></div><button id="mpN" aria-label="다음 곡">⏭</button><button id="mpX" aria-label="끄기">✕</button></div><iframe id="mpF" allow="autoplay; encrypted-media" title="무드온 플레이어"></iframe><div class="hint" id="mpH">다음 곡은 자동으로 이어져요 · 소리가 안 나면 위 ▶를 한 번 눌러 주세요</div>';
+ document.body.appendChild(p);p.querySelector("#mpN").onclick=()=>go(idx+1);p.querySelector("#mpX").onclick=stop;return p}
+function go(i){const pl=P[cur];idx=(i+pl.t.length)%pl.t.length;const[id,d]=pl.t[idx];const p=ui();p.hidden=false;
+ p.querySelector("#mpF").src="https://suno.com/embed/"+id+"?autoplay=true";p.querySelector("#mpC").src=C(id);
+ p.querySelector("#mpT").textContent=nm(id)||(pl.n+" · "+(idx+1)+"번째 곡");p.querySelector("#mpS").textContent="♪ "+pl.n+" · "+(idx+1)+"/"+pl.t.length;
+ clearTimeout(tm);tm=setTimeout(()=>go(idx+1),(d+3)*1000)}
+function start(i){cur=i;document.querySelectorAll(".mpl button").forEach(b=>b.classList.toggle("on",+b.dataset.pl===i));
+ try{window.GS&&GS.stop&&GS.stop()}catch(_){}try{const e=document.getElementById("emb");if(e){e.hidden=true;const f=document.getElementById("embF");if(f)f.src="about:blank"}}catch(_){}
+ go(Math.floor(Math.random()*P[i].t.length));
+ try{navigator.wakeLock&&navigator.wakeLock.request("screen").then(l=>lock=l).catch(()=>{})}catch(_){}}
+function stop(){clearTimeout(tm);cur=-1;const p=document.getElementById("mpP");if(p){p.hidden=true;p.querySelector("#mpF").src="about:blank"}
+ document.querySelectorAll(".mpl button").forEach(b=>b.classList.remove("on"));try{lock&&lock.release()}catch(_){}}
+window.MoodonPlay={start,stop,next:()=>go(idx+1)};
 window.renderMoods=function(el){if(typeof el==="string")el=document.getElementById(el);if(!el)return;
- el.innerHTML='<div class="mpl">'+P.map(p=>`<a href="https://suno.com/playlist/${p.id}" target="_blank" rel="noopener"><div class="cv"><span class="k">${p.k}</span>${(p.c.length<4?p.c.concat(p.c):p.c).slice(0,4).map(i=>`<img src="${C(i)}" alt="" loading="lazy">`).join("")}<div class="nm"><b>${p.n}</b><small>${p.s}</small></div></div><div class="go">쭉 틀어 두기<i>▶</i></div></a>`).join("")+'</div><p class="mpl-note">누르면 플레이리스트가 열려요. ▶ 한 번이면 다음 곡이 알아서 이어집니다.</p>'};
+ el.innerHTML='<div class="mpl">'+P.map((p,i)=>`<button data-pl="${i}" aria-label="${p.n} 쭉 틀기"><div class="cv"><span class="k">${p.k}</span>${(p.t.length<4?p.t.concat(p.t):p.t).slice(0,4).map(([id])=>`<img src="${C(id)}" alt="" loading="lazy">`).join("")}<div class="nm"><b>${p.n}</b><small>${p.s}</small></div></div><div class="go">누르면 바로 쭉<i>▶</i></div></button>`).join("")+'</div><p class="mpl-note">분위기 하나만 누르세요. 다음 곡은 무드온이 알아서 이어 갑니다.</p>';
+ el.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>+b.dataset.pl===cur?stop():start(+b.dataset.pl))};
 document.querySelectorAll("[data-moods]").forEach(e=>renderMoods(e));
 })();
