@@ -34,7 +34,7 @@ if(!Array.isArray(S))S=[
   {name:"율하 헤어살롱(예시)",type:3,code:"5108",phone:"010-****-3381",start:addDays(today(),-30),paid:true,plan:"basic"},
   {name:"내외동 바삭치킨(예시)",type:2,code:"9033",phone:"010-****-7765",start:addDays(today(),-3),paid:false,plan:"plus"}];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}};
-window.GS={PRESETS,NAMES,mood,today,addDays,PRICE:3900,PLUS:8900,TRIAL:14,
+window.GS={PRESETS,NAMES,mood,today,addDays,PRICE:3000,PLUS:5900,TRIAL:14,
   get playing(){return !!timer||aOn},
   set onTick(f){onTick=f},set onEnd(f){onEnd=f},
   track,tracks:TR,
