@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>가게소리 웹 플레이어</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#070707;--card:#121214;--line:#232327;--fg:#F4F2EE;--mute:#9C9A96;--amber:#F2B544;--ink:#1a1306;--green:#4FD69C;--red:#FF6B5F}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:Pretendard,-apple-system,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased}
+.w{max-width:1040px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left)) 40px max(18px,env(safe-area-inset-right))}
+.top{display:flex;align-items:center;gap:14px;height:66px;border-bottom:1px solid var(--line);margin-bottom:26px}
+.logo{font-weight:800;font-size:1.2rem;display:flex;gap:8px;align-items:center;color:inherit;text-decoration:none}
+.logo i{width:24px;height:24px;border-radius:7px;background:var(--amber);display:grid;place-items:center;color:var(--ink);font-style:normal;font-size:.8rem}
+.tabs{margin-left:auto;display:flex;gap:4px}
+.tabs button{background:none;border:0;color:var(--mute);font:600 .88rem Pretendard;padding:8px 14px;border-radius:999px;cursor:pointer}
+.tabs button.on{background:#1f1f22;color:#fff}
+.btn{border:0;cursor:pointer;font:700 .92rem Pretendard;border-radius:12px;padding:13px 20px;background:var(--amber);color:var(--ink)}
+.btn.g{background:#1d1d20;color:#fff;border:1px solid #2c2c31}
+.btn.sm{padding:6px 12px;font-size:.8rem;border-radius:9px}
+/* login */
+.login{max-width:420px;margin:70px auto;text-align:center}
+.login h1{font-size:1.8rem;letter-spacing:-.03em}
+.login p{color:var(--mute);margin:10px 0 28px;font-size:.94rem}
+.digits{display:flex;gap:10px;justify-content:center;margin-bottom:16px}
+.digits input{width:62px;height:74px;text-align:center;font:800 2rem Pretendard;border-radius:14px;border:1px solid #33302a;background:#0e0e10;color:var(--amber)}
+.digits input:focus{outline:2px solid var(--amber)}
+.err{color:var(--red);font-size:.86rem;min-height:1.3em;margin-bottom:10px}
+/* main */
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px}
+.head b{font-size:1.5rem;letter-spacing:-.02em}
+.pill{font-size:.76rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.pill.trial{background:rgba(242,181,68,.15);color:var(--amber)}.pill.paid{background:rgba(79,214,156,.14);color:var(--green)}.pill.end{border:1px solid var(--red);color:var(--red)}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px}
+@media(max-width:780px){.grid{grid-template-columns:1fr}}
+.now{position:relative;border-radius:22px;overflow:hidden;background:#111;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;padding:26px}
+.now .art{position:absolute;inset:0;background-size:cover;background-position:center;transition:background-image .4s}
+.now .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.55) 50%,rgba(0,0,0,.92))}
+.now>*:not(.art){position:relative}
+.mood{font-size:.82rem;color:#e7dcc6}
+.title{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;margin:4px 0 14px}
+.bars{display:flex;gap:3px;align-items:flex-end;height:34px;margin-bottom:18px}
+.bars i{flex:1;background:var(--amber);border-radius:2px;height:12%;transition:height .25s linear;opacity:.9}
+.ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ctrl button{border:0;cursor:pointer;border-radius:50%;width:50px;height:50px;font-size:1.1rem;background:rgba(255,255,255,.12);color:#fff}
+.ctrl button.big{width:64px;height:64px;background:var(--amber);color:var(--ink);font-size:1.3rem}
+.ctrl button.on{color:var(--red)}
+.ctrl input{margin-left:auto;width:120px;accent-color:var(--amber)}
+.side{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.side h3{font-size:.92rem;margin-bottom:12px}
+.pre{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:22px}
+.pre button{border:1px solid var(--line);background:#0d0d0f;color:#ddd;border-radius:12px;padding:11px 8px;font:600 .86rem Pretendard;cursor:pointer;text-align:left}
+.pre button.on{border-color:var(--amber);background:rgba(242,181,68,.1);color:var(--amber)}
+.q div{display:flex;justify-content:space-between;padding:9px 10px;border-radius:10px;font-size:.88rem;color:#cfccc6}
+.q div.cur{background:#1c1a15;color:var(--amber);font-weight:700}
+/* admin */
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kp div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.kp b{font-size:1.8rem;display:block;font-variant-numeric:tabular-nums}
+.kp span{color:var(--mute);font-size:.8rem}
+.tb{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:.88rem}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--mute);font-size:.76rem;font-weight:600}
+td.c{font-weight:800;letter-spacing:.15em;color:var(--amber)}
+.note{color:var(--mute);font-size:.8rem;margin-top:12px}
+.tv{position:fixed;inset:0;z-index:100;background:#000;overflow:hidden;cursor:none}
+.tv .sl{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 2s;animation:kb 24s linear infinite alternate}
+.tv .sl.on{opacity:1}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.tv .sh{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.75),rgba(0,0,0,.15) 60%),linear-gradient(0deg,rgba(0,0,0,.8),transparent 35%)}
+.tv .info{position:absolute;left:6vw;top:50%;transform:translateY(-50%);max-width:46vw}
+.tv .info small{color:var(--amber);font-weight:800;letter-spacing:.2em;font-size:1.3vw}
+.tv .info h2{font-size:5vw;line-height:1.15;letter-spacing:-.03em;margin:.6vw 0 1vw;transition:opacity .6s}
+.tv .info p{font-size:1.8vw;color:#ddd;transition:opacity .6s}
+.tv .np{position:absolute;left:6vw;right:6vw;bottom:4vw;display:flex;align-items:center;gap:1.2vw;font-size:1.3vw;color:#eee}
+.tv .np b{color:var(--amber)}
+.tv .np .st{margin-left:auto;font-size:1.8vw;font-weight:800}
+.tv .x{position:absolute;top:2vw;right:2vw;background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:999px;padding:10px 18px;font:600 .9rem Pretendard;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.tv .sl{animation:none}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="w">
+  <div class="top"><a class="logo" href="index.html"><i>♪</i>가게소리</a>
+    <div class="tabs"><button class="on" data-tab="play">플레이어</button><button data-tab="admin">관리자</button></div></div>
+
+  <div id="vPlay">
+    <div class="login" id="login">
+      <h1>매장 코드를 입력하세요</h1>
+      <p>체험 신청 때 받은 4자리 코드예요.<br>예시 코드 <b style="color:var(--amber)">2741</b>(카페) · <b style="color:var(--amber)">9033</b>(치킨집) 으로 바로 써 볼 수 있어요.</p>
+      <form id="fCode"><div class="digits"><input maxlength="1" inputmode="numeric" aria-label="첫째 자리"><input maxlength="1" inputmode="numeric" aria-label="둘째 자리"><input maxlength="1" inputmode="numeric" aria-label="셋째 자리"><input maxlength="1" inputmode="numeric" aria-label="넷째 자리"></div>
+      <div class="err" id="err"></div><button class="btn" style="width:100%">재생 시작</button></form>
+    </div>
+    <div id="main" hidden>
+      <div class="head"><b id="store"></b><span id="st"></span><button class="btn sm" id="tvBtn" style="margin-left:auto">📺 TV 화면</button><button class="btn g sm" id="out">코드 바꾸기</button></div>
+      <div class="grid">
+        <div class="now"><div class="art" id="art"></div>
+          <div class="mood" id="mood"></div><div class="title" id="title"></div>
+          <div class="bars" id="bars"></div>
+          <div class="ctrl"><button class="big" id="pp" aria-label="재생/멈춤">▶</button><button id="sk" aria-label="넘기기">⏭</button><button id="lk" aria-label="좋아요">♡</button><input type="range" id="vol" min="0" max="100" value="60" aria-label="음량"></div>
+        </div>
+        <div class="side"><h3>업종 선택</h3><div class="pre" id="pre"></div><h3>다음 곡</h3><div class="q" id="q"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="vAdmin" hidden>
+    <div class="kp" id="kp"></div>
+    <div class="tb"><table><thead><tr><th>매장</th><th>업종</th><th>코드</th><th>신청일</th><th>상태</th><th>월 매출</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="note">시안용 데모 — 신청 내역은 이 브라우저에만 저장돼요. 실제 운영 시 서버 데이터베이스와 결제(정기결제)로 연결됩니다. (예시) 표시 매장은 시험용입니다.</p>
+  </div>
+</div>
+<div class="tv" id="tv" hidden><div class="sl" style="background-image:url(chicken.jpg)"></div><div class="sl" style="background-image:url(hero.jpg)"></div><div class="sl" style="background-image:url(chicken.jpg);background-position:right center"></div><div class="sl" style="background-image:url(hero.jpg);background-position:right center"></div><div class="sh"></div>
+<div class="info"><small id="tvK">TODAY</small><h2 id="tvH"></h2><p id="tvP"></p></div>
+<div class="np"><span>♪ 지금 나오는 곡</span><b id="tvSong"></b><span class="st" id="tvStore"></span></div><button class="x" id="tvX">✕ 닫기</button></div>
+<script src="engine.js"></script>
+<script>
+const $=id=>document.getElementById(id),esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ART=["c2.jpg","c7.jpg","c8.jpg","c6.jpg","c12.jpg","c9.jpg","c3.jpg","c5.jpg","c10.jpg"];
+let me=null,P=0,N=1,likes={},skips={};
+$("bars").innerHTML="<i></i>".repeat(30);
+GS.onTick=()=>[...$("bars").children].forEach(b=>b.style.height=(12+Math.random()*88)+"%");
+GS.onEnd=()=>next();
+const ds=[...document.querySelectorAll(".digits input")];
+ds.forEach((d,i)=>{d.addEventListener("input",()=>{d.value=d.value.replace(/\D/g,"");if(d.value&&ds[i+1])ds[i+1].focus()});d.addEventListener("keydown",e=>{if(e.key==="Backspace"&&!d.value&&ds[i-1])ds[i-1].focus()})});
+function ui(){$("pp").textContent=GS.playing?"❚❚":"▶";$("title").textContent=GS.name(P,N)+` · 시험곡 ${String(N).padStart(2,"0")}`;$("mood").textContent=`${GS.PRESETS[P][0]} · ${GS.mood()[0]} 분위기`;$("art").style.backgroundImage=`url(${ART[P]})`;
+  const k=P+"-"+N;$("lk").textContent=likes[k]?"♥":"♡";$("lk").classList.toggle("on",!!likes[k]);
+  $("pre").innerHTML=GS.PRESETS.map((p,i)=>`<button data-p="${i}" class="${i===P?"on":""}">${p[0]}</button>`).join("");
+  $("q").innerHTML=[0,1,2,3,4].map(j=>`<div class="${j?"":"cur"}"><span>${GS.name(P,N+j)}</span><span>${likes[P+"-"+(N+j)]?"♥":""}</span></div>`).join("")}
+function next(){N++;while((skips[P+"-"+N]||0)>1)N++;if(GS.playing)GS.play(P,N);ui()}
+$("pp").onclick=()=>{GS.playing?(GS.stop(),[...$("bars").children].forEach(b=>b.style.height="12%")):GS.play(P,N);ui()};
+$("sk").onclick=()=>{const k=P+"-"+N;skips[k]=(skips[k]||0)+1;next()};
+$("lk").onclick=()=>{const k=P+"-"+N;likes[k]=!likes[k];ui()};
+$("vol").oninput=e=>GS.setVol(e.target.value/100);
+$("pre").onclick=e=>{const b=e.target.closest("[data-p]");if(!b)return;P=+b.dataset.p;N=1;if(GS.playing)GS.play(P,N);ui()};
+function login(code){const s=GS.stores().find(x=>x.code===code);if(!s){$("err").textContent="없는 코드예요. 4자리를 다시 확인해 주세요.";return}
+  const st=GS.status(s);if(st.k==="end"){$("err").textContent="체험 기간이 끝났어요. 구독을 시작하면 계속 쓸 수 있어요.";return}
+  me=s;P=s.type;N=1;$("store").textContent=s.name;$("st").innerHTML=`<span class="pill ${st.k}">${st.t}</span>`;$("login").hidden=true;$("main").hidden=false;ui()}
+$("fCode").onsubmit=e=>{e.preventDefault();$("err").textContent="";login(ds.map(d=>d.value).join(""))};
+$("out").onclick=()=>{GS.stop();$("main").hidden=true;$("login").hidden=false;ds.forEach(d=>d.value="");ds[0].focus()};
+const qc=new URLSearchParams(location.search).get("c");if(qc&&/^\d{4}$/.test(qc)){qc.split("").forEach((c,i)=>ds[i].value=c)}
+function admin(){const S=GS.stores(),st=S.map(GS.status),paid=st.filter(x=>x.k==="paid").length;
+  $("kp").innerHTML=`<div><b>${S.length}</b><span>신청 매장</span></div><div><b>${st.filter(x=>x.k==="trial").length}</b><span>체험 중</span></div><div><b>${paid}</b><span>유료 매장</span></div><div><b>${(paid*GS.PRICE).toLocaleString()}</b><span>월 매출(원)</span></div>`;
+  $("rows").innerHTML=S.map((s,i)=>`<tr><td><b>${esc(s.name)}</b><br><span style="color:var(--mute);font-size:.78rem">${esc(s.phone)}</span></td><td>${GS.PRESETS[s.type][0]}</td><td class="c">${s.code}</td><td>${s.start}</td><td><span class="pill ${st[i].k}">${st[i].t}</span></td><td>${s.paid?GS.PRICE.toLocaleString()+"원":"—"}</td><td>${s.paid?`<button class="btn g sm" data-u="${i}">해지</button>`:`<button class="btn sm" data-y="${i}">유료 전환</button> <button class="btn g sm" data-e="${i}">+7일</button>`}</td></tr>`).join("")}
+$("rows").onclick=e=>{const t=e.target,S=GS.stores();if(t.dataset.y)S[+t.dataset.y].paid=true;else if(t.dataset.u)S[+t.dataset.u].paid=false;else if(t.dataset.e){const s=S[+t.dataset.e];s.start=GS.addDays(s.start,7)}else return;GS.save();admin()};
+const SLIDES=[["TODAY EVENT","오늘 저녁 6시~8시<br>반반치킨 2,000원 할인","포장 주문도 똑같이 할인돼요"],["MENU","후라이드 18,000<br>양념 19,000","반반 19,000 · 순살 +2,000"],["NOTICE","생맥주 500cc<br>4,000원","치킨이랑 같이 드시면 더 맛있어요"],["THANK YOU","찾아 주셔서<br>감사합니다","리뷰 남겨 주시면 콜라 1.25L 서비스"]];
+let tvI=0,tvT=null;function tvShow(){const sl=[...document.querySelectorAll('#tv .sl')];sl.forEach((x,i)=>x.classList.toggle('on',i===tvI%sl.length));const s=SLIDES[tvI%SLIDES.length];$("tvK").textContent=s[0];$("tvH").innerHTML=s[1];$("tvP").textContent=s[2];$("tvSong").textContent=GS.name(P,N);$("tvStore").textContent=me?me.name:"";tvI++}
+$("tvBtn").onclick=()=>{$("tv").hidden=false;tvI=0;tvShow();clearInterval(tvT);tvT=setInterval(tvShow,9000);if(!GS.playing){GS.play(P,N);ui()}try{$("tv").requestFullscreen&&$("tv").requestFullscreen()}catch(_){}};
+$("tvX").onclick=()=>{$("tv").hidden=true;clearInterval(tvT);try{document.fullscreenElement&&document.exitFullscreen()}catch(_){}};
+document.querySelector(".tabs").onclick=e=>{const b=e.target.closest("[data-tab]");if(!b)return;document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));const a=b.dataset.tab==="admin";$("vPlay").hidden=a;$("vAdmin").hidden=!a;if(a){GS.stop();admin()}else ui&&me&&ui()};
+</script>
+</body>
+</html>
