@@ -42,10 +42,10 @@ h1{font-size:1.5rem;letter-spacing:-.03em}
 <span class="logo" style="font-size:1.3rem">moodon</span>
 <h1 style="margin-top:8px">곡 듣기 · 고르기</h1>
 <p class="d">업종별로 들어 보시고 좋은 곡에 ♥를 눌러 주세요.<br>다 고르시면 아래 <b style="color:var(--a1)">고른 곡 복사</b>를 눌러 Claude에게 붙여 넣어 주시면 돼요.</p>
-<label class="auto"><input type="checkbox" id="auto" checked>한 곡 끝나면 같은 업종 다음 곡 자동 재생 (매장처럼)</label>
+<p class="d" style="margin-top:-8px">▶를 누르면 곡 아래에 플레이어가 열려요. 플레이어의 ▶를 한 번 더 누르면 재생돼요.</p>
 <div id="list"></div>
 <div id="out" hidden></div>
-<div class="bar"><div class="in"><div class="now"><b id="nT">곡을 눌러 재생하세요</b><small id="nS">무드온 AI 오리지널</small><div class="prog"><i id="pg"></i></div></div><button class="cbtn" id="copy">고른 곡 복사 <span id="cnt">0</span></button></div></div>
+<div class="bar"><div class="in"><div class="now"><b id="nT">곡을 눌러 재생하세요</b><small id="nS">무드온 AI 오리지널</small></div><button class="cbtn" id="copy">고른 곡 복사 <span id="cnt">0</span></button></div></div>
 <script src="tracks.js"></script>
 <script>
 const G=["☕ 카페","🍜 식당","🍗 치킨·호프","💇 미용실·네일","🍷 바·와인바","💪 헬스장","🧘 요가·스파","📚 스터디카페","👗 옷가게·편집숍","🎧 요즘 감성 (20~40대)"];
@@ -53,14 +53,11 @@ const T=window.MOODON_TRACKS,A=new Audio();let cur=-1,likes={};
 try{likes=JSON.parse(localStorage.getItem("moodon_likes")||"{}")}catch(_){}
 const save=()=>{try{localStorage.setItem("moodon_likes",JSON.stringify(likes))}catch(_){}};
 const fmt=s=>Math.floor(s/60)+":"+String(Math.round(s%60)).padStart(2,"0");
-function render(){document.getElementById("list").innerHTML=G.map((g,p)=>{const L=T.map((t,i)=>[t,i]).filter(([t])=>t.p===p);if(!L.length)return"";return`<div class="g"><h2>${g}<small>${L.length}곡</small></h2>${L.map(([t,i])=>`<div class="t ${i===cur?"on":""}" data-i="${i}"><button class="pb" data-play="${i}" aria-label="재생">${i===cur&&!A.paused?"❚❚":"▶"}</button><div class="tx"><b>${t.t}</b><small>${fmt(t.d)}</small></div><button class="lk ${likes[t.id]?"on":""}" data-like="${t.id}" aria-label="좋아요">♥</button></div>`).join("")}</div>`}).join("");
+function render(){document.getElementById("list").innerHTML=G.map((g,p)=>{const L=T.map((t,i)=>[t,i]).filter(([t])=>t.p===p);if(!L.length)return"";return`<div class="g"><h2>${g}<small>${L.length}곡</small></h2>${L.map(([t,i])=>`<div class="t ${i===cur?"on":""}" data-i="${i}"><button class="pb" data-play="${i}" aria-label="재생">${i===cur?"▾":"▶"}</button><div class="tx"><b>${t.t}</b><small>${fmt(t.d)}</small></div><button class="lk ${likes[t.id]?"on":""}" data-like="${t.id}" aria-label="좋아요">♥</button></div>`).join("")}</div>`}).join("");
   document.getElementById("cnt").textContent=Object.keys(likes).filter(k=>likes[k]).length}
-function play(i){cur=i;const t=T[i];A.src=MOODON_URL(t.id);A.play().catch(()=>{});document.getElementById("nT").textContent=t.t;document.getElementById("nS").textContent=G[t.p]+" · "+fmt(t.d);render()}
-document.addEventListener("click",e=>{const p=e.target.closest("[data-play]");if(p){const i=+p.dataset.play;if(i===cur){A.paused?A.play():A.pause();render()}else play(i);return}
-  const l=e.target.closest("[data-like]");if(l){likes[l.dataset.like]=!likes[l.dataset.like];save();render()}});
-A.onended=()=>{if(!document.getElementById("auto").checked||cur<0)return;const p=T[cur].p;const L=T.map((t,i)=>i).filter(i=>T[i].p===p);play(L[(L.indexOf(cur)+1)%L.length])};
-A.ontimeupdate=()=>{document.getElementById("pg").style.width=(A.duration?A.currentTime/A.duration*100:0)+"%"};
-A.onplay=A.onpause=render;A.onerror=()=>{if(cur<0)return;const t=T[cur];document.getElementById("nT").textContent="아직 무드온에 파일이 없는 곡이에요";document.getElementById("nS").innerHTML=`<a href="https://suno.com/song/${t.id}" target="_blank" rel="noopener" style="color:var(--a1);font-weight:700">▶ Suno에서 바로 듣기</a>`};
+function play(i){if(cur===i){cur=-1;render();return}cur=i;render();const row=document.querySelector(`.t[data-i="${i}"]`);const f=document.createElement("iframe");f.src="https://suno.com/embed/"+T[i].id;f.allow="autoplay; encrypted-media";f.loading="lazy";f.title=T[i].t;f.style.cssText="width:100%;height:158px;border:0;border-radius:14px;margin:-2px 0 10px;background:#111";row.after(f);document.getElementById("nT").textContent=T[i].t;document.getElementById("nS").textContent=G[T[i].p]+" · 아래 플레이어의 ▶를 눌러 주세요";setTimeout(()=>row.scrollIntoView({block:"start",behavior:"smooth"}),50)}
+document.addEventListener("click",e=>{const p=e.target.closest("[data-play]");if(p){play(+p.dataset.play);return}
+  const l=e.target.closest("[data-like]");if(l){likes[l.dataset.like]=!likes[l.dataset.like];save();const keep=cur;render();if(keep>=0){cur=-1;play(keep)}}});
 document.getElementById("copy").onclick=()=>{const sel=T.filter(t=>likes[t.id]).map(t=>`${G[t.p].split(" ")[1]} · ${t.t}`);const txt="무드온 고른 곡 "+sel.length+"곡\n"+sel.join("\n");const o=document.getElementById("out");o.hidden=false;o.textContent=txt;try{navigator.clipboard.writeText(txt)}catch(_){}document.getElementById("copy").firstChild.textContent="복사됨 ";};
 render();
 </script>

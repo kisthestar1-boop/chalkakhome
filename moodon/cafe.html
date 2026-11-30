@@ -135,6 +135,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .mb input{font:inherit;padding:13px 15px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink)}
 .mb input:focus{outline:2px solid var(--sage);border-color:transparent}
 .big{font-family:var(--serif);font-size:3rem;font-weight:700;letter-spacing:.3em;color:var(--sage2);text-align:center;margin:14px 0}
+.emb{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;width:min(560px,calc(100% - 24px));border-radius:22px;overflow:hidden;box-shadow:0 24px 60px -20px rgba(60,40,25,.6);background:#fffdf9;border:1px solid var(--line)}.emb[hidden]{display:none}.emb .eh{display:flex;align-items:center;gap:8px;padding:10px 14px;font-size:.84rem}.emb .eh b{font-family:var(--serif)}.emb .eh button{margin-left:auto;background:none;border:0;color:#999;font-size:1.1rem;cursor:pointer}.emb iframe{display:block;width:100%;height:150px;border:0}
 </style>
 </head>
 <body>
@@ -229,6 +230,7 @@ footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 <footer><div class="w"><span><b style="color:var(--ink)">moodon</b> · AI가 만든 우리 가게 음악 · kisthestar1@gmail.com</span><span><a href="index.html">무드온 전체 소개</a> · <a href="player.html">매장 로그인</a></span></div></footer>
 
+<div class="emb" id="emb" hidden><div class="eh">♪ <b id="embT"></b><span id="embS" style="color:var(--mute)"></span><button id="embX" aria-label="닫기">✕</button></div><iframe id="embF" allow="autoplay; encrypted-media" title="무드온 곡"></iframe></div>
 <div class="modal" id="m" hidden><div class="mb">
   <button class="x" data-close aria-label="닫기">✕</button>
   <div id="f1"><h3>14일 무료로 틀어 보기</h3><p style="color:var(--mute);font-size:.9rem;margin-top:4px">카드 등록 없이, 1분이면 시작해요.</p>
@@ -244,13 +246,13 @@ const $=id=>document.getElementById(id);
 const DAY=[["09:00","오픈 준비","산뜻한 어쿠스틱","c2.jpg",0,1],["12:00","브런치 타임","보사노바","c11.jpg",0,3],["15:00","나른한 오후","재즈 피아노","c1.jpg",0,5],["비 오는 날","창가 자리","감성 피아노","c3.jpg",6,1],["19:00","저녁 감성","로파이 · 칠","c5.jpg",7,1]];
 $("dayrow").innerHTML=DAY.map((d,i)=>`<button class="mo" data-m="${i}"><div class="ph" style="background-image:url(${d[3]})"><span class="tm">${d[0]}</span><div class="nm"><b>${d[1]}</b><small>${d[2]}</small></div><span class="pl">▶</span></div></button>`).join("");
 let cur=-1;
-function stop(){GS.stop();document.querySelectorAll(".mo").forEach(m=>{m.classList.remove("on");m.querySelector(".pl").textContent="▶"});$("nb").textContent="♪ 듣고 싶은 시간을 눌러 보세요";cur=-1}
+function stop(){$("emb").hidden=true;$("embF").src="about:blank";GS.stop();document.querySelectorAll(".mo").forEach(m=>{m.classList.remove("on");m.querySelector(".pl").textContent="▶"});$("nb").textContent="♪ 듣고 싶은 시간을 눌러 보세요";cur=-1}
 document.addEventListener("click",e=>{
-  const m=e.target.closest(".mo");if(m){const i=+m.dataset.m;if(i===cur){stop();return}stop();cur=i;m.classList.add("on");m.querySelector(".pl").innerHTML='<span class="eqs"><i></i><i></i><i></i></span>';GS.play(DAY[i][4],DAY[i][5]);$("nb").textContent=`♪ ${DAY[i][1]} · ${DAY[i][2]} 재생 중`;return}
+  const m=e.target.closest(".mo");if(m){const i=+m.dataset.m;if(i===cur){stop();return}stop();cur=i;m.classList.add("on");m.querySelector(".pl").innerHTML='<span class="eqs"><i></i><i></i><i></i></span>';const tk=GS.track(DAY[i][4],DAY[i][5]);if(tk){$("embF").src="https://suno.com/embed/"+tk.id;$("embT").textContent=DAY[i][1];$("embS").textContent=" · "+DAY[i][2]+" · ▶를 눌러 재생";$("emb").hidden=false}else GS.play(DAY[i][4],DAY[i][5]);$("nb").textContent=`♪ ${DAY[i][1]} · ${DAY[i][2]} 재생 중`;return}
   if(e.target.closest("[data-trial]")){$("m").hidden=false;$("f1").hidden=false;$("f2").hidden=true;return}
   if(e.target.closest("[data-close]")||e.target===$("m"))$("m").hidden=true});
 $("ft").onsubmit=e=>{e.preventDefault();const s=GS.addStore($("cn").value.trim(),0,$("cp").value.trim());s.plan="basic";GS.save();$("f1").hidden=true;const d=$("f2");d.hidden=false;d.innerHTML=`<h3 class="serif" style="font-family:var(--serif)">체험이 시작됐어요 ☕</h3><p style="color:var(--mute);font-size:.9rem;margin-top:6px">매장 코드</p><div class="big">${s.code}</div><p style="color:var(--mute);font-size:.86rem;margin-bottom:18px">가게 폰에서 플레이어를 열고 이 코드를 넣어 주세요.</p><a class="btn p" style="width:100%" href="player.html?c=${s.code}">플레이어 열기</a>`};
-addEventListener("keydown",e=>{if(e.key==="Escape")$("m").hidden=true});
+addEventListener("keydown",e=>{if(e.key==="Escape")$("m").hidden=true});$("embX").onclick=()=>stop();
 addEventListener("scroll",()=>$("nav").classList.toggle("s",scrollY>40),{passive:true});
 addEventListener("load",()=>$("hero").classList.add("ld"));
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{rootMargin:"0px 0px -8% 0px"});
