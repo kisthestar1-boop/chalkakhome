@@ -15,7 +15,7 @@ const PRESETS=[ // [업종, 템포, 음색, 화음(반음)]
 ];
 const NAMES=["아침 햇살","창가 자리","오후 세 시","골목 산책","따뜻한 잔","노을 무렵","작은 정원","빗소리 위로","느린 일요일","커튼 사이","주말 장사","마감 한 시간 전"];
 let AC=null,master=null,timer=null,step=0,P=0,N=1,vol=.6,onTick=null,onEnd=null;
-const AUD=typeof Audio!=="undefined"?new Audio():null;let aTick=null,aOn=false;if(AUD){AUD.preload="auto";AUD.onended=()=>{onEnd&&onEnd()}}
+const AUD=typeof Audio!=="undefined"?new Audio():null;let aTick=null,aOn=false;let aFail=false;if(AUD){AUD.preload="auto";AUD.onended=()=>{onEnd&&onEnd()};AUD.onerror=()=>{if(!aOn)return;aFail=true;aOn=false;clearInterval(aTick);window.GS.play(P,N)}}
 const TR=p=>(window.MOODON_TRACKS||[]).filter(t=>t.p===p);
 const track=(p,n)=>{const L=TR(p);return L.length?L[(n-1)%L.length]:null};
 const mood=()=>{const h=new Date().getHours();return h<11?["아침",.85]:h<17?["오후",1]:["저녁",1.1]};
@@ -38,11 +38,11 @@ window.GS={PRESETS,NAMES,mood,today,addDays,PRICE:3900,PLUS:8900,TRIAL:14,
   get playing(){return !!timer||aOn},
   set onTick(f){onTick=f},set onEnd(f){onEnd=f},
   track,tracks:TR,
-  play(p,n){const t=track(p,n);if(t&&AUD){clearTimeout(timer);timer=null;P=p;N=n;if(!AUD.src.includes(t.id))AUD.src=window.MOODON_URL(t.id);AUD.volume=vol;aOn=true;AUD.play().catch(()=>{});clearInterval(aTick);aTick=setInterval(()=>{if(!AUD.paused)onTick&&onTick()},250);return}
+  play(p,n){const t=aFail?null:track(p,n);if(t&&AUD){clearTimeout(timer);timer=null;P=p;N=n;if(!AUD.src.includes(t.id))AUD.src=window.MOODON_URL(t.id);AUD.volume=vol;aOn=true;AUD.play().catch(()=>{});clearInterval(aTick);aTick=setInterval(()=>{if(!AUD.paused)onTick&&onTick()},250);return}
     if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.connect(AC.destination)}master.gain.value=vol;AC.resume();clearTimeout(timer);P=p;N=n;step=0;tick()},
   stop(){clearTimeout(timer);timer=null;if(AUD){AUD.pause();aOn=false;clearInterval(aTick)}},
   setVol(v){vol=v;if(master)master.gain.value=v;if(AUD)AUD.volume=v},
-  name(p,n){const t=track(p,n);return t?t.t:NAMES[(n*7+p*3)%NAMES.length]},
+  name(p,n){const t=aFail?null:track(p,n);return t?t.t:NAMES[(n*7+p*3)%NAMES.length]},
   get audio(){return AUD},
   stores:()=>S,save,
   addStore(name,type,phone){let code;do{code=String(1000+Math.floor(Math.random()*9000))}while(S.some(s=>s.code===code));const s={name,type,code,phone,start:today(),paid:false};S.push(s);save();return s},
