@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>무드온 곡 듣기</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#060606;--card:#111113;--line:#25252a;--fg:#F5F3EF;--mute:#9d9a95;--a1:#FFB547;--grad:linear-gradient(95deg,#FFC25C,#FF7A3D);--ink:#1b0f02;--red:#FF5D52}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--fg);font-family:Pretendard,-apple-system,sans-serif;padding:calc(18px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 140px max(16px,env(safe-area-inset-left));max-width:720px;margin:0 auto}
+h1{font-size:1.5rem;letter-spacing:-.03em}
+.logo{font-weight:900;letter-spacing:-.05em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.d{color:var(--mute);font-size:.88rem;margin:6px 0 18px;line-height:1.6}
+.g{margin-top:22px}
+.g h2{font-size:1rem;margin-bottom:8px;display:flex;justify-content:space-between}
+.g h2 small{color:var(--mute);font-weight:500}
+.t{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:8px}
+.t.on{border-color:var(--a1);background:#1a140b}
+.pb{flex:none;width:42px;height:42px;border-radius:50%;border:0;background:#222226;color:#fff;font-size:.95rem;cursor:pointer}
+.t.on .pb{background:var(--grad);color:var(--ink)}
+.tx{flex:1;min-width:0}
+.tx b{display:block;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx small{color:var(--mute);font-size:.76rem}
+.lk{flex:none;background:none;border:0;font-size:1.35rem;cursor:pointer;color:#555;padding:4px}
+.lk.on{color:var(--red)}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:rgba(12,12,14,.96);border-top:1px solid var(--line);backdrop-filter:blur(10px)}
+.bar .in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bar .now{flex:1;min-width:0;font-size:.86rem}
+.bar .now b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .now small{color:var(--mute)}
+.prog{height:3px;border-radius:2px;background:#2a2a2e;margin-top:6px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--grad)}
+.cbtn{border:0;border-radius:12px;padding:10px 14px;font-weight:800;font-size:.85rem;background:var(--grad);color:var(--ink);cursor:pointer;white-space:nowrap}
+.auto{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--mute);margin-top:6px}
+.auto input{accent-color:var(--a1)}
+#out{white-space:pre-wrap;font-size:.8rem;background:#111;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;color:#ddd}
+</style>
+</head>
+<body>
+<span class="logo" style="font-size:1.3rem">moodon</span>
+<h1 style="margin-top:8px">곡 듣기 · 고르기</h1>
+<p class="d">업종별로 들어 보시고 좋은 곡에 ♥를 눌러 주세요.<br>다 고르시면 아래 <b style="color:var(--a1)">고른 곡 복사</b>를 눌러 Claude에게 붙여 넣어 주시면 돼요.</p>
+<label class="auto"><input type="checkbox" id="auto" checked>한 곡 끝나면 같은 업종 다음 곡 자동 재생 (매장처럼)</label>
+<div id="list"></div>
+<div id="out" hidden></div>
+<div class="bar"><div class="in"><div class="now"><b id="nT">곡을 눌러 재생하세요</b><small id="nS">무드온 AI 오리지널</small><div class="prog"><i id="pg"></i></div></div><button class="cbtn" id="copy">고른 곡 복사 <span id="cnt">0</span></button></div></div>
+<script src="tracks.js"></script>
+<script>
+const G=["☕ 카페","🍜 식당","🍗 치킨·호프","💇 미용실·네일","🍷 바·와인바","💪 헬스장","🧘 요가·스파","📚 스터디카페","👗 옷가게·편집숍","🎧 요즘 감성 (20~40대)"];
+const T=window.MOODON_TRACKS,A=new Audio();let cur=-1,likes={};
+try{likes=JSON.parse(localStorage.getItem("moodon_likes")||"{}")}catch(_){}
+const save=()=>{try{localStorage.setItem("moodon_likes",JSON.stringify(likes))}catch(_){}};
+const fmt=s=>Math.floor(s/60)+":"+String(Math.round(s%60)).padStart(2,"0");
+function render(){document.getElementById("list").innerHTML=G.map((g,p)=>{const L=T.map((t,i)=>[t,i]).filter(([t])=>t.p===p);if(!L.length)return"";return`<div class="g"><h2>${g}<small>${L.length}곡</small></h2>${L.map(([t,i])=>`<div class="t ${i===cur?"on":""}" data-i="${i}"><button class="pb" data-play="${i}" aria-label="재생">${i===cur&&!A.paused?"❚❚":"▶"}</button><div class="tx"><b>${t.t}</b><small>${fmt(t.d)}</small></div><button class="lk ${likes[t.id]?"on":""}" data-like="${t.id}" aria-label="좋아요">♥</button></div>`).join("")}</div>`}).join("");
+  document.getElementById("cnt").textContent=Object.keys(likes).filter(k=>likes[k]).length}
+function play(i){cur=i;const t=T[i];A.src=MOODON_URL(t.id);A.play().catch(()=>{});document.getElementById("nT").textContent=t.t;document.getElementById("nS").textContent=G[t.p]+" · "+fmt(t.d);render()}
+document.addEventListener("click",e=>{const p=e.target.closest("[data-play]");if(p){const i=+p.dataset.play;if(i===cur){A.paused?A.play():A.pause();render()}else play(i);return}
+  const l=e.target.closest("[data-like]");if(l){likes[l.dataset.like]=!likes[l.dataset.like];save();render()}});
+A.onended=()=>{if(!document.getElementById("auto").checked||cur<0)return;const p=T[cur].p;const L=T.map((t,i)=>i).filter(i=>T[i].p===p);play(L[(L.indexOf(cur)+1)%L.length])};
+A.ontimeupdate=()=>{document.getElementById("pg").style.width=(A.duration?A.currentTime/A.duration*100:0)+"%"};
+A.onplay=A.onpause=render;
+document.getElementById("copy").onclick=()=>{const sel=T.filter(t=>likes[t.id]).map(t=>`${G[t.p].split(" ")[1]} · ${t.t}`);const txt="무드온 고른 곡 "+sel.length+"곡\n"+sel.join("\n");const o=document.getElementById("out");o.hidden=false;o.textContent=txt;try{navigator.clipboard.writeText(txt)}catch(_){}document.getElementById("copy").firstChild.textContent="복사됨 ";};
+render();
+</script>
+</body>
+</html>

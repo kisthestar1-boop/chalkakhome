@@ -154,7 +154,7 @@ td.c{font-weight:800;letter-spacing:.15em;color:var(--a1)}
   </div>
   <div id="vPlay" class="main">
     <div class="now"><div class="art" id="art"></div>
-      <div class="mood" id="mood"></div><div class="title" id="title"></div><div class="ai">AI 작곡 · 무드온 오리지널 (시험 음원)</div>
+      <div class="mood" id="mood"></div><div class="title" id="title"></div><div class="ai">AI 작곡 · 무드온 오리지널</div>
       <div class="bars" id="bars"></div>
       <div class="ctrl"><button class="lk" id="lk" aria-label="좋아요"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg></button><button class="big" id="pp" aria-label="재생/멈춤"></button><button id="sk" aria-label="넘기기"><svg viewBox="0 0 24 24"><path d="M5 5l9 7-9 7zM16 5h3v14h-3z"/></svg></button></div>
       <div class="vol">🔈<input type="range" id="vol" min="0" max="100" value="70" aria-label="음량">🔊</div>
@@ -181,11 +181,12 @@ td.c{font-weight:800;letter-spacing:.15em;color:var(--a1)}
 <div class="info"><small id="tvK"></small><h2 id="tvH"></h2><p id="tvP"></p></div>
 <div class="np"><span>♪ 지금 나오는 곡</span><b id="tvSong"></b><span class="st" id="tvStore"></span></div><button class="x" id="tvX">✕ 닫기</button></div>
 
+<script src="tracks.js"></script>
 <script src="engine.js"></script>
 <script>
 const $=id=>document.getElementById(id),esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const IC={play:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>'};
-const ART=["c2.jpg","c7.jpg","c8.jpg","c6.jpg","c12.jpg","c9.jpg","c3.jpg","c5.jpg","c10.jpg"];
+const ART=["c2.jpg","c7.jpg","c8.jpg","c6.jpg","c12.jpg","c9.jpg","c3.jpg","c5.jpg","c10.jpg","c11.jpg"];
 const SK="moodon_me";let me=null,P=0,N=1,likes={},skips={},wl=null;
 const st=(k,v)=>{try{v===undefined?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}},gt=k=>{try{return localStorage.getItem(k)}catch(_){return null}};
 const digitsOnly=s=>String(s||"").replace(/\D/g,"");

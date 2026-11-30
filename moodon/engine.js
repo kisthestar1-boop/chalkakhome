@@ -10,10 +10,14 @@ const PRESETS=[ // [업종, 템포, 음색, 화음(반음)]
   ["💪 헬스장",124,"square",[[0,7,12],[3,10,15],[5,12,17],[7,14,19]]],
   ["🧘 요가·스파",58,"sine",[[0,7,14],[5,12,19],[3,10,17],[0,7,14]]],
   ["📚 스터디카페",66,"triangle",[[0,4,7,11],[9,12,16,19],[5,9,12,16],[7,11,14,17]]],
-  ["👗 옷가게·편집숍",108,"triangle",[[0,4,7,11],[2,5,9,12],[4,7,11,14],[5,9,12,16]]]
+  ["👗 옷가게·편집숍",108,"triangle",[[0,4,7,11],[2,5,9,12],[4,7,11,14],[5,9,12,16]]],
+  ["🎧 요즘 감성 2040",100,"triangle",[[0,4,7,11],[5,9,12,16],[9,12,16,19],[7,11,14,17]]]
 ];
 const NAMES=["아침 햇살","창가 자리","오후 세 시","골목 산책","따뜻한 잔","노을 무렵","작은 정원","빗소리 위로","느린 일요일","커튼 사이","주말 장사","마감 한 시간 전"];
 let AC=null,master=null,timer=null,step=0,P=0,N=1,vol=.6,onTick=null,onEnd=null;
+const AUD=typeof Audio!=="undefined"?new Audio():null;let aTick=null,aOn=false;if(AUD){AUD.preload="auto";AUD.onended=()=>{onEnd&&onEnd()}}
+const TR=p=>(window.MOODON_TRACKS||[]).filter(t=>t.p===p);
+const track=(p,n)=>{const L=TR(p);return L.length?L[(n-1)%L.length]:null};
 const mood=()=>{const h=new Date().getHours();return h<11?["아침",.85]:h<17?["오후",1]:["저녁",1.1]};
 function note(f,t,d,type,g){const o=AC.createOscillator(),G=AC.createGain();o.type=type;o.frequency.value=f;G.gain.setValueAtTime(0,t);G.gain.linearRampToValueAtTime(g,t+.08);G.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(G).connect(master);o.start(t);o.stop(t+d+.05)}
 function tick(){const p=PRESETS[P],beat=60/(p[1]*mood()[1]),ch=p[3][Math.floor(step/4)%p[3].length],root=196*Math.pow(2,((N*5)%7-3)/12),t=AC.currentTime+.05;
@@ -31,12 +35,15 @@ if(!Array.isArray(S))S=[
   {name:"내외동 바삭치킨(예시)",type:2,code:"9033",phone:"010-****-7765",start:addDays(today(),-3),paid:false,plan:"plus"}];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(_){}};
 window.GS={PRESETS,NAMES,mood,today,addDays,PRICE:3900,PLUS:8900,TRIAL:14,
-  get playing(){return !!timer},
+  get playing(){return !!timer||aOn},
   set onTick(f){onTick=f},set onEnd(f){onEnd=f},
-  play(p,n){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.connect(AC.destination)}master.gain.value=vol;AC.resume();clearTimeout(timer);P=p;N=n;step=0;tick()},
-  stop(){clearTimeout(timer);timer=null},
-  setVol(v){vol=v;if(master)master.gain.value=v},
-  name(p,n){return NAMES[(n*7+p*3)%NAMES.length]},
+  track,tracks:TR,
+  play(p,n){const t=track(p,n);if(t&&AUD){clearTimeout(timer);timer=null;P=p;N=n;if(!AUD.src.includes(t.id))AUD.src=window.MOODON_URL(t.id);AUD.volume=vol;aOn=true;AUD.play().catch(()=>{});clearInterval(aTick);aTick=setInterval(()=>{if(!AUD.paused)onTick&&onTick()},250);return}
+    if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.connect(AC.destination)}master.gain.value=vol;AC.resume();clearTimeout(timer);P=p;N=n;step=0;tick()},
+  stop(){clearTimeout(timer);timer=null;if(AUD){AUD.pause();aOn=false;clearInterval(aTick)}},
+  setVol(v){vol=v;if(master)master.gain.value=v;if(AUD)AUD.volume=v},
+  name(p,n){const t=track(p,n);return t?t.t:NAMES[(n*7+p*3)%NAMES.length]},
+  get audio(){return AUD},
   stores:()=>S,save,
   addStore(name,type,phone){let code;do{code=String(1000+Math.floor(Math.random()*9000))}while(S.some(s=>s.code===code));const s={name,type,code,phone,start:today(),paid:false};S.push(s);save();return s},
   status(s){if(s.paid)return{k:"paid",t:"유료 이용 중"};const left=14-Math.floor((new Date(today())-new Date(s.start))/864e5);return left>0?{k:"trial",t:`체험 ${left}일 남음`}:{k:"end",t:"체험 끝남"}}

@@ -326,7 +326,7 @@ footer{padding:64px 0 40px;background:#050505;border-top:1px solid var(--line);f
     <p class="sub">매장 분위기별로 골라 들어 보세요. 사진을 누르면 재생되고, 한 번 더 누르면 멈춰요.</p>
     <div class="row"><h3>따뜻한 감성</h3><div class="covers" id="r1"></div></div>
     <div class="row" style="margin-bottom:0"><h3>활기찬 매장</h3><div class="covers" id="r2"></div></div>
-    <span class="ai-tag">미리 듣기는 시험 음원이에요 · 실제 서비스 곡은 매달 새로 추가돼요</span>
+    <span class="ai-tag">무드온 AI 오리지널 곡 · 매달 새 곡이 추가돼요</span>
   </div>
 </section>
 
@@ -467,6 +467,7 @@ footer{padding:64px 0 40px;background:#050505;border-top:1px solid var(--line);f
   <div id="tDone" hidden style="text-align:center"></div>
 </div></div>
 
+<script src="tracks.js"></script>
 <script src="engine.js"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -481,7 +482,7 @@ function stopAll(){GS.stop();document.querySelectorAll(".cv.on,.chip.on").forEac
 document.addEventListener("click",e=>{
   const c=e.target.closest(".cv,.chip");if(c){if(cur===c){stopAll();return}stopAll();cur=c;c.classList.add("on");
     if(c.classList.contains("cv")){c.querySelector(".pl span").innerHTML=PAUSE;c.classList.add("playing");GS.play(+c.dataset.p,+c.dataset.n)}
-    else{const p=+c.dataset.chip;GS.play(p,1);$("demo").classList.add("playing");$("dtx").innerHTML=`<b style="color:#fff">${GS.PRESETS[p][0]}</b> · ${GS.mood()[0]} 분위기 · ${GS.name(p,1)} 재생 중 <span style="color:var(--dim)">(시험 음원)</span>`}return}
+    else{const p=+c.dataset.chip;GS.play(p,1);$("demo").classList.add("playing");$("dtx").innerHTML=`<b style="color:#fff">${GS.PRESETS[p][0]}</b> · ${GS.mood()[0]} 분위기 · ${GS.name(p,1)} 재생 중`}return}
   if(e.target.closest("[data-trial]")){const pl=e.target.closest("[data-trial]").dataset.plan;if(pl)$(pl==="basic"?"pB":"pP").checked=true;$("mTrial").hidden=false;$("tForm").hidden=false;$("tDone").hidden=true;return}
   if(e.target.closest("[data-close]")||e.target===$("mTrial"))$("mTrial").hidden=true});
 // TV slides
