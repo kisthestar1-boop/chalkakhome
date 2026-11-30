@@ -9,7 +9,7 @@ const P=[
  {n:"무드온 카페 하루 종일",s:"오픈부터 마감까지, 고민 없이 한 번에",k:"ALL DAY · 10곡",id:"889f6769-f5a6-41c1-8aa4-1b63377aa42c",c:["b2238684-e751-4304-86e8-d42d470bd17f","aee1d91b-f962-4236-9349-a10165d56e4d","4f2f50d6-9300-43fc-a454-bf9d29fc76d3","b533721b-20c4-4cd2-b6f3-57061318d273"]}
 ];
 window.MOODON_PLAYLISTS=P;window.MOODON_COVER=C;
-const css=`.mpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+const css=`.mpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .mpl a{display:block;text-decoration:none;color:inherit;border-radius:20px;overflow:hidden;background:#15120f;box-shadow:0 10px 30px rgba(0,0,0,.18);transition:transform .5s ease}
 .mpl a:hover{transform:translateY(-3px)}
 .mpl .cv{position:relative;aspect-ratio:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
@@ -18,7 +18,7 @@ const css=`.mpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px
 .mpl .cv:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.72))}
 .mpl .k{position:absolute;left:14px;top:12px;z-index:1;font-size:.66rem;letter-spacing:.14em;color:#fff;background:rgba(0,0,0,.35);backdrop-filter:blur(6px);padding:4px 9px;border-radius:99px}
 .mpl .nm{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;color:#fff}
-.mpl .nm b{display:block;font-size:1.05rem;letter-spacing:-.02em;font-family:'Gowun Batang',Pretendard,serif}
+.mpl .nm b{display:block;font-size:.98rem;letter-spacing:-.02em;font-family:'Gowun Batang',Pretendard,serif}
 .mpl .nm small{display:block;opacity:.85;font-size:.78rem;margin-top:3px}
 .mpl .go{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;color:#f5efe6;font-size:.84rem;font-weight:700}
 .mpl .go i{font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#FFC25C,#FF7A3D);color:#1b0f02}
