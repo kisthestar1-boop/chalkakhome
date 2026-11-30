@@ -9,7 +9,10 @@ const P=[
  {n:"촛불 켜진 저녁 재즈",s:"하루를 닫기 전, 조금 느린 대화",k:"EVENING · 19:00",id:"b28c2259-9f00-4f2a-9819-f8fd3c5e6680",t:S("3e508b14-5f32-42ee-b760-1f2263e2bf30=229,acb82479-c25e-4c8d-9985-9d55e8708718=220,91cef160-6450-4e54-9a85-d3be3a5536f3=208,9eeb53b4-a4f0-49cf-b02a-f11d1647dc7f=202,968d3856-8a92-4b6d-9251-fe343d60acf8=214,7621b636-a64a-4d97-9547-15f7d5dca078=198")},
  {n:"무드온 카페 하루 종일",s:"오픈부터 마감까지, 고민 없이 한 번에",k:"ALL DAY",id:"889f6769-f5a6-41c1-8aa4-1b63377aa42c",t:S("b2238684-e751-4304-86e8-d42d470bd17f=207,aee1d91b-f962-4236-9349-a10165d56e4d=207,4f2f50d6-9300-43fc-a454-bf9d29fc76d3=192,b533721b-20c4-4cd2-b6f3-57061318d273=205,75cd31d1-a1de-4bee-a509-844a7165383c=196,3811a5f4-5e70-4cf1-8f97-af2ff33daf67=192,d8f15426-5a50-4be1-91e9-1555f4d6024e=192,bd9a1bdf-cdad-46f9-92e5-223add8b9dcf=233,92b86aea-03f6-4655-99ef-009a4690e9cd=197,665c0e45-1dd1-4844-bf52-0a06d0f3b0c8=212")}
 ];
-window.MOODON_PLAYLISTS=P;window.MOODON_COVER=C;
+/* 장르별 리스트 (곡 파일이 있는 것만 재생, 새 곡은 추가되는 대로 여기에) */
+const GN=[["🎹","피아노",[2]],["🎷","재즈",[3]],["🌴","보사노바·어쿠스틱",[0,1]]];
+GN.forEach(([ic,n,from])=>{const seen=new Set(),t=[];from.forEach(k=>P[k].t.forEach(x=>{if(!seen.has(x[0])){seen.add(x[0]);t.push(x)}}));P.push({n:n+" 모음",s:"장르로 듣기",k:"GENRE",id:"",t,g:1,ic})});
+window.MOODON_PLAYLISTS=P;window.MOODON_GENRES=P.map((p,i)=>p.g?{i,ic:p.ic,n:p.n.replace(" 모음","")}:null).filter(Boolean);window.MOODON_COVER=C;
 const css=`.mpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .mpl button{all:unset;cursor:pointer;display:block;border-radius:20px;overflow:hidden;background:#15120f;box-shadow:0 10px 30px rgba(0,0,0,.18);transition:transform .5s ease}
 .mpl button:hover{transform:translateY(-3px)}
@@ -65,7 +68,7 @@ function stop(){A.pause();cur=-1;document.querySelectorAll(".mpl button").forEac
 if("mediaSession" in navigator){try{const ms=navigator.mediaSession;ms.setActionHandler("play",()=>A.play());ms.setActionHandler("pause",()=>A.pause());ms.setActionHandler("nexttrack",()=>go(idx+1));ms.setActionHandler("previoustrack",()=>go(idx-1))}catch(_){}}
 window.MoodonPlay={start,stop,toggle,next:()=>{if(cur>=0)go(idx+1)},prev:()=>{if(cur>=0)go(idx-1)},state,on:f=>LS.push(f)};
 window.renderMoods=function(el){if(typeof el==="string")el=document.getElementById(el);if(!el)return;
- el.innerHTML='<div class="mpl">'+P.map((p,i)=>`<button data-pl="${i}" aria-label="${p.n} 쭉 틀기"><div class="cv"><span class="k">${p.k}</span>${(p.t.length<4?p.t.concat(p.t):p.t).slice(0,4).map(([id])=>`<img src="${C(id)}" alt="" loading="lazy">`).join("")}<div class="nm"><b>${p.n}</b><small>${p.s}</small></div></div><div class="go">누르면 바로 쭉<i>▶</i></div></button>`).join("")+'</div><p class="mpl-note">분위기 하나만 누르세요. 화면을 꺼도 다음 곡이 알아서 이어져요.</p>';
+ el.innerHTML='<div class="mpl">'+P.map((p,i)=>p.g?'':`<button data-pl="${i}" aria-label="${p.n} 쭉 틀기"><div class="cv"><span class="k">${p.k}</span>${(p.t.length<4?p.t.concat(p.t):p.t).slice(0,4).map(([id])=>`<img src="${C(id)}" alt="" loading="lazy">`).join("")}<div class="nm"><b>${p.n}</b><small>${p.s}</small></div></div><div class="go">누르면 바로 쭉<i>▶</i></div></button>`).join("")+'</div><p class="mpl-note">분위기 하나만 누르세요. 화면을 꺼도 다음 곡이 알아서 이어져요.</p>';
  el.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>+b.dataset.pl===cur?stop():start(+b.dataset.pl))};
 document.querySelectorAll("[data-moods]").forEach(e=>renderMoods(e));
 })();
