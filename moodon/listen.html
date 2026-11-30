@@ -60,7 +60,7 @@ document.addEventListener("click",e=>{const p=e.target.closest("[data-play]");if
   const l=e.target.closest("[data-like]");if(l){likes[l.dataset.like]=!likes[l.dataset.like];save();render()}});
 A.onended=()=>{if(!document.getElementById("auto").checked||cur<0)return;const p=T[cur].p;const L=T.map((t,i)=>i).filter(i=>T[i].p===p);play(L[(L.indexOf(cur)+1)%L.length])};
 A.ontimeupdate=()=>{document.getElementById("pg").style.width=(A.duration?A.currentTime/A.duration*100:0)+"%"};
-A.onplay=A.onpause=render;A.onerror=()=>{document.getElementById("nT").textContent="아직 재생 준비 중인 곡이에요";document.getElementById("nS").textContent="Suno에서 공개로 바꾸면 여기서 바로 들을 수 있어요"};
+A.onplay=A.onpause=render;A.onerror=()=>{if(cur<0)return;const t=T[cur];document.getElementById("nT").textContent="아직 무드온에 파일이 없는 곡이에요";document.getElementById("nS").innerHTML=`<a href="https://suno.com/song/${t.id}" target="_blank" rel="noopener" style="color:var(--a1);font-weight:700">▶ Suno에서 바로 듣기</a>`};
 document.getElementById("copy").onclick=()=>{const sel=T.filter(t=>likes[t.id]).map(t=>`${G[t.p].split(" ")[1]} · ${t.t}`);const txt="무드온 고른 곡 "+sel.length+"곡\n"+sel.join("\n");const o=document.getElementById("out");o.hidden=false;o.textContent=txt;try{navigator.clipboard.writeText(txt)}catch(_){}document.getElementById("copy").firstChild.textContent="복사됨 ";};
 render();
 </script>
