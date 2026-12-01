@@ -1,0 +1,132 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>숲결한의원 · 자연에서 시작해 균형으로</title>
+<meta name="description" content="숲결한의원 — 3대째 이어온 한방 진료. 한약·침·추나·체질 다이어트. 한의원 홈페이지 예시 (찰칵홈 시안)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#F8F6F1;--ink:#26302A;--sub:#6E766F;--gold:#C7A46A;--deep:#18201A;--moss:#4E6B52;--line:#E4E0D6}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Inter,Pretendard,sans-serif;background:var(--bg);color:var(--ink);word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+header{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:28px;background:rgba(24,32,26,.55);backdrop-filter:blur(14px);color:#fff;border-radius:40px;padding:10px 12px 10px 22px;font-size:13.5px;white-space:nowrap}
+header .lg{font-weight:700;font-size:16px;letter-spacing:-.3px}header .lg small{font-weight:400;opacity:.7;margin-left:6px;font-size:11px;letter-spacing:1px}
+header nav{display:flex;gap:22px;opacity:.9}header .bk{background:var(--gold);color:var(--deep);font-weight:700;border-radius:30px;padding:9px 18px}
+/* HERO shrink */
+.stage{height:260vh;position:relative}
+.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.frame{position:absolute;left:50%;top:50%;width:100vw;height:100vh;transform:translate(-50%,-50%);overflow:hidden;will-change:width,height}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:62% 40%}
+.frame:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(24,32,26,.45),transparent 50%)}
+.htx{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:#fff;z-index:3;width:90%;transition:opacity .2s}
+.htx h1{font-weight:600;font-size:clamp(34px,4.6vw,66px);line-height:1.15;letter-spacing:-1px}.htx p{margin-top:16px;font-size:16px;opacity:.9}
+.cap{position:absolute;left:50%;transform:translateX(-50%);text-align:center;color:var(--moss);font-size:16px;line-height:1.75;z-index:3;width:90%;opacity:0}
+.fl{position:absolute;z-index:2;overflow:hidden;opacity:0;will-change:transform}.fl img{width:100%;height:100%;object-fit:cover}
+/* philosophy */
+.phil{padding:60px 5vw 160px}.phil .t{text-align:center;margin-bottom:60px}.phil .t small{color:var(--gold);letter-spacing:3px;font-size:12px}.phil .t h2{font-weight:600;font-size:clamp(28px,3vw,42px);margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:start}
+.card{position:relative;overflow:hidden;color:#fff}.card img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:1.4s}.card:hover img{transform:scale(1.04)}
+.card:nth-child(2){margin-top:90px}.card:nth-child(3){margin-top:180px}
+.card .c{position:absolute;left:28px;top:28px;right:28px}.card b{font-size:28px;font-weight:600}.card p{margin-top:6px;font-size:15px;opacity:.92}
+.card:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42),transparent 40%)}.card .c{z-index:2}
+/* years */
+.years{background:linear-gradient(180deg,#1E2820,#0B0F0C);color:#fff;height:300vh;position:relative}
+.ys{position:sticky;top:0;height:100vh;display:flex;align-items:center;justify-content:center}
+.yr{display:flex;align-items:center;gap:3vw;font-weight:500;font-size:clamp(56px,9vw,140px);letter-spacing:-2px}
+.yr .a{color:var(--gold)}.yr .b{background:linear-gradient(90deg,var(--gold) var(--p,0%),#3a3f3a var(--p,0%));-webkit-background-clip:text;background-clip:text;color:transparent}
+.yr i{display:block;height:1px;background:rgba(255,255,255,.6);width:var(--w,30vw);transition:width .1s}
+.ytx{position:absolute;bottom:16vh;left:0;right:0;text-align:center;color:#d5d2c8;font-size:16px}
+.yc{position:absolute;left:50%;top:50%;width:min(560px,80vw);transform:translate(-50%,-50%);opacity:0;transition:opacity .6s,transform .8s}
+.yc.on{opacity:1;transform:translate(-50%,-55%)}.yc img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.yc .c{position:absolute;left:24px;top:22px;text-shadow:0 1px 10px rgba(0,0,0,.5)}.yc b{font-size:22px}.yc p{font-size:14px;opacity:.9;margin-top:4px}
+/* programs */
+.prog{padding:150px 5vw}.prog h2{font-weight:600;font-size:clamp(28px,3vw,42px)}.prog .lead{color:var(--sub);margin-top:12px;font-size:16px}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px}
+.pc{border:1px solid var(--line);background:#fff;padding:30px 26px;border-radius:4px;transition:.4s;cursor:pointer}.pc:hover{border-color:var(--moss);transform:translateY(-4px)}
+.pc em{font-style:normal;color:var(--gold);font-size:13px;letter-spacing:2px}.pc h3{font-size:21px;margin:12px 0 10px}.pc p{color:var(--sub);font-size:14.5px;line-height:1.7}
+.pc ul{list-style:none;margin-top:16px;font-size:13.5px}.pc li{padding:6px 0;border-top:1px dashed var(--line)}
+/* mist */
+.mist{position:relative;min-height:100vh;background:url(mist.jpg) center 70%/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 5vw}
+.mist h2{font-weight:600;font-size:clamp(30px,3.4vw,48px);color:#2d3a31}.mist p{color:#56625a;margin-top:12px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(180px,240px));gap:16px;margin-top:44px}
+.nums div{background:rgba(255,255,255,.55);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7);padding:24px;text-align:left;border-radius:6px}
+.nums small{color:#56625a;font-size:13px}.nums b{display:block;font-size:46px;font-weight:500;color:#2d3a31;margin-top:4px}.nums b sup{font-size:22px}
+.btn{display:inline-flex;align-items:center;gap:10px;margin-top:34px;background:var(--deep);color:#fff;border-radius:40px;padding:15px 26px;font-weight:600;font-size:15px}
+.btn i{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--deep);display:flex;align-items:center;justify-content:center;font-style:normal}
+/* visit */
+.visit{background:var(--deep);color:#e8e5dc;padding:130px 5vw;display:grid;grid-template-columns:1fr 1fr;gap:5vw}
+.visit h2{font-weight:600;font-size:40px;color:#fff}.visit .lead{color:#aeb3aa;margin-top:12px;line-height:1.8}
+.hours{margin-top:30px;width:100%;border-collapse:collapse;font-size:15px}.hours td{padding:12px 0;border-bottom:1px solid #2e392f}.hours td:last-child{text-align:right}.hours tr.today td{color:var(--gold);font-weight:600}
+.now{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:13.5px;color:#cfe8d3}.now:before{content:"";width:8px;height:8px;border-radius:50%;background:#6FCF83}
+#gmap{height:240px;margin-top:26px;border-radius:6px;z-index:1}
+form{background:#222c24;padding:34px;border-radius:6px;align-self:start}
+form h3{color:#fff;font-size:22px;margin-bottom:6px}form p{color:#9aa198;font-size:13.5px}
+form label{display:block;font-size:13px;color:#aeb3aa;margin:16px 0 6px}form input,form select,form textarea{width:100%;background:#18201A;border:1px solid #39443a;color:#fff;padding:13px 14px;border-radius:4px;font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{background:none;border:1px solid #39443a;color:#cfd3cb;border-radius:30px;padding:8px 14px;font:inherit;font-size:13px;cursor:pointer}.chips button.on{background:var(--gold);border-color:var(--gold);color:var(--deep);font-weight:600}
+form .sub{width:100%;margin-top:22px;background:var(--gold);color:var(--deep);border:0;padding:16px;border-radius:40px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+footer{background:#0B0F0C;color:#7d847c;padding:40px 5vw;font-size:12.5px;line-height:1.9}
+.hire{position:fixed;left:16px;bottom:16px;z-index:85;display:flex;align-items:center;gap:10px;background:#fff;border-radius:40px;padding:8px 8px 8px 16px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:600 13px Pretendard,sans-serif;color:#222;line-height:1.3}.hire b{background:#4E6B52;color:#fff;border-radius:30px;padding:9px 14px;font-weight:800}.hire small{color:#888;font-weight:500}
+.rv{opacity:0;transform:translateY(28px);transition:1.2s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media(max-width:900px){header nav{display:none}header{gap:14px}.cards,.pg{grid-template-columns:1fr 1fr}.card:nth-child(n){margin-top:0}.visit{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr 1fr;gap:8px}.nums b{font-size:30px}.hire{bottom:12px;left:10px;right:10px;justify-content:space-between}.fl{display:none}}
+@media(max-width:560px){.cards,.pg{grid-template-columns:1fr}}
+</style></head><body>
+<header><span class="lg">숲결한의원<small>SOOPGYEOL</small></span><nav><a href="#phil">철학</a><a href="#story">이야기</a><a href="#prog">진료</a><a href="#visit">오시는 길</a></nav><a class="bk" href="#visit">진료 예약</a></header>
+
+<section class="stage" id="top"><div class="stick">
+<div class="frame" id="frame"><img src="face.jpg" alt="쑥잎 그림자가 드리운 얼굴"></div>
+<div class="htx" id="htx"><h1>몸이 원래 가진 결로,<br>천천히 돌아가는 시간</h1><p>3대째 이어온 한방 진료 · 숲결한의원</p></div>
+<div class="cap" id="cap">자연에서 시작해, 균형으로 이어지고,<br>꼼꼼한 진단으로 확인합니다.</div>
+<div class="fl" data-x="-34" data-y="-26" data-w="150" data-h="190" data-s=".25"><img src="g3.jpg" alt=""></div>
+<div class="fl" data-x="31" data-y="-30" data-w="170" data-h="130" data-s=".35"><img src="g1.jpg" alt=""></div>
+<div class="fl" data-x="-27" data-y="24" data-w="200" data-h="150" data-s=".45"><img src="g4.jpg" alt=""></div>
+<div class="fl" data-x="33" data-y="22" data-w="140" data-h="180" data-s=".55"><img src="g2.jpg" alt=""></div>
+<div class="fl" data-x="-44" data-y="2" data-w="90" data-h="90" data-s=".6"><img src="mist.jpg" alt=""></div>
+</div></section>
+
+<section class="phil" id="phil"><div class="t rv"><small>OUR WAY</small><h2>숲결이 진료하는 세 가지 결</h2></div>
+<div class="cards"><div class="card rv"><img src="g3.jpg" alt="숲"><div class="c"><b>자연</b><p>몸이 원래 가진 힘을 먼저 봅니다.</p></div></div>
+<div class="card rv"><img src="g4.jpg" alt="한방차"><div class="c"><b>균형</b><p>몸에 꼭 필요한 만큼만 처방합니다.</p></div></div>
+<div class="card rv"><img src="g2.jpg" alt="약재를 다는 손"><div class="c"><b>근거</b><p>맥진·체성분 검사로 확인하고 설명합니다.</p></div></div></div>
+<div style="text-align:center"><a class="btn rv" href="#prog" style="background:var(--moss)">진료 프로그램 보기 <i>↗</i></a></div></section>
+
+<section class="years" id="story"><div class="ys"><div class="yr"><span class="a">1987</span><i id="yl"></i><span class="b" id="yb">2026</span></div>
+<div class="yc" id="yc1"><img src="g1.jpg" alt="한약장"><div class="c"><b>ROOTS · 1987</b><p>할아버지가 김해 장터 옆에 연 작은 한약방</p></div></div>
+<div class="yc" id="yc2"><img src="g2.jpg" alt="약재"><div class="c"><b>GROWTH · 2026</b><p>같은 약장, 더 정확한 진단으로 3대째</p></div></div>
+<div class="ytx" id="ytx">그때도 지금도, 같은 마음으로.</div></div></section>
+
+<section class="prog" id="prog"><div class="rv"><small style="color:var(--gold);letter-spacing:3px;font-size:12px">PROGRAMS</small><h2>이런 분들이 많이 찾아오세요</h2><p class="lead">처음 오시면 30분 상담으로 체질과 생활 습관부터 함께 봅니다.</p></div>
+<div class="pg"><div class="pc rv"><em>01</em><h3>만성 피로 · 수면</h3><p>아침이 무겁고 자도 개운하지 않을 때.</p><ul><li>맥진 · 체성분 검사</li><li>보약 · 침 치료</li></ul></div>
+<div class="pc rv"><em>02</em><h3>통증 · 추나</h3><p>목·허리·어깨, 자세에서 오는 통증.</p><ul><li>추나 요법 (건강보험)</li><li>약침 · 부항</li></ul></div>
+<div class="pc rv"><em>03</em><h3>체질 다이어트</h3><p>굶지 않고, 체질에 맞게 천천히.</p><ul><li>체질별 식단 안내</li><li>2주마다 체성분 확인</li></ul></div>
+<div class="pc rv"><em>04</em><h3>여성 · 산후 조리</h3><p>생리통, 갱년기, 출산 후 회복.</p><ul><li>여성 한의사 진료</li><li>산후 맞춤 한약</li></ul></div></div></section>
+
+<section class="mist"><h2 class="rv">김해에서, 3대째</h2><p class="rv">예시 수치입니다 · 실제 한의원 기록으로 바꿔 넣어요.</p>
+<div class="nums"><div class="rv"><small>진료한 해</small><b data-n="39">0<sup>년</sup></b></div><div class="rv"><small>다시 찾는 환자</small><b data-n="82">0<sup>%</sup></b></div><div class="rv"><small>한 분 상담 시간</small><b data-n="30">0<sup>분</sup></b></div></div>
+<a class="btn rv" href="#visit">첫 상담 예약하기 <i>↗</i></a></section>
+
+<section class="visit" id="visit"><div><h2 class="rv">오시는 길 · 진료 시간</h2><p class="lead rv">경남 김해시 율하로 000, 숲결빌딩 2층 · 주차 1시간 무료</p>
+<table class="hours rv" id="hrs"><tr data-d="1"><td>월 · 화 · 목 · 금</td><td>09:30 – 19:00</td></tr><tr data-d="3"><td>수요일</td><td>09:30 – 21:00 (야간)</td></tr><tr data-d="6"><td>토요일</td><td>09:30 – 14:00</td></tr><tr data-d="0"><td>일요일 · 공휴일</td><td>휴진</td></tr></table>
+<div class="now" id="now">지금 진료 중이에요</div><div id="gmap"></div></div>
+<form onsubmit="event.preventDefault();this.querySelector('.sub').textContent='예약이 접수되었어요 ✓ 곧 연락드릴게요'"><h3>첫 상담 예약</h3><p>남겨 주시면 진료 시간 확인 후 문자 드려요. (예시 화면)</p>
+<label>어디가 불편하세요?</label><div class="chips" id="chips"><button type="button">피로 · 수면</button><button type="button">통증 · 추나</button><button type="button">다이어트</button><button type="button">여성 · 산후</button><button type="button">보약 상담</button></div>
+<label>성함</label><input placeholder="홍길동"><label>연락처</label><input placeholder="010-0000-0000"><label>희망 날짜</label><input type="date"><button class="sub">예약 신청하기</button></form></section>
+<footer>숲결한의원 · 예시 한의원 · 찰칵홈이 만든 한의원 홈페이지 시안입니다 (실제 한의원이 아니에요)<br>© SOOPGYEOL KOREAN MEDICINE</footer>
+<a class="hire" href="https://chalkakhome.com/#contact" target="_blank" rel="noopener"><span>이 홈페이지, 우리 한의원 버전으로<br><small>찰칵홈 예시 · 결제 전 시안 무료</small></span><b>9.9만원부터 →</b></a>
+<script>
+const stage=document.querySelector('.stage'),frame=document.getElementById('frame'),htx=document.getElementById('htx'),cap=document.getElementById('cap'),fls=[...document.querySelectorAll('.fl')];
+const years=document.querySelector('.years'),yb=document.getElementById('yb'),yl=document.getElementById('yl'),yc1=document.getElementById('yc1'),yc2=document.getElementById('yc2'),ytx=document.getElementById('ytx');
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+function onScroll(){const vw=innerWidth,vh=innerHeight;
+ let p=cl((scrollY-stage.offsetTop)/(stage.offsetHeight-vh));const e=1-Math.pow(1-cl(p/.55),3);
+ const tw=vw<900?vw*.82:Math.min(560,vw*.36),th=tw*.56;frame.style.width=(vw-(vw-tw)*e)+'px';frame.style.height=(vh-(vh-th)*e)+'px';
+ htx.style.opacity=1-cl(p/.18);cap.style.opacity=cl((p-.4)/.15);cap.style.top=(vh/2+th/2+24)+'px';
+ fls.forEach(f=>{const s=+f.dataset.s,q=cl((p-s*.6)/.25);f.style.opacity=q;f.style.width=f.dataset.w+'px';f.style.height=f.dataset.h+'px';f.style.left=(vw/2+vw*f.dataset.x/100-f.dataset.w/2)+'px';f.style.top=(vh/2+vh*f.dataset.y/100-f.dataset.h/2-(p*120*s))+'px'});
+ let y=cl((scrollY-years.offsetTop)/(years.offsetHeight-vh));const fp=cl(y/.35);yb.style.setProperty('--p',(fp*100)+'%');yl.style.setProperty('--w',(vw<900?20:30)*(0.3+.7*fp)+'vw');
+ yc1.classList.toggle('on',y>.38&&y<.68);yc2.classList.toggle('on',y>=.68);ytx.style.opacity=y>.38?0:1}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');const n=e.target.querySelector('[data-n]')||(e.target.dataset.n?e.target:null);const b=e.target.querySelector('b[data-n]');if(b){const t=+b.dataset.n,su=b.querySelector('sup').outerHTML,s0=performance.now();const f=k=>{const q=Math.min(1,(k-s0)/1500);b.innerHTML=Math.round(t*(1-Math.pow(1-q,3)))+su;if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f)}io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>b.classList.toggle('on'));
+const d=new Date(),day=d.getDay(),h=d.getHours()+d.getMinutes()/60;const row=day==3?3:day==6?6:day==0?0:1;document.querySelector(`#hrs tr[data-d="${row}"]`)?.classList.add('today');
+const open=(day>=1&&day<=5&&h>=9.5&&h<(day==3?21:19))||(day==6&&h>=9.5&&h<14);const nw=document.getElementById('now');if(!open){nw.textContent='지금은 진료 시간이 아니에요 · 예약은 언제든 남겨 주세요';nw.style.color='#d9cfb8'}
+try{const m=L.map('gmap',{scrollWheelZoom:false}).setView([35.1703,128.8189],15);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(m);L.marker([35.1703,128.8189]).addTo(m).bindPopup('<b>숲결한의원</b><br>율하로 000, 2층').openPopup()}catch(e){}
+</script></body></html>
