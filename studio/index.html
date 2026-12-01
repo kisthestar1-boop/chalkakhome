@@ -303,6 +303,14 @@ body.ready .hrow.belt{opacity:1;filter:none}
 
 @media(max-width:680px){.belt .hcard{width:66vw}.belt .trk{animation-duration:95s}}
 @media (prefers-reduced-motion:reduce){.belt .trk{animation:none}.hrow.belt{overflow-x:auto;opacity:1;filter:none}}
+
+.hrow{counter-reset:w}
+.hrow .hcard{position:relative;counter-increment:w}
+.hrow .hcard::before{content:"No." counter(w,decimal-leading-zero);position:absolute;right:16px;bottom:16px;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:15px;color:#B9AA98}
+.hrow .hcard::after{content:"";position:absolute;inset:18% 8% -6%;z-index:-1;border-radius:30px;filter:blur(30px);opacity:0;transition:opacity 2.6s ease}
+body.ready .hrow .hcard::after{opacity:.55}
+.hrow .hcard:nth-child(1)::after{background:#3E5546}.hrow .hcard:nth-child(2)::after{background:#E9B9A3}.hrow .hcard:nth-child(3)::after{background:#FF8A3D}.hrow .hcard:nth-child(4)::after{background:#BFB4A4}.hrow .hcard:nth-child(5)::after{background:#4E7B5A}.hrow .hcard:nth-child(6)::after{background:#7A5E4E}
+.hero2::before{content:"";position:absolute;left:50%;top:58%;width:70vw;height:40vw;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,196,160,.35),transparent);pointer-events:none}
 </style>
 </head>
 <body>
