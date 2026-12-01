@@ -14,9 +14,9 @@ header nav{display:flex;gap:26px;font-size:12.5px;letter-spacing:1.2px;text-tran
 header .r{justify-content:flex-end}.logo{font-family:Italiana;font-size:26px;letter-spacing:6px}
 .cnt{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;font-size:10px;margin-left:4px}
 .hero{position:relative;height:calc(100vh - 100px);min-height:560px;overflow:hidden}
-.hero img{width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.42),transparent 45%)}
-.hero .t{position:absolute;left:4vw;bottom:7vh;z-index:2;color:#fff}
+.hero .t{position:absolute;left:4vw;bottom:15vh;z-index:2;color:#fff}
 .hero .s{font-size:12px;letter-spacing:3px;text-transform:uppercase;opacity:.9}
 .hero h1{font-family:Italiana;font-weight:400;font-size:clamp(48px,7vw,112px);line-height:.98;margin:12px 0 14px}
 .hero p{font-family:Pretendard;font-size:15px;opacity:.92}
@@ -28,7 +28,7 @@ header .r{justify-content:flex-end}.logo{font-family:Italiana;font-size:26px;let
 .look .side{display:flex;flex-direction:column;gap:3vw}
 .sec-h{display:flex;justify-content:space-between;align-items:end;padding:0 3vw 30px}.sec-h h2{font-family:Italiana;font-weight:400;font-size:48px}.sec-h a{font-size:12px;letter-spacing:2px;border-bottom:1px solid;padding-bottom:3px}
 .tabs{display:flex;gap:22px;padding:0 3vw 26px;font-size:13px;letter-spacing:1px}.tabs button{background:none;border:0;font:inherit;color:var(--sub);cursor:pointer;padding-bottom:6px;border-bottom:1px solid transparent}.tabs button.on{color:var(--ink);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 1.6vw;padding:0 3vw 140px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 1.6vw;padding:0 3vw 140px}
 .pd{cursor:pointer}.pd .ph{position:relative;aspect-ratio:3/4;overflow:hidden;background:#e7e2da}.pd img{width:100%;height:100%;object-fit:cover;transition:1.2s cubic-bezier(.2,.7,.2,1)}.pd:hover img{transform:scale(1.04)}
 .pd .w{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;font-size:15px;border:0;cursor:pointer}
 .pd .w.on{color:#B4553D}.pd .q{position:absolute;left:0;right:0;bottom:0;background:rgba(28,27,25,.86);color:#fff;text-align:center;padding:13px;font-size:12px;letter-spacing:1.5px;transform:translateY(100%);transition:.4s}.pd:hover .q{transform:none}
@@ -49,7 +49,7 @@ footer{padding:40px 3vw;font-size:12px;color:var(--sub);display:flex;justify-con
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:13px 22px;font-size:13px;opacity:0;transition:.4s;z-index:90}.toast.on{opacity:1;transform:translate(-50%,0)}
 .rv{opacity:0;transform:translateY(26px);transition:1.2s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
 @media(max-width:900px){header{grid-template-columns:auto 1fr auto}header nav.l{display:none}.look,.story,.visit{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.logo{font-size:21px;letter-spacing:4px}header .r a:not(:last-child){display:none}}
-</style></head><body>
+.hire{position:fixed;left:16px;bottom:16px;z-index:85;display:flex;align-items:center;gap:10px;background:#fff;border-radius:40px;padding:8px 8px 8px 16px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:600 13px Pretendard,sans-serif;color:#222;line-height:1.3}.hire b{background:#1C1B19;color:#fff;border-radius:30px;padding:9px 14px;font-weight:800}.hire small{color:#888;font-weight:500}@media(max-width:900px){.hire{bottom:66px;left:10px;right:10px;justify-content:space-between}}</style></head><body>
 <div class="topbar">2026 WINTER COLLECTION · 첫 구매 10% · 찰칵홈 홈페이지 예시</div>
 <header><nav class="l"><a href="#shop">New in</a><a href="#shop">Outer</a><a href="#story">Atelier</a></nav><a class="logo" href="#">LUNE</a>
 <nav class="r"><a href="#visit">Visit</a><a href="#">Search</a><a href="#">Bag<span class="cnt" id="bag">0</span></a></nav></header>
@@ -58,14 +58,14 @@ footer{padding:40px 3vw;font-size:12px;color:var(--sub);display:flex;justify-con
 
 <section class="intro"><div class="it rv">“We make coats you will keep for ten winters, not ten weeks.”</div><p class="rv">륀 아틀리에는 한 시즌에 열두 벌만 만듭니다.<br>대신 원단을 고르는 데 석 달, 패턴을 고치는 데 한 달을 씁니다.</p></section>
 
-<section class="look"><figure class="rv"><img src="lun2.jpg" alt="차콜 재킷 룩"><figcaption><span>Look 07 — Charcoal Tailored Set</span><span>Gallery, Seoul</span></figcaption></figure>
-<div class="side"><figure class="rv"><img src="p2.jpg" alt="코트 디테일"><figcaption><span>Look 02 — Camel Wrap Coat</span><span>Detail</span></figcaption></figure></div></section>
+<section class="look"><figure class="rv"><img src="lun2.jpg" alt="차콜 재킷 룩"><figcaption><span>Look 07 — Charcoal Tailored Set</span><span>Seongsu, Seoul</span></figcaption></figure>
+<div class="side"><figure class="rv"><img src="p2.jpg" alt="하이넥 니트"><figcaption><span>Look 02 — Merino High-neck</span><span>Detail</span></figcaption></figure></div></section>
 
 <div class="sec-h" id="shop"><h2 class="rv">New in</h2><a href="#">VIEW ALL</a></div>
 <div class="tabs"><button class="on" data-c="all">ALL</button><button data-c="outer">OUTER</button><button data-c="set">SET-UP</button><button data-c="knit">KNIT</button></div>
 <div class="grid" id="grid"></div>
 
-<section class="story" id="story"><img src="lun2.jpg" alt="" style="object-position:20% 50%"><div class="b"><div style="font-size:12px;letter-spacing:3px">THE ATELIER</div><h2 class="rv">Made slowly,<br>in Seoul.</h2><p class="rv">모든 코트는 서울 성수동 아틀리에에서 재단사 네 명이 직접 만듭니다. 원단은 이탈리아 비엘라 지역의 울 97%, 캐시미어 3%. 단추 하나까지 뿔 소재를 씁니다.</p>
+<section class="story" id="story"><img src="p1.jpg" alt="벽에 걸린 낙타색 코트"><div class="b"><div style="font-size:12px;letter-spacing:3px">THE ATELIER</div><h2 class="rv">Made slowly,<br>in Seoul.</h2><p class="rv">모든 코트는 서울 성수동 아틀리에에서 재단사 네 명이 직접 만듭니다. 원단은 이탈리아 비엘라 지역의 울 97%, 캐시미어 3%. 단추 하나까지 뿔 소재를 씁니다.</p>
 <ul class="rv"><li><span>원단</span><span>Italian Wool 97 · Cashmere 3</span></li><li><span>제작</span><span>Seongsu Atelier, Seoul</span></li><li><span>수선</span><span>구매 후 2년 무료 수선</span></li></ul></div></section>
 
 <section class="visit" id="visit"><div><h2 class="rv">Visit the Atelier</h2><p class="rv">코트는 입어 봐야 압니다. 원하시는 시간에 한 분씩만 모셔서, 체형에 맞는 기장과 소매를 함께 봐 드려요.</p><p class="rv" style="font-size:13px">서울 성동구 성수이로 00 · 화–일 12:00 – 20:00</p></div>
@@ -75,7 +75,7 @@ footer{padding:40px 3vw;font-size:12px;color:var(--sub);display:flex;justify-con
 <footer><span>© LUNE ATELIER — 예시 브랜드 · 찰칵홈이 만든 패션 브랜드 홈페이지 시안</span><span>Instagram · Kakao · 고객센터</span></footer>
 <div class="toast" id="toast"></div>
 <script>
-const P=[['울 캐시미어 랩 코트','outer',689000,0,'p1.jpg',['#A87E55','#3A3631','#D9D1C4']],['하이넥 메리노 니트','knit',189000,229000,'p2.jpg',['#EFE8DC','#8D8A85']],['테일러드 울 재킷','set',459000,0,'p3.jpg',['#3B3C3E','#A87E55']],['와이드 울 슬랙스','set',259000,0,'p4.jpg',['#3B3C3E','#B9B1A5']],['롱 싱글 코트','outer',629000,0,'lun1.jpg',['#A87E55']],['차콜 셋업','set',699000,769000,'lun2.jpg',['#3B3C3E']]];
+const P=[['울 캐시미어 랩 코트','outer',689000,0,'p1.jpg',['#A87E55','#3A3631','#D9D1C4']],['하이넥 메리노 니트','knit',189000,229000,'p2.jpg',['#EFE8DC','#8D8A85']],['테일러드 울 재킷','set',459000,0,'p3.jpg',['#3B3C3E','#A87E55']],['와이드 울 슬랙스','set',259000,0,'p4.jpg',['#3B3C3E','#B9B1A5']]];
 const W=n=>n.toLocaleString('ko-KR')+'원';function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
 let bag=0;function render(c){const g=document.getElementById('grid');g.replaceChildren();P.filter(p=>c=='all'||p[1]==c).forEach(p=>{const d=document.createElement('div');d.className='pd rv in';d.innerHTML=`<div class="ph"><img src="${p[4]}" alt="${p[0]}" style="${p[4].startsWith('lun')?'object-position:'+(p[4]=='lun1.jpg'?'78%':'22%')+' 50%':''}"><button class="w" aria-label="찜">♡</button><div class="q">ADD TO BAG</div></div><h3>${p[0]}</h3><div class="pr">${W(p[2])}${p[3]?`<s>${W(p[3])}</s>`:''}</div><div class="sw">${p[5].map(c=>`<i style="background:${c}"></i>`).join('')}</div>`;d.querySelector('.w').onclick=e=>{e.stopPropagation();e.target.classList.toggle('on');e.target.textContent=e.target.classList.contains('on')?'♥':'♡';toast(e.target.classList.contains('on')?'위시리스트에 담았어요':'위시리스트에서 뺐어요')};d.querySelector('.q').onclick=()=>{bag++;document.getElementById('bag').textContent=bag;toast(p[0]+' — 쇼핑백에 담았어요')};g.appendChild(d)})}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');render(b.dataset.c)});render('all');
@@ -84,4 +84,4 @@ for(let i=1;k<6;i++){const d=new Date(now);d.setDate(now.getDate()+i);if(d.getDa
 function drawS(seed){slots.replaceChildren();['12:00','13:30','15:00','16:30','17:30','18:30','19:00','19:30'].forEach((t,j)=>{const b=document.createElement('button');b.textContent=t;b.disabled=(j*7+seed*3)%5==0;b.onclick=()=>{slots.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');st=t};slots.appendChild(b)})}drawS(1);
 document.getElementById('bk').onclick=()=>toast(sd&&st?`${sd} ${st} 피팅 예약이 접수되었어요 (예시)`:'날짜와 시간을 골라 주세요');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
-</script></body></html>
+</script><a class="hire" href="https://chalkakhome.com/#contact" target="_blank" rel="noopener"><span>이 홈페이지, 우리 가게 버전으로<br><small>찰칵홈 예시 · 결제 전 시안 무료</small></span><b>9.9만원부터 →</b></a></body></html>

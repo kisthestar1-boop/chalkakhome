@@ -2,6 +2,7 @@
 <title>꼬마말이 김밥 · 한입 꼬마김밥 프랜차이즈</title>
 <meta name="description" content="꼬마말이 김밥 — 한입 꼬마김밥 프랜차이즈 브랜드 홈페이지 예시 (찰칵홈 시안)">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Jua&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{--or:#FF7A1A;--or2:#FFB067;--ink:#1F1A16;--cream:#FFF6EC;--line:#F1DFCB;--grn:#2F8F4E}
@@ -57,7 +58,7 @@ section{padding:120px 5vw}
 .slist{background:#fff;border-radius:24px;padding:12px;max-height:420px;overflow:auto;border:2px solid var(--line)}
 .slist input{width:100%;padding:13px 16px;border-radius:14px;border:2px solid var(--line);font:inherit;margin-bottom:8px}
 .st{padding:14px;border-radius:14px;cursor:pointer}.st:hover,.st.on{background:#FFE9D6}.st b{display:block}.st span{font-size:13px;color:#6d625a}
-.mapbox{border-radius:24px;background:repeating-linear-gradient(45deg,#FFE9D6 0 14px,#FFF1E3 14px 28px);position:relative;min-height:420px;border:2px solid var(--line)}
+.mapbox{border-radius:24px;position:relative;min-height:420px;border:2px solid var(--line);overflow:hidden;z-index:1}.kpin{width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--or);border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.25)}.kpin.on{background:var(--ink)}.st .go{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;color:var(--or)}
 .pin{position:absolute;width:34px;height:34px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--or);border:3px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.2);transition:.3s}.pin.on{background:var(--ink);transform:rotate(-45deg) scale(1.3)}
 .ask{background:var(--or);color:#fff;text-align:center}
 .ask form{max-width:560px;margin:34px auto 0;display:grid;gap:10px;text-align:left}
@@ -68,7 +69,7 @@ footer{background:#120f0c;color:#8e837a;padding:50px 5vw;font-size:13px;line-hei
 .rv{opacity:0;transform:translateY(30px);transition:.9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
 @media(max-width:960px){nav,.quick{display:none}.hero .plate{position:relative;right:auto;top:auto;width:80vw;margin:20px auto 0}.sticker{left:auto;right:6vw;top:52%;width:110px;height:110px;font-size:16px}
 .menus{grid-template-columns:1fr 1fr}.story,.fgrid,.stores{grid-template-columns:1fr}.flow{grid-template-columns:repeat(3,1fr)}section{padding:80px 5vw}.pop{left:12px;right:12px;width:auto;bottom:12px}.hb .k{display:none}}
-</style></head><body>
+.hire{position:fixed;left:16px;bottom:16px;z-index:85;display:flex;align-items:center;gap:10px;background:#fff;border-radius:40px;padding:8px 8px 8px 16px;box-shadow:0 10px 30px rgba(0,0,0,.18);font:600 13px Pretendard,sans-serif;color:#222;line-height:1.3}.hire b{background:#1F1A16;color:#fff;border-radius:30px;padding:9px 14px;font-weight:800}.hire small{color:#888;font-weight:500}@media(max-width:900px){.hire{bottom:66px;left:10px;right:10px;justify-content:space-between}}</style></head><body>
 <header><a class="logo" href="#"><i></i><span><b>꼬마말이</b><small>KKOMA MARI</small></span></a>
 <nav><a href="#menu">메뉴<small>MENU</small></a><a href="#story">브랜드<small>BRAND</small></a><a href="#fr">창업<small>FRANCHISE</small></a><a href="#store">매장찾기<small>STORE</small></a></nav>
 <div class="hb"><a class="pill k" href="#store">매장 찾기</a><a class="pill o" href="#ask">창업 문의</a></div></header>
@@ -112,11 +113,15 @@ footer{background:#120f0c;color:#8e837a;padding:50px 5vw;font-size:13px;line-hei
 <section class="ask" id="ask"><div class="tag" style="color:#FFE7CF">CONTACT</div><div class="h2">창업 상담 · 설명회 신청</div><p class="lead" style="color:#FFE7CF">남겨 주시면 담당자가 하루 안에 연락드려요. (예시 화면)</p>
 <form onsubmit="event.preventDefault();this.querySelector('button').textContent='신청이 접수되었어요 ✓'"><input placeholder="성함"><input placeholder="연락처"><select><option>희망 지역 선택</option><option>김해</option><option>창원</option><option>부산</option><option>양산</option></select><select><option>설명회 참석 희망</option><option>전화 상담만</option></select><button>신청하기</button></form></section>
 <footer><b>꼬마말이 김밥</b><br>예시 브랜드 · 찰칵홈이 만든 프랜차이즈 홈페이지 시안입니다 · 실제 가맹 정보가 아니에요<br>© KKOMA MARI</footer>
-<div class="note">찰칵홈 홈페이지 예시</div>
+
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 const W=n=>n.toLocaleString('ko-KR');function calc(){const a=+r1.value,b=+r2.value,c=+r3.value;v1.textContent=a+'줄';v2.textContent=W(b)+'원';v3.textContent=c+'일';const s=a*b*c;sales.textContent=W(Math.round(s/10000))+'만 원';prof.textContent=W(Math.max(0,Math.round((s*.65-5000000)/10000)))+'만 원'}[r1,r2,r3].forEach(r=>r.oninput=calc);calc();
-const S=[['장유 본점','김해시 장유로 · 09:00–21:00',22,40],['율하점','김해시 율하2로 · 08:30–20:00',34,28],['내외동점','김해시 내외중앙로 · 09:00–21:00',48,52],['창원 상남점','창원시 성산구 상남로 · 08:00–22:00',62,30],['양산 물금점','양산시 물금읍 · 09:00–20:30',74,62],['부산 명지점','부산 강서구 명지국제로 · 08:30–21:00',30,72]];
-function draw(f=''){sl.replaceChildren();mapbox.querySelectorAll('.pin').forEach(p=>p.remove());S.filter(s=>(s[0]+s[1]).includes(f)).forEach((s,i)=>{const d=document.createElement('div');d.className='st';d.innerHTML=`<b>${s[0]}</b><span>${s[1]}</span>`;const p=document.createElement('div');p.className='pin';p.style.left=s[2]+'%';p.style.top=s[3]+'%';p.title=s[0];mapbox.appendChild(p);d.onclick=()=>{document.querySelectorAll('.st,.pin').forEach(x=>x.classList.remove('on'));d.classList.add('on');p.classList.add('on')};sl.appendChild(d)})}
+const S=[['장유 본점','김해시 장유로 · 09:00–21:00',35.1925,128.8065],['율하점','김해시 율하2로 · 08:30–20:00',35.1703,128.8189],['내외동점','김해시 내외중앙로 · 09:00–21:00',35.2365,128.8701],['창원 상남점','창원시 성산구 상남로 · 08:00–22:00',35.2226,128.6822],['양산 물금점','양산시 물금읍 · 09:00–20:30',35.3081,129.0105],['부산 명지점','부산 강서구 명지국제로 · 08:30–21:00',35.0905,128.9047]];
+const map=L.map('mapbox',{scrollWheelZoom:false}).setView([35.2,128.85],10);L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
+const ic=on=>L.divIcon({className:'',html:`<div class="kpin${on?' on':''}"></div>`,iconSize:[34,34],iconAnchor:[17,34]});const MK=S.map(s=>L.marker([s[2],s[3]],{icon:ic(0)}).addTo(map).bindPopup(`<b>${s[0]}</b><br>${s[1]}`));
+function pick(i){MK.forEach((m,j)=>m.setIcon(ic(i===j)));document.querySelectorAll('.st').forEach(x=>x.classList.toggle('on',+x.dataset.i===i));map.flyTo([S[i][2],S[i][3]],14,{duration:.8});MK[i].openPopup()}
+MK.forEach((m,i)=>m.on('click',()=>pick(i)));
+function draw(f=''){sl.replaceChildren();S.forEach((s,i)=>{if(!(s[0]+s[1]).includes(f))return;const d=document.createElement('div');d.className='st';d.dataset.i=i;d.innerHTML=`<b>${s[0]}</b><span>${s[1]}</span><br><span class="go">지도에서 보기 →</span>`;d.onclick=()=>pick(i);sl.appendChild(d)})}
 q.oninput=()=>draw(q.value.trim());draw();
-</script></body></html>
+</script><a class="hire" href="https://chalkakhome.com/#contact" target="_blank" rel="noopener"><span>이 홈페이지, 우리 가게 버전으로<br><small>찰칵홈 예시 · 결제 전 시안 무료</small></span><b>9.9만원부터 →</b></a></body></html>
