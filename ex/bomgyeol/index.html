@@ -1,0 +1,145 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>봄결여성병원 · 산부인과 · 분만 · 여성검진</title>
+<meta name="description" content="봄결여성병원 — 임신·분만·여성질환·검진을 한 곳에서. 김해 장유 여성병원 홈페이지 예시 (찰칵홈 시안)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--rose:#C7746A;--rose2:#E9B8AE;--ink:#2B2523;--sub:#6F6460;--cream:#FBF6F1;--line:#EADFD7}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Pretendard,sans-serif;color:var(--ink);background:var(--cream);word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.serif{font-family:'Cormorant Garamond',serif}
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 4vw;transition:.3s}
+header.on{background:rgba(251,246,241,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.5px}
+.logo i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#F4CFC6,var(--rose));display:block}
+.logo small{display:block;font:500 11px 'Cormorant Garamond',serif;letter-spacing:2px;color:var(--sub);margin-top:-2px}
+header:not(.on) .logo,header:not(.on) nav a{color:#fff}header:not(.on) .logo small{color:#f3e7e2}
+nav{display:flex;gap:34px;font-size:15px;font-weight:600}
+.hbtn{padding:10px 20px;border-radius:30px;background:var(--rose);color:#fff!important;font-weight:700}
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden;color:#fff}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);animation:zoom 14s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(43,37,35,.45),transparent 22%),linear-gradient(90deg,rgba(43,37,35,.62),rgba(43,37,35,.1) 60%),linear-gradient(0deg,rgba(199,116,106,.45),transparent 40%)}
+.hero .txt{position:absolute;left:6vw;top:34%;z-index:2;max-width:560px}
+.hero .eyebrow{font-size:14px;letter-spacing:.5px;opacity:.9;margin-bottom:16px}
+.hero h1{font-size:clamp(34px,4.2vw,58px);line-height:1.22;font-weight:700;letter-spacing:-1.5px}
+.hero p{margin-top:18px;font-size:17px;line-height:1.7;opacity:.92}
+.hero .cta{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 26px;border-radius:40px;font-weight:700;font-size:15px;cursor:pointer;border:0}
+.btn.w{background:#fff;color:var(--ink)}.btn.g{border:1px solid rgba(255,255,255,.7);color:#fff}
+.marq{position:absolute;bottom:-.18em;left:0;z-index:2;white-space:nowrap;font:400 clamp(80px,12vw,190px)/1 'Cormorant Garamond',serif;color:rgba(255,255,255,.9);animation:mq 40s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.pop{position:fixed;left:22px;bottom:26px;z-index:60;width:250px;background:#fff;border-radius:18px;box-shadow:0 20px 50px rgba(43,37,35,.25);overflow:hidden;font-size:13px}
+.pop .ph{background:var(--rose);color:#fff;padding:14px 16px}.pop .ph b{display:block;font-size:18px;margin-top:2px}
+.pop .pb{padding:12px 16px;line-height:1.75}.pop .pb em{font-style:normal;color:var(--rose);font-weight:700}
+.pop .px{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:10px 16px;color:var(--sub);font-size:12px;cursor:pointer}
+.now{display:inline-flex;align-items:center;gap:6px;background:#E9F6EE;color:#2E7D4F;font-weight:700;border-radius:20px;padding:3px 10px;font-size:12px;margin-top:6px}
+.now:before{content:"";width:7px;height:7px;border-radius:50%;background:#2EA35E;animation:bl 1.6s infinite}@keyframes bl{50%{opacity:.25}}
+.quick{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:55;display:flex;flex-direction:column;gap:8px}
+.quick a{width:58px;height:58px;border-radius:50%;background:#fff;box-shadow:0 6px 20px rgba(43,37,35,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;gap:2px}
+.quick a span{font-size:18px}.quick a.r{background:var(--rose);color:#fff}
+section{padding:120px 6vw}
+.sh{margin-bottom:54px}.sh .en{font:italic 400 22px 'Cormorant Garamond',serif;color:var(--rose)}
+.sh h2{font-size:clamp(28px,3vw,42px);font-weight:700;letter-spacing:-1px;margin-top:6px}.sh p{color:var(--sub);margin-top:12px;font-size:16px;line-height:1.7}
+.centers{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cc{background:#fff;border-radius:22px;padding:34px 28px;border:1px solid var(--line);transition:.35s;cursor:pointer;position:relative;overflow:hidden}
+.cc:hover{transform:translateY(-6px);box-shadow:0 24px 40px rgba(199,116,106,.16)}
+.cc .n{font:500 46px 'Cormorant Garamond',serif;color:var(--rose2)}.cc h3{font-size:21px;margin:8px 0 10px}.cc p{color:var(--sub);font-size:14.5px;line-height:1.7}
+.cc ul{margin-top:16px;list-style:none;font-size:13.5px;color:var(--ink)}.cc li{padding:5px 0;border-top:1px dashed var(--line)}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center}
+.split img{width:100%;border-radius:28px;aspect-ratio:4/3;object-fit:cover}
+.steps{list-style:none;margin-top:28px}.steps li{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.steps b{font:500 26px 'Cormorant Garamond',serif;color:var(--rose);min-width:36px}.steps strong{display:block;font-size:17px}.steps span{color:var(--sub);font-size:14.5px;line-height:1.6}
+.why{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.why .sh p{color:#cbbfb9}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.12);border-radius:22px;overflow:hidden}
+.nums div{background:var(--ink);padding:40px 26px}.nums strong{font:500 64px/1 'Cormorant Garamond',serif;color:var(--rose2)}.nums strong small{font-size:22px}
+.nums p{margin-top:12px;color:#d9ceca;font-size:14.5px;line-height:1.6}
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.doc{background:#fff;border-radius:22px;padding:30px;border:1px solid var(--line)}
+.doc .av{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#F4D9D2,#E9B8AE);display:flex;align-items:center;justify-content:center;font:500 26px 'Cormorant Garamond',serif;color:#8C4F47}
+.doc h4{font-size:19px;margin:16px 0 4px}.doc .dep{color:var(--rose);font-size:13px;font-weight:700}.doc p{color:var(--sub);font-size:14px;line-height:1.7;margin-top:10px}
+.time{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tbox{background:#fff;border-radius:22px;padding:34px;border:1px solid var(--line)}
+.tbox table{width:100%;border-collapse:collapse;font-size:15px}.tbox td{padding:12px 0;border-bottom:1px solid var(--line)}.tbox td:last-child{text-align:right;font-weight:700}
+.tbox tr.today td{color:var(--rose)}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:10px;padding:20px 24px}
+.faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between}.faq summary:after{content:"+";color:var(--rose);font-size:22px}
+.faq details[open] summary:after{content:"–"}.faq p{color:var(--sub);line-height:1.75;margin-top:12px;font-size:15px}
+footer{background:#221D1B;color:#a99d98;padding:60px 6vw;font-size:13.5px;line-height:1.9}
+footer b{color:#fff;font-size:18px}
+.note{position:fixed;left:14px;top:84px;z-index:40;background:rgba(255,244,214,.92);color:#7A5B12;font-size:11.5px;padding:5px 10px;border-radius:20px}
+.rv{opacity:0;transform:translateY(24px);transition:1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.modal{position:fixed;inset:0;background:rgba(43,37,35,.55);z-index:90;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}.mbox{background:#fff;border-radius:24px;max-width:440px;width:100%;padding:34px}
+.mbox h3{font-size:22px}.mbox label{display:block;font-size:13px;color:var(--sub);margin:16px 0 6px}
+.mbox input,.mbox select{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;font:inherit}
+.mbox .btn{width:100%;justify-content:center;background:var(--rose);color:#fff;margin-top:22px}
+.mob{display:none}
+@media(max-width:900px){nav{display:none}.centers,.nums,.docs{grid-template-columns:1fr 1fr}.split,.time{grid-template-columns:1fr;gap:34px}section{padding:80px 6vw}.quick{display:none}.pop{left:12px;bottom:70px;width:220px}
+.mob{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;box-shadow:0 -4px 20px rgba(0,0,0,.08)}.mob a{flex:1;text-align:center;padding:16px 0;font-weight:700;font-size:15px}.mob a.r{background:var(--rose);color:#fff}
+.hero .txt{top:26%}body{padding-bottom:56px}}
+@media(max-width:560px){.centers,.nums,.docs{grid-template-columns:1fr}.nums strong{font-size:52px}.hero p{font-size:15px}}
+</style></head><body>
+<div class="note">찰칵홈이 만든 여성병원 홈페이지 예시입니다 · 실제 병원이 아니에요</div>
+<header id="hd"><a class="logo" href="#"><i></i><span>봄결여성병원<small>BOMGYEOL WOMEN'S HOSPITAL</small></span></a>
+<nav><a href="#center">전문센터</a><a href="#care">분만 이야기</a><a href="#doctor">의료진</a><a href="#time">진료시간</a><a class="hbtn" href="#" data-book>진료 예약</a></nav></header>
+
+<section class="hero" style="padding:0"><img src="hos1.jpg" alt="회복실에서 아기를 안은 산모와 간호사">
+<div class="txt"><div class="eyebrow">임신부터 분만, 그리고 엄마의 일상까지</div>
+<h1>처음 안아 보는 순간을<br>가장 편안하게</h1>
+<p>1인 회복실과 24시간 분만팀, 여성 전문의가<br>엄마와 아기의 첫 하루를 함께 지킵니다.</p>
+<div class="cta"><a class="btn w" href="#" data-book>진료 예약하기 →</a><a class="btn g" href="#care">분만 이야기 보기</a></div></div>
+<div class="marq">Bomgyeol Women's Hospital · Gentle Beginnings · Bomgyeol Women's Hospital · Gentle Beginnings ·&nbsp;</div></section>
+
+<div class="pop" id="pop"><div class="ph">12월 진료 안내<b>연말에도 분만실은 24시간</b></div>
+<div class="pb">평일 09:00 – 18:30<br>토요일 09:00 – 13:00<br><em>12/25 성탄절</em> 외래 휴진 · 분만·응급 진료<br><span class="now" id="now">지금 진료 중</span></div>
+<div class="px" onclick="document.getElementById('pop').remove()"><span>오늘 하루 보지 않기</span><span>닫기 ✕</span></div></div>
+<div class="quick"><a class="r" href="#" data-book><span>🗓</span>진료예약</a><a href="#time"><span>⏰</span>진료시간</a><a href="#faq"><span>💬</span>자주 묻는</a><a href="#map"><span>📍</span>오시는길</a></div>
+
+<section id="center"><div class="sh rv"><div class="en">Specialized Centers</div><h2>여성의 모든 순간, 네 개의 전문센터</h2><p>필요한 진료를 한 곳에서, 기다림 없이 이어서 받으실 수 있어요.</p></div>
+<div class="centers">
+<div class="cc rv"><div class="n">01</div><h3>산과 · 분만센터</h3><p>산전검사부터 정밀초음파, 자연분만·제왕절개까지.</p><ul><li>24시간 분만 전담팀</li><li>1인 가족분만실 6실</li><li>무통·가족 참여 분만</li></ul></div>
+<div class="cc rv"><div class="n">02</div><h3>부인과센터</h3><p>생리통, 자궁근종, 난소낭종 등 여성 질환 진료.</p><ul><li>단일공 복강경 수술</li><li>당일 검사·결과 상담</li><li>갱년기 클리닉</li></ul></div>
+<div class="cc rv"><div class="n">03</div><h3>난임센터</h3><p>임신을 준비하는 부부를 위한 맞춤 상담.</p><ul><li>부부 함께 상담</li><li>배란 유도·인공수정</li><li>정부 지원 안내</li></ul></div>
+<div class="cc rv"><div class="n">04</div><h3>여성검진센터</h3><p>유방·갑상선·자궁경부암 검진을 하루에.</p><ul><li>여성 검사자 전담</li><li>국가 검진 기관</li><li>결과 문자 알림</li></ul></div></div></section>
+
+<section id="care" style="background:#fff"><div class="split"><img class="rv" src="hos2.jpg" alt="여의사가 초음파 사진을 부부에게 설명하는 모습">
+<div class="rv"><div class="sh" style="margin-bottom:10px"><div class="en">Gentle Birth Story</div><h2>열 달의 기다림,<br>순서대로 함께해요</h2><p>처음 오시는 날부터 퇴원 후 첫 검진까지, 담당 선생님 한 분이 끝까지 봐 드려요.</p></div>
+<ol class="steps"><li><b>01</b><div><strong>첫 진료 · 임신 확인</strong><span>초음파로 아기를 처음 만나고, 산모수첩을 드려요.</span></div></li>
+<li><b>02</b><div><strong>정기 검진 · 정밀초음파</strong><span>주수별 필요한 검사만, 검사 전날 문자로 준비물 안내.</span></div></li>
+<li><b>03</b><div><strong>출산 준비 교실</strong><span>호흡법·모유수유를 부부가 함께 배워요. (매월 둘째 주 토요일)</span></div></li>
+<li><b>04</b><div><strong>분만 · 1인 회복실</strong><span>가족분만실에서 출산 후 같은 층 1인실로 바로 이동.</span></div></li></ol></div></div></section>
+
+<section class="why"><div class="sh rv"><div class="en">Why Bomgyeol</div><h2>숫자로 보는 봄결</h2><p>예시 수치입니다 · 실제 병원은 병원 기록으로 바꿔 넣어요.</p></div>
+<div class="nums"><div class="rv"><strong data-n="4200">0</strong><p>누적 분만<br>(개원 이후)</p></div><div class="rv"><strong data-n="24">0</strong><p>시간 분만팀<br>상주</p></div><div class="rv"><strong data-n="6">0</strong><p>1인 가족분만실</p></div><div class="rv"><strong data-n="98">0</strong><small>%</small><p>산모 만족도<br>(퇴원 설문)</p></div></div></section>
+
+<section id="doctor"><div class="sh rv"><div class="en">Medical Team</div><h2>여성 전문의가 직접 봐 드려요</h2></div>
+<div class="docs"><div class="doc rv"><div class="av">K</div><h4>김봄 대표원장</h4><div class="dep">산부인과 전문의 · 분만</div><p>"처음 오신 날의 불안이 퇴원하는 날 웃음이 되도록, 끝까지 같은 마음으로 봐 드릴게요."</p></div>
+<div class="doc rv"><div class="av">L</div><h4>이결 원장</h4><div class="dep">산부인과 전문의 · 부인과 수술</div><p>"수술은 꼭 필요할 때만. 결정 전에 선택지를 모두 쉽게 설명해 드려요."</p></div>
+<div class="doc rv"><div class="av">P</div><h4>박하은 원장</h4><div class="dep">산부인과 전문의 · 난임 · 검진</div><p>"임신 준비는 부부가 함께하는 일이에요. 두 분 모두의 이야기를 듣고 시작해요."</p></div></div></section>
+
+<section id="time" style="background:#fff"><div class="sh rv"><div class="en">Hours &amp; Location</div><h2>진료시간 · 오시는 길</h2></div>
+<div class="time"><div class="tbox rv"><table id="tt"><tr data-d="1"><td>월요일</td><td>09:00 – 18:30</td></tr><tr data-d="2"><td>화요일</td><td>09:00 – 18:30</td></tr><tr data-d="3"><td>수요일</td><td>09:00 – 20:00 (야간)</td></tr><tr data-d="4"><td>목요일</td><td>09:00 – 18:30</td></tr><tr data-d="5"><td>금요일</td><td>09:00 – 18:30</td></tr><tr data-d="6"><td>토요일</td><td>09:00 – 13:00</td></tr><tr data-d="0"><td>일요일·공휴일</td><td>분만·응급만</td></tr></table><p style="color:var(--sub);font-size:13px;margin-top:14px">점심시간 13:00 – 14:00 · 분만실은 365일 24시간</p></div>
+<div class="tbox rv" id="map" style="padding:0;overflow:hidden"><div style="height:240px;background:linear-gradient(135deg,#EFE4DC,#F8EFE9);display:flex;align-items:center;justify-content:center;color:var(--sub)">📍 지도 영역 (네이버·카카오 지도 연결)</div><div style="padding:26px 30px;line-height:1.9;font-size:15px"><b>경남 김해시 장유로 000, 봄결메디컬타워</b><br>주차 2시간 무료 · 장유 버스터미널 도보 5분<br><a style="color:var(--rose);font-weight:700" href="#" data-book>진료 예약하기 →</a></div></div></div></section>
+
+<section class="faq" id="faq"><div class="sh rv"><div class="en">FAQ</div><h2>자주 묻는 질문</h2></div>
+<details class="rv"><summary>첫 진료 때 무엇을 준비하면 되나요?</summary><p>신분증과 마지막 생리 시작일만 기억해 오시면 돼요. 다른 병원 검사 결과가 있으면 함께 가져오세요.</p></details>
+<details class="rv"><summary>남편(보호자)도 분만실에 같이 들어갈 수 있나요?</summary><p>네, 가족분만실은 보호자 1명이 처음부터 끝까지 함께할 수 있어요. 탯줄 자르기도 가능해요.</p></details>
+<details class="rv"><summary>예약 없이 가도 진료 받을 수 있나요?</summary><p>가능해요. 다만 예약 환자를 먼저 보기 때문에 대기가 길 수 있어요. 홈페이지 예약을 추천드려요.</p></details>
+<details class="rv"><summary>1인 회복실 비용은 어떻게 되나요?</summary><p>비급여 항목은 병원 내 게시판과 심평원 비급여 진료비 정보에서 확인하실 수 있어요.</p></details></section>
+
+<footer><b>봄결여성병원</b><br>경남 김해시 장유로 000 · 대표 김봄 · 예시 사이트 (찰칵홈 제작 시안)<br>© BOMGYEOL WOMEN'S HOSPITAL</footer>
+<div class="mob"><a href="#time">진료시간</a><a class="r" href="#" data-book>진료 예약</a></div>
+
+<div class="modal" id="md"><div class="mbox"><h3>진료 예약</h3><p style="color:var(--sub);font-size:14px;margin-top:6px">남겨 주시면 확인 전화를 드려요. (예시 화면)</p>
+<label>성함</label><input placeholder="홍길동"><label>연락처</label><input placeholder="010-0000-0000"><label>진료 과목</label><select><option>산과 · 임신/분만</option><option>부인과</option><option>난임 상담</option><option>여성검진</option></select><label>희망 날짜</label><input type="date">
+<button class="btn" onclick="this.textContent='예약 신청이 접수되었어요 ✓';setTimeout(()=>md.classList.remove('on'),1200)">예약 신청</button></div></div>
+<script>
+const hd=document.getElementById('hd');addEventListener('scroll',()=>hd.classList.toggle('on',scrollY>60));
+const md=document.getElementById('md');document.querySelectorAll('[data-book]').forEach(a=>a.onclick=e=>{e.preventDefault();md.classList.add('on')});md.onclick=e=>{if(e.target===md)md.classList.remove('on')};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');const n=e.target.querySelector('[data-n]');if(n){const t=+n.dataset.n,s=performance.now();const f=k=>{const p=Math.min(1,(k-s)/1600);n.textContent=Math.round(t*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const d=new Date(),day=d.getDay(),h=d.getHours()+d.getMinutes()/60;document.querySelector(`#tt tr[data-d="${day}"]`)?.classList.add('today');
+const open=(day>=1&&day<=5&&h>=9&&h<(day==3?20:18.5)&&!(h>=13&&h<14))||(day==6&&h>=9&&h<13);const nw=document.getElementById('now');if(!open){nw.textContent='지금은 외래 진료 시간이 아니에요 · 분만실 24시간';nw.style.background='#F6ECEA';nw.style.color='#9B5A52'}
+</script></body></html>
