@@ -296,6 +296,11 @@ body.ready .hrow.belt{opacity:1;filter:none}
 .belt .hcard{width:300px;flex:none;opacity:1!important;filter:none!important}
 .belt .hcard:hover{transform:translateY(-6px) scale(1.02)}
 @keyframes belt{to{transform:translateX(-50%)}}
+.hrow.belt{transform:rotate(-4deg);width:112vw;margin:80px 0 50px -6vw}
+.belt .hcard:nth-child(odd){transform:translateY(10px)}
+.belt .hcard:nth-child(odd):hover{transform:translateY(4px) scale(1.02)}
+@media(max-width:680px){.hrow.belt{transform:rotate(-5deg);margin:60px 0 40px -6vw}}
+
 @media(max-width:680px){.belt .hcard{width:66vw}.belt .trk{animation-duration:55s}}
 @media (prefers-reduced-motion:reduce){.belt .trk{animation:none}.hrow.belt{overflow-x:auto;opacity:1;filter:none}}
 </style>
