@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>볼트라인 시큐리티 · 기업 보안 소프트웨어 (찰칵홈 예시 · 가상 기업)</title>
+<meta name="description" content="찰칵홈이 만든 B2B 소프트웨어·보안 기업 홈페이지 예시입니다. 가상 기업이며 실제 회사·제품과 관계없습니다.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#0A1022;--bg2:#0F1730;--ink:#E8EDF8;--sub:#9AA6C3;--line:rgba(255,255,255,.09);--a:#4C7DFF;--a2:#36E2C6;--card:rgba(255,255,255,.04);--w:#fff;--wink:#121A2E;--wsub:#5B6782;--wline:#E6EAF2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Pretendard,system-ui,sans-serif;color:var(--wink);background:#fff;line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}.w{max-width:1180px;margin:0 auto;padding:0 24px}
+.demo{background:#FFD43B;color:#3a2c00;text-align:center;font-size:.78rem;font-weight:700;padding:6px 12px}
+header{position:sticky;top:0;z-index:20;background:rgba(10,16,34,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .w{display:flex;align-items:center;gap:28px;height:66px;color:var(--ink)}.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.15rem;letter-spacing:.02em}.logo i{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--a),var(--a2));display:grid;place-items:center;font-style:normal;font-size:.95rem}
+header nav{display:flex;gap:24px;font-size:.92rem;color:var(--sub)}header nav a:hover{color:#fff}.hb{margin-left:auto;display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:12px 20px;font-weight:800;font-size:.95rem;border:1px solid transparent;cursor:pointer}.bp{background:var(--a);color:#fff}.bp:hover{background:#3B6BF0}.bg{border-color:rgba(255,255,255,.22);color:#fff}.bl{border-color:var(--wline);color:var(--wink);background:#fff}
+.hero{background:radial-gradient(900px 500px at 85% 10%,rgba(76,125,255,.28),transparent 60%),radial-gradient(700px 420px at 10% 90%,rgba(54,226,198,.14),transparent 60%),var(--bg);color:var(--ink);padding:96px 0 110px;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:.8rem;font-weight:800;color:var(--a2);background:rgba(54,226,198,.1);border:1px solid rgba(54,226,198,.25);border-radius:999px;padding:6px 12px;margin-bottom:20px}
+.hero h1{font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1.16;margin:0 0 18px;letter-spacing:-.03em;color:#fff}.hero h1 em{font-style:normal;background:linear-gradient(90deg,#7FA2FF,var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.l{font-size:1.1rem;color:var(--sub);margin:0 0 30px;max-width:540px}.hero .cta{display:flex;gap:10px;flex-wrap:wrap}
+.trust{margin-top:34px;display:flex;gap:22px;color:var(--sub);font-size:.84rem;flex-wrap:wrap}.trust b{color:#fff;font-size:1.25rem;display:block}
+.dash{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.dh{display:flex;align-items:center;gap:8px;color:var(--sub);font-size:.78rem;margin-bottom:14px}.dh span{width:9px;height:9px;border-radius:50%;background:#3a4565}.dh span:first-child{background:#FF6B6B}.dh span:nth-child(2){background:#FFD43B}.dh span:nth-child(3){background:#51CF66}.dh b{margin-left:8px;color:#fff}
+.dg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.dk{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:12px}.dk small{color:var(--sub);font-size:.72rem}.dk b{display:block;color:#fff;font-size:1.3rem}.dk em{font-style:normal;font-size:.72rem;color:var(--a2)}
+.chart{margin-top:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:14px;height:150px;display:flex;align-items:flex-end;gap:6px}.chart i{flex:1;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,var(--a),rgba(76,125,255,.25))}.chart i.r{background:linear-gradient(180deg,#FF6B6B,rgba(255,107,107,.2))}
+.alerts{margin-top:10px;display:grid;gap:6px}.al{display:flex;gap:10px;align-items:center;font-size:.78rem;color:var(--sub);background:rgba(255,255,255,.04);border-radius:10px;padding:8px 10px}.al b{color:#fff;font-weight:700}.dot{width:8px;height:8px;border-radius:50%;flex:none}.al .t{margin-left:auto;font-size:.7rem}
+.logos{border-bottom:1px solid var(--wline)}.logos .w{display:flex;align-items:center;gap:40px;justify-content:space-between;padding:28px 24px;flex-wrap:wrap;color:#9aa3b8;font-weight:900;letter-spacing:.06em;font-size:.95rem}.logos small{color:var(--wsub);font-weight:600;letter-spacing:0;font-size:.82rem}
+section{padding:96px 0}.sh{max-width:680px;margin-bottom:44px}.kick{color:var(--a);font-weight:900;font-size:.82rem;letter-spacing:.12em}.sh h2{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.25;margin:10px 0 12px;letter-spacing:-.025em}.sh p{color:var(--wsub);margin:0;font-size:1.04rem}
+.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.pd{border:1px solid var(--wline);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px;background:#fff;transition:border-color .3s,box-shadow .3s}.pd:hover{border-color:#C9D6FF;box-shadow:0 18px 40px rgba(30,60,140,.08)}
+.pi{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;background:#EEF3FF}.pd h3{margin:0;font-size:1.25rem}.pd p{margin:0;color:var(--wsub);font-size:.95rem}.pd ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:.9rem}.pd li::before{content:"✓";color:var(--a);font-weight:900;margin-right:8px}.pd .more{margin-top:auto;color:var(--a);font-weight:800;font-size:.9rem}
+.why{background:#F6F8FC}.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.nm{background:#fff;border:1px solid var(--wline);border-radius:18px;padding:24px}.nm b{font-size:2.2rem;letter-spacing:-.03em;color:var(--wink)}.nm b span{color:var(--a)}.nm p{margin:4px 0 0;color:var(--wsub);font-size:.92rem}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.cs{border-radius:20px;overflow:hidden;border:1px solid var(--wline);background:#fff;display:flex;flex-direction:column}.ct{height:130px;padding:20px;color:#fff;display:flex;flex-direction:column;justify-content:space-between}.ct small{opacity:.85;font-weight:700}.ct b{font-size:1.1rem}
+.cb{padding:22px;display:flex;flex-direction:column;gap:10px}.cb p{margin:0;color:var(--wsub);font-size:.93rem}.res{display:flex;gap:16px}.res div b{display:block;font-size:1.35rem;color:var(--a)}.res div small{color:var(--wsub);font-size:.78rem}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:s}.fs{border-top:3px solid var(--a);padding-top:16px}.fs::before{counter-increment:s;content:"STEP 0" counter(s);font-size:.74rem;font-weight:900;color:var(--a);letter-spacing:.1em}.fs h4{margin:6px 0;font-size:1.08rem}.fs p{margin:0;color:var(--wsub);font-size:.9rem}
+.cert{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}.cert span{border:1px solid var(--wline);border-radius:999px;padding:8px 14px;font-size:.84rem;font-weight:700;color:var(--wsub);background:#fff}
+.news{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.nw{border:1px solid var(--wline);border-radius:16px;padding:22px}.nw small{color:var(--a);font-weight:800;font-size:.78rem}.nw h4{margin:8px 0;font-size:1.02rem;line-height:1.45}.nw p{margin:0;color:var(--wsub);font-size:.86rem}
+.contact{background:var(--bg);color:var(--ink)}.contact .w{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}.contact h2{color:#fff;font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.25;margin:10px 0 14px}.contact p{color:var(--sub)}
+.form{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:10px}.form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.form input,.form select,.form textarea{font:inherit;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;color:#fff;padding:12px}.form textarea{min-height:110px}.form option{color:#000}.form input,.form select,.form textarea{min-width:0;width:100%}.form small{color:var(--sub);font-size:.76rem}
+footer{background:#070C1A;color:#7d88a6;font-size:.84rem;padding:34px 0}footer .w{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:960px){.hero .w,.contact .w{grid-template-columns:1fr}.prods,.cases,.news{grid-template-columns:1fr}.nums,.flow{grid-template-columns:repeat(2,1fr)}header nav{display:none}.form .two{grid-template-columns:1fr}.contact .w>*{min-width:0}.hero{padding:64px 0 76px}section{padding:72px 0}.hb .bg{display:none}}
+</style></head><body>
+<div class="demo">찰칵홈 예시 · 가상 기업 — 실제 회사·제품·고객사와 관계없습니다 · 주소 끝에 ?edit 를 붙이면 담당자 수정 모드가 켜져요</div>
+<header><div class="w"><a class="logo" href="#"><i>🛡</i>VAULTLINE</a><nav><a href="#product">제품</a><a href="#why">왜 볼트라인</a><a href="#cases">도입 사례</a><a href="#process">도입 절차</a><a href="#news">소식</a></nav><div class="hb"><a class="btn bg" href="#product">제품 소개서</a><a class="btn bp" href="#contact">도입 문의</a></div></div></header>
+
+<div class="hero"><div class="w"><div>
+<span class="eyebrow">● 국내 중견기업 보안 운영 플랫폼</span>
+<h1>보이지 않던 위협까지,<br><em>한 화면에서 먼저</em> 막습니다</h1>
+<p class="l">볼트라인은 서버·PC·클라우드에 흩어진 보안 로그를 모아 위험을 자동으로 찾아내고, 담당자 1명도 대응할 수 있게 정리해 드립니다.</p>
+<div class="cta"><a class="btn bp" href="#contact">무료 진단 신청 →</a><a class="btn bg" href="#cases">도입 사례 보기</a></div>
+<div class="trust"><div><b>120+</b>도입 기업</div><div><b>24/7</b>관제 지원</div><div><b>15분</b>평균 초기 대응</div></div>
+</div>
+<div class="dash" aria-hidden="true"><div class="dh"><span></span><span></span><span></span><b>VAULTLINE Console</b></div>
+<div class="dg"><div class="dk"><small>오늘 탐지</small><b>1,284</b><em>▼ 12% 어제 대비</em></div><div class="dk"><small>위험 경보</small><b style="color:#FF8787">3</b><em>자동 격리 2건</em></div><div class="dk"><small>보호 중인 기기</small><b>842</b><em>● 모두 정상</em></div></div>
+<div class="chart"><i style="height:40%"></i><i style="height:55%"></i><i style="height:35%"></i><i style="height:62%"></i><i class="r" style="height:88%"></i><i style="height:48%"></i><i style="height:42%"></i><i style="height:58%"></i><i style="height:36%"></i><i style="height:50%"></i><i style="height:44%"></i><i style="height:30%"></i></div>
+<div class="alerts"><div class="al"><i class="dot" style="background:#FF6B6B"></i><b>비정상 로그인 시도</b> 해외 IP · 자동 차단<span class="t">09:42</span></div><div class="al"><i class="dot" style="background:#FFD43B"></i><b>패치 필요</b> 회계팀 PC 4대<span class="t">09:10</span></div><div class="al"><i class="dot" style="background:#51CF66"></i><b>백업 완료</b> 전사 서버 23대<span class="t">03:00</span></div></div></div>
+</div></div>
+
+<div class="logos"><div class="w"><small>함께하는 기업 (예시 로고 자리)</small><span>HANSOL·TECH</span><span>MIRAE LOGIS</span><span>SEOHA BIO</span><span>DAEIL MFG</span><span>NOVA FIN</span></div></div>
+
+<section id="product"><div class="w"><div class="sh"><div class="kick">PRODUCTS</div><h2>보안 담당자가 실제로 쓰는 세 가지 제품</h2><p>필요한 것부터 도입하고, 회사가 커지면 하나의 콘솔로 넓혀 가세요.</p></div>
+<div class="prods">
+<div class="pd"><div class="pi">🔎</div><h3>Vault Detect</h3><p>서버·PC·클라우드 로그를 모아 이상 징후를 자동으로 찾아내는 통합 탐지 솔루션</p><ul><li>로그 수집 · 상관 분석</li><li>위험도 자동 점수</li><li>카카오톡·메일 경보</li></ul><a class="more" href="#contact">자세히 보기 →</a></div>
+<div class="pd"><div class="pi">🧱</div><h3>Vault Endpoint</h3><p>임직원 PC와 노트북을 랜섬웨어·악성코드로부터 보호하는 경량 에이전트</p><ul><li>랜섬웨어 행위 차단</li><li>USB·매체 제어</li><li>패치 현황 한눈에</li></ul><a class="more" href="#contact">자세히 보기 →</a></div>
+<div class="pd"><div class="pi">📊</div><h3>Vault Report</h3><p>감사·인증 대응 보고서를 버튼 한 번으로 만들어 주는 규정 준수 리포트</p><ul><li>월간 보안 리포트 자동 생성</li><li>인증 심사 증적 관리</li><li>경영진용 1장 요약</li></ul><a class="more" href="#contact">자세히 보기 →</a></div>
+</div></div></section>
+
+<section class="why" id="why"><div class="w"><div class="sh"><div class="kick">WHY VAULTLINE</div><h2>보안팀이 없는 회사도<br>보안팀이 있는 것처럼</h2><p>복잡한 설정 대신, 이미 쓰는 업무 환경 위에 그대로 얹어 운영합니다.</p></div>
+<div class="nums"><div class="nm"><b>2<span>주</span></b><p>평균 도입 기간 · 기존 시스템 교체 없이</p></div><div class="nm"><b>87<span>%</span></b><p>오탐 경보 감소 · 정말 중요한 것만 알림</p></div><div class="nm"><b>1<span>명</span></b><p>담당자 1명으로 전사 운영 가능</p></div><div class="nm"><b>24<span>/7</span></b><p>전문 관제 인력이 함께 확인</p></div></div>
+<div class="cert"><span>🔐 정보보호 인증 대응 리포트</span><span>☁️ 국내 클라우드 보안 기준 대응</span><span>🧾 개인정보 처리 로그 관리</span><span>🛠 온프레미스 · 클라우드 모두 지원</span></div></div></section>
+
+<section id="cases"><div class="w"><div class="sh"><div class="kick">CASE STUDIES</div><h2>도입 사례</h2><p>업종도 규모도 다른 기업들이 볼트라인으로 바꾼 것들 (예시 사례)</p></div>
+<div class="cases">
+<div class="cs"><div class="ct" style="background:linear-gradient(135deg,#2B5CE6,#1B2F7A)"><small>제조 · 임직원 650명</small><b>공장 PC 400대 랜섬웨어 대비</b></div><div class="cb"><p>생산 라인 PC가 오래돼 패치가 밀려 있던 상황. 에이전트 설치 2주 만에 취약 PC를 정리하고 경보를 일원화했습니다.</p><div class="res"><div><b>-92%</b><small>미패치 PC</small></div><div><b>14일</b><small>전사 적용</small></div></div></div></div>
+<div class="cs"><div class="ct" style="background:linear-gradient(135deg,#0FA58A,#0C4F4A)"><small>물류 · 지점 18곳</small><b>지점별 흩어진 로그를 한 화면으로</b></div><div class="cb"><p>지점마다 다른 장비 로그를 모아 본사 담당자 1명이 매일 아침 10분 만에 상황을 확인합니다.</p><div class="res"><div><b>10분</b><small>일일 점검</small></div><div><b>-87%</b><small>오탐 경보</small></div></div></div></div>
+<div class="cs"><div class="ct" style="background:linear-gradient(135deg,#6B4BD8,#2E1F6E)"><small>금융 서비스 · 스타트업</small><b>인증 심사 준비 기간 절반으로</b></div><div class="cb"><p>심사에 필요한 접근 기록·보안 점검 증적을 리포트로 자동 정리해 준비 부담을 크게 줄였습니다.</p><div class="res"><div><b>1/2</b><small>준비 기간</small></div><div><b>0건</b><small>보완 지적</small></div></div></div></div>
+</div></div></section>
+
+<section style="background:#F6F8FC" id="process"><div class="w"><div class="sh"><div class="kick">PROCESS</div><h2>도입은 이렇게 진행돼요</h2></div>
+<div class="flow"><div class="fs"><h4>무료 보안 진단</h4><p>현재 환경을 30분 화상으로 점검하고 위험 요소를 정리해 드려요.</p></div><div class="fs"><h4>맞춤 구성 제안</h4><p>꼭 필요한 제품만 골라 규모에 맞는 견적을 드려요.</p></div><div class="fs"><h4>2주 설치·연동</h4><p>기존 시스템은 그대로 두고 에이전트·수집기를 연결해요.</p></div><div class="fs"><h4>운영·정기 리포트</h4><p>매월 보안 리포트와 개선 제안을 보내 드려요.</p></div></div></div></section>
+
+<section id="news"><div class="w"><div class="sh"><div class="kick">NEWS</div><h2>소식 · 자료</h2></div>
+<div class="news"><a class="nw" href="#"><small>보안 가이드</small><h4>중견기업 랜섬웨어 대비, 꼭 해야 할 5가지</h4><p>담당자 1명이 바로 점검할 수 있는 체크리스트</p></a><a class="nw" href="#"><small>제품 업데이트</small><h4>Vault Detect, 카카오톡 경보 기능 추가</h4><p>중요 경보만 골라 담당자 휴대폰으로</p></a><a class="nw" href="#"><small>웨비나</small><h4>인증 심사 대비 보안 증적 관리 웨비나</h4><p>매월 셋째 주 목요일 오후 4시</p></a></div></div></section>
+
+<div class="contact" id="contact"><section><div class="w"><div><div class="kick" style="color:var(--a2)">CONTACT</div><h2>우리 회사 보안,<br>어디부터 점검해야 할까요?</h2><p>무료 보안 진단을 신청하시면 영업일 기준 1일 안에 담당 컨설턴트가 연락드립니다.</p><p style="margin-top:20px">📞 02-000-0000 (평일 9시~18시)<br>✉️ sales@vaultline.example</p></div>
+<form class="form" onsubmit="event.preventDefault();this.querySelector('button').textContent='✅ 접수되었어요 (예시)'"><div class="two"><input placeholder="회사명" required><input placeholder="담당자 이름" required></div><div class="two"><input placeholder="연락처" required><input placeholder="이메일" type="email" required></div><select><option>관심 제품 선택</option><option>Vault Detect</option><option>Vault Endpoint</option><option>Vault Report</option><option>아직 모르겠어요 · 진단부터</option></select><textarea placeholder="현재 고민을 편하게 적어 주세요 (예: PC 300대, 보안 담당자 1명)"></textarea><button class="btn bp" style="justify-content:center">무료 진단 신청하기</button><small>입력하신 정보는 상담 목적으로만 사용됩니다.</small></form></div></section></div>
+
+<footer><div class="w"><span>© VAULTLINE Security (가상 기업 · 찰칵홈 예시)</span><span>제품 · 도입 사례 · 소식 · 개인정보처리방침</span></div></footer>
+<script src="/tools/edit/edit.js" defer></script>
+</body></html>
