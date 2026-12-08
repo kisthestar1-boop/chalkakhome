@@ -289,17 +289,17 @@ footer a:hover{color:#fff}
 @media(max-width:1100px){.hrow{grid-template-columns:repeat(3,1fr)}.vg{grid-template-columns:1fr 1fr}.tags>div{flex-wrap:wrap;white-space:normal}.tr2{padding-left:3vw}}
 @media(max-width:680px){.hero2{padding-top:110px}.dd{display:none}.hrow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 8px}.hcard{flex:none;width:68vw;scroll-snap-align:start}.vg{grid-template-columns:1fr}.vbg span{font-size:64px}.tags>div{padding:0 20px}.tags span{padding:10px 16px;font-size:14px}}
 
-.hrow.belt{display:block;overflow:hidden;padding:0;margin-top:60px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);opacity:0;filter:blur(8px);transition:opacity 1.8s ease .7s,filter 1.8s ease .7s}
-body.ready .hrow.belt{opacity:1;filter:none}
-.belt .trk{display:flex;gap:18px;width:max-content;padding:14px 0 26px;animation:belt 150s linear infinite}
-.belt:hover .trk{animation-play-state:paused}
-.belt .hcard{width:300px;flex:none;opacity:1!important;filter:none!important}
+.hrow.belt{display:block;overflow:hidden;padding:0 0 0 3vw;margin-top:60px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 2%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 2%,#000 96%,transparent)}
+.belt .trk{display:flex;gap:18px;width:max-content;padding:14px 0 26px;animation:belt 150s linear infinite;animation-play-state:paused}
+.belt.go .trk{animation-play-state:running}.belt.go:hover .trk{animation-play-state:paused}
+.belt .hcard{width:max(240px,calc((94vw - 90px)/6));flex:none}
+body.ready .belt .hcard:nth-child(n+7){transition-delay:1.8s,1.8s,0s,0s}
 .belt .hcard:hover{transform:translateY(-6px) scale(1.02)}
 @keyframes belt{to{transform:translateX(calc(-50% - 9px))}}
 .belt .set{display:flex;gap:18px;counter-reset:w}.belt .trk{gap:18px}
 
 @media(max-width:680px){.belt .hcard{width:66vw}.belt .trk{animation-duration:110s}}
-@media (prefers-reduced-motion:reduce){.belt .trk{animation:none}.hrow.belt{overflow-x:auto;opacity:1;filter:none}}
+@media (prefers-reduced-motion:reduce){.belt .trk{animation:none}.hrow.belt{overflow-x:auto}}
 
 .hrow{counter-reset:w}
 .hrow .hcard{position:relative;counter-increment:w}
@@ -331,7 +331,7 @@ img.fi{opacity:0;transition:opacity 1.2s ease}img.fi.ok{opacity:1}
 @media (prefers-reduced-motion:reduce){#intro{display:none}.hh>*,.hcard,.dd{opacity:1!important;filter:none!important;transition:none!important}img.fi{opacity:1}}
 </style>
 <script>
-(()=>{const go=()=>document.body.classList.add("ready");
+(()=>{const go=()=>{document.body.classList.add("ready");setTimeout(()=>{const b=document.querySelector(".belt");b&&b.classList.add("go")},3600)};
 let done=false;const fin=()=>{if(!done){done=true;setTimeout(go,250)}};
 if(document.readyState==="complete")fin();else addEventListener("load",fin);setTimeout(fin,1500);
 document.querySelectorAll("main img").forEach(im=>{if(im.closest(".hcard"))return;im.classList.add("fi");const s=()=>im.classList.add("ok");if(im.complete&&im.naturalWidth)s();else{im.addEventListener("load",s);im.addEventListener("error",s)}});
