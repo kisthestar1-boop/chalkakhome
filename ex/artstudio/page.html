@@ -481,4 +481,5 @@ const td=["일","월","화","수","목","금","토"][new Date(new Date().toLocal
 t.innerHTML='<tr><th>시간</th>'+D.map(d=>'<th class="'+(d===td?'td':'')+'">'+d+(d===td?' (오늘)':'')+'</th>').join('')+'</tr>'+R.map(r=>'<tr><th>'+r[0]+'</th>'+r[1].map(c=>'<td>'+(c?'<span class="c'+c[1]+'">'+c[0]+'</span>':'<span style="color:#bbb">—</span>')+'</td>').join('')+'</tr>').join('')})();
 
 </script>
+<script src="/tools/edit/edit.js" defer></script>
 </body></html>
