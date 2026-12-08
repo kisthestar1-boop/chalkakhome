@@ -10,7 +10,7 @@ button,input,textarea,select{font:inherit}
 .wrap{display:grid;grid-template-columns:430px 1fr;height:calc(100% - 28px)}
 .ed{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
 .edh{padding:16px 18px 12px;border-bottom:1px solid var(--line)}.edh b{font-size:1.1rem}.edh small{display:block;color:var(--sub);margin-top:2px}
-.tabs{display:flex;gap:4px;padding:10px 12px;border-bottom:1px solid var(--line);overflow:auto}.tabs button{border:0;background:none;padding:7px 11px;border-radius:9px;font-weight:800;color:var(--sub);white-space:nowrap;cursor:pointer}.tabs button.on{background:var(--pri2);color:var(--pri)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:10px 12px;border-bottom:1px solid var(--line)}.tabs button{border:0;background:none;padding:7px 11px;border-radius:9px;font-weight:800;color:var(--sub);white-space:nowrap;cursor:pointer}.tabs button.on{background:var(--pri2);color:var(--pri)}.hint{margin:10px 12px 0;background:var(--pri2);color:var(--pri);border-radius:10px;padding:9px 11px;font-size:.8rem;font-weight:700}.flash{animation:fl 1.4s ease}@keyframes fl{0%,60%{box-shadow:0 0 0 3px #FFD43B}100%{box-shadow:0 0 0 0 transparent}}
 .body{flex:1;overflow:auto;padding:16px 18px}
 .f{margin-bottom:14px}.f label{display:block;font-size:.8rem;font-weight:800;margin-bottom:5px}.f small{color:var(--mute);font-weight:600;margin-left:4px}
 .f input,.f textarea,.f select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:#fff}.f textarea{min-height:76px;resize:vertical}
@@ -29,9 +29,9 @@ button,input,textarea,select{font:inherit}
 @media(max-width:900px){.wrap{grid-template-columns:1fr;height:auto}.ed{border:0}.body{overflow:visible}.pv{height:80vh}iframe.m{width:100%}}
 </style></head><body>
 <div class="demo"><b>시연판</b> · 사장님이 직접 고치는 찰칵홈 관리 화면이에요. 왼쪽에서 고치면 오른쪽 홈페이지에 바로 보여요. (시연판은 이 기기에만 저장)</div>
-<div class="wrap"><section class="ed"><div class="edh"><b>✏️ 내 홈페이지 고치기</b><small>디자인은 그대로, 내용만 바꾸세요. 망가질 걱정 없어요.</small></div>
+<div class="wrap"><section class="ed"><div class="edh"><b>✏️ 내 홈페이지 고치기</b><small>디자인은 그대로, 내용만 바꾸세요. 망가질 걱정 없어요.</small></div><div class="hint">👉 오른쪽 홈페이지에서 <b>고치고 싶은 곳을 바로 누르세요</b>. 그 칸이 여기 열려요.</div>
 <div class="tabs" id="tabs"></div><div class="body" id="form"></div>
-<div class="foot"><span class="st" id="st">변경 사항이 바로 미리보기에 보여요</span><button class="btn" id="reset">처음으로</button><button class="btn p" id="pub">💾 홈페이지에 반영</button></div></section>
+<div class="foot"><span class="st" id="st">변경 사항이 바로 미리보기에 보여요</span><button class="btn" id="undo" title="방금 고친 것 취소">↶ 되돌리기</button><button class="btn" id="reset">처음으로</button><button class="btn p" id="pub">💾 홈페이지에 반영</button></div></section>
 <section class="pv"><div class="pvh"><span class="url" id="url">🔒 saebom-academy.chalkakhome.com</span><div class="seg"><button data-v="pc" class="on">💻 PC</button><button data-v="m">📱 휴대폰</button></div><a class="btn" href="site.html" target="_blank">새 창 ↗</a></div><div class="frame"><iframe id="fr" title="미리보기"></iframe></div></section></div>
 <div class="toast" id="toast"></div>
 <script src="site.js"></script>
@@ -49,7 +49,8 @@ function form(){$("#tabs").innerHTML=TABS.map(([k,t])=>`<button data-t="${k}" cl
  if(tab=="review")h=C.reviews.map((r,i)=>`<div class="item"><button class="rm" data-rm="reviews:${i}">✕</button><textarea data-a="reviews:${i}:t" placeholder="후기 내용">${esc(r.t)}</textarea><input data-a="reviews:${i}:who" value="${esc(r.who)}" placeholder="누구 (예: 4학년 학부모)"></div>`).join("")+`<button class="add" data-add="reviews">+ 후기 추가</button>`;
  if(tab=="contact")h=F("phone","전화번호")+F("kakao","카카오톡 채널 주소","있으면")+F("addr","주소")+F("hours","운영 시간","",1);
  $("#form").innerHTML=h}
-let tm;function pv(){clearTimeout(tm);tm=setTimeout(()=>{$("#fr").srcdoc=SITE.html(C,true)},120);$("#st").textContent="✏️ 고친 내용이 미리보기에 보여요 · 반영을 눌러야 홈페이지에 올라가요";$("#st").style.color="#B07800"}
+let H=[],hT;function snap(){clearTimeout(hT);hT=setTimeout(()=>{H.push(JSON.stringify(C));if(H.length>40)H.shift()},400)}
+let tm;function pv(){snap();clearTimeout(tm);tm=setTimeout(()=>{$("#fr").srcdoc=SITE.html(C,true)},120);$("#st").textContent="✏️ 고친 내용이 미리보기에 보여요 · 반영을 눌러야 홈페이지에 올라가요";$("#st").style.color="#B07800"}
 document.addEventListener("input",e=>{const t=e.target,d=t.dataset;if(d.k){C[d.k]=t.value;pv()}if(d.a){const[a,i,k]=d.a.split(":");C[a][+i][k]=t.value;pv()}});
 document.addEventListener("change",e=>{const t=e.target,d=t.dataset;if(d.c){C[d.c]=t.checked;pv()}if(d.k&&t.tagName=="SELECT"){C[d.k]=t.value;pv()}if(d.hero){C.hero=d.hero;form();pv()}
  if(t.id=="upl"&&t.files[0]){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const W=1400,s=Math.min(1,W/im.width),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);C.myPhotos=[...(C.myPhotos||[]),u].slice(-3);C.hero=u;form();pv();toast("사진을 올렸어요")};im.src=r.result};r.readAsDataURL(t.files[0])}});
@@ -58,6 +59,8 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
  if(d.add){C[d.add].push(d.add=="classes"?{t:"",who:"",time:"",price:""}:{t:"",who:""});form();pv();return}
  if(d.rm){const[a,i]=d.rm.split(":");C[a].splice(+i,1);form();pv();return}
  if(t.id=="pub"){SITE.save(C);$("#st").textContent="✅ 홈페이지에 반영했어요 · "+new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"});$("#st").style.color="var(--ok)";toast("✅ 홈페이지에 반영했어요");return}
+ if(t.id=="undo"){if(H.length>1){H.pop();C=JSON.parse(H[H.length-1]);clearTimeout(hT);form();$("#fr").srcdoc=SITE.html(C,true);toast("↶ 되돌렸어요")}else toast("더 되돌릴 게 없어요");return}
  if(t.id=="reset"){C=SITE.def();SITE.save(C);form();pv();toast("처음 내용으로 되돌렸어요")}});
-form();$("#fr").srcdoc=SITE.html(C,true);
+form();$("#fr").srcdoc=SITE.html(C,true);H=[JSON.stringify(C)];
+window.addEventListener("message",ev=>{const m=ev.data&&ev.data.edit;if(!m)return;const[tb,f]=m.split(":");tab=tb;form();setTimeout(()=>{let el=null;if(tb=="class"||tb=="review"){const key=(tb=="class"?"classes":"reviews")+":"+f+":t";el=document.querySelector(`[data-a="${key}"]`);el&&el.closest(".item").classList.add("flash")}else if(f){el=document.querySelector(`[data-k="${f}"]`)}else{el=document.querySelector(".photos")}if(el){el.scrollIntoView({block:"center",behavior:"smooth"});el.focus&&el.focus();(el.closest(".f")||el).classList.add("flash")}},60)});
 </script></body></html>
