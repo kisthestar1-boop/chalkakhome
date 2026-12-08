@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 변형문제 출제 시스템 · 시연판 | 찰칵홈</title>
+<meta name="description" content="지문 캡처 한 장 → AI가 오지선다 변형문제를 만들고, 다른 AI가 정답을 모른 채 풀어 검증한 뒤, 바로 인쇄할 PDF로. 학원 전용 AI 출제 시스템 시연판.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#1B2540;--sub:#5B6785;--line:#E3E8F2;--bg:#F6F8FC;--card:#fff;--pri:#2F5BEA;--ok:#13A06B;--warn:#E8A317;--hl:#FFF3B0}
+*{box-sizing:border-box}body{margin:0;font-family:Pretendard,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{background:#fff;border-bottom:1px solid var(--line)}header.top .wrap{display:flex;align-items:center;gap:10px;height:58px}
+.brand{font-weight:900;font-size:1.05rem}.brand b{color:var(--pri)}.tag{font-size:.72rem;background:#EEF2FF;color:var(--pri);padding:3px 9px;border-radius:999px;font-weight:800}
+.hero{padding:44px 0 26px}.hero h1{font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.3;margin:0 0 10px;letter-spacing:-.02em}.hero h1 em{font-style:normal;background:linear-gradient(transparent 60%,var(--hl) 60%)}
+.hero p{color:var(--sub);margin:0;font-size:1.02rem}
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:22px 0 8px}
+.st{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 10px 9px;font-size:.8rem;transition:border-color .6s,background .6s}
+.st b{display:block;font-size:.86rem}.st small{color:var(--sub)}.st.on{border-color:var(--pri);background:#F2F5FF}.st.done{border-color:var(--ok)}.st.done b::after{content:" ✓";color:var(--ok)}
+.st.key{box-shadow:inset 0 0 0 1px var(--warn)}
+.grid{display:grid;grid-template-columns:380px 1fr;gap:18px;align-items:start;margin:18px 0 40px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.panel h3{margin:0 0 12px;font-size:1rem}
+.drop{border:2px dashed #C9D3EA;border-radius:12px;padding:14px;text-align:center;color:var(--sub);font-size:.82rem;margin-bottom:12px;background:#FAFBFE}
+.drop b{color:var(--ink)}
+.psg{font-size:.84rem;max-height:300px;overflow:auto;background:#FAFBFE;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.psg p{margin:0 0 8px}
+label.f{display:block;font-size:.78rem;color:var(--sub);margin:10px 0 4px}
+input.t,select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:.88rem}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.lv div{border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center;font-size:.8rem}.lv b{font-size:1rem}
+button.go{width:100%;margin-top:14px;padding:13px;border:0;border-radius:12px;background:var(--pri);color:#fff;font:inherit;font-weight:800;font-size:1rem;cursor:pointer}
+button.go:disabled{opacity:.55;cursor:default}
+.empty{color:var(--sub);text-align:center;padding:60px 10px;font-size:.92rem}
+.log{font-size:.84rem;color:var(--sub);background:#FAFBFE;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+.log div{transition:opacity .6s}
+.sum{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.sum div{background:#F2F5FF;border-radius:10px;padding:8px 12px;font-size:.8rem}.sum b{font-size:1.05rem;color:var(--pri)}
+.dist{display:flex;gap:4px;align-items:flex-end;height:34px}.dist span{width:18px;background:var(--pri);border-radius:3px 3px 0 0;opacity:.75}
+.q{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;background:#fff;opacity:0;transition:opacity .8s}
+.q.show{opacity:1}.q.off{opacity:.42}
+.qh{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}.qn{font-weight:900}
+.chip{font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:999px;background:#EEF2FF;color:var(--pri)}.chip.h{background:#FFE9E9;color:#C2413B}.chip.m{background:#FFF4DA;color:#A86B00}.chip.l{background:#E3F7EE;color:var(--ok)}
+.inc{margin-left:auto;font-size:.78rem;color:var(--sub);display:flex;gap:4px;align-items:center;cursor:pointer}
+.box{border:1px solid #CBD3E4;padding:8px 10px;font-size:.84rem;margin:6px 0;border-radius:6px}.box::before{content:"〈보기〉";display:block;text-align:center;font-weight:800;font-size:.78rem}
+.q ol{list-style:none;padding:0;margin:6px 0 0;font-size:.88rem}.q li{padding:2px 0}.q li.ans{background:linear-gradient(transparent 55%,var(--hl) 55%);font-weight:700}
+.ver{margin-top:10px;font-size:.78rem;background:#EEFAF4;border:1px solid #BFE8D3;border-radius:10px;padding:8px 10px;color:#0E6B48}
+.ver b{color:var(--ok)}
+.ex{margin-top:6px;font-size:.8rem;color:var(--sub)}
+.bar{position:sticky;bottom:12px;display:none;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 8px 24px rgba(27,37,64,.1)}
+.bar button{flex:1;padding:11px;border-radius:10px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:800;cursor:pointer}.bar button.p{background:var(--ink);color:#fff;border-color:var(--ink)}
+.next{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:6px 0 30px}
+.nx{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.nx b{display:block;margin-bottom:4px}.nx small{color:var(--sub)}
+.mock{margin-top:10px;border:1px solid var(--line);border-radius:8px;font-size:.72rem;overflow:hidden}.mock div{display:flex;gap:6px;padding:5px 8px;border-top:1px solid var(--line)}.mock div:first-child{border:0;background:#F6F8FC;font-weight:800}
+.cta{background:var(--ink);color:#fff;border-radius:18px;padding:26px;margin:0 0 30px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.cta h3{margin:0 0 4px}.cta p{margin:0;color:#C9D3EA;font-size:.9rem}.cta a{margin-left:auto;background:#FFD54A;color:#1B2540;font-weight:900;padding:12px 18px;border-radius:12px;text-decoration:none}
+footer{color:var(--sub);font-size:.76rem;padding:0 0 40px}
+/* 인쇄용 시험지 */
+#sheet{display:none}
+@media (max-width:880px){.grid{grid-template-columns:1fr}.flow{grid-template-columns:repeat(3,1fr)}.next{grid-template-columns:1fr}}
+@media print{
+ @page{size:A4;margin:14mm 14mm 16mm}
+ body{background:#fff}body>*:not(#sheet){display:none!important}#sheet{display:block;font-size:10pt;color:#000;line-height:1.5}
+ .sh-h{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #000;padding-bottom:4px;margin-bottom:10px}
+ .sh-h b{font-size:14pt}.sh-h span{font-size:9.5pt}
+ .cols{column-count:2;column-gap:9mm;column-rule:1px solid #999}
+ .sp{border:1px solid #000;padding:6px 8px;margin-bottom:8px;break-inside:avoid}.sp p{margin:0 0 5px;text-indent:.6em}
+ .sq{break-inside:avoid;margin-bottom:10px}.sq ol{list-style:none;padding:0;margin:3px 0 0}.sq .box{border:1px solid #000;border-radius:0}
+ .ansp{break-before:page}.at{display:flex;flex-wrap:wrap;gap:0;border:1px solid #000;margin:6px 0 12px}.at div{flex:1;text-align:center;border-left:1px solid #000;padding:3px}.at div:first-child{border-left:0}
+ .ae{margin-bottom:8px;break-inside:avoid}
+}
+</style></head><body>
+<header class="top"><div class="wrap"><span class="brand">찰칵<b>홈</b> · 학원 AI 출제</span><span class="tag">시연판</span></div></header>
+<main class="wrap">
+<section class="hero"><h1>지문 캡처 한 장이면,<br><em>검증된 변형문제와 해설 PDF</em>까지.</h1>
+<p>만드는 AI와 푸는 AI를 나누어, 정답 오류를 사람이 보기 전에 먼저 걸러 냅니다. · <a href="sample.pdf" target="_blank" style="color:var(--pri);font-weight:800">완성 PDF 예시 보기 →</a></p>
+<div class="flow" id="flow">
+<div class="st" data-s="1"><b>① 지문 읽기</b><small>캡처 → 글자 인식</small></div>
+<div class="st" data-s="2"><b>② 지문 분석</b><small>구조·핵심·어휘</small></div>
+<div class="st" data-s="3"><b>③ 출제 계획</b><small>유형·난이도·정답 분포</small></div>
+<div class="st" data-s="4"><b>④ 문항 생성</b><small>매력적 오답 설계</small></div>
+<div class="st key" data-s="5"><b>⑤ 교차 검증</b><small>다른 AI가 정답 모르고 풀기</small></div>
+<div class="st" data-s="6"><b>⑥ 선별·PDF</b><small>빼면 번호 자동 정리</small></div>
+</div></section>
+
+<section class="grid">
+<div class="panel"><h3>1. 지문 넣기</h3>
+<div class="drop"><b>📋 시험지 캡처를 Ctrl+V</b><br>또는 글로 붙여 넣기 · 여러 지문 한 번에<br><small>(시연판에서는 아래 예시 지문으로 진행합니다)</small></div>
+<div class="psg" id="psg"></div>
+<h3 style="margin-top:16px">2. 출제 조건</h3>
+<label class="f">학원명 (PDF 머리글)</label><input class="t" id="acad" value="○○국어학원">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div><label class="f">학교</label><select id="sch"><option>○○고등학교</option><option>△△고등학교</option></select></div><div><label class="f">학년</label><select id="gr"><option>2학년</option><option>1학년</option><option>3학년</option></select></div></div>
+<label class="f">난이도별 문항 수</label><div class="lv"><div>상<br><b>1</b></div><div>중<br><b>2</b></div><div>하<br><b>2</b></div></div>
+<button class="go" id="go">✨ 변형문제 만들기</button>
+</div>
+<div class="panel" id="out"><h3>3. 결과</h3><div class="empty" id="empty">왼쪽에서 <b>변형문제 만들기</b>를 누르면<br>① 지문 읽기부터 ⑤ 교차 검증까지 차례로 진행됩니다.</div>
+<div id="res" hidden><div class="log" id="log"></div><div class="sum" id="sum"></div><div id="qs"></div>
+<div class="bar" id="bar"><button id="pAll">전체 다시 포함</button><button class="p" id="pdf">🖨 PDF로 저장 (시험지 + 정답·해설)</button></div></div></div>
+</section>
+
+<h2 style="font-size:1.2rem;margin:0 0 10px">이어서 들어갈 기능</h2>
+<section class="next">
+<div class="nx"><b>🗂 문제은행</b><small>만든 문항·기출을 학교·학년·난이도·유형으로 골라 시험지로 묶기 · 선생님 6명 공동 열람·수정</small>
+<div class="mock"><div><span style="flex:2">문항</span><span>학교</span><span>난이도</span><span>유형</span></div><div><span style="flex:2">기준점 효과 #3</span><span>○○고</span><span>상</span><span>보기 적용</span></div><div><span style="flex:2">기준점 효과 #2</span><span>○○고</span><span>중</span><span>세부 추론</span></div></div></div>
+<div class="nx"><b>📘 수업 자료</b><small>지문·작품을 넣으면 교사용(해설·발문)·학생용(빈칸 학습지) 자료를 PDF·워드로</small>
+<div class="mock"><div><span>교사용</span><span>학생용</span></div><div><span>문단별 핵심 · 예상 질문</span><span>핵심어 빈칸 · 구조도</span></div></div></div>
+<div class="nx"><b>🧭 학원 맞춤 출제 규칙</b><small>원장님이 문항을 뺄 때 고른 이유(너무 쉬움, 보기 어색, 학교 스타일 아님)가 쌓여 학원만의 출제 기준이 됩니다</small>
+<div class="mock"><div><span>제외 이유</span><span>반영</span></div><div><span>○○고는 보기 문항 비중↑</span><span>✓</span></div></div></div>
+</section>
+
+<section class="cta"><div><h3>원장님 지문으로 직접 받아 보세요</h3><p>쓰시는 시험지 캡처 한 장을 보내 주시면, 같은 방식으로 만든 변형문제 PDF를 보내 드립니다.</p></div><a href="mailto:kisthestar1@gmail.com?subject=%EB%B3%80%ED%98%95%EB%AC%B8%EC%A0%9C%20%EC%8B%9C%EC%97%B0%20%EC%9A%94%EC%B2%AD">지문 보내기 →</a></section>
+<footer>· 시연판 안내: 예시 지문은 시연을 위해 새로 쓴 글이며, 5개 문항은 AI가 생성한 뒤 다른 AI가 정답을 모르는 상태에서 풀어 5개 모두 정답이 일치한 결과입니다(2026.12.08). 실제 시스템에서는 이 과정이 버튼 한 번으로 자동 진행됩니다.<br>· 찰칵홈 · kisthestar1@gmail.com</footer>
+</main>
+<div id="sheet"></div>
+<script>
+const D={"passage": ["[가] 사람들은 어떤 대상의 값을 판단할 때 백지에서 출발하지 않는다. 먼저 머릿속에 떠오른 수치를 출발점으로 삼고, 거기서 조금씩 위아래로 고쳐 가며 최종 판단에 이른다. 이처럼 처음 제시된 정보가 이후의 판단을 끌어당기는 현상을 '기준점 효과'라고 한다. 배가 닻을 ㉠내리면 그 주변에서만 움직이듯, 판단도 처음의 기준점 근처를 크게 벗어나지 못한다는 뜻에서 '닻 내림 효과'라고도 부른다.", "[나] 기준점 효과가 흥미로운 까닭은 판단과 전혀 관계없는 수치도 기준점이 될 수 있다는 데 있다. 한 실험에서 연구자는 참가자들에게 0부터 100까지 적힌 회전판을 돌리게 한 뒤, 유엔 회원국 가운데 아프리카 국가가 차지하는 비율을 추정하게 했다. 회전판은 참가자들 모르게 10 또는 65에서 멈추도록 조작되어 있었다. 그 결과 10을 본 집단은 평균 25%, 65를 본 집단은 평균 45%로 답했다. 참가자들은 회전판의 숫자가 우연히 나온 것이라고 여겼지만, 그 숫자에서 벗어나는 조정은 충분히 이루어지지 않았다.", "[다] 기준점 효과는 일상의 소비에서도 쉽게 찾아볼 수 있다. 할인 상품에 원래 가격을 지우지 않고 함께 적어 두는 것은 높은 원래 가격을 기준점으로 삼게 하여 할인된 가격을 실제보다 싸게 느끼도록 하기 위함이다. 협상에서 먼저 제시된 금액이 최종 합의 금액에 큰 영향을 미치는 것도 같은 원리로 설명된다. 그렇다면 이 효과에서 벗어날 방법은 없을까? 연구자들은 처음 떠오른 수치가 왜 틀릴 수 있는지 그 근거를 스스로 따져 보거나, 반대 방향의 기준점을 의도적으로 떠올려 보는 것이 판단의 쏠림을 줄이는 데 도움이 된다고 본다. 다만 이러한 노력도 기준점의 영향을 완전히 없애지는 못한다."], "qs": [{"lv": "하", "type": "내용 일치", "q": "윗글의 내용과 일치하지 않는 것은?", "o": ["기준점 효과는 '닻 내림 효과'라고도 불린다.", "사람들은 처음 떠오른 수치를 조정하여 최종 판단에 이른다.", "판단과 관련 없는 수치는 기준점으로 작용하지 않는다.", "할인 상품에 원래 가격을 함께 적는 것은 기준점 효과를 활용한 것이다.", "반대 방향의 기준점을 떠올리는 것은 판단의 쏠림을 줄이는 데 도움이 된다."], "a": 3, "ex": "[나] 첫 문장에서 '판단과 전혀 관계없는 수치도 기준점이 될 수 있다'고 했으므로 ③은 윗글과 반대된다. ①은 [가] 끝 문장, ②는 [가] 둘째 문장, ④·⑤는 [다]에서 확인된다.", "v": "[나] 첫 문장 '판단과 전혀 관계없는 수치도 기준점이 될 수 있다' · 오답 선지가 지문 문장과 1:1 대응, 논란 없음"}, {"lv": "중", "type": "세부 추론", "q": "[나]의 실험에 대한 이해로 가장 적절한 것은?", "o": ["참가자들은 회전판의 숫자가 판단과 무관하다고 여기면서도 그 숫자의 영향을 받았다.", "65를 본 집단은 회전판의 숫자보다 높은 비율로 답했다.", "두 집단의 답이 달라진 것은 참가자들이 회전판의 조작 사실을 알았기 때문이다.", "10을 본 집단은 기준점에서 충분히 조정하여 정확한 비율에 도달했다.", "회전판의 숫자는 참가자들이 스스로 떠올린 수치였으므로 기준점 효과가 크게 나타났다."], "a": 1, "ex": "참가자들은 숫자가 우연히 나온 것이라 여겼지만(무관하다고 판단) 답은 그 숫자 쪽으로 끌려갔다. ② 65를 본 집단의 평균은 45%로 65보다 낮다. ③ 조작은 '참가자들 모르게' 이루어졌다. ④ 조정이 '충분히 이루어지지 않았다'고 했고 정확한 비율은 제시되지 않았다. ⑤ 숫자는 회전판이 제시한 것이다.", "v": "[나] '우연히 나온 것이라고 여겼지만… 조정은 충분히 이루어지지 않았다' · ②45%<65 ③모르게 조작 ④조정 실패 ⑤우연한 숫자로 모두 배제"}, {"lv": "상", "type": "〈보기〉 적용", "box": "중고차 판매자 갑은 시세가 1,000만 원인 자동차를 1,400만 원에 내놓았다. 구매자 을은 \"너무 비싸다\"며 값을 깎기 시작했고, 두 사람은 1,250만 원에 거래를 마쳤다. 을은 처음 가격보다 150만 원이나 깎았다며 만족했다. 한편 같은 차를 살펴보던 병은 계약 전에 비슷한 차들의 실제 거래 가격을 조사하고, 판매 가격이 높게 매겨진 이유를 따져 본 뒤 1,050만 원을 먼저 제시하였다.", "q": "윗글을 바탕으로 〈보기〉를 이해한 내용으로 적절하지 않은 것은?", "o": ["갑이 시세보다 높은 가격을 먼저 내놓은 것은 협상에서 기준점을 선점하려는 전략으로 볼 수 있다.", "을이 150만 원을 깎았다며 만족한 것은 1,400만 원을 기준점으로 삼아 판단했기 때문이다.", "을이 시세보다 높은 가격에 거래한 것은 기준점에서 벗어나는 조정이 충분하지 않았던 결과로 볼 수 있다.", "병이 가격이 높게 매겨진 이유를 따져 본 것은 기준점 효과를 줄이기 위한 방법에 해당한다.", "병은 스스로 기준점을 제시했으므로 판매자가 내놓은 가격의 영향을 전혀 받지 않았을 것이다."], "a": 5, "ex": "[다] 마지막 문장에서 '이러한 노력도 기준점의 영향을 완전히 없애지는 못한다'고 했으므로 '전혀 받지 않았을 것'이라는 ⑤는 적절하지 않다. ①은 협상의 먼저 제시된 금액, ②·③은 기준점과 불충분한 조정, ④는 '근거를 스스로 따져 보는' 대처 방법에 해당한다.", "v": "[다] 끝 문장 '완전히 없애지는 못한다' · '전혀 받지 않았을 것'이 한계 지적과 정면 배치, 복수 정답 없음"}, {"lv": "하", "type": "어휘(문맥적 의미)", "q": "문맥상 ㉠과 의미가 가장 가까운 것은?", "o": ["버스에서 내리면 바로 학교가 보인다.", "어부는 그물을 바다에 내리고 기다렸다.", "회의 끝에 최종 결론을 내렸다.", "가뭄 끝에 단비가 내렸다.", "열이 내리자 아이가 잠들었다."], "a": 2, "ex": "㉠의 '내리다'는 '물건을 아래로 드리우거나 물속으로 떨어뜨리다'의 뜻이다. ②의 '그물을 바다에 내리다'가 같은 뜻이다. ①은 '탈것에서 밖으로 나오다', ③은 '판단·결정을 하다', ④는 '눈·비가 오다', ⑤는 '열·온도가 낮아지다'의 뜻이다.", "v": "[가] '닻을 내리면' = 물속으로 드리우다 · ①하차 ③결정 ④비가 옴 ⑤낮아짐과 구별, ②가 유일"}, {"lv": "중", "type": "서술 방식", "q": "윗글의 서술 방식으로 가장 적절한 것은?", "o": ["대립하는 두 이론을 비교한 뒤 절충안을 제시하고 있다.", "개념의 역사적 변천 과정을 시대순으로 설명하고 있다.", "통계 자료를 근거로 기존 통념이 잘못되었음을 반박하고 있다.", "개념을 정의하고 실험과 일상의 사례로 설명한 뒤 대처 방안과 그 한계를 제시하고 있다.", "구체적 사례를 먼저 나열한 뒤 이를 종합하여 개념을 이끌어 내고 있다."], "a": 4, "ex": "[가]에서 기준점 효과를 정의하고, [나]에서 실험, [다]에서 소비·협상 사례를 든 뒤 대처 방안과 '완전히 없애지는 못한다'는 한계를 제시한다. 개념이 사례보다 먼저 나오므로 ⑤는 적절하지 않다.", "v": "[가] 정의 → [나] 실험 → [다] 사례·대처·한계 순서와 일치 · 나머지는 지문에 없는 서술 방식"}]};const C="①②③④⑤";const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const P=t=>esc(t).replace("㉠내리면","<u>㉠내리면</u>");
+$("#psg").innerHTML=D.passage.map(p=>`<p>${P(p)}</p>`).join("");
+const inc=D.qs.map(()=>true);const lvc={상:"h",중:"m",하:"l"};
+function draw(){let n=0;$("#qs").innerHTML=D.qs.map((q,i)=>{const on=inc[i];if(on)n++;return `<div class="q show ${on?"":"off"}"><div class="qh"><span class="qn">${on?n+".":"—"}</span><span class="chip ${lvc[q.lv]}">${q.lv}</span><span class="chip">${q.type}</span><label class="inc"><input type="checkbox" data-i="${i}" ${on?"checked":""}> 시험지에 포함</label></div><div>${esc(q.q)}</div>${q.box?`<div class="box">${esc(q.box)}</div>`:""}<ol>${q.o.map((o,j)=>`<li class="${j+1===q.a?"ans":""}">${C[j]} ${esc(o)}</li>`).join("")}</ol><div class="ver">🔍 <b>교차 검증 통과</b> · 검증 AI 풀이 ${C[q.a-1]} = 정답 ${C[q.a-1]}<br>${esc(q.v)}</div><div class="ex"><b>해설</b> ${esc(q.ex)}</div></div>`}).join("");
+ const ks=D.qs.filter((q,i)=>inc[i]);const cnt=[0,0,0,0,0];ks.forEach(q=>cnt[q.a-1]++);
+ $("#sum").innerHTML=`<div>문항<br><b>${ks.length}</b>개</div><div>검증 통과<br><b>${ks.length}/${ks.length}</b></div><div>난이도<br><b>상${ks.filter(q=>q.lv=="상").length} 중${ks.filter(q=>q.lv=="중").length} 하${ks.filter(q=>q.lv=="하").length}</b></div><div>정답 분포 ①~⑤<div class="dist">${cnt.map(c=>`<span style="height:${6+c*24}px" title="${c}"></span>`).join("")}</div></div>`;sheet()}
+function sheet(){const ks=D.qs.filter((q,i)=>inc[i]);const h=`<div class="sh-h"><b>${esc($("#acad").value)}</b><span>${esc($("#sch").value)} ${esc($("#gr").value)} · 국어 변형문제</span></div>`;
+ $("#sheet").innerHTML=h+`<div class="cols"><div class="sp">${D.passage.map(p=>`<p>${P(p)}</p>`).join("")}</div>${ks.map((q,i)=>`<div class="sq"><b>${i+1}.</b> ${esc(q.q)}${q.box?`<div class="box">${esc(q.box)}</div>`:""}<ol>${q.o.map((o,j)=>`<li>${C[j]} ${esc(o)}</li>`).join("")}</ol></div>`).join("")}</div>
+ <div class="ansp">${h}<b>정답</b><div class="at">${ks.map((q,i)=>`<div>${i+1}. ${C[q.a-1]}</div>`).join("")}</div><b>해설</b>${ks.map((q,i)=>`<div class="ae"><b>${i+1}. ${C[q.a-1]}</b> ${esc(q.ex)}</div>`).join("")}</div>`}
+$("#qs").addEventListener("change",e=>{const i=e.target.dataset.i;if(i!=null){inc[i]=e.target.checked;draw()}});
+$("#pAll").onclick=()=>{inc.fill(true);draw()};$("#pdf").onclick=()=>{sheet();window.print()};["#acad","#sch","#gr"].forEach(s=>$(s).addEventListener("input",sheet));
+const L=["① 캡처에서 지문 3개 문단 인식 · ㉠ 표시 유지","② 지문 분석: 정의 → 실험 → 사례·대처·한계 구조","③ 출제 계획: 내용일치·추론·보기적용·어휘·서술방식 / 상1 중2 하2 / 정답 번호 고르게","④ 문항 5개 생성 · 오답 선지는 '그럴듯하게 틀린 것'으로 설계","⑤ 검증 AI가 정답을 모른 채 풀이 → 5/5 일치 · 복수 정답 없음","⑥ 선별 준비 완료 — 빼고 싶은 문항은 체크를 해제하세요"];
+$("#go").onclick=async()=>{const b=$("#go");b.disabled=true;$("#empty").hidden=true;$("#res").hidden=false;$("#log").innerHTML="";$("#qs").innerHTML="";$("#sum").innerHTML="";$("#bar").style.display="none";
+ document.querySelectorAll(".st").forEach(s=>s.className=s.className.replace(/ ?(on|done)/g,""));
+ for(let k=0;k<6;k++){const s=document.querySelector(`.st[data-s="${k+1}"]`);s.classList.add("on");const d=document.createElement("div");d.textContent=L[k];d.style.opacity=0;$("#log").appendChild(d);requestAnimationFrame(()=>d.style.opacity=1);await new Promise(r=>setTimeout(r,k==4?1300:800));s.classList.remove("on");s.classList.add("done")}
+ draw();$("#bar").style.display="flex";b.disabled=false;b.textContent="↻ 다시 만들기"};
+</script></body></html>
