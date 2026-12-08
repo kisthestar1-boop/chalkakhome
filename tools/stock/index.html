@@ -70,7 +70,7 @@ textarea{width:100%;min-height:110px;padding:10px;border:1px solid var(--line);b
  .reorder{grid-template-columns:1fr 1fr}.ro .st{flex-direction:column}.bnav{display:flex;position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);z-index:10}.bnav button{flex:1;border:0;background:none;padding:8px 0 10px;font-size:.68rem;font-weight:700;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px}.bnav button i{font-style:normal;font-size:1.15rem}.bnav button.on{color:var(--pri)}.form{grid-template-columns:1fr 1fr}.tw{max-height:none}.plist{max-height:none}}
 </style></head><body>
 <div class="demo"><b>시연판</b> · 예시 상품 200종 · 매장 3곳 · 입력 내용은 이 기기에만 잠시 저장돼요. 실제 납품본은 대표님 구글 시트에 저장돼 3개 매장이 함께 봅니다.</div>
-<div class="app"><aside><div class="logo"><span>🍦</span>우리매장 재고</div><div class="nav" id="nav"></div><div class="side-foot">💡 상품은 처음에 한 번만 등록하고, 그 뒤로는 수량만 입력하면 돼요.</div></aside>
+<div class="app"><aside><div class="logo" data-pg="home" title="첫 화면으로" style="cursor:pointer"><span>🍦</span>우리매장 재고</div><div class="nav" id="nav"></div><div class="side-foot">💡 상품은 처음에 한 번만 등록하고, 그 뒤로는 수량만 입력하면 돼요.</div></aside>
 <main id="main"></main></div><div class="bnav" id="bnav"></div><div class="toast" id="toast"></div>
 <script>
 const VEND=["대성유통","한빛식품","시원냉동","직접 구매"];const STORES=["전체","1호점","2호점","3호점"],SC=["#3B5BDB","#12B886","#F59F00"];
@@ -160,7 +160,7 @@ document.addEventListener("click",e=>{if(e.target.closest("[data-gx]")){e.preven
  if(e.target.classList&&e.target.classList.contains("ov")||e.target.closest("[data-close]")){const o=document.querySelector(".ov");o&&o.remove();return}
  if(e.target.closest("#cp")){const ta=document.querySelector("#potxt");ta.select();try{navigator.clipboard.writeText(ta.value)}catch(_){document.execCommand("copy")}toast("복사했어요 · 카톡이나 문자에 붙여 넣으세요");return}
  if(e.target.closest("#po")){const by=[1,2,3].map(k=>{const L=D.P.filter(p=>qty(k,p.id)<p.min).map(p=>`- ${p.n} ${rec(p,k)}개 (지금 ${qty(k,p.id)})`);return L.length?`[${STORES[k]} 발주]\n${L.join("\n")}`:""}).filter(Boolean).join("\n\n");const d=new Date();const o=document.createElement("div");o.className="ov";o.innerHTML=`<div class="box"><h3 style="margin:0 0 6px">📋 발주서 (${d.getMonth()+1}/${d.getDate()})</h3><div class="help" style="margin:0 0 10px">추천 수량 = 최근 7일 판매 속도로 열흘 동안 팔릴 양 (최소 기준의 2배)이에요. 잘 팔리는 상품은 자동으로 더 많이 잡혀요. 고쳐서 쓰셔도 돼요.</div><textarea id="potxt">${esc("안녕하세요, 발주 부탁드립니다.\n\n"+by+"\n\n감사합니다.")}</textarea><div class="tools" style="margin:10px 0 0"><button class="btn p" id="cp">복사하기</button><button class="btn" data-close>닫기</button></div></div>`;document.body.appendChild(o);return}
- const t=e.target.closest("button,[data-quick],[data-add]");if(!t)return;const d=t.dataset;
+ const t=e.target.closest("button,[data-quick],[data-add],.logo");if(!t)return;const d=t.dataset;
  if(d.pg){pg=d.pg;q="";cat="전체";render();window.scrollTo(0,0);return}if(d.st!=null){st=+d.st;render();return}
  if(d.go){pg=d.go;lowOnly=!!d.low;render();return}if(d.cat){cat=d.cat;render();return}if("low"in d){lowOnly=!lowOnly;render();return}
  if(d.quick){pg="io";mode="in";cart=[{p:+d.quick,v:Math.max(1,rec(P(+d.quick),st||1))}];q="";render();window.scrollTo(0,0);return}
