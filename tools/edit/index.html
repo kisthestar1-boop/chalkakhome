@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내 홈페이지 고치기 · 찰칵홈 관리 화면</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#18202F;--sub:#6B7489;--mute:#9AA3B5;--line:#E7EAF1;--bg:#F4F6FA;--pri:#3B5BDB;--pri2:#EDF1FF;--ok:#0CA678}
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{font-family:Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px}
+button,input,textarea,select{font:inherit}
+.demo{background:#18202F;color:#C9D2E6;font-size:.74rem;text-align:center;padding:6px 12px}.demo b{color:#FFD43B}
+.wrap{display:grid;grid-template-columns:430px 1fr;height:calc(100% - 28px)}
+.ed{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.edh{padding:16px 18px 12px;border-bottom:1px solid var(--line)}.edh b{font-size:1.1rem}.edh small{display:block;color:var(--sub);margin-top:2px}
+.tabs{display:flex;gap:4px;padding:10px 12px;border-bottom:1px solid var(--line);overflow:auto}.tabs button{border:0;background:none;padding:7px 11px;border-radius:9px;font-weight:800;color:var(--sub);white-space:nowrap;cursor:pointer}.tabs button.on{background:var(--pri2);color:var(--pri)}
+.body{flex:1;overflow:auto;padding:16px 18px}
+.f{margin-bottom:14px}.f label{display:block;font-size:.8rem;font-weight:800;margin-bottom:5px}.f small{color:var(--mute);font-weight:600;margin-left:4px}
+.f input,.f textarea,.f select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:#fff}.f textarea{min-height:76px;resize:vertical}
+.item{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;display:grid;gap:6px;position:relative}.item input,.item textarea{border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%}.item .rm{position:absolute;top:6px;right:6px;border:0;background:none;color:var(--mute);cursor:pointer}
+.add{width:100%;border:1.5px dashed #C5D2F6;background:#F8FAFF;color:var(--pri);border-radius:10px;padding:9px;font-weight:800;cursor:pointer}
+.sw{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:14px}.sw input{width:auto;transform:scale(1.3)}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.photos label{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/3;cursor:pointer;border:2px solid transparent}.photos label.on{border-color:var(--pri)}.photos img{width:100%;height:100%;object-fit:cover;display:block}.photos input{display:none}
+.up{display:grid;place-items:center;background:var(--bg);color:var(--sub);font-size:.78rem;font-weight:800;text-align:center}
+.foot{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center}.foot .st{color:var(--mute);font-size:.78rem;flex:1}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}.btn.p{background:var(--pri);border-color:var(--pri);color:#fff}
+.pv{display:flex;flex-direction:column;min-height:0;padding:14px 18px}.pvh{display:flex;gap:8px;align-items:center;margin-bottom:10px}.pvh .url{flex:1;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--sub);font-size:.8rem}
+.seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px}.seg button{border:0;background:none;padding:6px 12px;border-radius:8px;font-weight:800;color:var(--sub);cursor:pointer}.seg button.on{background:var(--ink);color:#fff}
+.frame{flex:1;display:flex;justify-content:center;min-height:0}iframe{border:1px solid var(--line);border-radius:14px;background:#fff;width:100%;height:100%;transition:width .4s}iframe.m{width:390px}
+.tip{background:#FFF9E6;border:1px solid #F5DD8A;color:#7A5B00;border-radius:10px;padding:9px 11px;font-size:.78rem;margin-bottom:14px;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-size:.86rem;opacity:0;transition:opacity .5s;pointer-events:none}
+@media(max-width:900px){.wrap{grid-template-columns:1fr;height:auto}.ed{border:0}.body{overflow:visible}.pv{height:80vh}iframe.m{width:100%}}
+</style></head><body>
+<div class="demo"><b>시연판</b> · 사장님이 직접 고치는 찰칵홈 관리 화면이에요. 왼쪽에서 고치면 오른쪽 홈페이지에 바로 보여요. (시연판은 이 기기에만 저장)</div>
+<div class="wrap"><section class="ed"><div class="edh"><b>✏️ 내 홈페이지 고치기</b><small>디자인은 그대로, 내용만 바꾸세요. 망가질 걱정 없어요.</small></div>
+<div class="tabs" id="tabs"></div><div class="body" id="form"></div>
+<div class="foot"><span class="st" id="st">변경 사항이 바로 미리보기에 보여요</span><button class="btn" id="reset">처음으로</button><button class="btn p" id="pub">💾 홈페이지에 반영</button></div></section>
+<section class="pv"><div class="pvh"><span class="url" id="url">🔒 saebom-academy.chalkakhome.com</span><div class="seg"><button data-v="pc" class="on">💻 PC</button><button data-v="m">📱 휴대폰</button></div><a class="btn" href="site.html" target="_blank">새 창 ↗</a></div><div class="frame"><iframe id="fr" title="미리보기"></iframe></div></section></div>
+<div class="toast" id="toast"></div>
+<script src="site.js"></script>
+<script>
+const $=s=>document.querySelector(s);const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let C=SITE.load(),tab="basic";
+const TABS=[["basic","🏫 기본 정보"],["notice","📢 공지·이벤트"],["photo","🖼 사진"],["class","📚 수업·가격"],["review","💬 후기"],["contact","📍 연락처"]];
+function toast(t){const e=$("#toast");e.textContent=t;e.style.opacity=1;clearTimeout(e._t);e._t=setTimeout(()=>e.style.opacity=0,1800)}
+const F=(k,l,h,ta)=>`<div class="f"><label>${l}${h?`<small>${h}</small>`:""}</label>${ta?`<textarea data-k="${k}">${esc(C[k])}</textarea>`:`<input data-k="${k}" value="${esc(C[k])}">`}</div>`;
+function form(){$("#tabs").innerHTML=TABS.map(([k,t])=>`<button data-t="${k}" class="${tab==k?"on":""}">${t}</button>`).join("");let h="";
+ if(tab=="basic")h=`<div class="tip">💡 학원 이름과 한 줄 소개는 네이버·구글 검색에도 그대로 쓰여요.</div>`+F("name","학원 이름")+F("slogan","한 줄 소개","첫 화면 큰 글씨")+F("intro","학원 소개","3~4줄이 가장 잘 읽혀요",1)+`<div class="f"><label>대표 색깔</label><select data-k="theme">${Object.entries(SITE.THEMES).map(([k,v])=>`<option value="${k}" ${C.theme==k?"selected":""}>${v.n}</option>`).join("")}</select></div>`;
+ if(tab=="notice")h=`<div class="sw"><span><b>📢 맨 위 공지 띠</b><br><small style="color:var(--mute)">켜면 홈페이지 맨 위에 보여요</small></span><input type="checkbox" data-c="noticeOn" ${C.noticeOn?"checked":""}></div>`+F("notice","공지 내용","예: 12월 겨울방학 특강 모집")+`<div class="sw"><span><b>🎁 이벤트 상자</b><br><small style="color:var(--mute)">첫 화면 아래 강조 칸</small></span><input type="checkbox" data-c="eventOn" ${C.eventOn?"checked":""}></div>`+F("eventTitle","이벤트 제목")+F("eventText","이벤트 설명","",1)+F("eventUntil","마감일","예: 12월 31일까지");
+ if(tab=="photo")h=`<div class="tip">💡 휴대폰으로 찍은 사진을 그대로 올려도 자동으로 크기를 맞춰요.</div><div class="f"><label>첫 화면 대표 사진</label><div class="photos">${[...SITE.STOCK,...(C.myPhotos||[])].map((src,i)=>`<label class="${C.hero==src?"on":""}"><input type="radio" name="hero" data-hero="${esc(src)}"><img src="${esc(src)}" alt=""></label>`).join("")}<label class="up">📷<br>내 사진 올리기<input type="file" accept="image/*" id="upl"></label></div></div>`;
+ if(tab=="class")h=`<div class="tip">💡 가격을 비워 두면 '상담 후 안내'로 보여요.</div>`+C.classes.map((c,i)=>`<div class="item"><button class="rm" data-rm="classes:${i}">✕</button><input data-a="classes:${i}:t" value="${esc(c.t)}" placeholder="수업 이름"><input data-a="classes:${i}:who" value="${esc(c.who)}" placeholder="대상 (예: 초등 3~6학년)"><input data-a="classes:${i}:time" value="${esc(c.time)}" placeholder="시간 (예: 월수금 4시)"><input data-a="classes:${i}:price" value="${esc(c.price)}" placeholder="가격 (예: 월 18만 원)"></div>`).join("")+`<button class="add" data-add="classes">+ 수업 추가</button>`;
+ if(tab=="review")h=C.reviews.map((r,i)=>`<div class="item"><button class="rm" data-rm="reviews:${i}">✕</button><textarea data-a="reviews:${i}:t" placeholder="후기 내용">${esc(r.t)}</textarea><input data-a="reviews:${i}:who" value="${esc(r.who)}" placeholder="누구 (예: 4학년 학부모)"></div>`).join("")+`<button class="add" data-add="reviews">+ 후기 추가</button>`;
+ if(tab=="contact")h=F("phone","전화번호")+F("kakao","카카오톡 채널 주소","있으면")+F("addr","주소")+F("hours","운영 시간","",1);
+ $("#form").innerHTML=h}
+let tm;function pv(){clearTimeout(tm);tm=setTimeout(()=>{$("#fr").srcdoc=SITE.html(C,true)},120);$("#st").textContent="✏️ 고친 내용이 미리보기에 보여요 · 반영을 눌러야 홈페이지에 올라가요";$("#st").style.color="#B07800"}
+document.addEventListener("input",e=>{const t=e.target,d=t.dataset;if(d.k){C[d.k]=t.value;pv()}if(d.a){const[a,i,k]=d.a.split(":");C[a][+i][k]=t.value;pv()}});
+document.addEventListener("change",e=>{const t=e.target,d=t.dataset;if(d.c){C[d.c]=t.checked;pv()}if(d.k&&t.tagName=="SELECT"){C[d.k]=t.value;pv()}if(d.hero){C.hero=d.hero;form();pv()}
+ if(t.id=="upl"&&t.files[0]){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const W=1400,s=Math.min(1,W/im.width),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);C.myPhotos=[...(C.myPhotos||[]),u].slice(-3);C.hero=u;form();pv();toast("사진을 올렸어요")};im.src=r.result};r.readAsDataURL(t.files[0])}});
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+ if(d.t){tab=d.t;form();return}if(d.v){document.querySelectorAll(".seg button").forEach(b=>b.classList.toggle("on",b==t));$("#fr").classList.toggle("m",d.v=="m");return}
+ if(d.add){C[d.add].push(d.add=="classes"?{t:"",who:"",time:"",price:""}:{t:"",who:""});form();pv();return}
+ if(d.rm){const[a,i]=d.rm.split(":");C[a].splice(+i,1);form();pv();return}
+ if(t.id=="pub"){SITE.save(C);$("#st").textContent="✅ 홈페이지에 반영했어요 · "+new Date().toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit"});$("#st").style.color="var(--ok)";toast("✅ 홈페이지에 반영했어요");return}
+ if(t.id=="reset"){C=SITE.def();SITE.save(C);form();pv();toast("처음 내용으로 되돌렸어요")}});
+form();$("#fr").srcdoc=SITE.html(C,true);
+</script></body></html>
