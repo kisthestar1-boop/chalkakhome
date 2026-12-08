@@ -19,7 +19,7 @@ button,input,textarea,select{font:inherit}
 .sw{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:14px}.sw input{width:auto;transform:scale(1.3)}
 .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.photos label{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/3;cursor:pointer;border:2px solid transparent}.photos label.on{border-color:var(--pri)}.photos img{width:100%;height:100%;object-fit:cover;display:block}.photos input{display:none}
 .up{display:grid;place-items:center;background:var(--bg);color:var(--sub);font-size:.78rem;font-weight:800;text-align:center}
-.foot{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center}.foot .st{color:var(--mute);font-size:.78rem;flex:1}
+.foot{padding:10px 18px 12px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}.foot .st{color:var(--mute);font-size:.78rem;width:100%}.foot .p{margin-left:auto}
 .btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}.btn.p{background:var(--pri);border-color:var(--pri);color:#fff}
 .pv{display:flex;flex-direction:column;min-height:0;padding:14px 18px}.pvh{display:flex;gap:8px;align-items:center;margin-bottom:10px}.pvh .url{flex:1;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--sub);font-size:.8rem}
 .seg{display:flex;background:#fff;border:1px solid var(--line);border-radius:10px;padding:3px}.seg button{border:0;background:none;padding:6px 12px;border-radius:8px;font-weight:800;color:var(--sub);cursor:pointer}.seg button.on{background:var(--ink);color:#fff}
@@ -50,7 +50,7 @@ function form(){$("#tabs").innerHTML=TABS.map(([k,t])=>`<button data-t="${k}" cl
  if(tab=="contact")h=F("phone","전화번호")+F("kakao","카카오톡 채널 주소","있으면")+F("addr","주소")+F("hours","운영 시간","",1);
  $("#form").innerHTML=h}
 let H=[],hT;function snap(){clearTimeout(hT);hT=setTimeout(()=>{H.push(JSON.stringify(C));if(H.length>40)H.shift()},400)}
-let tm;function pv(){snap();clearTimeout(tm);tm=setTimeout(()=>{$("#fr").srcdoc=SITE.html(C,true)},120);$("#st").textContent="✏️ 고친 내용이 미리보기에 보여요 · 반영을 눌러야 홈페이지에 올라가요";$("#st").style.color="#B07800"}
+let tm;function pv(){snap();clearTimeout(tm);tm=setTimeout(()=>{$("#fr").srcdoc=SITE.html(C,true)},120);$("#st").textContent="✏️ 미리보기에만 바뀌었어요 · [반영]을 눌러야 홈페이지에 올라가요";$("#st").style.color="#B07800"}
 document.addEventListener("input",e=>{const t=e.target,d=t.dataset;if(d.k){C[d.k]=t.value;pv()}if(d.a){const[a,i,k]=d.a.split(":");C[a][+i][k]=t.value;pv()}});
 document.addEventListener("change",e=>{const t=e.target,d=t.dataset;if(d.c){C[d.c]=t.checked;pv()}if(d.k&&t.tagName=="SELECT"){C[d.k]=t.value;pv()}if(d.hero){C.hero=d.hero;form();pv()}
  if(t.id=="upl"&&t.files[0]){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const W=1400,s=Math.min(1,W/im.width),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);const u=c.toDataURL("image/jpeg",.82);C.myPhotos=[...(C.myPhotos||[]),u].slice(-3);C.hero=u;form();pv();toast("사진을 올렸어요")};im.src=r.result};r.readAsDataURL(t.files[0])}});
@@ -62,5 +62,11 @@ document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)r
  if(t.id=="undo"){if(H.length>1){H.pop();C=JSON.parse(H[H.length-1]);clearTimeout(hT);form();$("#fr").srcdoc=SITE.html(C,true);toast("↶ 되돌렸어요")}else toast("더 되돌릴 게 없어요");return}
  if(t.id=="reset"){C=SITE.def();SITE.save(C);form();pv();toast("처음 내용으로 되돌렸어요")}});
 form();$("#fr").srcdoc=SITE.html(C,true);H=[JSON.stringify(C)];
-window.addEventListener("message",ev=>{const m=ev.data&&ev.data.edit;if(!m)return;const[tb,f]=m.split(":");tab=tb;form();setTimeout(()=>{let el=null;if(tb=="class"||tb=="review"){const key=(tb=="class"?"classes":"reviews")+":"+f+":t";el=document.querySelector(`[data-a="${key}"]`);el&&el.closest(".item").classList.add("flash")}else if(f){el=document.querySelector(`[data-k="${f}"]`)}else{el=document.querySelector(".photos")}if(el){el.scrollIntoView({block:"center",behavior:"smooth"});el.focus&&el.focus();(el.closest(".f")||el).classList.add("flash")}},60)});
+const MAP={name:"basic:name",slogan:"basic:slogan",intro:"basic:intro",theme:"photo:",noticeOn:"notice:notice",notice:"notice:notice",eventOn:"notice:eventTitle",eventTitle:"notice:eventTitle",eventText:"notice:eventTitle",eventUntil:"notice:eventTitle",phone:"contact:phone",kakao:"contact:phone",addr:"contact:addr",hours:"contact:addr"};
+const TABTOP={basic:"basic:slogan",notice:"notice:notice",photo:"photo:",class:"class:0",review:"review:0",contact:"contact:addr"};
+let cur="";function show(key,instant){if(!key)return;cur=key;try{$("#fr").contentWindow.postMessage({focus:key,instant:!!instant},"*")}catch(_){}}
+document.addEventListener("focusin",e=>{const d=e.target.dataset||{};if(d.k||d.c)show(MAP[d.k||d.c]);else if(d.a){const[a,i]=d.a.split(":");show((a=="classes"?"class:":"review:")+i)}else if(d.hero!=null||e.target.id=="upl")show("photo:")});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)setTimeout(()=>show(TABTOP[b.dataset.t]),80)},true);
+$("#fr").addEventListener("load",()=>{if(cur)show(cur,true)});
+window.addEventListener("message",ev=>{const m=ev.data&&ev.data.edit;if(!m)return;cur=m;const[tb,f]=m.split(":");tab=tb;form();setTimeout(()=>{let el=null;if(tb=="class"||tb=="review"){const key=(tb=="class"?"classes":"reviews")+":"+f+":t";el=document.querySelector(`[data-a="${key}"]`);el&&el.closest(".item").classList.add("flash")}else if(f){el=document.querySelector(`[data-k="${f}"]`)}else{el=document.querySelector(".photos")}if(el){el.scrollIntoView({block:"center",behavior:"smooth"});el.focus&&el.focus();(el.closest(".f")||el).classList.add("flash")}},60)});
 </script></body></html>
