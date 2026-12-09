@@ -269,6 +269,6 @@ if(!("IntersectionObserver" in window))document.querySelectorAll(".fd").forEach(
 if(window.Lenis&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const l=new Lenis({duration:.85,easing:t=>1-Math.pow(2,-10*t),smoothWheel:true,wheelMultiplier:1.1});function raf(t){l.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const t=document.querySelector(a.getAttribute("href"));if(t){e.preventDefault();l.scrollTo(t,{offset:-60})}}))}
 </script>
 <script>addEventListener("load",()=>{const m=new URLSearchParams(location.search).get("m");if(m===null)return;setTimeout(()=>{const b=document.querySelector(`.mo[data-m="${m}"]`);if(!b)return;b.scrollIntoView({block:"center"});b.style.outline="3px solid #F28C28";b.style.outlineOffset="4px";b.style.borderRadius="18px"},400)})</script>
-<script src="playlists.js?v=9" defer></script>
+<script src="playlists.js?v=10" defer></script>
 </body>
 </html>
