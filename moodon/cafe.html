@@ -268,6 +268,6 @@ document.querySelectorAll(".fd").forEach(x=>io.observe(x));
 if(!("IntersectionObserver" in window))document.querySelectorAll(".fd").forEach(x=>x.classList.add("in"));
 if(window.Lenis&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const l=new Lenis({duration:.85,easing:t=>1-Math.pow(2,-10*t),smoothWheel:true,wheelMultiplier:1.1});function raf(t){l.raf(t);requestAnimationFrame(raf)}requestAnimationFrame(raf);document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const t=document.querySelector(a.getAttribute("href"));if(t){e.preventDefault();l.scrollTo(t,{offset:-60})}}))}
 </script>
-<script src="playlists.js?v=7" defer></script>
+<script src="playlists.js?v=8" defer></script>
 </body>
 </html>
