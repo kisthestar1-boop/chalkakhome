@@ -268,7 +268,10 @@ $("tvBtn").addEventListener("click",e=>{if(!isCafe())return;e.stopImmediatePropa
 const qc=new URLSearchParams(location.search).get("c");let saved=gt(SK);
 /* 사장님 전용 링크: player.html?k=… → 바로 우리 매장 플레이어 */
 (()=>{const k=new URLSearchParams(location.search).get("k");if(!k)return;try{const d=atob(k.replace(/-/g,"+").replace(/_/g,"/")).split("").reverse().join("");const [c,l]=d.split(":");const s=GS.find(c,l);if(s){st(SK,c);saved=c;document.title=s.name+" · 무드온";history.replaceState(null,"","player.html")}}catch(_){}})();
-const auto=(qc||saved)?GS.find(qc||saved):null;
+/* 체험 링크: player.html?demo → 로그인 없이 카페 음악 바로 듣기 (12/9 민성님 · 카톡방 공유용) */
+const DEMO=new URLSearchParams(location.search).has("demo");
+if(DEMO){enter({name:"무드온 체험 카페",type:0,code:"demo",phone:"",start:new Date().toISOString().slice(0,10),paid:true},false)}
+const auto=DEMO?null:((qc||saved)?GS.find(qc||saved):null);
 if(qc&&/^\d{4}$/.test(qc)){document.querySelectorAll(".tabs button")[1].click();qc.split("").forEach((c,i)=>ds[i].value=c)}
 else if(auto){const m=enter(auto,true);if(m){$("e1").innerHTML=`<b>${esc(auto.name)}</b> ${m}<br><a href="https://ig.me/m/moodon.kr" target="_blank" style="color:#FFB547;font-weight:800">💬 계속 듣기 신청 (DM)</a>`}}
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
