@@ -13,7 +13,7 @@ a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
 /* header */
 header{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:22px 48px;transition:background .4s,padding .4s;color:#fff}
 header.solid{background:#fff;color:var(--ink);padding:14px 48px;box-shadow:0 1px 0 var(--line)}
-.logo{display:flex;align-items:center;gap:10px;font-family:"Source Sans 3",sans-serif;font-size:1.7rem;font-weight:600;letter-spacing:.06em}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Source Sans 3",sans-serif;font-size:2rem;font-weight:700;font-weight:600;letter-spacing:.06em}
 .logo svg{width:44px;height:22px}
 .logo small{display:block;font-family:"Noto Sans KR";font-size:.62rem;letter-spacing:.2em;font-weight:400;opacity:.75;margin-top:-6px}
 nav{display:flex;gap:44px;font-size:.88rem;font-weight:500}
@@ -26,7 +26,7 @@ nav a:hover::after,nav a.on::after{transform:scaleX(1)}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.62);opacity:0;transition:opacity 1.6s}.hero img.on{opacity:1}
 @keyframes zoom{to{transform:scale(1)}}
 .hero .in{position:relative}
-.hero h1{font-family:"Source Sans 3",sans-serif;font-size:clamp(2.8rem,6vw,4.6rem);font-weight:700;letter-spacing:.02em;line-height:1.05}
+.hero h1{font-family:"Source Sans 3",sans-serif;font-size:clamp(3.4rem,8vw,6.6rem);font-weight:700;letter-spacing:.04em;line-height:1;text-shadow:0 4px 30px rgba(0,0,0,.35)}.hero h1 small{display:block;font-family:"Noto Sans KR";font-size:clamp(1.1rem,2vw,1.6rem);font-weight:500;letter-spacing:.3em;margin-top:14px}
 .hero p{font-size:1.05rem;font-weight:300;letter-spacing:.12em;margin-top:10px}
 .btn{display:inline-flex;align-items:center;gap:18px;border:1px solid currentColor;padding:14px 26px;font-size:.84rem;font-weight:500;margin-top:38px;transition:background .3s,color .3s;cursor:pointer;background:none;color:inherit;font-family:inherit}
 .btn::after{content:"⟶";font-size:1rem}
@@ -137,7 +137,7 @@ footer .logo{color:#fff;font-size:1.4rem}
 <!-- HOME -->
 <div class="home on" data-p="home">
  <div class="hero">
-  <img class="hs on" src="img/g1.jpg" alt="레가토 레슨"><img class="hs" src="img/g2.jpg" alt="어린이 레슨"><img class="hs" src="https://images.unsplash.com/photo-1648948303220-8dbdb7d0df65?w=2000&q=80&auto=format&fit=crop" alt=""><div class="in"><h1>LEGATO PIANO</h1><p>Jang-yu Piano Academy · 어린이 &amp; 성인</p><a class="btn" href="#consult">방문상담 예약하기</a></div>
+  <img class="hsl on" src="img/g1.jpg" alt="레가토 레슨"><img class="hsl" src="img/g2.jpg" alt="어린이 레슨"><img class="hsl" src="https://images.unsplash.com/photo-1648948303220-8dbdb7d0df65?w=2000&q=80&auto=format&fit=crop" alt=""><div class="in"><h1>LEGATO<small>레가토 피아노</small></h1><p>Jang-yu Piano Academy · 어린이 &amp; 성인</p><a class="btn" href="#consult">방문상담 예약하기</a></div>
   <a class="btn side" href="#room">연습실 예약하기</a>
   <div class="scroll">SCROLL</div>
  </div>
@@ -145,8 +145,8 @@ footer .logo{color:#fff;font-size:1.4rem}
  <section><div class="wrap">
   <p class="lead reveal">Legato는 이탈리아어로 <b>‘끊김 없이, 부드럽게 이어서’</b>라는 뜻입니다.<br>음과 음 사이가 이어지듯, 피아노가 아이의 하루와 어른의 일상에<br>끊기지 않고 오래 머무르기를 바랍니다.</p>
   <div class="collage reveal">
-   <div class="a"><img src="https://images.unsplash.com/photo-1777836439057-f80dbde5703c?w=1100&q=80&auto=format&fit=crop" alt="창가의 그랜드 피아노"></div>
-   <div class="b" style="background:none"><img src="https://images.unsplash.com/photo-1627058647020-0d1d5a32d200?w=900&q=80&auto=format&fit=crop" alt="레슨실" style="width:100%;height:100%;object-fit:cover"></div>
+   <div class="a"><img src="img/g1.jpg" alt="창가의 그랜드 피아노"></div>
+   <div class="b" style="background:none"><img src="img/g3.jpg" alt="레슨실" style="width:100%;height:100%;object-fit:cover"></div>
   </div>
   <div class="goal reveal"><p>저희 학원의 목표는<br>누구나 좋은 소리를 가지고<br>자기만의 연주를<br>스스로 만들 수 있게 하는 것입니다.</p><a class="btn dark" href="#about">VIEW MORE</a></div>
  </div></section>
@@ -281,6 +281,6 @@ for(let h=10;h<22;h++){rg.insertAdjacentHTML('beforeend','<div class="h">'+h+':0
 // drag gallery
 const hs=document.getElementById('hs');let dn=0,sx=0,sl0=0;hs.addEventListener('pointerdown',e=>{dn=1;sx=e.clientX;sl0=hs.scrollLeft});addEventListener('pointerup',()=>dn=0);hs.addEventListener('pointermove',e=>{if(dn)hs.scrollLeft=sl0-(e.clientX-sx)});
 route();
-let hk=0;const HS=[...document.querySelectorAll(".hero img.hs")];setInterval(()=>{HS[hk].classList.remove("on");hk=(hk+1)%HS.length;HS[hk].classList.add("on")},6000);
+let hk=0;const HS=[...document.querySelectorAll(".hero img.hsl")];setInterval(()=>{HS[hk].classList.remove("on");hk=(hk+1)%HS.length;HS[hk].classList.add("on")},6000);
 </script>
 </body></html>
