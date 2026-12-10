@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>포앵트 발레 · 장유 어린이·성인 발레 스튜디오</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--side:82px;--dk:#22272b;--gold:#c8b27a;--ink:#222;--mut:#888;--line:#e6e6e6}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Noto Sans KR",sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.side{position:fixed;left:0;top:0;bottom:0;width:var(--side);background:#fff;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:1px solid var(--line)}
+.side button{background:none;border:0;cursor:pointer;text-align:center;font-family:Jost;font-size:.62rem;letter-spacing:.1em;color:#333}
+.side button i{display:block;width:22px;height:12px;margin:0 auto 8px;border-top:1px solid #333;border-bottom:1px solid #333;position:relative}.side button i::after{content:"";position:absolute;left:0;right:0;top:5px;border-top:1px solid #333}
+.side .sns{position:absolute;bottom:26px;font-family:Jost;font-size:.62rem;color:#999;writing-mode:vertical-rl;letter-spacing:.2em}
+main{margin-left:var(--side)}
+.logo{position:fixed;left:calc(var(--side) + 30px);top:28px;z-index:55;color:#fff;font-family:Jost;font-weight:500;letter-spacing:.18em;font-size:1.25rem;mix-blend-mode:difference}
+.logo small{display:block;font-family:"Noto Sans KR";font-size:.66rem;letter-spacing:.3em;font-weight:300}
+.book{position:fixed;right:0;top:0;z-index:55;width:88px;height:88px;background:var(--gold);color:#fff;display:grid;place-items:center;text-align:center;font-size:.72rem;line-height:1.5}
+.book b{display:block;font-size:1.3rem;font-weight:300}
+/* full menu */
+.full{position:fixed;inset:0;z-index:70;background:var(--dk);color:#fff;display:none;grid-template-columns:1fr 1fr}.full.on{display:grid}
+.full .l{background:url("https://images.unsplash.com/photo-1684250224973-cb94b2f52449?w=1200&q=80&auto=format&fit=crop") center/cover;filter:grayscale(1) brightness(.6)}
+.full .r{display:flex;flex-direction:column;justify-content:center;padding:60px;gap:18px}
+.full .r a{font-family:Jost;font-size:2.2rem;font-weight:300;letter-spacing:.06em}.full .r a small{font-family:"Noto Sans KR";font-size:.85rem;color:var(--gold);margin-left:14px}
+.full .x{position:absolute;right:30px;top:24px;background:none;border:0;color:#fff;font-size:2rem;cursor:pointer}
+/* hero slider */
+.hero{position:relative;height:100vh;min-height:560px;overflow:hidden;color:#fff}
+.hero .s{position:absolute;inset:0;opacity:0;transition:opacity 1.4s}.hero .s.on{opacity:1}
+.hero .s img{width:100%;height:100%;object-fit:cover;filter:brightness(.7)}
+.hero .cp{position:absolute;top:12vh;left:0;right:0;text-align:center}
+.hero .cp p{font-size:clamp(1.6rem,3.2vw,2.6rem);font-weight:300}.hero .cp h1{font-size:clamp(1.9rem,3.8vw,3.1rem);font-weight:700}
+.hero .down{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);text-align:center;font-family:Jost;font-size:.62rem;letter-spacing:.2em}
+.hero .down b{display:block;font-size:1.4rem;font-weight:300;margin-top:10px;animation:dn 2.4s ease-in-out infinite}@keyframes dn{50%{transform:translateY(6px)}}
+.arr{position:absolute;right:0;bottom:22%;display:flex;flex-direction:column;align-items:flex-end}
+.arr button{width:68px;height:68px;border:0;cursor:pointer;font-size:1.1rem}
+.arr .n{background:rgba(40,40,40,.75);color:#fff}.arr .p{background:#fff;color:#333;margin-right:68px}
+/* class info split */
+.split{display:grid;grid-template-columns:1fr 1.45fr;min-height:640px}
+.split .dk{background:var(--dk);color:#fff;padding:120px 70px 60px;display:flex;flex-direction:column}
+.eyb{font-size:.78rem;letter-spacing:.3em;color:#bbb}.split h2{font-family:Jost;font-weight:400;font-size:2.4rem;letter-spacing:.02em;margin:4px 0 30px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.2);position:relative}
+.split h2::after{content:"";position:absolute;left:0;bottom:-1px;width:40px;border-bottom:1px solid var(--gold)}
+.cls li{list-style:none;padding:14px 0;color:#9aa0a5;cursor:pointer;font-size:1rem;transition:color .3s;display:flex;justify-content:space-between}
+.cls li.on,.cls li:hover{color:#fff}.cls li.on::after{content:"—";color:var(--gold)}
+.cls-d{margin-top:auto;color:#c9cdd0;font-size:.88rem;line-height:1.9;min-height:110px}
+.cls-d b{color:var(--gold);font-weight:500}
+.split .ph{position:relative;overflow:hidden}.split .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}.split .ph img.on{opacity:1}
+/* about */
+.about{padding:140px 70px;display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;max-width:1240px}
+.about h2{font-size:2rem;font-weight:300;line-height:1.5}.about h2 b{font-weight:700}
+.about p{color:#666;line-height:2;margin-top:24px;font-size:.95rem}
+.about .im{position:relative}.about .im img{aspect-ratio:4/5;object-fit:cover;width:80%}
+.about .im img+img{position:absolute;right:0;bottom:-60px;width:52%;aspect-ratio:1;border:10px solid #fff}
+/* schedule */
+.sch{background:#f5f3ef;padding:120px 70px}
+.sch .t{max-width:1100px;margin:0 auto}
+.sch h2{font-family:Jost;font-weight:400;font-size:2.2rem}.sch .eyb{color:var(--mut)}
+.tbl{display:grid;grid-template-columns:110px repeat(6,1fr);gap:2px;margin-top:40px;font-size:.82rem;text-align:center}
+.tbl div{background:#fff;padding:14px 4px}.tbl .h{background:var(--dk);color:#fff}
+.tbl .k{background:#efe6d2}.tbl .a{background:#e3e7ea}.tbl .e{background:#fff;color:#ccc}
+/* reserve */
+.res{display:grid;grid-template-columns:1.2fr 1fr;min-height:520px}
+.res .im{background:url("https://images.unsplash.com/photo-1555489400-d802b08e0982?w=1400&q=80&auto=format&fit=crop") center/cover}
+.res form{background:var(--dk);color:#fff;padding:80px 60px;display:grid;gap:14px;align-content:center}
+.res h2{font-family:Jost;font-weight:400;font-size:2rem}
+.res input,.res select{background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.35);color:#fff;padding:12px 2px;font:inherit}
+.res option{color:#222}.res button{margin-top:14px;background:var(--gold);border:0;color:#fff;padding:15px;font:inherit;letter-spacing:.1em;cursor:pointer}
+footer{padding:50px 70px;font-size:.78rem;color:#888;line-height:2;border-top:1px solid var(--line)}
+.rv{opacity:0;transform:translateY(20px);transition:1s}.rv.in{opacity:1;transform:none}
+@media(max-width:860px){:root{--side:0px}.side{top:auto;height:60px;width:auto;left:auto;right:12px;bottom:12px;border:0;border-radius:50%;width:60px;box-shadow:0 6px 16px rgba(0,0,0,.2)}.side .sns{display:none}
+.logo{left:20px}.book{width:70px;height:70px}.full{grid-template-columns:1fr}.full .l{display:none}
+.split,.about,.res{grid-template-columns:1fr}.split .dk{padding:70px 26px 40px}.split .ph{height:420px}.about{padding:80px 26px}.sch{padding:80px 16px}.tbl{grid-template-columns:62px repeat(6,1fr);font-size:.66rem}.res .im{height:260px}.res form{padding:50px 26px}footer{padding:40px 26px}}
+</style></head><body>
+<aside class="side"><button onclick="fm.classList.add('on')"><i></i>ALL MENU</button><div class="sns">INSTAGRAM · BLOG</div></aside>
+<a class="logo" href="#">POINTE<small>포앵트 발레</small></a>
+<a class="book" href="#res"><span><b>✦</b>체험 예약</span></a>
+<div class="full" id="fm"><div class="l"></div><div class="r"><a href="#about" onclick="fm.classList.remove('on')">ABOUT<small>스튜디오 소개</small></a><a href="#cls" onclick="fm.classList.remove('on')">CLASS<small>클래스 안내</small></a><a href="#sch" onclick="fm.classList.remove('on')">TIMETABLE<small>시간표</small></a><a href="#res" onclick="fm.classList.remove('on')">BOOKING<small>체험 수업 예약</small></a></div><button class="x" onclick="fm.classList.remove('on')">×</button></div>
+
+<main>
+<section class="hero" id="hero">
+ <div class="s on"><img src="https://images.unsplash.com/photo-1685339009948-d807094b1457?w=2000&q=80&auto=format&fit=crop" alt="스튜디오의 발레리나들"></div>
+ <div class="s"><img src="https://images.unsplash.com/photo-1782245645240-5900c597fb05?w=2000&q=80&auto=format&fit=crop" alt="스튜디오에서 연습하는 발레리나"></div>
+ <div class="s"><img src="https://images.unsplash.com/photo-1508807526345-15e9b5f4eaff?w=2000&q=80&auto=format&fit=crop" alt="발레 클래스"></div>
+ <div class="cp"><p>바른 자세가 습관이 되는 곳</p><h1>아이의 몸과 마음을 곧게 세우는 발레</h1></div>
+ <div class="down">SCROLL DOWN<b>↓</b></div>
+ <div class="arr"><button class="n" onclick="hs(1)">→</button><button class="p" onclick="hs(-1)">←</button></div>
+</section>
+
+<section class="split" id="cls">
+ <div class="dk"><span class="eyb">클 래 스 안 내</span><h2>CLASS INFO</h2>
+  <ul class="cls" id="cl"><li class="on">베이비 발레 (5~7세)</li><li>초등 기초 발레</li><li>초등 심화 · 콩쿠르</li><li>성인 취미 발레</li><li>바디 발레 · 체형 교정</li></ul>
+  <div class="cls-d" id="cd"></div>
+ </div>
+ <div class="ph" id="cp">
+  <img class="on" src="https://images.unsplash.com/photo-1555656220-46e30749d330?w=1400&q=80&auto=format&fit=crop" alt="">
+  <img src="https://images.unsplash.com/photo-1685339009948-d807094b1457?w=1400&q=80&auto=format&fit=crop" alt="">
+  <img src="https://images.unsplash.com/photo-1551712485-546d3d414701?w=1400&q=80&auto=format&fit=crop" alt="">
+  <img src="https://images.unsplash.com/photo-1782245645240-5900c597fb05?w=1400&q=80&auto=format&fit=crop" alt="">
+  <img src="https://images.unsplash.com/photo-1522642888367-8d98750c243c?w=1400&q=80&auto=format&fit=crop" alt="">
+ </div>
+</section>
+
+<section class="about" id="about">
+ <div class="rv"><span class="eyb" style="color:var(--mut)">ABOUT POINTE</span><h2>발끝으로 서는 힘은<br><b>매일의 작은 바른 자세</b>에서 시작됩니다</h2><p>포앵트(Pointe)는 발레에서 ‘발끝으로 선다’는 뜻이에요.<br>장유 포앵트 발레는 콩쿠르 성적보다 아이가 스스로 곧게 서는 시간을 먼저 생각합니다.<br>전공 선생님이 정원 8명 이하 소수로, 아이 한 명 한 명의 자세를 직접 잡아 드려요.</p><p style="font-size:.82rem;color:#aaa">원장 ○○○ · 무용 전공 (시안 예시)</p></div>
+ <div class="im rv"><img src="https://images.unsplash.com/photo-1684250225055-a476017c8eaf?w=900&q=80&auto=format&fit=crop" alt=""><img src="https://images.unsplash.com/photo-1555489400-df7b0ded356d?w=700&q=80&auto=format&fit=crop" alt=""></div>
+</section>
+
+<section class="sch" id="sch"><div class="t rv"><span class="eyb">시 간 표</span><h2>TIMETABLE</h2>
+ <div class="tbl" id="tb"></div><p style="font-size:.8rem;color:var(--mut);margin-top:14px">■ 어린이 &nbsp; ■ 성인 · 시간과 반 구성은 시안용 예시</p>
+</div></section>
+
+<section class="res" id="res"><div class="im"></div>
+ <form onsubmit="event.preventDefault();this.innerHTML='<h2>THANK YOU</h2><p>체험 수업 신청이 접수됐어요. 원장님이 문자로 안내드려요.<br><small style=&quot;opacity:.6&quot;>(시안 화면 — 실제 전송되지 않아요)</small></p>'">
+  <span class="eyb">체 험 수 업</span><h2>BOOKING</h2>
+  <select><option>베이비 발레</option><option>초등 기초 발레</option><option>성인 취미 발레</option><option>바디 발레</option></select>
+  <input type="date" required><input placeholder="이름 (아이 이름)" required><input placeholder="연락처" required>
+  <button>첫 체험 수업 무료로 신청하기</button>
+ </form>
+</section>
+<footer>포앵트 발레 스튜디오 · 경남 김해시 장유 (예시) · 055-000-0000<br>찰칵홈 제작 시안 · 사진은 예시 이미지입니다</footer>
+</main>
+<script>
+let k=0;const S=[...document.querySelectorAll('.hero .s')];function hs(d){S[k].classList.remove('on');k=(k+d+S.length)%S.length;S[k].classList.add('on')}setInterval(()=>hs(1),6500);
+const D=['<b>5~7세</b> · 주 2회 50분<br>음악에 맞춰 걷고, 뛰고, 서는 즐거움부터. 처음 오는 아이도 울지 않게 부모 참관 수업으로 시작해요.','<b>초등 1~3학년</b> · 주 2~3회<br>바른 자세 · 유연성 · 기본 포지션. 학기마다 작은 발표회 무대에 서요.','<b>초등 4학년~</b> · 주 3~5회<br>콩쿠르 작품반 · 예중 입시 준비. 개인 레슨 병행.','<b>성인 누구나</b> · 평일 저녁 · 토 오전<br>처음이어도 괜찮아요. 굳은 몸을 풀고 우아한 선을 만드는 취미 발레.','<b>체형 교정</b> · 주 2회<br>거북목·굽은 어깨가 신경 쓰이는 분께. 발레 바를 이용한 바디 라인 수업.'];
+const L=[...document.querySelectorAll('#cl li')],P=[...document.querySelectorAll('#cp img')],cd=document.getElementById('cd');
+function sel(i){L.forEach((x,j)=>x.classList.toggle('on',j===i));P.forEach((x,j)=>x.classList.toggle('on',j===i));cd.innerHTML=D[i]}L.forEach((x,i)=>x.onclick=()=>sel(i));sel(0);
+const tb=document.getElementById('tb'),dy=['월','화','수','목','금','토'],tm=['10:00','15:00','16:30','18:00','20:00'];
+const C={'10:00':['','성인','','성인','','베이비'],'15:00':['베이비','','베이비','','베이비','초등'],'16:30':['초등','초등','초등','초등','초등','콩쿠르'],'18:00':['콩쿠르','바디','콩쿠르','바디','콩쿠르',''],'20:00':['성인','','성인','','성인','']};
+tb.innerHTML='<div class="h">시간</div>'+dy.map(d=>'<div class="h">'+d+'</div>').join('')+tm.map(t=>'<div class="h">'+t+'</div>'+C[t].map(c=>'<div class="'+(c?(/성인|바디/.test(c)?'a':'k'):'e')+'">'+(c||'—')+'</div>').join('')).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.15});document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+</script></body></html>
