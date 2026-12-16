@@ -237,6 +237,13 @@ footer b{color:#fff}
 .bar .btn{flex:1;max-width:260px;height:50px;font-size:15px}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
 .toast.on{opacity:1}
+
+.shine{position:relative;overflow:hidden;display:inline-block}
+.shine::after{content:"";position:absolute;top:-20%;left:-60%;width:40%;height:140%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:shine 3.6s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-60%}85%,100%{left:130%}}
+.glow{animation:glow 3.6s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(227,182,73,0)}50%{box-shadow:0 0 0 6px rgba(227,182,73,.35)}}
+@media(prefers-reduced-motion:reduce){.shine::after,.glow{animation:none}}
 </style>
 </head>
 <body>
@@ -289,7 +296,7 @@ footer b{color:#fff}
     <div><b>진영 <span>8개</span> 학교</b>학생들이 함께 다녀요</div>
     <div><b>부산·창원·<span>마산</span></b>에서도 찾아오는 학원</div>
     <div><b><span>3년</span>째 함께</b>오래 다니는 학생이 많아요</div>
-    <div class="hot"><b>유치부 <mark>정원 마감</mark></b>대기 접수 중 · 서두르세요</div>
+    <div class="hot glow"><b>유치부 <mark class="shine">정원 마감</mark></b>대기 접수 중 · 서두르세요</div>
   </div>
 </div>
 
@@ -343,7 +350,7 @@ footer b{color:#fff}
     <span class="eyebrow">More than English, a wider world</span>
     <h2>영어를 <em>공부하는 아이</em>가 아니라<br><em>영어를 쓰는 아이</em>로.</h2>
     <div class="why-grid">
-      <div class="why-card star"><span class="tagx">학부모님이 가장 많이 묻는 질문</span><div class="n">💬</div><h3><mark>100% 원어민</mark> 수업</h3><p>모든 수업을 원어민 선생님이 진행합니다. 교실에 들어서는 순간부터 영어로 생각하고 말해요.</p></div>
+      <div class="why-card star glow"><span class="tagx">학부모님이 가장 많이 묻는 질문</span><div class="n">💬</div><h3><mark class="shine">100% 원어민</mark> 수업</h3><p>모든 수업을 원어민 선생님이 진행합니다. 교실에 들어서는 순간부터 영어로 생각하고 말해요.</p></div>
       <div class="why-card"><div class="n">🎓</div><h3>미국식 커리큘럼</h3><p>미국 교사 면허를 가진 원장이 직접 만든 커리큘럼으로, 읽고 쓰고 발표하는 미국 교실 방식 그대로 배웁니다.</p></div>
       <div class="why-card"><div class="n">📈</div><h3>체계적인 레벨 시스템</h3><p>레벨테스트로 시작해 유치부·파닉스부터 최상위 Elephant 반까지, 실력에 맞춰 단계별로 올라갑니다.</p></div>
       <div class="why-card"><div class="n">💚</div><h3>학생 중심 맞춤 관리</h3><p>아이 한 명 한 명의 성장을 한국인 대표가 세심하게 살피고, 학부모님과 꾸준히 소통합니다.</p></div>
@@ -424,7 +431,7 @@ footer b{color:#fff}
 <section class="books">
   <div class="wrap">
     <span class="eyebrow" style="color:var(--mustard)">Books by Weston</span>
-    <span class="best">🏆 교보문고 종합 1위 베스트셀러</span>
+    <span class="best shine">🏆 교보문고 종합 1위 베스트셀러</span>
     <h2>원장님이 직접 쓴 <em>영어 원서</em></h2>
     <p class="lead">수업에서 만나는 원장님의 이야기를 집에서도 아이와 함께 읽어 보세요.</p>
     <div class="bk-grid">
