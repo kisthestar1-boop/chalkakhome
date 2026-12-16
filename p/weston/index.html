@@ -55,6 +55,10 @@ nav a:hover{color:var(--leaf)}
 .hero h1 .us{color:var(--leaf)} .hero h1 .kr{color:#B9853F}
 .hero p.sub{font-size:18px;color:var(--brown);max-width:470px}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 26px}
+.reasons{list-style:none;display:grid;gap:8px;max-width:520px}
+.reasons li{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:14.5px;color:var(--soft);line-height:1.5}
+.reasons i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:var(--leaf);color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center;margin-top:1px}
+.reasons b{color:var(--ink);background:linear-gradient(transparent 60%,#F6DE97 60%)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:500;color:var(--brown)}
 .chip b{color:var(--leaf-d)}
@@ -269,18 +273,18 @@ footer b{color:#fff}
 <section class="hero" id="top">
   <div class="wrap">
     <div>
-      <span class="eyebrow">진영 · 100% 원어민 영어</span>
+      <span class="eyebrow">진영 학부모님이 웨스턴을 고르는 이유</span>
       <h1><span class="us">미국</span>의 교육 전문성과<br><span class="kr">한국</span>의 세심한 관리.</h1>
       <p class="sub">미국인 원장과 한국인 대표가 함께 운영합니다. 수업은 원어민 선생님이, 상담과 관리는 한국인 대표가 꼼꼼하게 챙깁니다.</p>
       <div class="ctas">
         <a class="btn btn-main" href="#contact">무료 상담 · 레벨테스트 신청</a>
         <a class="btn btn-line" href="#classes">우리 아이 반 찾기</a>
       </div>
-      <div class="chips">
-        <span class="chip">🇺🇸 <b>미국식</b> 커리큘럼</span>
-        <span class="chip">📘 원장 <b>자체 개발</b> 교재</span>
-        <span class="chip">👶 유치부 ~ 성인</span>
-      </div>
+      <ul class="reasons">
+        <li><i>✔</i><span><b>수업은 원어민이, 상담은 한국어로</b> — 아이 상황을 대표님께 편하게 묻고 들을 수 있어요</span></li>
+        <li><i>✔</i><span><b>미국 교사 면허 원장의 미국식 수업</b> — 멀리 가지 않아도 진영에서 바로</span></li>
+        <li><i>✔</i><span><b>ABC부터 1년 만에 영어 발표</b> — 아이의 성장이 눈에 보여요</span></li>
+      </ul>
     </div>
     <div class="hero-photo">
       <div class="frame"><img src="img/duo_v2.jpg" alt="웨스턴 어학원 신혜민 대표와 웨스턴 원장"></div>
