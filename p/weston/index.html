@@ -1,199 +1,553 @@
 <!doctype html>
-<html lang="ko"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>웨스턴 어학원 · Weston English Academy (시안)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;800&family=Libre+Baskerville:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<meta name="description" content="진영 웨스턴 어학원 — 미국인 원장과 한국인 대표가 함께 운영하는 100% 원어민 미국식 영어교육">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#14284B;--navy2:#1E3A68;--red:#B5232F;--cream:#FAF6EE;--paper:#FFFDF8;--ink:#1B2333;--mu:#5B6475;--line:#E6DFD1;--gold:#C89B3C}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;word-break:keep-all}
+:root{
+  --cream:#FFF5E1; --paper:#FFFBF2; --ink:#2E2A22; --brown:#5B4733; --soft:#857561;
+  --leaf:#5A9A36; --leaf-d:#3E6E24; --leaf-l:#E5F0D2; --pista:#DCE8B4;
+  --mustard:#E3B649; --tan:#C79E6E; --line:#EADBBF; --red:#B8322B;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);background:var(--paper);line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased;padding-bottom:76px}
+img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
-.w{max-width:1120px;margin:0 auto;padding:0 20px}
-.note{background:#FFF3B0;color:#5a4a00;text-align:center;font-size:13px;padding:7px 12px;font-weight:700}
-header{position:sticky;top:0;z-index:20;background:rgba(255,253,248,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-header .w{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
-.logo{display:flex;align-items:center;gap:10px}
-.crest{width:42px;height:42px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:'Libre Baskerville',serif;font-weight:700;font-size:22px;position:relative;overflow:hidden}
-.crest:after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,var(--red) 0 7px,#fff 7px 14px)}
-.logo b{display:block;font-size:22px;font-weight:900;letter-spacing:-.5px;line-height:1.1}
-.logo small{display:block;font-family:'Libre Baskerville',serif;font-size:11px;color:var(--mu);letter-spacing:.5px}
-nav{display:flex;gap:22px;font-size:15px;font-weight:500}
-nav a:hover{color:var(--red)}
-.hb{display:flex;gap:8px}
-.btn{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px;border:1.5px solid var(--navy)}
-.btn.p{background:var(--navy);color:#fff}.btn.r{background:var(--red);border-color:var(--red);color:#fff}
-@media(max-width:860px){nav{display:none}.hb .btn.g{display:none}}
-.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;right:-120px;top:-80px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#24457c 0,transparent 70%)}
-.hero .w{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-top:72px;padding-bottom:80px;position:relative}
-.eyebrow{font-family:'Libre Baskerville',serif;font-style:italic;color:#C9D6F0;font-size:16px}
-.hero h1{font-family:'Noto Serif KR',serif;font-size:50px;line-height:1.25;margin:12px 0 18px;letter-spacing:-1px}
-.hero h1 em{font-style:normal;color:#FFD27A}
-.hero p.l{font-size:18px;color:#DCE4F3;margin:0 0 26px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.chips span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:6px 12px;border-radius:999px;font-size:14px}
-.hero .btn{border-color:#fff;color:#fff}.hero .btn.r{border-color:var(--red)}
-.board{background:#22443A;border:10px solid #8A6A45;border-radius:10px;padding:26px 24px;box-shadow:0 20px 40px rgba(0,0,0,.35);color:#F2F5EC;font-family:'Libre Baskerville',serif;transform:rotate(-1.5deg)}
-.board .t{font-size:13px;letter-spacing:2px;color:#BFD0C4}
-.board .big{font-size:30px;margin:8px 0 14px;line-height:1.3}
-.board ul{margin:0;padding-left:18px;font-family:'Noto Sans KR',sans-serif;font-size:15px;color:#E4EBDF}
-.board .ab{margin-top:14px;font-size:14px;color:#FFD27A}
-@media(max-width:860px){.hero .w{grid-template-columns:1fr;padding-top:44px;padding-bottom:50px}.hero h1{font-size:36px}.board{transform:none}}
-.stats{background:var(--paper);border-bottom:1px solid var(--line)}
-.stats .w{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
-.stats div{padding:26px 10px;text-align:center;border-right:1px solid var(--line)}.stats div:last-child{border:0}
-.stats b{display:block;font-family:'Noto Serif KR',serif;font-size:26px;color:var(--navy)}
-.stats small{color:var(--mu);font-size:14px}
-@media(max-width:700px){.stats .w{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div{border-bottom:1px solid var(--line)}}
-section{padding:84px 0}
-.sh{text-align:center;margin-bottom:44px}
-.sh .k{font-family:'Libre Baskerville',serif;font-style:italic;color:var(--red);font-size:15px}
-.sh h2{font-family:'Noto Serif KR',serif;font-size:34px;margin:6px 0 8px;letter-spacing:-.5px;color:var(--navy)}
-.sh p{color:var(--mu);margin:0}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.ph{aspect-ratio:4/3;border-radius:18px;background:linear-gradient(135deg,#E9E1D0,#D9CFBA);display:grid;place-items:center;color:#7A6E58;font-size:14px;text-align:center;border:1px dashed #BDAF93}
-.about h3{font-family:'Noto Serif KR',serif;font-size:26px;color:var(--navy);margin:0 0 14px}
-.about ul{padding:0;list-style:none;margin:18px 0 0}
-.about li{padding:10px 0 10px 30px;border-bottom:1px dashed var(--line);position:relative}
-.about li:before{content:"✓";position:absolute;left:4px;color:var(--red);font-weight:900}
-@media(max-width:860px){.about{grid-template-columns:1fr}}
-.dir{background:var(--paper)}
-.dcard{display:grid;grid-template-columns:300px 1fr;gap:36px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:32px;box-shadow:0 10px 30px rgba(20,40,75,.06)}
-.dcard .ph{aspect-ratio:3/4}
-.dcard h3{font-family:'Noto Serif KR',serif;font-size:28px;margin:0;color:var(--navy)}
-.dcard .en{font-family:'Libre Baskerville',serif;font-style:italic;color:var(--mu);margin-bottom:18px}
-.tl{list-style:none;padding:0;margin:0}
-.tl li{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid #F0EADF}
-.tl li i{flex:0 0 34px;height:34px;border-radius:50%;background:#EEF2F9;display:grid;place-items:center;font-style:normal}
-.book{margin-top:18px;display:flex;gap:14px;align-items:center;background:#FBF3E2;border-radius:14px;padding:14px 16px}
-.book .cv{width:54px;height:72px;border-radius:4px;background:linear-gradient(160deg,var(--red),#7d1520);color:#fff;font-family:'Libre Baskerville',serif;font-size:10px;display:grid;place-items:center;text-align:center;padding:4px;box-shadow:3px 3px 0 #d8c7a3}
-@media(max-width:860px){.dcard{grid-template-columns:1fr;padding:22px}.dcard .ph{aspect-ratio:4/3}}
-.phil{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.phil>div{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px 24px;border-top:5px solid var(--navy)}
-.phil>div:nth-child(2){border-top-color:var(--red)}.phil>div:nth-child(3){border-top-color:var(--gold)}
-.phil .n{font-family:'Libre Baskerville',serif;font-size:14px;color:var(--mu)}
-.phil h4{font-family:'Noto Serif KR',serif;font-size:21px;margin:6px 0 10px;color:var(--navy)}
-.phil p{margin:0;color:#4A5366}
-@media(max-width:860px){.phil{grid-template-columns:1fr}}
-.cur{background:var(--navy);color:#fff}.cur .sh h2{color:#fff}.cur .sh p{color:#C9D6F0}.cur .sh .k{color:#FFD27A}
-.tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:26px}
-.tabs button{font:inherit;background:transparent;color:#DCE4F3;border:1.5px solid rgba(255,255,255,.3);border-radius:999px;padding:9px 20px;cursor:pointer;font-weight:700}
-.tabs button.on{background:#fff;color:var(--navy);border-color:#fff}
-.lv{display:none;background:var(--paper);color:var(--ink);border-radius:22px;padding:30px;grid-template-columns:1fr 1fr;gap:30px}
-.lv.on{display:grid}
-.lv h4{font-family:'Noto Serif KR',serif;font-size:24px;margin:0 0 6px;color:var(--navy)}
-.lv .age{color:var(--red);font-weight:700;margin-bottom:12px}
-.steps{list-style:none;padding:0;margin:0;counter-reset:s}
-.steps li{counter-increment:s;padding:12px 0 12px 44px;position:relative;border-bottom:1px dashed var(--line)}
-.steps li:before{content:counter(s);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:700}
-.wk{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
-.wk table{width:100%;border-collapse:collapse;font-size:14px}.wk td{padding:9px 6px;border-bottom:1px solid #F0EADF}.wk td:last-child{text-align:right;font-weight:700}
-@media(max-width:860px){.lv{grid-template-columns:1fr;padding:22px}}
-.fee{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.fee>div{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}
-.fee .pr{font-family:'Noto Serif KR',serif;font-size:34px;color:var(--navy)}
-.fee .pr small{font-size:16px;color:var(--mu)}
-@media(max-width:860px){.fee{grid-template-columns:1fr}}
-.login{background:var(--paper)}
-.lg{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
-.lbox{background:#fff;border-radius:22px;border:1px solid var(--line);padding:26px;box-shadow:0 12px 30px rgba(20,40,75,.08);max-width:420px;margin:0 auto;width:100%}
-.lbox .tb{display:flex;background:#F2EEE5;border-radius:12px;padding:4px;margin-bottom:16px}
-.lbox .tb span{flex:1;text-align:center;padding:8px;border-radius:9px;font-weight:700;font-size:14px;color:var(--mu)}.lbox .tb span.on{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.lbox input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;font:inherit;background:#FFFDF8}
-.lbox button{width:100%;padding:13px;border:0;border-radius:10px;background:var(--navy);color:#fff;font:inherit;font-weight:700}
-.feat{list-style:none;padding:0;margin:0}.feat li{display:flex;gap:12px;padding:12px 0}.feat b{display:block;color:var(--navy)}
-.feat i{flex:0 0 40px;height:40px;border-radius:12px;background:#EEF2F9;display:grid;place-items:center;font-style:normal;font-size:18px}
-@media(max-width:860px){.lg{grid-template-columns:1fr}}
-.map{display:grid;grid-template-columns:1.2fr .8fr;gap:24px}
-.mapbox{border-radius:20px;min-height:300px;background:#E7EEF0 repeating-linear-gradient(45deg,transparent 0 22px,rgba(255,255,255,.6) 22px 24px);position:relative;border:1px solid var(--line)}
-.mapbox .pin{position:absolute;left:50%;top:44%;transform:translate(-50%,-100%);background:var(--red);color:#fff;padding:8px 14px;border-radius:12px;font-weight:700;font-size:14px;white-space:nowrap}
-.mapbox .pin:after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-top-color:var(--red);border-bottom:0}
-.info{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}
-.info div{padding:12px 0;border-bottom:1px dashed var(--line)}.info div:last-child{border:0}
-.info small{display:block;color:var(--mu)}
-@media(max-width:860px){.map{grid-template-columns:1fr}}
-.cta{background:var(--red);color:#fff;text-align:center;padding:64px 0}
-.cta h2{font-family:'Noto Serif KR',serif;font-size:32px;margin:0 0 10px}
-.cta .btn{background:#fff;color:var(--red);border-color:#fff;font-size:16px;padding:14px 26px}
-footer{background:#0E1D38;color:#9FB0CC;font-size:13px;padding:30px 0}
-.fab{position:fixed;right:18px;bottom:18px;z-index:30;background:var(--red);color:#fff;border-radius:999px;padding:14px 20px;font-weight:700;box-shadow:0 8px 20px rgba(181,35,47,.35)}
-</style></head><body>
-<div class="note">찰칵홈이 만든 웨스턴 어학원 홈페이지 시안이에요 · 사진 자리와 문구는 원장님 자료로 바꿔 드려요</div>
-<header><div class="w">
-<a class="logo" href="#"><span class="crest">W</span><span><b>웨스턴 어학원</b><small>WESTON ENGLISH ACADEMY</small></span></a>
-<nav><a href="#about">어학원 소개</a><a href="#director">대표 원장</a><a href="#phil">운영 철학</a><a href="#cur">커리큘럼</a><a href="#map">오시는 길</a></nav>
-<div class="hb"><a class="btn g" href="#login">로그인</a><a class="btn p" href="#cta">레벨테스트</a></div>
-</div></header>
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.pen{font-family:'Nanum Pen Script',cursive;font-weight:400}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--leaf-d);text-transform:uppercase}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--mustard);border-radius:2px}
+h2{font-size:clamp(26px,4.2vw,38px);font-weight:900;line-height:1.3;letter-spacing:-.02em;margin:10px 0 14px}
+h2 em{font-style:normal;color:var(--leaf)}
+.lead{color:var(--soft);font-size:16.5px;max-width:620px}
+section{padding:88px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;transition:transform .15s;cursor:pointer;border:0;font-family:inherit}
+.btn:hover{transform:translateY(-1px)}
+.btn-main{background:var(--leaf);color:#fff;box-shadow:0 6px 18px rgba(62,110,36,.28)}
+.btn-line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.btn-dark{background:var(--ink);color:#fff}
 
-<section class="hero" style="padding:0"><div class="w">
-<div>
-<div class="eyebrow">Learn English the American way</div>
-<h1>진영에서 만나는<br><em>미국 교실</em></h1>
-<p class="l">미국 초·중·고 교사 면허를 가진 원어민 선생님이<br>유치부부터 성인까지 100% 영어로 수업해요.</p>
-<div class="chips"><span>🇺🇸 100% 원어민 수업</span><span>미국식 커리큘럼</span><span>유치부 · 초 · 중 · 고 · 성인</span></div>
-<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn r" href="#cta">무료 레벨테스트 신청</a><a class="btn" href="tel:01088821707">📞 010-8882-1707</a></div>
+.notice{background:var(--leaf-d);color:#F3F8E8;font-size:13.5px;text-align:center;padding:9px 12px}
+.notice b{color:var(--mustard)}
+header{position:sticky;top:0;z-index:40;background:rgba(255,251,242,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand svg{width:46px;height:46px;flex:none}
+.brand .nm{font-size:23px;font-weight:900;letter-spacing:-.03em;line-height:1.1}
+.brand .en{font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--leaf-d)}
+nav{display:flex;gap:26px;font-size:15px;font-weight:500;color:var(--brown)}
+nav a:hover{color:var(--leaf)}
+.hd-cta{display:flex;gap:8px}
+.hd-cta .btn{height:42px;font-size:14.5px;padding:0 18px}
+@media(max-width:900px){nav,.hd-cta .btn-line{display:none}}
+@media(max-width:420px){.hd-cta{display:none}}
+
+.hero{background:var(--cream);padding:64px 0 76px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(34px,5.6vw,58px);font-weight:900;line-height:1.22;letter-spacing:-.035em;margin:16px 0 20px}
+.hero h1 .us{color:var(--leaf)} .hero h1 .kr{color:#B9853F}
+.hero p.sub{font-size:18px;color:var(--brown);max-width:470px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:500;color:var(--brown)}
+.chip b{color:var(--leaf-d)}
+.hero-photo{position:relative}
+.duo{position:relative;aspect-ratio:1/1.02}
+.arch{position:absolute;width:58%;aspect-ratio:3/4.1;border-radius:200px 200px 26px 26px;overflow:hidden;border:8px solid #fff;box-shadow:0 24px 50px rgba(91,71,51,.18);background:#E9E6E0}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:top}
+.arch figcaption{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);white-space:nowrap;background:rgba(255,251,242,.95);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.a1{right:0;top:0;background:var(--cream)}
+.a1 figcaption{top:auto;bottom:auto;top:16px}
+.a1 img,.leader .ph img.w{object-position:88% 0}
+.a2{left:0;bottom:0;z-index:1}
+.sticker{position:absolute;background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 10px 26px rgba(91,71,51,.15);font-size:13.5px;line-height:1.4}
+.sticker b{display:block;font-size:17px}
+.st1{right:-10px;bottom:70px;z-index:2}
+.st1 b{color:var(--leaf)}
+.st2{left:-8px;top:30px;z-index:2;background:var(--mustard);color:var(--ink);transform:rotate(4deg)}
+.hero .note{position:absolute;right:30px;bottom:-14px;z-index:2;font-size:28px;color:var(--leaf-d);transform:rotate(-4deg)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:36px}.hero-photo{max-width:420px;margin:0 auto;width:100%}.st1{right:-4px}.st2{left:-4px}}
+
+.strip{background:var(--ink);color:#F6EEDC;padding:26px 0}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.strip div{font-size:14px;color:#CDBFA6}
+.strip b{display:block;font-size:22px;color:#fff;font-weight:900;letter-spacing:-.02em}
+.strip b span{color:var(--mustard)}
+@media(max-width:760px){.strip .wrap{grid-template-columns:1fr 1fr}.strip b{font-size:19px}}
+
+.leaders{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px}
+.leader{background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden;display:grid;grid-template-columns:200px 1fr}
+.leader .ph{background:var(--cream);position:relative;min-height:280px}
+.leader .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.leader .flag{position:absolute;left:12px;top:12px;background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.leader .bd{padding:26px 26px 24px}
+.leader .role{font-size:13px;font-weight:700;color:var(--leaf-d)}
+.leader h3{font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1.25;margin:2px 0 2px}
+.leader .rn{font-size:13px;color:var(--soft);margin-bottom:14px}
+.leader blockquote{font-size:15px;color:var(--brown);border-left:3px solid var(--mustard);padding-left:12px;margin-bottom:14px}
+.leader ul{list-style:none;font-size:14px}
+.leader li{padding:3px 0 3px 16px;position:relative}
+.leader li::before{content:"";position:absolute;left:2px;top:12px;width:6px;height:6px;border-radius:50%;background:var(--tan)}
+@media(max-width:940px){.leaders{grid-template-columns:1fr}}
+@media(max-width:520px){.leader{grid-template-columns:1fr}.leader .ph{min-height:320px}}
+
+.why{background:var(--leaf-l)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.why-card{background:#fff;border-radius:22px;padding:26px 24px}
+.why-card .n{font-size:34px;color:var(--leaf);line-height:1}
+.why-card h3{font-size:19px;font-weight:900;margin:8px 0 6px}
+.why-card p{font-size:14.5px;color:var(--soft)}
+@media(max-width:820px){.why-grid{grid-template-columns:1fr}}
+
+.cls-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.cls{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px 22px 20px;position:relative}
+.cls .ic{font-size:30px}
+.cls .lv{position:absolute;right:18px;top:20px;font-size:12px;font-weight:700;color:var(--leaf-d);background:var(--leaf-l);border-radius:999px;padding:3px 10px}
+.cls h3{font-size:19px;font-weight:900;margin:8px 0 4px}
+.cls h3 small{font-size:13px;font-weight:500;color:var(--soft);margin-left:4px}
+.cls p{font-size:14.5px;color:var(--soft)}
+.cls .open{margin-top:12px;display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--red);border-radius:8px;padding:3px 9px}
+.cls .full{margin-top:12px;display:inline-block;font-size:13px;font-weight:700;color:var(--soft);background:#F1EADC;border-radius:8px;padding:3px 9px}
+.cls.top{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cls.top p{color:#CFC3AC}.cls.top .lv{background:var(--mustard);color:var(--ink)}
+@media(max-width:900px){.cls-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cls-grid{grid-template-columns:1fr}}
+
+.growth{background:var(--cream)}
+.gr{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+.gr-photo{position:relative}
+.gr-photo img{border-radius:26px;width:100%;aspect-ratio:1;object-fit:cover;border:8px solid #fff;box-shadow:0 18px 40px rgba(91,71,51,.14)}
+.gr-photo .pen{position:absolute;left:-6px;bottom:-22px;background:#fff;border-radius:14px;padding:6px 14px;font-size:26px;color:var(--leaf-d);transform:rotate(-3deg);box-shadow:0 8px 20px rgba(91,71,51,.12)}
+.timeline{margin-top:22px;display:grid;gap:12px}
+.tl{display:flex;gap:16px;background:#fff;border-radius:18px;padding:16px 18px;align-items:flex-start}
+.tl .when{flex:none;width:86px;font-size:13px;font-weight:900;color:var(--leaf-d);padding-top:2px}
+.tl b{display:block;font-size:16px}
+.tl span{font-size:14px;color:var(--soft)}
+@media(max-width:860px){.gr{grid-template-columns:1fr}}
+
+.pg-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.pg{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden}
+.pg img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.pg .bd{padding:22px 24px 24px}
+.pg .tag{font-size:12.5px;font-weight:700;color:var(--leaf-d)}
+.pg h3{font-size:21px;font-weight:900;margin:4px 0 6px;letter-spacing:-.02em}
+.pg p{font-size:14.5px;color:var(--soft)}
+@media(max-width:820px){.pg-grid{grid-template-columns:1fr}}
+
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:10px;margin-top:36px}
+.gallery figure{border-radius:16px;overflow:hidden;position:relative;background:#eee}
+.gallery img{width:100%;height:100%;object-fit:cover}
+.gallery figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,251,242,.92);border-radius:999px;padding:3px 11px;font-size:12.5px;font-weight:700}
+.g-big{grid-column:span 2;grid-row:span 2}
+.g-wide{grid-column:span 2}
+@media(max-width:760px){.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:150px}}
+.ig-link{margin-top:20px;display:flex;justify-content:center}
+
+.books{background:var(--ink);color:#F6EEDC}
+.books .lead{color:#CFC3AC}
+.books h2 em{color:var(--mustard)}
+.bk{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
+.covers{display:flex;gap:18px}
+.cover{width:150px;height:205px;border-radius:4px 10px 10px 4px;padding:18px 14px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:8px 12px 24px rgba(0,0,0,.35),inset 6px 0 0 rgba(0,0,0,.18)}
+.cover .t{font-family:'Nanum Pen Script',cursive;font-size:27px;line-height:1.05}
+.cover .a{font-size:10.5px;letter-spacing:.06em;opacity:.85}
+.c1{background:#1F3A2C;color:#E8CE8E;transform:rotate(-3deg)}
+.c2{background:var(--mustard);color:var(--ink);transform:rotate(3deg) translateY(10px)}
+.buy{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.buy a{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:500}
+.buy a:hover{background:rgba(255,255,255,.16)}
+@media(max-width:760px){.bk{grid-template-columns:1fr}.covers{justify-content:center}}
+
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}
+.price{background:#fff;border:1px solid var(--line);border-radius:26px;padding:28px}
+.price dl{display:grid;grid-template-columns:104px 1fr;gap:14px 10px;font-size:15px}
+.price dt{color:var(--soft)} .price dd{font-weight:700}
+.price dd small{display:block;font-weight:400;color:var(--soft);font-size:13px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--leaf);font-weight:900}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin-top:8px;font-size:14.5px;color:var(--soft)}
+@media(max-width:860px){.info-grid{grid-template-columns:1fr}}
+
+.app{background:var(--leaf-l)}
+.app-in{display:grid;grid-template-columns:1fr auto;gap:44px;align-items:center}
+.phone{width:280px;background:var(--ink);border-radius:38px;padding:12px;box-shadow:0 24px 50px rgba(46,42,34,.25)}
+.screen{background:var(--paper);border-radius:28px;overflow:hidden;font-size:13px}
+.screen .top{background:var(--leaf);color:#fff;padding:20px 18px 16px}
+.screen .top b{display:block;font-size:17px}
+.screen .row{display:flex;justify-content:space-between;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.screen .row i{font-style:normal;font-weight:700;color:var(--leaf-d);text-align:right}
+.app ul{list-style:none;margin-top:18px;display:grid;gap:10px}
+.app li{background:#fff;border-radius:14px;padding:12px 16px;font-size:15px}
+.app li b{color:var(--leaf-d)}
+.sample{display:inline-block;margin-top:14px;font-size:12.5px;color:var(--soft)}
+@media(max-width:760px){.app-in{grid-template-columns:1fr}.phone{margin:0 auto}}
+
+.contact{background:var(--cream)}
+.ct{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;margin-top:36px}
+.form{background:#fff;border-radius:26px;padding:28px;border:1px solid var(--line)}
+.form h3{font-size:20px;font-weight:900;margin-bottom:4px}
+.form p.s{font-size:14px;color:var(--soft);margin-bottom:18px}
+.form label{display:block;font-size:13.5px;font-weight:700;margin:12px 0 6px}
+.form input,.form select{width:100%;height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font-size:15.5px;font-family:inherit;background:var(--paper);color:var(--ink)}
+.form input:focus,.form select:focus{outline:none;border-color:var(--leaf)}
+.form .btn{width:100%;margin-top:20px}
+.form .alt{display:flex;gap:8px;margin-top:10px}
+.form .alt .btn{margin-top:0;flex:1;height:46px;font-size:15px}
+.map{background:#fff;border-radius:26px;padding:28px;border:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.map .addr{font-size:18px;font-weight:900;line-height:1.45}
+.map .addr small{display:block;font-size:14px;font-weight:500;color:var(--soft)}
+.map .mapbox{flex:1;min-height:170px;border-radius:18px;background:var(--pista);display:flex;align-items:flex-end;justify-content:center;padding:14px;position:relative;overflow:hidden}
+.map .mapbox::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 58px,rgba(255,255,255,.65) 58px 64px),repeating-linear-gradient(0deg,transparent 0 46px,rgba(255,255,255,.65) 46px 52px)}
+.map .mapbox::after{content:"📍";position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-size:34px}
+.map .mapbox span{position:relative;background:#fff;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700}
+@media(max-width:860px){.ct{grid-template-columns:1fr}}
+
+.share{padding:70px 0}
+.sh{background:#fff;border:2px dashed var(--tan);border-radius:28px;padding:30px;display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center}
+.sh .qr{width:150px;height:150px;background:#fff;border-radius:16px;padding:10px;border:1px solid var(--line)}
+.sh .qr img{width:100%;height:100%}
+.sh h3{font-size:22px;font-weight:900;margin-bottom:4px}
+.sh p{font-size:14.5px;color:var(--soft)}
+.sh .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.sh .acts .btn{height:44px;font-size:14.5px}
+@media(max-width:640px){.sh{grid-template-columns:1fr;text-align:center}.sh .qr{margin:0 auto}.sh .acts{justify-content:center}}
+
+footer{background:var(--ink);color:#B9AD96;font-size:13px;padding:36px 0 30px}
+footer b{color:#fff}
+.made{margin-top:10px;opacity:.6}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center}
+.bar .btn{flex:1;max-width:260px;height:50px;font-size:15px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+
+<div class="notice">❄️ <b>2027 겨울방학 특강</b> 접수 중 · 7세 파닉스반 신규 모집 · 유치부 놀이영어 <b>정원 마감</b>(대기 접수)</div>
+
+<header>
+  <div class="wrap hd">
+    <a href="#top" class="brand" aria-label="웨스턴 어학원">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#FFF5E1" stroke="#2E2A22" stroke-width="2"/><path d="M9 19 Q24 3 39 19" fill="none" stroke="#2E2A22" stroke-width="2.2" stroke-linecap="round"/><text x="6.5" y="35" font-family="Noto Sans KR" font-weight="900" font-size="18" fill="#E3B649" stroke="#2E2A22" stroke-width=".7">W</text><text x="26" y="35" font-family="Noto Sans KR" font-weight="900" font-size="18" fill="#5A9A36" stroke="#2E2A22" stroke-width=".7">E</text></svg>
+      <span><span class="nm">웨스턴 어학원</span><br><span class="en">WESTON ENGLISH ACADEMY</span></span>
+    </a>
+    <nav>
+      <a href="#about">원장·대표</a><a href="#classes">반 안내</a><a href="#growth">성장 이야기</a><a href="#programs">특강·캠프</a><a href="#info">수업 안내</a>
+    </nav>
+    <div class="hd-cta">
+      <a class="btn btn-line" href="tel:01088821707">📞 010-8882-1707</a>
+      <a class="btn btn-main" href="#contact">레벨테스트 신청</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">진영 · 100% 원어민 영어</span>
+      <h1><span class="us">미국</span>의 교육 전문성과<br><span class="kr">한국</span>의 세심한 관리.</h1>
+      <p class="sub">미국인 원장과 한국인 대표가 함께 운영합니다. 수업은 원어민 선생님이, 상담과 관리는 한국인 대표가 꼼꼼하게 챙깁니다.</p>
+      <div class="ctas">
+        <a class="btn btn-main" href="#contact">무료 상담 · 레벨테스트 신청</a>
+        <a class="btn btn-line" href="#classes">우리 아이 반 찾기</a>
+      </div>
+      <div class="chips">
+        <span class="chip">🇺🇸 <b>미국식</b> 커리큘럼</span>
+        <span class="chip">📘 원장 <b>자체 개발</b> 교재</span>
+        <span class="chip">👶 유치부 ~ 성인</span>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <div class="duo">
+        <figure class="arch a1"><img src="img/weston.jpg" alt="웨스턴 원장"><figcaption>🇺🇸 Weston 원장</figcaption></figure>
+        <figure class="arch a2"><img src="img/shin.jpg" alt="신혜민 대표"><figcaption>🇰🇷 신혜민 대표</figcaption></figure>
+      </div>
+      <div class="sticker st1"><b>Native 100%</b>모든 수업 원어민 진행</div>
+      <div class="sticker st2"><b>ABC → 발표</b>1년 만에 영어로 말해요</div>
+      <span class="note pen">Hello, Weston!</span>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="wrap">
+    <div><b>진영 <span>8개</span> 학교</b>학생들이 함께 다녀요</div>
+    <div><b>부산·창원·<span>마산</span></b>에서도 찾아오는 학원</div>
+    <div><b><span>3년</span>째 함께</b>오래 다니는 학생이 많아요</div>
+    <div><b>유치부 <span>정원 마감</span></b>학부모님 관심 감사합니다</div>
+  </div>
 </div>
-<div class="board"><div class="t">TODAY'S CLASS</div><div class="big">Phonics &amp; Games</div><ul><li>알파벳 소리와 단어를 교재로 차근차근</li><li>게임으로 배운 내용 총복습</li><li>스스로 말해 보는 영어</li></ul><div class="ab">“암기보다, 즐겁게 쓰는 영어”</div></div>
-</div></section>
 
-<div class="stats"><div class="w"><div><b>100%</b><small>원어민 수업</small></div><div><b>주 2~3회</b><small>수업 횟수</small></div><div><b>유치부~성인</b><small>수업 대상</small></div><div><b>원장 저서</b><small>Alber’s First Books</small></div></div></div>
+<section id="about">
+  <div class="wrap">
+    <span class="eyebrow">Who we are</span>
+    <h2>수업은 <em>미국 선생님</em>이,<br>관리는 <em>한국 엄마의 눈</em>으로.</h2>
+    <p class="lead">서로 다른 두 강점이 만나 아이 한 명 한 명을 위한 영어교육을 만듭니다.</p>
+    <div class="leaders">
+      <article class="leader">
+        <div class="ph"><img class="w" src="img/weston.jpg" alt="웨스턴 원장"><span class="flag">🇺🇸 원장</span></div>
+        <div class="bd">
+          <div class="role">Academic Director</div>
+          <h3>웨스턴 원장</h3>
+          <div class="rn">Weston Bouchard</div>
+          <blockquote>“교실 안에서만 쓰는 영어가 아니라, 평생 실생활에서 자연스럽게 쓰는 살아 있는 영어를 가르칩니다.”</blockquote>
+          <ul>
+            <li>St. Cloud State University 언어학 · TESOL 전공</li>
+            <li>미국 초·중·고 교사 면허</li>
+            <li>웨스턴 어학원 자체 교재 개발</li>
+            <li>영어 그림책 『Burri and the Magic Fan』 저자</li>
+          </ul>
+        </div>
+      </article>
+      <article class="leader">
+        <div class="ph"><img src="img/shin.jpg" alt="신혜민 대표"><span class="flag">🇰🇷 대표</span></div>
+        <div class="bd">
+          <div class="role">Managing Director</div>
+          <h3>신혜민 대표</h3>
+          <div class="rn">Hyemin Shin</div>
+          <blockquote>“아이 한 명 한 명의 성장을 세심하게 살피고, 학부모님과 소통하며 아이가 자신 있게 영어를 배우도록 함께하겠습니다.”</blockquote>
+          <ul>
+            <li>서울과학기술대학교 의과학 석사</li>
+            <li>KOICA · 건양대학교 해외 파견 교수 2년</li>
+            <li>미국 주립대학교 TESOL 자격 소지</li>
+            <li>학생·학부모 상담 및 교육 관리 총괄</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 
-<section id="about"><div class="w">
-<div class="sh"><div class="k">About Weston</div><h2>어학원 소개</h2><p>진영 소방서 맞은편, 미국 교실을 그대로 옮겨 온 영어 공간</p></div>
-<div class="about"><div class="ph">📷 교실 사진 자리<br>(원장님 인스타 사진으로 바꿔 드려요)</div>
-<div><h3>영어로 생각하고, 영어로 말하는 시간</h3><p>웨스턴 어학원은 원어민 선생님이 모든 수업을 영어로 진행해요. 교재로 차근차근 기초를 쌓고, 게임과 대화로 배운 것을 직접 써 보게 해요.</p>
-<ul><li>원어민 100% 수업 · 미국식 커리큘럼</li><li>유치부부터 성인까지 수준별 반</li><li>입학 전 레벨테스트로 꼭 맞는 반 배정</li></ul></div></div>
-</div></section>
+<section class="why">
+  <div class="wrap">
+    <span class="eyebrow">Why Weston</span>
+    <h2>영어를 <em>공부하는 아이</em>가 아니라<br><em>영어를 쓰는 아이</em>로.</h2>
+    <div class="why-grid">
+      <div class="why-card"><div class="n pen">01</div><h3>100% 원어민 수업</h3><p>모든 수업을 원어민 선생님이 진행합니다. 교실에 들어서는 순간부터 영어로 생각하고 말해요.</p></div>
+      <div class="why-card"><div class="n pen">02</div><h3>미국식 커리큘럼</h3><p>미국 교사 면허를 가진 원장이 직접 만든 교재로, 읽고 쓰고 발표하는 미국 교실 방식 그대로 배웁니다.</p></div>
+      <div class="why-card"><div class="n pen">03</div><h3>게임으로 복습, 발표로 완성</h3><p>배운 표현은 게임으로 반복하고, 자기 생각을 영어로 써서 친구들 앞에서 발표합니다.</p></div>
+    </div>
+  </div>
+</section>
 
-<section id="director" class="dir"><div class="w">
-<div class="sh"><div class="k">Director</div><h2>대표 원장 소개</h2><p>미국 학교에서 가르치던 방식 그대로</p></div>
-<div class="dcard"><div class="ph">👩‍🏫 원장님 사진 자리</div>
-<div><h3>대표 원장 <small style="font-size:15px;color:var(--mu);font-family:Noto Sans KR">(성함·사진은 원장님 자료로)</small></h3><div class="en">Director, Weston English Academy</div>
-<ul class="tl"><li><i>🇺🇸</i><div><b>미국 초·중·고 교사 면허</b><br><small style="color:var(--mu)">미국 학교 교육 과정에 맞춘 수업 설계</small></div></li>
-<li><i>🎓</i><div><b>미국 주립대 언어학 · TESOL 전공</b><br><small style="color:var(--mu)">외국어로서의 영어 교수법 전문</small></div></li>
-<li><i>🏫</i><div><b>김해 진영 웨스턴 어학원 대표</b><br><small style="color:var(--mu)">교습소 등록 제4221호 (외국어)</small></div></li></ul>
-<div class="book"><div class="cv">Alber’s<br>First<br>Books</div><div><b>원장 저서 《Alber’s First Books》</b><br><small style="color:var(--mu)">교보문고에서 만나 보실 수 있어요</small></div></div>
-</div></div>
-</div></section>
+<section id="classes">
+  <div class="wrap">
+    <span class="eyebrow">Classes</span>
+    <h2>우리 아이에게 맞는 <em>반</em>을 찾아보세요</h2>
+    <p class="lead">레벨테스트 후 아이 수준에 맞는 반으로 배정해 드립니다.</p>
+    <div class="cls-grid">
+      <div class="cls"><span class="lv">유치부</span><div class="ic">🧸</div><h3>놀이 영어반</h3><p>영어로 놀고 소통하며 자연스럽게 언어를 익힙니다. 블록·만들기·노래로 영어와 친해져요.</p><span class="full">정원 마감 · 대기 접수</span></div>
+      <div class="cls"><span class="lv">7세</span><div class="ic">🐉</div><h3>Dragon Class <small>파닉스</small></h3><p>알파벳을 직접 읽고 쓰며 소리와 단어를 체계적으로 익힙니다. 니콜라이 선생님과 함께해요.</p><span class="open">신규 모집 중</span></div>
+      <div class="cls"><span class="lv">초등</span><div class="ic">🐙</div><h3>Octopus Class</h3><p>“I can swim!” 내가 할 수 있는 것을 직접 영작하고 영어로 발표합니다.</p></div>
+      <div class="cls"><span class="lv">초등</span><div class="ic">🦁</div><h3>Lion Class</h3><p>배운 어휘와 문장을 게임으로 복습하며 자신 있게 말하는 힘을 기릅니다.</p></div>
+      <div class="cls"><span class="lv">초등</span><div class="ic">🦄</div><h3>Unicorn Class</h3><p>영어를 공부하는 아이가 아닌, 영어를 자연스럽게 쓰는 아이로 자랍니다.</p></div>
+      <div class="cls top"><span class="lv">최고 레벨</span><div class="ic">🐘</div><h3>Elephant Class</h3><p>수도권 상위권 학생들과 비교해도 빛나는 실력. 웨스턴의 자랑인 최상위 반입니다.</p></div>
+    </div>
+  </div>
+</section>
 
-<section id="phil"><div class="w">
-<div class="sh"><div class="k">Our Philosophy</div><h2>운영 철학</h2><p>단순히 외우는 영어가 아니라, 즐겁게 배우고 스스로 쓰는 영어</p></div>
-<div class="phil"><div><div class="n">01</div><h4>즐겁게 배워요</h4><p>게임과 활동으로 배운 내용을 복습해서, 아이가 영어 시간을 기다리게 만들어요.</p></div>
-<div><div class="n">02</div><h4>반복으로 탄탄하게</h4><p>파닉스부터 문장까지 같은 흐름을 반복해서 기초를 단단히 다져요.</p></div>
-<div><div class="n">03</div><h4>스스로 말하게</h4><p>정답을 외우기보다 직접 말해 보며 영어에 대한 자신감을 키워요.</p></div></div>
-</div></section>
+<section class="growth" id="growth">
+  <div class="wrap gr">
+    <div class="gr-photo">
+      <img src="img/story.jpg" alt="웨스턴 원장과 학생이 그린 작품을 들고 웃는 모습">
+      <span class="pen">Great job! 👏</span>
+    </div>
+    <div>
+      <span class="eyebrow">Growth Stories</span>
+      <h2>ABC부터 시작한 아이가<br><em>영어로 발표</em>하기까지</h2>
+      <p class="lead">웨스턴에서는 매달 「이달의 학생」을 뽑아 아이의 성장을 함께 축하합니다.</p>
+      <div class="timeline">
+        <div class="tl"><span class="when">시작</span><div><b>알파벳 ABC부터</b><span>영어를 처음 접하는 아이도 파닉스부터 차근차근 시작해요.</span></div></div>
+        <div class="tl"><span class="when">1년 후</span><div><b>내 생각을 영어로 써요</b><span>짧은 문장을 직접 쓰고 친구들 앞에서 읽어요.</span></div></div>
+        <div class="tl"><span class="when">1년 9개월</span><div><b>영어로 발표하는 아이</b><span>스스로 쓴 영어 원고로 자신 있게 발표합니다.</span></div></div>
+        <div class="tl"><span class="when">🏆 매달</span><div><b>이달의 학생</b><span>말하기·듣기 실력, 도전 정신, 성실함이 빛난 학생을 뽑아 함께 축하해요.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section id="cur" class="cur"><div class="w">
-<div class="sh"><div class="k">Curriculum</div><h2>커리큘럼</h2><p>나이와 레벨에 맞춰 단계별로 · <small>(예시 구성, 원장님 커리큘럼으로 바꿔 드려요)</small></p></div>
-<div class="tabs"><button class="on" data-t="0">유치부</button><button data-t="1">초등</button><button data-t="2">중·고등</button><button data-t="3">성인</button></div>
-<div class="lv on"><div><h4>Kinder</h4><div class="age">6~7세 · 영어와 처음 친해지기</div><ol class="steps"><li>노래·놀이로 영어 소리에 익숙해지기</li><li>알파벳과 파닉스 첫걸음</li><li>짧은 문장으로 말해 보기</li></ol></div><div class="wk"><b>한 주 수업 예시</b><table><tr><td>월</td><td>Phonics</td></tr><tr><td>수</td><td>Story &amp; Song</td></tr><tr><td>금</td><td>Game Review</td></tr></table></div></div>
-<div class="lv"><div><h4>Elementary</h4><div class="age">초등 1~6학년 · 읽고 말하는 힘</div><ol class="steps"><li>파닉스 완성 → 리딩으로</li><li>미국 교과서식 주제 수업</li><li>발표·대화로 말하기 자신감</li></ol></div><div class="wk"><b>한 주 수업 예시</b><table><tr><td>월</td><td>Reading</td></tr><tr><td>수</td><td>Speaking</td></tr><tr><td>금</td><td>Writing &amp; Game</td></tr></table></div></div>
-<div class="lv"><div><h4>Middle &amp; High</h4><div class="age">중·고등 · 실전 회화와 글쓰기</div><ol class="steps"><li>주제 토론과 실전 회화</li><li>에세이·문단 쓰기</li><li>원어민 첨삭으로 자연스러운 표현</li></ol></div><div class="wk"><b>한 주 수업 예시</b><table><tr><td>화</td><td>Discussion</td></tr><tr><td>목</td><td>Writing</td></tr></table></div></div>
-<div class="lv"><div><h4>Adult</h4><div class="age">성인 · 여행·업무 회화</div><ol class="steps"><li>상황별 생활 회화</li><li>발음 교정</li><li>원하는 주제로 자유 대화</li></ol></div><div class="wk"><b>한 주 수업 예시</b><table><tr><td>화</td><td>Conversation</td></tr><tr><td>목</td><td>Free Talk</td></tr></table></div></div>
-</div></section>
+<section id="programs">
+  <div class="wrap">
+    <span class="eyebrow">Special Programs</span>
+    <h2>교실 밖까지 이어지는 <em>진짜 영어 경험</em></h2>
+    <div class="pg-grid">
+      <article class="pg">
+        <img src="img/winter.jpg" alt="2027 겨울방학 특강 Natural Disasters 포스터">
+        <div class="bd"><span class="tag">2027 겨울방학 특강 · 총 9회</span><h3>Natural Disasters — 자연재해 프로젝트</h3><p>토네이도, 화산… 나만의 도시를 만들고 자연재해로부터 지켜 내는 원어민 지구과학 융합 프로젝트 수업입니다.</p></div>
+      </article>
+      <article class="pg">
+        <img src="img/nativu.jpg" alt="2027 NativU 미국 여름캠프 포스터">
+        <div class="bd"><span class="tag">웨스턴 × NativU</span><h3>2027 미국 현지 여름 영어캠프</h3><p>한 그룹에 한국 학생 1~2명. 미국 친구들과 함께 생활하며 휴대폰 없이 영어에 몰입하는 진짜 미국 경험입니다.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
 
-<section><div class="w">
-<div class="sh"><div class="k">Tuition</div><h2>수업 안내</h2></div>
-<div class="fee"><div><small style="color:var(--mu)">교습비 (월)</small><div class="pr">15 ~ 25.5<small>만 원</small></div><p style="margin:6px 0 0;color:var(--mu)">주 2~3회 · 원어민 100% 수업<br>반과 횟수에 따라 달라요</p></div>
-<div><small style="color:var(--mu)">알아 두세요</small><ul style="margin:8px 0 0;padding-left:18px"><li>입학 전 무료 레벨테스트</li><li>차량 운행은 하지 않아요</li><li>상담은 전화·문자로 편하게</li></ul></div></div>
-</div></section>
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">Life at Weston</span>
+    <h2>매일이 즐거운 <em>미국 교실</em></h2>
+    <div class="gallery">
+      <figure class="g-big"><img src="img/halloween.jpg" alt="할로윈 파티"><figcaption>🎃 Halloween Party</figcaption></figure>
+      <figure><img src="img/class.jpg" alt="성조기가 걸린 교실 수업"><figcaption>원어민 회화 수업</figcaption></figure>
+      <figure><img src="img/lego.jpg" alt="유치부 블록 놀이 수업"><figcaption>유치부 놀이영어</figcaption></figure>
+      <figure class="g-wide"><img src="img/class2.jpg" alt="영어회화반 수업"><figcaption>소수 정예 수업</figcaption></figure>
+      <figure><img src="img/xmas.jpg" alt="크리스마스 트리 앞 웨스턴 원장"><figcaption>🎄 Christmas</figcaption></figure>
+      <figure><img src="img/story2.jpg" alt="학생 작품 발표"><figcaption>내 작품 발표</figcaption></figure>
+      <figure class="g-wide"><img src="img/room.jpg" alt="웨스턴 어학원 교실 수업"><figcaption>미국 교실 그대로</figcaption></figure>
+    </div>
+    <div class="ig-link"><a class="btn btn-line" href="https://www.instagram.com/weston_english_academy/" target="_blank" rel="noopener">📷 인스타그램에서 더 보기</a></div>
+  </div>
+</section>
 
-<section id="login" class="login"><div class="w">
-<div class="sh"><div class="k">Member Login</div><h2>학생 · 학부모 로그인</h2><p>수업 소식과 숙제를 집에서 바로 확인해요</p></div>
-<div class="lg"><div class="lbox"><div class="tb"><span class="on">학부모</span><span>학생</span></div><input placeholder="아이디 (휴대폰 번호)"><input type="password" placeholder="비밀번호"><button type="button" onclick="this.textContent='시안이라 로그인은 제작 때 연결돼요 🙂'">로그인</button></div>
-<ul class="feat"><li><i>📅</i><div><b>출결 확인</b>아이가 수업에 왔는지 알림으로</div></li><li><i>📝</i><div><b>숙제 · 수업 내용</b>오늘 배운 것과 숙제를 한눈에</div></li><li><i>📣</i><div><b>공지사항</b>휴원·행사 소식을 놓치지 않게</div></li></ul></div>
-</div></section>
+<section class="books">
+  <div class="wrap bk">
+    <div class="covers">
+      <div class="cover c1"><span class="t">Burri and the Magic Fan</span><span class="a">WESTON BOUCHARD</span></div>
+      <div class="cover c2"><span class="t">Alber's First Books</span><span class="a">WESTON BOUCHARD</span></div>
+    </div>
+    <div>
+      <span class="eyebrow" style="color:var(--mustard)">Books by Weston</span>
+      <h2>원장님이 직접 쓴 <em>영어 그림책</em></h2>
+      <p class="lead">교보문고 종합 1위에 올랐던 『Burri and the Magic Fan』. 수업에서 만나는 원장님의 이야기를 집에서도 아이와 함께 읽어 보세요.</p>
+      <div class="buy">
+        <a href="https://product.kyobobook.co.kr/detail/S000214918589" target="_blank" rel="noopener">📗 종이책 (교보문고)</a>
+        <a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000010484394" target="_blank" rel="noopener">📱 전자책</a>
+        <a href="https://a.co/d/adZEEie" target="_blank" rel="noopener">🇺🇸 Amazon</a>
+        <a href="https://product.kyobobook.co.kr/detail/S000216949982" target="_blank" rel="noopener">📘 Alber's First Books</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section id="map"><div class="w">
-<div class="sh"><div class="k">Location</div><h2>오시는 길</h2></div>
-<div class="map"><div class="mapbox"><div class="pin">웨스턴 어학원</div></div>
-<div class="info"><div><small>주소</small><b>김해시 진영읍 장등로 7, 성빈빌딩 5층</b><br><small>진영 소방서 맞은편</small></div><div><small>상담 · 레벨테스트</small><b><a href="tel:01088821707">010-8882-1707</a></b></div><div><small>지도</small><a style="color:var(--red);font-weight:700" href="https://map.naver.com/p/search/%EC%9B%A8%EC%8A%A4%ED%84%B4%EC%96%B4%ED%95%99%EC%9B%90%20%EC%A7%84%EC%98%81" target="_blank" rel="noopener">네이버 지도에서 보기 →</a></div></div></div>
-</div></section>
+<section id="info">
+  <div class="wrap">
+    <span class="eyebrow">Information</span>
+    <h2>수업 안내 & <em>자주 묻는 질문</em></h2>
+    <div class="info-grid">
+      <div class="price">
+        <dl>
+          <dt>대상</dt><dd>유치부 · 초등 · 중등 · 성인</dd>
+          <dt>교습비</dt><dd>월 15만 ~ 25.5만 원<small>주 2~3회 · 반과 횟수에 따라 다릅니다</small></dd>
+          <dt>수업</dt><dd>100% 원어민 · 소수 정예</dd>
+          <dt>7세 파닉스</dt><dd>월·수·금 / 화·목 오후 2:10~3:10</dd>
+          <dt>차량</dt><dd>운행하지 않습니다<small>진영 소방서 맞은편이라 찾아오기 쉬워요</small></dd>
+          <dt>등록</dt><dd>교습소 제4221호 (외국어)</dd>
+        </dl>
+        <a class="btn btn-main" style="width:100%;margin-top:24px" href="#contact">레벨테스트 먼저 받아 보기</a>
+      </div>
+      <div class="faq">
+        <details open><summary>영어를 처음 하는 아이도 괜찮을까요?</summary><p>네. ABC부터 시작해 1년여 만에 영어로 발표하게 된 학생이 많습니다. 레벨테스트로 아이에게 맞는 반부터 시작해요.</p></details>
+        <details><summary>원어민 수업을 아이가 못 알아들으면 어떡하죠?</summary><p>낮은 레벨은 게임과 그림, 몸짓으로 쉽게 진행합니다. 수업 내용과 아이 상태는 한국인 대표가 학부모님께 직접 상담해 드려요.</p></details>
+        <details><summary>멀리 사는데 다닐 수 있을까요?</summary><p>진영뿐 아니라 부산·창원·마산에서도 학생들이 다니고 있습니다. 방학 특강은 다른 지역 학생 일정도 고려해 운영합니다.</p></details>
+        <details><summary>상담은 어떻게 받나요?</summary><p>아래 신청서를 남기시거나 010-8882-1707로 전화·문자 주세요. 레벨테스트 일정을 바로 잡아 드립니다.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
 
-<div id="cta" class="cta"><div class="w"><h2>우리 아이 레벨, 먼저 알아보세요</h2><p style="margin:0 0 22px;opacity:.9">무료 레벨테스트 후 꼭 맞는 반을 안내해 드려요</p><a class="btn" href="tel:01088821707">📞 레벨테스트 신청하기</a></div></div>
-<footer><div class="w">웨스턴 어학원 Weston English Academy · 김해시 진영읍 장등로 7, 성빈빌딩 5층 · 010-8882-1707 · 교습소 등록 제4221호(외국어)<br><span style="opacity:.6">이 페이지는 찰칵홈이 만든 시안이에요.</span></div></footer>
-<a class="fab" href="tel:01088821707">📞 상담</a>
-<script>document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.lv').forEach((l,i)=>l.classList.toggle('on',i==b.dataset.t))})</script>
-</body></html>
+<section class="app">
+  <div class="wrap app-in">
+    <div>
+      <span class="eyebrow">For Parents</span>
+      <h2>우리 아이 수업, <em>폰으로 바로</em> 확인하세요</h2>
+      <p class="lead">학생·학부모 로그인 한 번이면 학원 소식을 한눈에 볼 수 있어요.</p>
+      <ul>
+        <li>✅ <b>출결</b> — 등원·하원 바로 확인</li>
+        <li>📝 <b>숙제</b> — 오늘 숙제와 제출 여부</li>
+        <li>📢 <b>공지</b> — 특강·행사·휴원 안내</li>
+      </ul>
+      <span class="sample">※ 예시 화면입니다. 실제 제작 시 학원 운영에 맞춰 연결해 드립니다.</span>
+    </div>
+    <div class="phone"><div class="screen">
+      <div class="top"><small>웨스턴 어학원 · 학부모</small><b>하늘이 어머님, 안녕하세요 👋</b></div>
+      <div class="row"><span>오늘 출결</span><i>15:02 등원</i></div>
+      <div class="row"><span>오늘 숙제</span><i>Sight words p.10~11</i></div>
+      <div class="row"><span>이번 주 공지</span><i>크리스마스 파티 🎄</i></div>
+      <div class="row"><span>이달의 학생</span><i>🏆 발표 예정</i></div>
+      <div class="row" style="border:0"><span>상담 신청</span><i>바로가기 ›</i></div>
+    </div></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="eyebrow">Contact</span>
+    <h2>지금 <em>레벨테스트</em>를 신청하세요</h2>
+    <p class="lead">신청을 남기시면 대표가 직접 연락드려 일정을 잡아 드립니다.</p>
+    <div class="ct">
+      <form class="form" id="f">
+        <h3>무료 상담 · 레벨테스트 신청</h3>
+        <p class="s">30초면 끝나요. 문자로 바로 전달됩니다.</p>
+        <label for="n">학생 이름</label><input id="n" required placeholder="예) 김하늘">
+        <label for="a">학년 / 나이</label>
+        <select id="a"><option>유치부 (5~6세)</option><option>7세</option><option>초등 저학년</option><option>초등 고학년</option><option>중학생</option><option>성인</option></select>
+        <label for="p">연락받을 번호</label><input id="p" required inputmode="tel" placeholder="010-0000-0000">
+        <button class="btn btn-main" type="submit">신청 문자 보내기</button>
+        <div class="alt"><a class="btn btn-line" href="tel:01088821707">📞 전화 상담</a><a class="btn btn-line" href="https://www.instagram.com/weston_english_academy/" target="_blank" rel="noopener">💬 인스타 DM</a></div>
+      </form>
+      <div class="map">
+        <div class="addr">경남 김해시 진영읍 장등로 7<br>성빈빌딩 5층<small>진영 소방서 맞은편</small></div>
+        <a class="mapbox" href="https://map.naver.com/p/search/%EA%B9%80%ED%95%B4%EC%8B%9C%20%EC%A7%84%EC%98%81%EC%9D%8D%20%EC%9E%A5%EB%93%B1%EB%A1%9C%207" target="_blank" rel="noopener"><span>네이버 지도로 길찾기</span></a>
+        <a class="btn btn-dark" href="tel:01088821707">📞 010-8882-1707</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="share">
+  <div class="wrap">
+    <div class="sh">
+      <div class="qr"><img src="img/qr.svg" alt="웨스턴 어학원 홈페이지 QR 코드"></div>
+      <div>
+        <h3>친구에게 웨스턴을 소개해 주세요 💌</h3>
+        <p>QR 코드를 전단지·현관 안내문에 넣으면 학부모님이 폰으로 바로 들어옵니다. 아래 버튼으로 카카오톡·문자에 홈페이지를 공유할 수 있어요.</p>
+        <div class="acts">
+          <button class="btn btn-main" id="share">📤 홈페이지 공유하기</button>
+          <a class="btn btn-line" href="img/qr.svg" download="weston-qr.svg">QR 코드 저장</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>웨스턴 어학원 Weston English Academy</b><br>
+    경남 김해시 진영읍 장등로 7, 성빈빌딩 5층 · 교육 상담 010-8882-1707 · 교습소 제4221호(외국어)<br>
+    대표 신혜민 · 원장 Weston Bouchard
+    <div class="made">이 페이지는 찰칵홈이 제작한 시안입니다.</div>
+  </div>
+</footer>
+
+<div class="bar">
+  <a class="btn btn-line" href="tel:01088821707">📞 전화하기</a>
+  <a class="btn btn-main" href="#contact">레벨테스트 신청</a>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)};
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=document.getElementById('n').value.trim(),a=document.getElementById('a').value,p=document.getElementById('p').value.trim();
+  const body=`[웨스턴 어학원 레벨테스트 신청]\n학생: ${n}\n학년: ${a}\n연락처: ${p}`;
+  location.href='sms:01088821707'+(/iPhone|iPad/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(body);
+});
+document.getElementById('share').addEventListener('click',async()=>{
+  const d={title:'웨스턴 어학원',text:'진영 100% 원어민 미국식 영어 · 웨스턴 어학원',url:location.href.split('#')[0]};
+  try{if(navigator.share){await navigator.share(d)}else{await navigator.clipboard.writeText(d.url);toast('주소를 복사했어요')}}catch(e){}
+});
+</script>
+</body>
+</html>
