@@ -59,14 +59,8 @@ nav a:hover{color:var(--leaf)}
 .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:500;color:var(--brown)}
 .chip b{color:var(--leaf-d)}
 .hero-photo{position:relative}
-.duo{position:relative;aspect-ratio:1/1.02}
-.arch{position:absolute;width:58%;aspect-ratio:3/4.1;border-radius:200px 200px 26px 26px;overflow:hidden;border:8px solid #fff;box-shadow:0 24px 50px rgba(91,71,51,.18);background:#E9E6E0}
-.arch img{width:100%;height:100%;object-fit:cover;object-position:top}
-.arch figcaption{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);white-space:nowrap;background:rgba(255,251,242,.95);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
-.a1{right:0;top:0;background:var(--cream)}
-
-.a1 img,.leader .ph img.w{object-position:50% 0}
-.a2{left:0;bottom:0;z-index:1}
+.frame{border-radius:240px 240px 28px 28px;overflow:hidden;background:#D9DADC;aspect-ratio:1/1.08;border:8px solid #fff;box-shadow:0 24px 50px rgba(91,71,51,.18)}
+.frame img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .sticker{position:absolute;background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 10px 26px rgba(91,71,51,.15);font-size:13.5px;line-height:1.4}
 .sticker b{display:block;font-size:17px}
 .st1{right:-12px;bottom:36px;z-index:2}
@@ -83,9 +77,9 @@ nav a:hover{color:var(--leaf)}
 @media(max-width:760px){.strip .wrap{grid-template-columns:1fr 1fr}.strip b{font-size:19px}}
 
 .leaders{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px}
-.leader{background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden;display:grid;grid-template-columns:200px 1fr}
-.leader .ph{background:var(--cream);position:relative;min-height:280px}
-.leader .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.leader{background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.leader .ph{background:#D9DADC;position:relative;height:380px}
+.leader .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
 .leader .flag{position:absolute;left:12px;top:12px;background:#fff;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
 .leader .bd{padding:26px 26px 24px}
 .leader .role{font-size:13px;font-weight:700;color:var(--leaf-d)}
@@ -96,7 +90,7 @@ nav a:hover{color:var(--leaf)}
 .leader li{padding:3px 0 3px 16px;position:relative}
 .leader li::before{content:"";position:absolute;left:2px;top:12px;width:6px;height:6px;border-radius:50%;background:var(--tan)}
 @media(max-width:940px){.leaders{grid-template-columns:1fr}}
-@media(max-width:520px){.leader{grid-template-columns:1fr}.leader .ph{min-height:320px}}
+@media(max-width:520px){.leader .ph{height:340px}}
 
 .why{background:var(--leaf-l)}
 .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
@@ -153,17 +147,18 @@ nav a:hover{color:var(--leaf)}
 .books{background:var(--ink);color:#F6EEDC}
 .books .lead{color:#CFC3AC}
 .books h2 em{color:var(--mustard)}
-.bk{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
-.covers{display:flex;gap:18px}
-.cover{width:150px;height:205px;border-radius:4px 10px 10px 4px;padding:18px 14px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:8px 12px 24px rgba(0,0,0,.35),inset 6px 0 0 rgba(0,0,0,.18)}
-.cover .t{font-family:'Nanum Pen Script',cursive;font-size:27px;line-height:1.05}
-.cover .a{font-size:10.5px;letter-spacing:.06em;opacity:.85}
-.c1{background:#1F3A2C;color:#E8CE8E;transform:rotate(-3deg)}
-.c2{background:var(--mustard);color:var(--ink);transform:rotate(3deg) translateY(10px)}
-.buy{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.buy a{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:9px 16px;font-size:14px;font-weight:500}
+.bk-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+.book{display:grid;grid-template-columns:150px 1fr;gap:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:22px}
+.book img{width:150px;border-radius:4px 8px 8px 4px;box-shadow:6px 10px 22px rgba(0,0,0,.4)}
+.book .who{font-size:12.5px;font-weight:700;color:var(--mustard)}
+.book h3{font-size:21px;font-weight:900;color:#fff;margin:4px 0 8px}
+.book p{font-size:14.5px;color:#D4C8B1}
+.book p b{color:#fff}
+.buy{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.buy a{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:500}
 .buy a:hover{background:rgba(255,255,255,.16)}
-@media(max-width:760px){.bk{grid-template-columns:1fr}.covers{justify-content:center}}
+@media(max-width:900px){.bk-grid{grid-template-columns:1fr}}
+@media(max-width:480px){.book{grid-template-columns:1fr}.book img{width:160px}}
 
 .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}
 .price{background:#fff;border:1px solid var(--line);border-radius:26px;padding:28px}
@@ -268,10 +263,7 @@ footer b{color:#fff}
       </div>
     </div>
     <div class="hero-photo">
-      <div class="duo">
-        <figure class="arch a1"><img src="img/weston.jpg" alt="웨스턴 원장"><figcaption>🇺🇸 Weston 원장</figcaption></figure>
-        <figure class="arch a2"><img src="img/shin.jpg" alt="신혜민 대표"><figcaption>🇰🇷 신혜민 대표</figcaption></figure>
-      </div>
+      <div class="frame"><img src="img/duo.jpg" alt="웨스턴 어학원 신혜민 대표와 웨스턴 원장"></div>
       <div class="sticker st1"><b>Native 100%</b>모든 수업 원어민 진행</div>
       <div class="sticker st2"><b>ABC → 발표</b>1년 만에 영어로 말해요</div>
       <span class="note pen">Hello, Weston!</span>
@@ -412,21 +404,33 @@ footer b{color:#fff}
 </section>
 
 <section class="books">
-  <div class="wrap bk">
-    <div class="covers">
-      <div class="cover c1"><span class="t">Burri and the Magic Fan</span><span class="a">WESTON BOUCHARD</span></div>
-      <div class="cover c2"><span class="t">Alber's First Books</span><span class="a">WESTON BOUCHARD</span></div>
-    </div>
-    <div>
-      <span class="eyebrow" style="color:var(--mustard)">Books by Weston</span>
-      <h2>원장님이 직접 쓴 <em>영어 그림책</em></h2>
-      <p class="lead">교보문고 종합 1위에 올랐던 『Burri and the Magic Fan』. 수업에서 만나는 원장님의 이야기를 집에서도 아이와 함께 읽어 보세요.</p>
-      <div class="buy">
-        <a href="https://product.kyobobook.co.kr/detail/S000214918589" target="_blank" rel="noopener">📗 종이책 (교보문고)</a>
-        <a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000010484394" target="_blank" rel="noopener">📱 전자책</a>
-        <a href="https://a.co/d/adZEEie" target="_blank" rel="noopener">🇺🇸 Amazon</a>
-        <a href="https://product.kyobobook.co.kr/detail/S000216949982" target="_blank" rel="noopener">📘 Alber's First Books</a>
-      </div>
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--mustard)">Books by Weston</span>
+    <h2>원장님이 직접 쓴 <em>영어 원서</em></h2>
+    <p class="lead">수업에서 만나는 원장님의 이야기를 집에서도 아이와 함께 읽어 보세요. 교보문고 종합 1위 베스트셀러에 오른 책입니다.</p>
+    <div class="bk-grid">
+      <article class="book">
+        <img src="img/book_alber.jpg" alt="Alber's First Books 표지">
+        <div>
+          <span class="who">유아 · 초등 저학년 · 영어 첫걸음</span>
+          <h3>Alber's First Books</h3>
+          <p>귀여운 악어 <b>알버</b>와 함께하는 영어 입문 동화 시리즈. 짧고 반복되는 문장을 듣고 따라 하며 영어 문장의 기초를 쌓고 자신감을 키웁니다. 좋아하는 것·관찰·놀이 세 가지 생활 주제로 구성했어요.</p>
+          <div class="buy"><a href="https://product.kyobobook.co.kr/detail/S000216949982" target="_blank" rel="noopener">📘 교보문고에서 보기</a></div>
+        </div>
+      </article>
+      <article class="book">
+        <img src="img/book_burri.jpg" alt="Burri and the Magic Fan 표지">
+        <div>
+          <span class="who">초등 고학년 · 중등 · 영어 원서 읽기</span>
+          <h3>Burri and the Magic Fan</h3>
+          <p>지루하고 힘든 순간을 건너뛰게 해 주는 마법 부채를 만난 소년 버리. 부채에 기대던 버리가 뜻밖의 결과를 마주하며 삶의 진짜 가치를 깨닫는 이야기예요. 원서를 읽으며 독해력과 어휘력을 함께 키웁니다.</p>
+          <div class="buy">
+            <a href="https://product.kyobobook.co.kr/detail/S000214918589" target="_blank" rel="noopener">📗 종이책</a>
+            <a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000010484394" target="_blank" rel="noopener">📱 전자책</a>
+            <a href="https://a.co/d/adZEEie" target="_blank" rel="noopener">🇺🇸 Amazon</a>
+          </div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
