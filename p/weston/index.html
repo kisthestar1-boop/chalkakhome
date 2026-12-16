@@ -77,6 +77,9 @@ nav a:hover{color:var(--leaf)}
 .strip div{font-size:14px;color:#CDBFA6}
 .strip b{display:block;font-size:22px;color:#fff;font-weight:900;letter-spacing:-.02em}
 .strip b span{color:var(--mustard)}
+.strip .hot{background:var(--mustard);color:var(--ink);border-radius:16px;padding:10px 16px;margin:-10px 0}
+.strip .hot b{color:var(--ink)}
+.strip mark{background:var(--red);color:#fff;border-radius:6px;padding:0 6px}
 @media(max-width:760px){.strip .wrap{grid-template-columns:1fr 1fr}.strip b{font-size:19px}}
 
 .leaders{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px}
@@ -103,6 +106,11 @@ nav a:hover{color:var(--leaf)}
 .why-card .n{font-size:30px;line-height:1}
 .why-card h3{font-size:19px;font-weight:900;margin:8px 0 6px}
 .why-card p{font-size:14.5px;color:var(--soft)}
+.why-card.star{background:var(--leaf);color:#fff;box-shadow:0 14px 30px rgba(62,110,36,.3);position:relative}
+.why-card.star p{color:#EAF4DD}
+.why-card.star h3{font-size:21px}
+.why-card.star mark{white-space:nowrap;background:var(--mustard);color:var(--ink);border-radius:6px;padding:0 6px}
+.tagx{display:inline-block;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.2);border-radius:999px;padding:2px 10px;margin-bottom:10px}
 @media(max-width:960px){.why-grid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.why-grid{grid-template-columns:1fr}}
 
 .cls-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
@@ -152,9 +160,10 @@ nav a:hover{color:var(--leaf)}
 .books{background:var(--ink);color:#F6EEDC}
 .books .lead{color:#CFC3AC}
 .books h2 em{color:var(--mustard)}
+.best{display:table;margin:14px 0 0;background:var(--mustard);color:var(--ink);font-weight:900;font-size:15px;border-radius:999px;padding:6px 16px}
 .bk-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
-.book{display:grid;grid-template-columns:150px 1fr;gap:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:22px}
-.book img{width:150px;border-radius:4px 8px 8px 4px;box-shadow:6px 10px 22px rgba(0,0,0,.4)}
+.book{display:grid;grid-template-columns:190px 1fr;gap:22px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:22px}
+.book img{width:190px;border-radius:4px 8px 8px 4px;box-shadow:6px 10px 22px rgba(0,0,0,.4)}
 .book .who{font-size:12.5px;font-weight:700;color:var(--mustard)}
 .book h3{font-size:21px;font-weight:900;color:#fff;margin:4px 0 8px}
 .book p{font-size:14.5px;color:#D4C8B1}
@@ -280,7 +289,7 @@ footer b{color:#fff}
     <div><b>진영 <span>8개</span> 학교</b>학생들이 함께 다녀요</div>
     <div><b>부산·창원·<span>마산</span></b>에서도 찾아오는 학원</div>
     <div><b><span>3년</span>째 함께</b>오래 다니는 학생이 많아요</div>
-    <div><b>유치부 <span>정원 마감</span></b>학부모님 관심 감사합니다</div>
+    <div class="hot"><b>유치부 <mark>정원 마감</mark></b>대기 접수 중 · 서두르세요</div>
   </div>
 </div>
 
@@ -334,7 +343,7 @@ footer b{color:#fff}
     <span class="eyebrow">More than English, a wider world</span>
     <h2>영어를 <em>공부하는 아이</em>가 아니라<br><em>영어를 쓰는 아이</em>로.</h2>
     <div class="why-grid">
-      <div class="why-card"><div class="n">💬</div><h3>100% 원어민 영어회화</h3><p>모든 수업을 원어민 선생님이 진행합니다. 교실에 들어서는 순간부터 영어로 생각하고 말해요.</p></div>
+      <div class="why-card star"><span class="tagx">학부모님이 가장 많이 묻는 질문</span><div class="n">💬</div><h3><mark>100% 원어민</mark> 수업</h3><p>모든 수업을 원어민 선생님이 진행합니다. 교실에 들어서는 순간부터 영어로 생각하고 말해요.</p></div>
       <div class="why-card"><div class="n">🎓</div><h3>미국식 커리큘럼</h3><p>미국 교사 면허를 가진 원장이 직접 만든 커리큘럼으로, 읽고 쓰고 발표하는 미국 교실 방식 그대로 배웁니다.</p></div>
       <div class="why-card"><div class="n">📈</div><h3>체계적인 레벨 시스템</h3><p>레벨테스트로 시작해 유치부·파닉스부터 최상위 Elephant 반까지, 실력에 맞춰 단계별로 올라갑니다.</p></div>
       <div class="why-card"><div class="n">💚</div><h3>학생 중심 맞춤 관리</h3><p>아이 한 명 한 명의 성장을 한국인 대표가 세심하게 살피고, 학부모님과 꾸준히 소통합니다.</p></div>
@@ -415,8 +424,9 @@ footer b{color:#fff}
 <section class="books">
   <div class="wrap">
     <span class="eyebrow" style="color:var(--mustard)">Books by Weston</span>
+    <span class="best">🏆 교보문고 종합 1위 베스트셀러</span>
     <h2>원장님이 직접 쓴 <em>영어 원서</em></h2>
-    <p class="lead">수업에서 만나는 원장님의 이야기를 집에서도 아이와 함께 읽어 보세요. 교보문고 종합 1위 베스트셀러에 오른 책입니다.</p>
+    <p class="lead">수업에서 만나는 원장님의 이야기를 집에서도 아이와 함께 읽어 보세요.</p>
     <div class="bk-grid">
       <article class="book">
         <img src="img/book_alber.jpg" alt="Alber's First Books 표지">
