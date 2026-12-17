@@ -83,6 +83,9 @@ textarea{min-height:84px;resize:vertical}
 .fee{text-align:center;font-size:12.5px;color:var(--mu);padding:6px 0 14px}
 .dash{background:var(--ink);color:#fff;border-radius:18px;padding:14px;margin-bottom:12px}.dh{display:block;font-size:15px;margin-bottom:10px}.dg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.dt{background:rgba(255,255,255,.08);border-radius:12px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff}.dt i{font-style:normal;font-size:18px}.dt b{font-size:20px;font-weight:900}.dt b small{font-size:12px;opacity:.7}.dt span{font-size:11px;opacity:.85;text-align:center;line-height:1.3}.dt.warn{background:rgba(232,120,100,.28)}.dn{display:block;margin-top:9px;font-size:11.5px;opacity:.7;text-align:center}
 @media(max-width:380px){.dt span{font-size:10px}}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}.cb{border:1.5px solid var(--ln);border-radius:12px;padding:12px 8px;font-weight:700;font-size:14px;background:#fff;color:var(--ink)}.cb.on{border-color:var(--g);background:var(--gl);color:var(--g)}.cb small{display:block;font-size:11.5px;color:var(--mu);font-weight:500;margin-top:2px}.addc{margin-top:10px;font-size:13.5px}.addc summary{cursor:pointer;color:var(--b);font-weight:700}
+.cb em{font-style:normal;color:var(--g)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.seg button{height:42px;border-radius:12px;border:1.5px solid var(--ln);font-weight:700;background:#fff}.seg button.on{border-color:var(--b);background:var(--bl);color:var(--b)}
 .thr{display:grid;gap:10px}.msg{max-width:86%}.msg.me{margin-left:auto;text-align:right}.msg .bub{display:inline-block;text-align:left;background:var(--bg);border-radius:14px 14px 14px 4px;padding:10px 12px;white-space:pre-wrap}.msg.me .bub{background:var(--gl);border-radius:14px 14px 4px 14px}.msg small{display:block;color:var(--mu);font-size:11.5px;margin-top:3px}
 .cal span{aspect-ratio:1;flex-direction:column;border-radius:8px;display:grid;place-items:center;font-size:12px;background:var(--bg);color:var(--mu)}
 .cal span.p{background:var(--gl);color:var(--g);font-weight:700}.cal span.l{background:var(--yl);color:var(--y);font-weight:700}.cal span.a{background:var(--rl);color:var(--r);font-weight:700}
@@ -137,7 +140,7 @@ if(!D){D=JSON.parse(JSON.stringify(SEED));D.pay[MONTH]={s1:true,s3:true,s4:true,
   {id:'m2',sid:'s1',from:'p',kind:'',text:'감사합니다 선생님! 집에서도 단어 카드 같이 읽어 볼게요. 요즘 영어 노래를 자꾸 흥얼거려요 ^^',at:ago(30)},
   {id:'m3',sid:'s1',from:'t',kind:'상태',text:'오늘 수업에서 발표를 먼저 하겠다고 손을 들었어요. 자신감이 많이 붙었어요 :)',at:ago(3)}
  ];}
-if(!D.notes)D.notes=[];if(!D.seen)D.seen={};
+if(!D.notes)D.notes=[];if(!D.seen)D.seen={};if(!D.ctime)D.ctime={'Dragon (7세 파닉스)':'월수금 2:30','Octopus':'월수금 3:40','Lion':'화목 4:00','Unicorn':'화목 5:10','Elephant':'월수금 5:00'};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('견본은 저장 공간이 작아서 사진이 많으면 다 저장되지 않아요')}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -154,7 +157,7 @@ const shrink=file=>new Promise(res=>{const r=new FileReader();r.onload=()=>{if(!
 const addFiles=async L=>{for(const f of L){const x=await shrink(f);if(x)pend.push(x);else toast('PDF는 1.5MB까지만 올릴 수 있어요 (견본)')}const el=$('#pend');if(el)el.innerHTML=pendHTML()};
 const fmtD=s=>{const d=new Date(s);return (d.getMonth()+1)+'/'+d.getDate()};
 
-let qv='',pf='미납',mode='admin',tab='today',cls='전체',kid=null,talk=null,addOpen=false,lastAdd=null;
+let pc=null,ptype='숙제',qv='',pf='미납',mode='admin',tab='today',cls='전체',kid=null,talk=null,addOpen=false,lastAdd=null;
 try{const k=sessionStorage.getItem(KEY+'-kid');if(k)kid=k}catch(e){}
 
 /* ===== 원장님 화면 ===== */
@@ -185,13 +188,18 @@ function viewToday(){
 }
 function chips(){return `<div class="chips">${['전체',...D.classes].map(c=>`<button class="chip ${cls===c?'on':''}" data-cls="${esc(c)}">${esc(c)}</button>`).join('')}</div>`}
 function viewPosts(){
- const list=D.posts.slice().sort((x,y)=>y.at.localeCompare(x.at));
- return `<div class="card"><h3>숙제 · 공지 올리기</h3><div class="form">
-  <div class="f2"><select id="pType"><option>숙제</option><option>공지</option></select><select id="pCls"><option>전체</option>${D.classes.map(c=>`<option>${esc(c)}</option>`).join('')}</select></div>
-  <textarea id="pText" placeholder="예) Sight words 카드 p.12~13 소리 내어 읽기 · 교재 사진도 같이 올릴 수 있어요"></textarea>${composer()}
-  <button class="btn main" id="pAdd">올리기 · 학부모 화면에 바로 보여요</button></div></div>
- <div class="card"><h3>올린 글 <span class="sub">${list.length}개</span></h3>
- ${list.map(p=>`<div class="post"><div class="h"><span class="tag ${p.type==='숙제'?'b':'y'}">${p.type}</span><span class="tag g">${esc(p.cls)}</span><small>${fmtD(p.at)}<button class="x" data-del="${p.id}">삭제</button></small></div><p>${esc(p.text)}</p>${files(p.files)}</div>`).join('')||'<div class="empty">아직 올린 글이 없어요</div>'}</div>`;
+ if(!pc)pc=D.classes[0];
+ const done=c=>D.posts.some(p=>p.at===TODAY&&p.type==='숙제'&&p.cls===c);
+ const list=D.posts.filter(p=>p.cls===pc||(pc!=='전체'&&p.cls==='전체')).sort((x,y)=>y.at.localeCompare(x.at));
+ return `<div class="card"><h3>반을 골라 주세요 <span class="sub">✓ = 오늘 숙제 올림</span></h3>
+ <div class="cg">${D.classes.map(c=>`<button class="cb ${pc===c?'on':''}" data-pc="${esc(c)}">${esc(c)}${done(c)?' <em>✓</em>':''}${D.ctime[c]?`<small>🕒 ${esc(D.ctime[c])}</small>`:''}</button>`).join('')}<button class="cb ${pc==='전체'?'on':''}" data-pc="전체">📢 전체 공지<small>모든 반</small></button></div>
+ <details class="addc"><summary>＋ 반 추가 (반 이름 · 수업 시간)</summary><div class="f2" style="margin-top:8px"><input id="cName" placeholder="반 이름 예) 초3 리딩"><input id="cTime" placeholder="시간 예) 화목 4:30"></div><button class="btn line sm" id="cAdd" style="margin-top:6px">반 추가</button></details></div>
+ <div class="card"><h3>${pc==='전체'?'📢 전체 학부모님께 공지':esc(pc)+' 반에 올리기'}</h3><div class="form">
+  ${pc==='전체'?'':`<div class="seg"><button class="${ptype==='숙제'?'on':''}" data-ptype="숙제">📝 숙제</button><button class="${ptype==='공지'?'on':''}" data-ptype="공지">📢 공지</button></div>`}
+  <textarea id="pText" placeholder="${pc==='전체'?'예) 12월 23일 크리스마스 파티가 있어요':'예) Sight words 카드 p.12~13 소리 내어 읽기 · 교재 사진도 같이 올릴 수 있어요'}"></textarea>${composer()}
+  <button class="btn main" id="pAdd">올리기 · ${pc==='전체'?'모든':esc(pc)+' 반'} 학부모님 화면에 바로 보여요</button></div></div>
+ <div class="card"><h3>${pc==='전체'?'전체 공지':esc(pc)+' 반 글'} <span class="sub">${list.length}개</span></h3>
+ ${list.map(p=>`<div class="post"><div class="h"><span class="tag ${p.type==='숙제'?'b':'y'}">${p.type}</span>${p.cls==='전체'?'<span class="tag g">전체</span>':''}<small>${fmtD(p.at)}<button class="x" data-del="${p.id}">삭제</button></small></div><p>${esc(p.text)}</p>${files(p.files)}</div>`).join('')||'<div class="empty">아직 올린 글이 없어요</div>'}</div>`;
 }
 function viewStudents(){
  return `<div class="card"><h3>학생 추가</h3><div class="form">
@@ -290,6 +298,9 @@ document.addEventListener('paste',e=>{if(!$('#pend'))return;const L=[...(e.clipb
 document.addEventListener('click',e=>{const v=e.target.closest('[data-view]');if(v){const lb=$('#lb');lb.querySelector('img').src=v.src;lb.hidden=false;return}if(e.target.closest('#lb')){$('#lb').hidden=true;return}});
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(t.id==='cAdd'){const n=$('#cName').value.trim();if(!n){toast('반 이름을 적어 주세요');return}if(!D.classes.includes(n))D.classes.push(n);const tm=$('#cTime').value.trim();if(tm)D.ctime[n]=tm;pc=n;save();toast('반을 추가했어요');render();return}
+ if(d.pc){pc=d.pc;pend=[];render();return}
+ if(d.ptype){ptype=d.ptype;$('#app .seg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.ptype===ptype));return}
  if(d.pf){pf=d.pf;render();return}
  if(d.addopen){addOpen=true;lastAdd=null;render();setTimeout(()=>{const x=$('#sName');x&&x.focus()},50);return}
  if(d.addclose){addOpen=false;lastAdd=null;render();return}
@@ -310,7 +321,7 @@ document.addEventListener('click',e=>{
  if(d.paymsg){const s=D.students.find(x=>x.id===d.paymsg);sendSms(s.parent,`[${$('#acName').textContent}] 안녕하세요, ${s.name} 어머님. ${+MONTH.slice(5)}월 원비 안내드려요. 이미 보내셨다면 이 문자는 넘겨 주세요. 늘 감사합니다.`);return}
  if(d.pay){D.pay[MONTH]=D.pay[MONTH]||{};D.pay[MONTH][d.pay]=!D.pay[MONTH][d.pay];save();toast(D.pay[MONTH][d.pay]?'납부 확인했어요 ✓':'미납으로 되돌렸어요');render();return}
  if(d.del){if(confirm('이 글을 지울까요?')){D.posts=D.posts.filter(p=>p.id!==d.del);save();render()}return}
- if(t.id==='pAdd'){const tx=$('#pText').value.trim();if(!tx&&!pend.length){toast('내용을 적어 주세요');return}D.posts.push({id:'p'+Date.now(),type:$('#pType').value,cls:$('#pCls').value,text:tx,files:pend,at:TODAY});pend=[];save();toast('올렸어요');render();return}
+ if(t.id==='pAdd'){const tx=$('#pText').value.trim();if(!tx&&!pend.length){toast('내용을 적어 주세요');return}D.posts.push({id:'p'+Date.now(),type:pc==='전체'?'공지':ptype,cls:pc,text:tx,files:pend,at:TODAY});pend=[];save();toast('올렸어요');render();return}
  if(t.id==='sAdd'){const n=$('#sName').value.trim();if(!n){toast('이름을 적어 주세요');return}let code;do{code=String(1000+Math.floor(Math.random()*9000))}while(code==='1111'||D.students.some(s=>s.code===code));lastAdd='s'+Date.now();D.students.push({id:lastAdd,name:n,cls:$('#sCls').value,parent:$('#sParent').value.trim()||'-',code});save();toast(`추가했어요 · 코드 ${code}`);render();return}
  if(t.id==='kIn'){let c=$('#kCode').value.trim();if(c==='1111')c=D.students[0].code;if(D.students.some(s=>s.code===c)){kid=c;try{sessionStorage.setItem(KEY+'-kid',c)}catch(e){}render()}else toast('코드를 다시 확인해 주세요');return}
  if(t.id==='kOut'){kid=null;try{sessionStorage.removeItem(KEY+'-kid')}catch(e){}render();return}
