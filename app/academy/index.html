@@ -135,6 +135,8 @@ textarea{min-height:84px;resize:vertical}
 .g4.g3{grid-template-columns:repeat(3,1fr)}.wk>div[data-tpick]{cursor:pointer}.wk .pk{box-shadow:inset 0 0 0 2px var(--b)!important}.cpr{font-size:10px;font-weight:700;border-radius:6px;padding:0 4px;background:#8B6CE0;color:#fff}
 .dpk{margin-left:8px;font-size:13.5px;font-weight:700;color:var(--b);background:var(--bl);border-radius:10px;padding:4px 10px}
 .mc{background:var(--bg);border-radius:14px;padding:10px;margin-bottom:10px}.mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.mh button{width:32px;height:32px;border-radius:10px;background:#fff;font-size:18px}.mg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.mg i{font-style:normal;text-align:center;font-size:12px;color:var(--mu)}.mg button{position:relative;background:#fff;border-radius:10px;min-height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px}.mg button small{font-size:10.5px;color:var(--g);font-weight:700}.mg button.td{box-shadow:inset 0 0 0 2px #F29A55}.mg button.on{background:var(--b);color:#fff}.mg button.on small{color:#fff}.mg button.fu{opacity:.45}.mg em{position:absolute;top:5px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--r)}
+.ref{width:100%;display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#FFF6E5,#FFECEC);border-radius:18px;padding:14px;margin-bottom:10px;text-align:left}.ref span{font-size:30px}.ref div{flex:1}.ref b{display:block;font-size:15.5px}.ref small{font-size:13px;color:var(--mu)}.ref em{font-style:normal;color:var(--r);font-weight:700}.ref i{font-style:normal;font-size:13px;font-weight:700;color:var(--r);white-space:nowrap}
+.refd{background:#E9F6EE;border-radius:12px;padding:9px 12px;font-size:13.5px;margin-bottom:10px}
 .g7{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.g7 div{background:var(--bg);border-radius:12px;padding:10px 0;text-align:center;color:var(--mu)}.g7 b{display:block;font-size:15px}.g7 small{font-size:12.5px}.g7 .on{background:var(--gl);color:var(--g)}.g7 .on b{color:var(--g)}
 .pg{display:flex;align-items:center;gap:10px;margin:-4px 0 12px}.pg b{font-size:18px;font-weight:900}.pg span{margin-left:auto;color:var(--mu);font-size:13px}.pgb{width:38px;height:38px;border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(20,30,40,.08);font-size:24px;line-height:1}
 .nh{font-weight:900;font-size:16px;margin:4px 4px 8px}
@@ -205,7 +207,7 @@ if(!D){D=JSON.parse(JSON.stringify(SEED));D.pay[MONTH]={s1:true,s3:true,s4:true,
  ];}
 const addD=n=>ymd(new Date(today.getTime()+9*3600e3+n*864e5));
 if(!D.diary){D.diary=[{id:'d1',sid:'s1',text:'오늘 파닉스 ai, ee 소리를 배웠어요. 단어 카드 게임에서 1등 해서 아주 뿌듯해했어요 ^^',at:TODAY,like:false},{id:'d2',sid:'s3',text:'리딩 책 한 권을 끝까지 소리 내어 읽었어요. 발음이 많이 또렷해졌어요.',at:addD(-1),like:true}]}
-if(!D.absR)D.absR={};if(!D.pre)D.pre=[{id:'r1',sid:'s4',date:addD(1),kind:'결석',text:'가족 행사가 있어서 하루 쉬어요. 보강 가능할까요?',ok:false}];
+if(!D.absR)D.absR={};if(!D.refs)D.refs=[{id:'f1',by:'s3',name:'윤서진',code:'1907',at:addD(-2).slice(5).replace('-','/'),ok:false}];if(!D.pre)D.pre=[{id:'r1',sid:'s4',date:addD(1),kind:'결석',text:'가족 행사가 있어서 하루 쉬어요. 보강 가능할까요?',ok:false}];
 if(!D.events)D.events=[{id:'e1',date:addD(3),title:'단어 시험',cls:'Lion'},{id:'e2',date:addD(6),title:'크리스마스 파티 (빨강·초록 옷)',cls:'전체'},{id:'e3',date:addD(13),title:'겨울방학 특강 시작',cls:'전체'}];
 if(D.posts.length&&D.pin===undefined){D.pin=1;const n=D.posts.find(p=>p.id==='n1');if(n)n.pin=true}
 if(!D.attT)D.attT={};if(!D.reads)D.reads={'n1':['s2','s3','s4','s6'],'h1':['s2']};if(!D.notes)D.notes=[];if(!D.seen)D.seen={};if(!D.ctime)D.ctime={'Dragon (7세 파닉스)':'월수금 2:30','Octopus':'월수금 3:40','Lion':'화목 4:00','Unicorn':'화목 5:10','Elephant':'월수금 5:00'};
@@ -248,7 +250,7 @@ function viewDiary(){
   return `<div class="card"><div class="kid"><button class="btn line sm" data-dback="1" style="flex:none">← 목록</button><div class="av">${esc(s.name[0])}</div><div><b>${esc(s.name)}</b><div style="color:var(--mu);font-size:13px">${esc(s.cls)} · 알림장 · 학부모님과 대화</div></div></div></div>
   <div class="card">${thread(dsid,'t')}<div class="form" style="margin-top:12px"><textarea id="dText" placeholder="메시지 입력"></textarea>${composer()}
   <button class="btn main" id="dAdd">보내기 · ${esc(s.name)} 학부모님 화면에 바로 보여요</button></div></div>`}
- return `<div class="card"><h3>📒 알림장 · 소통 <span class="sub">오늘 ${n} / ${list.length}명 작성</span></h3><div class="bar" style="background:var(--bg)"><i style="width:${list.length?n/list.length*100:0}%"></i></div>${chips()}
+ return `<div class="card"><h3>📒 알림장 · 소통</h3>${chips()}
  ${list.map(s=>{const x=did(s.id);return `<button class="row" style="width:100%;text-align:left" data-dsid="${s.id}"><div class="av">${esc(s.name[0])}</div><div class="nm"><b>${esc(s.name)} ${x?'<span class="tag g">작성 ✓</span>':''}${x&&x.like?' <span style="color:var(--r)">♥</span>':''}${unread(s.id)?` <span class="tag r">새 글 ${unread(s.id)}</span>`:''}</b><small style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${x?esc(x.text):'아직 안 썼어요 · 눌러서 한 줄 쓰기'}</small></div><span style="color:var(--mu)">›</span></button>`}).join('')}
  <div class="hint">아이를 누르면 알림장과 학부모님 대화가 한 곳에 보여요</div></div>`}
 const dyHTML=x=>`<div class="dy"><div class="h">📒 ${fmtD(x.at)} 알림장${x.like?' · <span style="color:var(--r)">학부모님 ♥</span>':''}</div><p>${esc(x.text)}</p>${files(x.files)}</div>`;
@@ -300,6 +302,7 @@ function viewStudents(){
  </div>`;
 }
 function search(){return `<input id="q" class="q" placeholder="🔍 학생 이름 찾기" value="${esc(qv)}" autocomplete="off">`}
+function refCard(){const L=D.refs||[];return `<div class="card"><h3>🎁 친구 소개 이벤트 <span class="sub">두 집 모두 한 달 원비 1/3 할인</span></h3>${L.map(r=>`<div class="ev"><div class="t"><b>${esc(sName(r.by))} → ${esc(r.name)}</b><small>${r.at} 상담 신청 · 소개 코드 ${r.code}</small></div>${r.ok?'<span class="tag g">등록 · 할인 적용 ✓</span>':`<button class="btn main sm" style="width:auto" data-refok="${r.id}">등록 완료</button>`}</div>`).join('')||'<div class="empty">아직 소개가 없어요</div>'}<div class="hint">학부모님이 앱에서 '소개하기'를 누르면 홈페이지 레벨테스트 링크가 가요 · 그 링크로 신청하면 여기에 자동으로 떠요</div></div>`}
 function viewPay(){
  const p=D.pay[MONTH]||{};const all=D.students.filter(s=>cls==='전체'||s.cls===cls);
  const paid=all.filter(s=>p[s.id]).length,un=all.length-paid,pc=all.length?Math.round(paid/all.length*100):0;
@@ -313,7 +316,7 @@ function viewPay(){
  <div class="hint" style="margin:6px 0 4px">입금이 확인되면 <b>납부 확인</b>을 눌러 주세요 · 잘못 누르면 한 번 더 누르면 돼요</div>
  ${L.map(s=>`<div class="row" data-nm="${esc(s.name)}"><div class="av">${esc(s.name[0])}</div><div class="nm"><b>${esc(s.name)}</b><small>${esc(s.cls)}${p[s.id]?'':' · <span style="color:var(--r);font-weight:700">미납</span>'}</small></div>
   ${p[s.id]?'':`<button class="btn line sm" data-paymsg="${s.id}" title="안내 문자">📱</button>`}<button class="pt ${p[s.id]?'ok':''}" data-pay="${s.id}">${p[s.id]?'✓ 납부됨':'납부 확인'}</button></div>`).join('')||`<div class="empty">${pf==='미납'?'🎉 미납 학생이 없어요':'학생이 없어요'}</div>`}
- </div>`;
+ </div>${refCard()}`;
 }
 const fmtT=s=>{const d=new Date(s);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 const KIND={'알림장':'y','상태':'g','진단':'b','일반':'y'};
@@ -366,7 +369,9 @@ function viewKid(){
  const AL=(D.alerts||[]).filter(x=>x.sid===s.id&&!x.seen).slice(-3).reverse();
  return `${AL.map(x=>`<div class="alr"><span>🔔</span><div><b>${esc(x.text)}</b><small>${fmtT(x.at)} · QR 출석</small></div><button data-alx="${x.id}">✕</button></div>`).join('')}${'Notification'in window&&Notification.permission==='default'?'<button class="btn line sm" data-nperm="1" style="width:100%;margin-bottom:10px">🔔 등원·하원 알림 받기 (폰 알림 켜기)</button>':''}<div class="kh"><div class="av">${esc(s.name[0])}</div>${esc(s.name)}<span style="font-size:13px;font-weight:500;color:var(--g)">${a?'· '+ATT[a]+((D.attT[TODAY]||{})[s.id]?' '+D.attT[TODAY][s.id]:''):''+(((D.attO||{})[TODAY]||{})[s.id]?' · 하원 '+D.attO[TODAY][s.id]:'')}</span><button id="kOut">나가기</button></div>
  <div class="kc"><div class="an">${esc($('#acName').textContent)}</div><div class="cn">${esc(s.cls)}</div>
- <div class="g4 g3">${Object.keys(IK).map(k=>`<button data-kp="${k}">${IC[IK[k]]}${SEC[k][1]}${k==='kD'&&nd?'<em>N</em>':''}${k==='kPay'&&!paid?'<em>!</em>':''}</button>`).join('')}</div><div class="deco"></div></div>${a2hs()}
+ <div class="g4 g3">${Object.keys(IK).map(k=>`<button data-kp="${k}">${IC[IK[k]]}${SEC[k][1]}${k==='kD'&&nd?'<em>N</em>':''}${k==='kPay'&&!paid?'<em>!</em>':''}</button>`).join('')}</div><div class="deco"></div></div>
+ <button class="ref" data-refshare="${s.code}"><span>🎁</span><div><b>친구를 소개해 주세요</b><small>소개로 등록하면 <em>두 집 모두 한 달 원비 1/3 할인</em></small></div><i>소개하기 ›</i></button>
+ ${(D.refs||[]).filter(r=>r.by===s.id).map(r=>`<div class="refd">🎉 ${esc(r.name)} 친구가 ${r.ok?'등록했어요 · 다음 달 원비 1/3 할인 적용':'상담 신청했어요 · 등록하면 할인돼요'}</div>`).join('')}${a2hs()}
 `;
 }
 const IC={
@@ -499,6 +504,8 @@ document.addEventListener('click',e=>{
  if(d.nperm){Notification.requestPermission().then(()=>render());return}
  if(d.back){if(history.state&&history.state.k)history.back();else{goBack();render()}scrollTo(0,0);return}
  if(d.tpick){ttPick=ttPick===d.tpick?null:d.tpick;render();setTimeout(()=>{const e=$('#kR');e&&e.scrollIntoView({behavior:'smooth',block:'center'})},30);return}
+ if(d.refshare){const u='https://chalkakhome.com/p/weston/?ref='+d.refshare+'#test';const txt=`${$('#acName').textContent} 다니는데 아이가 정말 좋아해요 ^^ 레벨테스트 한번 받아 보세요. 이 링크로 신청하면 원비 1/3 할인돼요!\n${u}`;if(navigator.share)navigator.share({text:txt}).catch(()=>{});else copy(txt);return}
+ if(d.refok){const r=D.refs.find(x=>x.id===d.refok);r.ok=true;save();toast('등록 완료 · 두 집 모두 할인 적용했어요');render();return}
  if(d.calo){calO=!calO;calM=AD.slice(0,7);render();return}
  if(d.calm){let [y,m]=calM.split('-').map(Number);m+=+d.calm;if(m<1){m=12;y--}if(m>12){m=1;y++}calM=y+'-'+String(m).padStart(2,'0');render();return}
  if(d.ad){AD=d.ad;calO=false;render();return}
