@@ -301,7 +301,7 @@ footer b{color:#fff}
     </nav>
     <div class="hd-cta">
       <a class="btn btn-line" href="tel:01088821707">📞 010-8882-1707</a>
-      <a class="btn btn-line lgn" href="../../../app/academy/" target="_blank" rel="noopener">🔑 로그인</a>
+      <a class="btn btn-line lgn" href="../app/">🔑 로그인</a>
       <a class="btn btn-main" href="#contact">레벨테스트 신청</a>
     </div>
   </div>
@@ -658,11 +658,18 @@ const tEls=()=>[...document.querySelectorAll(TSEL)].filter(e=>!e.closest('#gsSta
 const iEls=()=>[...document.querySelectorAll('section img')].filter(e=>!e.closest('#gsStars,#gsVids,.adm'));
 function edApply(){let E;try{E=JSON.parse(localStorage.getItem(EK))}catch(e){}if(!E)return;const T=tEls(),I=iEls();Object.entries(E.t||{}).forEach(([i,h])=>{if(T[i])T[i].innerHTML=h});Object.entries(E.i||{}).forEach(([i,src])=>{if(I[i])I[i].src=src})}
 edApply();
+/* 학원 앱과 연결: 공지·앨범 */
+(function(){let A;try{A=JSON.parse(localStorage.getItem('weston-academy-demo-v1'))}catch(e){}if(!A)return;
+ const P=(A.posts||[]).filter(p=>p.cls==='전체'&&p.type==='공지').sort((x,y)=>(y.pin?1:0)-(x.pin?1:0)||y.at.localeCompare(x.at))[0];
+ const n=document.querySelector('.notice');if(P&&n&&!document.body.classList.contains('editing'))n.innerHTML='📢 <b>공지</b> '+esc(P.text).slice(0,80)+' <a href="../app/" style="color:var(--mustard);margin-left:6px">학원 앱에서 보기 ›</a>';
+ const al=(A.albums||[]).slice().sort((x,y)=>y.at.localeCompare(x.at)).slice(0,1)[0];const g=document.querySelector('.gallery');
+ if(al&&g){const f=al.files.find(x=>x.t==='img');if(f){const fig=document.createElement('figure');fig.className='g-wide';fig.innerHTML=`<img src="${f.d}" alt=""><figcaption>📸 최근 수업 · ${esc(al.cap||'')}</figcaption>`;g.prepend(fig)}}})();
+if(/[?&]edit=1/.test(location.search))setTimeout(()=>login(),300);
 let ed=null,ipick=null;
 function edOn(){document.body.classList.add('editing');tEls().forEach((e,i)=>{if(e.children.length&&e.querySelector('div,ul,section'))return;e.contentEditable='true';e.dataset.ti=i});iEls().forEach((e,i)=>{e.dataset.ii=i});
  ed={t:{},i:{}};try{const o=JSON.parse(localStorage.getItem(EK));if(o)ed=o}catch(x){}
  let b=document.querySelector('.ed-bar');if(!b){b=document.createElement('div');b.className='ed-bar';document.body.appendChild(b)}
- b.innerHTML='<b>✏️ 원장님 편집 중</b><span>글자를 누르면 바로 고쳐요 · 사진을 누르면 바꿔요</span><button id="edStar">🥇 이달의 학생·영상</button><button id="edSave" class="sv">저장</button><button id="edOff">나가기</button>'}
+ b.innerHTML='<b>✏️ 원장님 편집 중</b><span>글자를 누르면 바로 고쳐요 · 사진을 누르면 바꿔요</span><button id="edStar">🥇 이달의 학생·영상</button><button onclick="location.href=\'../app/\'">📱 학원 앱</button><button id="edSave" class="sv">저장</button><button id="edOff">나가기</button>'}
 function edOff(save){document.body.classList.remove('editing');document.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));const b=document.querySelector('.ed-bar');if(b)b.remove();if(!save){location.reload()}}
 document.addEventListener('input',e=>{const el=e.target.closest('[data-ti]');if(el&&ed)ed.t[el.dataset.ti]=el.innerHTML});
 document.addEventListener('click',e=>{if(!document.body.classList.contains('editing'))return;const im=e.target.closest('img[data-ii]');if(im){e.preventDefault();ipick=im;$('admFile').dataset.mode='page';$('admFile').click();return}
