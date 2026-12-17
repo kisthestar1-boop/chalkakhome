@@ -165,8 +165,8 @@ function viewPay(){
 /* ===== 학부모 화면 ===== */
 function viewLogin(){
  return `<div class="login"><div class="logo">W</div><div class="big">학부모 입장</div><p>원장님께 받은 아이 입장 코드 4자리를 넣어 주세요</p>
- <div class="form"><input id="kCode" inputmode="numeric" maxlength="4" placeholder="예) 2741" style="text-align:center;font-size:22px;letter-spacing:.3em"><button class="btn main" id="kIn">들어가기</button></div>
- <div class="hint">견본 코드: 김하늘 2741 · 박서아 1907 · 최지호 6620</div></div>`;
+ <div class="form"><input id="kCode" inputmode="numeric" maxlength="4" placeholder="예) 1111" style="text-align:center;font-size:22px;letter-spacing:.3em"><button class="btn main" id="kIn">들어가기</button></div>
+ <div class="hint">테스트 코드: <b>1111</b> (김하늘) · 2741 · 1907 · 6620</div></div>`;
 }
 function viewKid(){
  const s=D.students.find(x=>x.code===kid);if(!s){kid=null;return viewLogin()}
@@ -193,7 +193,7 @@ function viewAdminLogin(){return `<div class="login card" style="padding:28px 22
  </div>
  <div class="hint" style="margin-top:14px">비밀번호를 잊으셨나요? <u>메일로 재설정 링크 받기</u></div>
  <div class="hint">🔒 학원 데이터는 서울 서버에 안전하게 보관돼요</div>
- <div class="demo" style="margin:16px 0 0;text-align:left">견본이라 아무 값이나 넣고 로그인을 누르면 들어가요.</div>
+ <div class="demo" style="margin:16px 0 0;text-align:left">테스트 중 · 이메일은 아무거나, 비밀번호는 <b>1111</b></div>
 </div>`}
 /* ===== 그리기 ===== */
 const ATABS=[['today','✅','출결'],['posts','📝','숙제·공지'],['students','👧','학생'],['pay','💳','원비']];
@@ -212,7 +212,7 @@ function render(){
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.mode){mode=d.mode;render();return}
- if(d.alogin){adminIn=true;toast('어서 오세요, 원장님 :)');render();return}
+ if(d.alogin){if(($('#aPw').value||'').trim()!=='1111'){toast('비밀번호가 맞지 않아요');return}adminIn=true;toast('어서 오세요, 원장님 :)');render();return}
  if(d.logout){adminIn=false;render();return}
  if(d.tab){tab=d.tab;cls='전체';render();scrollTo(0,0);return}
  if(d.cls!==undefined){cls=d.cls;render();return}
@@ -224,7 +224,7 @@ document.addEventListener('click',e=>{
  if(d.del){if(confirm('이 글을 지울까요?')){D.posts=D.posts.filter(p=>p.id!==d.del);save();render()}return}
  if(t.id==='pAdd'){const tx=$('#pText').value.trim();if(!tx){toast('내용을 적어 주세요');return}D.posts.push({id:'p'+Date.now(),type:$('#pType').value,cls:$('#pCls').value,text:tx,at:TODAY});save();toast('올렸어요');render();return}
  if(t.id==='sAdd'){const n=$('#sName').value.trim();if(!n){toast('이름을 적어 주세요');return}let code;do{code=String(1000+Math.floor(Math.random()*9000))}while(D.students.some(s=>s.code===code));D.students.push({id:'s'+Date.now(),name:n,cls:$('#sCls').value,parent:$('#sParent').value.trim()||'-',code});save();toast(`추가했어요 · 코드 ${code}`);render();return}
- if(t.id==='kIn'){const c=$('#kCode').value.trim();if(D.students.some(s=>s.code===c)){kid=c;try{sessionStorage.setItem(KEY+'-kid',c)}catch(e){}render()}else toast('코드를 다시 확인해 주세요');return}
+ if(t.id==='kIn'){let c=$('#kCode').value.trim();if(c==='1111')c=D.students[0].code;if(D.students.some(s=>s.code===c)){kid=c;try{sessionStorage.setItem(KEY+'-kid',c)}catch(e){}render()}else toast('코드를 다시 확인해 주세요');return}
  if(t.id==='kOut'){kid=null;try{sessionStorage.removeItem(KEY+'-kid')}catch(e){}render();return}
 });
 render();
