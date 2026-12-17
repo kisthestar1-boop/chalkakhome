@@ -13,6 +13,7 @@ h1{font-size:24px;font-weight:900;margin:4px 0 6px}
 .hi{color:var(--soft);font-size:15px;margin-top:10px}
 .big{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
 .big div{background:#F6F8FB;border-radius:14px;padding:14px 6px;text-align:center}
+.big s{opacity:.7}
 .big small{display:block;font-size:12.5px;color:var(--soft)}
 .big b{font-size:18px;font-weight:900;white-space:nowrap}
 .big div.y{background:var(--yel)}
@@ -41,18 +42,18 @@ h2{font-size:17px;font-weight:800;margin-bottom:12px}
  <div class="card">
   <div class="brand">찰칵홈 · 홈페이지 이용 안내서</div>
   <h1 id="nm">○○학원 대표님께</h1>
-  <p class="hi">홈페이지를 함께 만들게 되어 감사해요. 한눈에 보시도록 짧게 정리했어요 ^^</p>
+  <p class="hi">홈페이지를 함께 만들게 되어 감사해요. 학생 모집에 힘쓰시는 원장님을 응원하는 마음으로 가격을 많이 낮췄어요 ^^</p>
   <div class="big">
-   <div class="y"><small>제작비</small><b>5만 원</b></div>
+   <div class="y"><small>제작비 <s>29만</s></small><b>5만 원</b></div>
    <div class="y"><small>처음</small><b>2개월 무료</b></div>
-   <div><small>그 뒤 관리비</small><b>월 1만 원</b></div>
+   <div><small>관리비 <s>월 2만</s></small><b>월 1만 원</b></div>
   </div>
-  <p class="sum" id="sites">한 곳 기준 · 12/31까지 연말 이벤트</p>
+  <p class="sum" id="sites">한 곳 기준 · 원장님 응원 특별가 · 12/31까지</p>
  </div>
 
  <div class="card">
   <h2>🎁 이렇게 해 드려요</h2>
-  <div class="li"><i>✏️</i><div><b>작은 수정은 횟수 상관없이</b><span>공지·사진·시간표, 말씀만 주시면 바로 고쳐 드려요. 새 페이지처럼 큰 작업만 미리 견적을 드려요.</span></div></div>
+  <div class="li"><i>✏️</i><div><b>작은 수정은 횟수 상관없이</b><span>공지·사진·시간표, 말씀만 주시면 하루 이틀 안에 고쳐 드려요. 새 페이지처럼 큰 작업만 미리 견적을 드려요.</span></div></div>
   <div class="li"><i>📩</i><div><b>상담 신청은 대표님 메일로</b><span>학부모님 신청이 바로 가요. 연락처는 따로 보관하지 않아요.</span></div></div>
   <div class="li"><i>🔒</i><div><b>주소·서버·보안 관리</b><span>관리비 안에 모두 들어 있어요.</span></div></div>
   <div class="li"><i>🧾</i><div><b>영수증 발행</b><span>세금계산서나 현금영수증, 필요하시면 말씀해 주세요.</span></div></div>
@@ -73,6 +74,7 @@ h2{font-size:17px;font-weight:800;margin-bottom:12px}
   <h2 style="color:var(--ink)">🤝 함께 지키는 약속</h2>
   <p>· 제작비는 오픈 전에 부탁드려요. 관리비는 한 달에 한 번, 편하실 때 보내 주세요. 때가 되면 제가 먼저 살짝 알려 드릴게요.</p>
   <p>· 그만두실 땐 한 달 전에만 말씀해 주세요. 그동안의 글·사진은 정리해 드려요.</p>
+  <p>· 특별가로 만든 홈페이지라, 찰칵홈 제작 사례로 소개하게 해 주세요. 원하지 않으시면 말씀만 주세요.</p>
  </div>
 
  <div class="ok">읽어 보시고 "확인했어요" 한마디만 남겨 주세요 :)</div>
@@ -82,7 +84,7 @@ h2{font-size:17px;font-weight:800;margin-bottom:12px}
 <script>
 const q=new URLSearchParams(location.search),n=q.get('n'),c=parseInt(q.get('c')||'1',10);
 if(n)document.getElementById('nm').textContent=n+' 대표님께';
-if(c>1)document.getElementById('sites').textContent=`${c}곳이라 제작비 합계 ${c*5}만 원 · 관리비 월 ${c}만 원 · 12/31까지 연말 이벤트`;
+if(c>1)document.getElementById('sites').textContent=`${c}곳이라 제작비 합계 ${c*5}만 원 · 관리비 월 ${c}만 원 · 원장님 응원 특별가 · 12/31까지`;
 const d=new Date();document.getElementById('dt').textContent=d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate();
 </script>
 </body></html>
