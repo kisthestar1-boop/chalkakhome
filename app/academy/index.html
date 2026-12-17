@@ -472,13 +472,13 @@ function attCal(){const [y,m]=calM.split('-').map(Number);const first=new Date(D
   h+=`<button data-ad="${ds}" class="${ds===AD?'on':''} ${ds===TODAY?'td':''} ${ds>TODAY?'fu':''}"><b>${d}</b>${n||ab?`<small>${n}/${N}</small>`:''}${ab?'<em></em>':''}</button>`}
  return h+'</div><div class="hint" style="text-align:center">숫자 = 출석 / 전체 · 빨간 점 = 결석 있음 · 날짜를 누르면 그날 출결을 보고 고칠 수 있어요</div></div>'}
 function ttForm(c,m){const dd=(D.ctime[c]||'').split(' ')[0]||'';const v=m<9999?String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'):'16:00';
- return `<div class="tte"><div class="tdy">${[...'월화수목금토'].map(d=>`<button class="${dd.includes(d)?'on':''}" data-ttday="${d}">${d}</button>`).join('')}</div><div class="f2"><input type="time" id="ttT" value="${v}" step="300"><button class="btn main" data-ttsave="${esc(c)}">저장</button></div></div>`}
+ return `<div class="tte"><input id="ttN" value="${esc(c)}" placeholder="반 이름" style="margin-bottom:8px"><div class="tdy">${[...'월화수목금토'].map(d=>`<button class="${dd.includes(d)?'on':''}" data-ttday="${d}">${d}</button>`).join('')}</div><div class="f2"><input type="time" id="ttT" value="${v}" step="300"><button class="btn main" data-ttsave="${esc(c)}">저장</button></div><div style="text-align:right;margin-top:6px"><button class="x" style="color:var(--r)" data-ttdel="${esc(c)}">🗑 이 반 삭제</button></div></div>`}
 function viewTT(){const WK='월화수목금토';const td=WK[new Date(TODAY+'T00:00:00+09:00').getDay()-1]||'월';if(!ttDay)ttDay=td;
  const tm=t=>{const m=(t||'').match(/(\d{1,2}):(\d{2})/);if(!m)return 9999;let h=+m[1];if(h<9)h+=12;return h*60+ +m[2]};
  const L=D.classes.filter(c=>(D.ctime[c]||'').split(' ')[0].includes(ttDay)).sort((a,b)=>tm(D.ctime[a])-tm(D.ctime[b]));
  return `<div class="card"><div class="chips">${[...WK].map(d=>`<button class="chip ${ttDay===d?'on':''}" data-ttd="${d}">${d}${d===td?' · 오늘':''}</button>`).join('')}</div>
- ${L.map(c=>{const n=D.students.filter(s=>s.cls===c).length;const t=(D.ctime[c]||'').split(' ')[1]||'';return `<div class="ev"><div class="d" style="background:var(--gl);color:var(--g)">${esc(t)}<small>${tm(D.ctime[c])>=720?'오후':'오전'}</small></div><div class="t"><b>${esc(c)}</b><small>학생 ${n}명 · ${esc((D.ctime[c]||'').split(' ')[0])}</small></div><button class="x" data-ttedit="${esc(c)}">${ttEdit===c?'닫기':'시간 바꾸기'}</button></div>${ttEdit===c?ttForm(c,tm(D.ctime[c])):''}`}).join('')||'<div class="empty">이 날은 수업이 없어요</div>'}
- <details class="addc"><summary>＋ 반 추가 (반 이름 · 요일 · 시간)</summary><div class="f2" style="margin-top:8px"><input id="cName" placeholder="반 이름"><input id="cTime" placeholder="요일 시간 (월수금 4:30)"></div><button class="btn line sm" id="cAdd" style="margin-top:6px">반 추가</button></details></div>`}
+ ${L.map(c=>{const n=D.students.filter(s=>s.cls===c).length;const t=(D.ctime[c]||'').split(' ')[1]||'';return `<div class="ev" data-ttrow="${esc(c)}" style="cursor:pointer"><div class="d" style="background:var(--gl);color:var(--g)">${esc(t)}<small>${tm(D.ctime[c])>=720?'오후':'오전'}</small></div><div class="t"><b>${esc(c)}</b><small>학생 ${n}명 · ${esc((D.ctime[c]||'').split(' ')[0])}</small></div><button class="x" data-ttedit="${esc(c)}">${ttEdit===c?'닫기':'시간 바꾸기'}</button></div>${ttEdit===c?ttForm(c,tm(D.ctime[c])):''}`}).join('')||'<div class="empty">이 날은 수업이 없어요</div>'}
+ <div class="hint">반 줄을 <b>두 번 누르면</b> 이름·요일·시간을 바로 고칠 수 있어요</div><details class="addc"><summary>＋ 반 추가 (반 이름 · 요일 · 시간)</summary><div class="f2" style="margin-top:8px"><input id="cName" placeholder="반 이름"><input id="cTime" placeholder="요일 시간 (월수금 4:30)"></div><button class="btn line sm" id="cAdd" style="margin-top:6px">반 추가</button></details></div>`}
 let navKey=null,popping=false;
 const goBack=()=>{if(mode==='admin'){if(dsid){dsid=null;pend=[]}else if(talk){talk=null}else{tab='home'}}else{kpage=''}};
 window.addEventListener('popstate',()=>{popping=true;goBack();render();popping=false});
@@ -498,7 +498,7 @@ function render(){setTimeout(applyQ,0);setTimeout(trackNav,0);
 }
 ['fCam','fPick'].forEach(id=>document.getElementById(id).addEventListener('change',e=>{addFiles([...e.target.files]);e.target.value=''}));
 document.addEventListener('input',e=>{if(e.target.id!=='q')return;qv=e.target.value.trim();document.querySelectorAll('[data-nm]').forEach(r=>{r.style.display=!qv||r.dataset.nm.includes(qv)?'':'none'})});
-document.addEventListener('dblclick',e=>{const r=e.target.closest('[data-sedit]');if(!r||e.target.closest('button'))return;sEdit=r.dataset.sedit;render();setTimeout(()=>{const x=$('#eName');x&&x.focus()},30)});
+document.addEventListener('dblclick',e=>{const tr=e.target.closest('[data-ttrow]');if(tr&&!e.target.closest('button')){ttEdit=tr.dataset.ttrow;render();return}const r=e.target.closest('[data-sedit]');if(!r||e.target.closest('button'))return;sEdit=r.dataset.sedit;render();setTimeout(()=>{const x=$('#eName');x&&x.focus()},30)});
 document.addEventListener('paste',e=>{if(!$('#pend'))return;const L=[...(e.clipboardData||{}).items||[]].filter(i=>i.kind==='file').map(i=>i.getAsFile()).filter(Boolean);if(L.length){e.preventDefault();addFiles(L);toast('붙여넣었어요')}});
 document.addEventListener('click',e=>{if(e.target.closest('[data-notme]')){try{localStorage.removeItem(KEY+'-me')}catch(x){}inDone=null;render();return}const v=e.target.closest('[data-view]');if(v){const lb=$('#lb');lb.querySelector('img').src=v.src;lb.hidden=false;return}if(e.target.closest('#lb')){$('#lb').hidden=true;return}});
 document.addEventListener('click',e=>{
@@ -520,8 +520,9 @@ document.addEventListener('click',e=>{
  if(d.ad){AD=d.ad;calO=false;render();return}
  if(d.ttd){ttDay=d.ttd;render();return}
  if(d.ttedit){ttEdit=ttEdit===d.ttedit?null:d.ttedit;render();return}
+ if(d.ttdel){const c=d.ttdel;const n=D.students.filter(x=>x.cls===c).length;if(n){toast(`학생 ${n}명이 있어요 · 학생 반을 먼저 옮겨 주세요`);return}if(!confirm(c+' 반을 지울까요?'))return;D.classes=D.classes.filter(x=>x!==c);D.goneCls=D.goneCls||{};D.goneCls[c]=D.ctime[c];delete D.ctime[c];ttEdit=null;save();toast('반을 지웠어요');render();return}
  if(d.ttday){t.classList.toggle('on');return}
- if(d.ttsave){const ds=[...document.querySelectorAll('[data-ttday].on')].map(b=>b.dataset.ttday).join('');if(!ds){toast('요일을 하나 이상 골라 주세요');return}const [h,m]=($('#ttT').value||'16:00').split(':');const hh=+h>12?+h-12:+h;D.ctime[d.ttsave]=ds+' '+hh+':'+m;ttEdit=null;save();toast('시간표를 바꿨어요 · 학부모님 화면에도 바로 보여요');render();return}
+ if(d.ttsave){const ds=[...document.querySelectorAll('[data-ttday].on')].map(b=>b.dataset.ttday).join('');if(!ds){toast('요일을 하나 이상 골라 주세요');return}const [h,m]=($('#ttT').value||'16:00').split(':');const hh=+h>12?+h-12:+h;const old=d.ttsave,nn=($('#ttN').value||'').trim()||old;if(nn!==old){if(D.classes.includes(nn)){toast('같은 이름의 반이 있어요');return}D.classes=D.classes.map(c=>c===old?nn:c);delete D.ctime[old];D.students.forEach(x=>{if(x.cls===old)x.cls=nn});D.posts.forEach(x=>{if(x.cls===old)x.cls=nn});D.events.forEach(x=>{if(x.cls===old)x.cls=nn})}D.ctime[nn]=ds+' '+hh+':'+m;ttEdit=null;save();toast('시간표를 바꿨어요 · 학부모님 화면에도 바로 보여요');render();return}
  if(d.kp!==undefined){kpage=d.kp;render();scrollTo(0,0);return}
  if(d.go){const el=document.getElementById(d.go);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
  if(d.dsid){dsid=d.dsid;pend=[];render();scrollTo(0,0);return}
