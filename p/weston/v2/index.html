@@ -42,11 +42,12 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,251,242,.94);backdro
 .brand .logo{height:48px;width:auto;flex:none;border-radius:10px;mix-blend-mode:multiply}
 .brand .nm{font-size:23px;font-weight:900;letter-spacing:-.03em;line-height:1.1}
 .brand .en{font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--leaf-d)}
-nav{display:flex;gap:26px;font-size:15px;font-weight:500;color:var(--brown)}
+nav{display:flex;gap:20px;white-space:nowrap;font-size:15px;font-weight:500;color:var(--brown)}
 nav a:hover{color:var(--leaf)}
 .hd-cta{display:flex;gap:8px}
 .hd-cta .btn{height:42px;font-size:14.5px;padding:0 18px}
 @media(max-width:900px){nav,.hd-cta .btn-line{display:none}}
+@media(max-width:1180px){.hd-cta .btn-line{display:none}}.hd-cta .btn{white-space:nowrap}
 @media(max-width:420px){.hd-cta{display:none}}
 
 .hero{background:var(--cream);padding:64px 0 76px;position:relative;overflow:hidden}
@@ -261,6 +262,7 @@ footer b{color:#fff}
 .gs-card .letter{margin-top:10px;font-size:13px;color:var(--tan)}
 .gs-vh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:44px}.gs-vh h3{font-size:22px;margin-right:auto}
 .gs-vp{color:var(--soft);margin-top:6px}
+.yt{display:flex;align-items:center;gap:18px;margin:18px 0 16px;padding:20px 24px;background:#fff;border:2px solid #f1d5d2;border-radius:18px;text-decoration:none;color:inherit;box-shadow:0 6px 18px rgba(204,0,0,.07);transition:border-color .2s}.yt:hover{border-color:#e06b60}.yt-ic{flex:none;width:54px;height:54px;border-radius:14px;background:#e62117;display:grid;place-items:center}.yt-t{flex:1;display:flex;flex-direction:column;gap:4px}.yt-t b{font-size:17px;color:var(--brown)}.yt-t small{font-size:13.5px;color:var(--soft)}.yt-go{flex:none;background:#e62117;color:#fff;font-weight:700;font-size:14.5px;padding:11px 18px;border-radius:999px;white-space:nowrap}@media(max-width:620px){.yt{flex-wrap:wrap}.yt-go{width:100%;text-align:center}}
 .gs-vids{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
 .gs-v{display:block;border-radius:16px;overflow:hidden;background:#000;position:relative;aspect-ratio:16/9;text-decoration:none}
 .gs-v img{width:100%;height:100%;object-fit:cover;opacity:.92}.gs-v span{position:absolute;inset:0;display:grid;place-items:center;font-size:42px;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.4)}
@@ -281,7 +283,7 @@ footer b{color:#fff}
       <span><span class="nm">웨스턴 어학원</span><br><span class="en">WESTON ENGLISH ACADEMY</span></span>
     </a>
     <nav>
-      <a href="#about">원장·대표</a><a href="#classes">교육과정</a><a href="#growth">성장 이야기</a><a href="#programs">특강·캠프</a><a href="#info">수업 안내</a><a href="#faq">자주 묻는 질문</a>
+      <a href="#about">원장·대표</a><a href="#classes">교육과정</a><a href="#growth">성장 이야기</a><a href="#programs">특강·캠프</a><a href="#info">수업 안내</a><a href="#faq">FAQ</a>
     </nav>
     <div class="hd-cta">
       <a class="btn btn-line" href="tel:01088821707">📞 010-8882-1707</a>
@@ -411,7 +413,8 @@ footer b{color:#fff}
       <article class="gs-card"><div class="ph"><img src="../img/story.jpg" alt="이달의 학생"><span class="bdg">🥇 이달의 학생</span></div><div class="bd"><div class="mon">Student of the Month</div><p>우수한 학업 성취도, 눈에 띄는 실력 향상, 적극적인 수업 참여 및 모범적인 학습 태도를 보여준 학생을 선정하여 미국인 원장이 직접 작성한 축하와 격려의 편지를 전달합니다.</p></div></article>
       <article class="gs-card y"><div class="ph"><img src="../img/story2.jpg" alt="올해의 학생"><span class="bdg">🏆 올해의 학생</span></div><div class="bd"><div class="mon">Student of the Year</div><p>한 해 동안 꾸준한 노력과 뛰어난 성장, 모범적인 학습 태도를 보여준 학생을 선정하여 그 성취를 함께 축하합니다.</p></div></article>
     </div>
-    <div class="gs-vh"><h3>🎬 웨스턴 학생들의 성장 이야기 <small style="font-size:14px;color:var(--soft);font-weight:500">Student Growth Stories</small></h3><a class="btn btn-line" href="https://youtube.com/@weston_english_academy" target="_blank" rel="noopener">▶ 웨스턴 어학원 유튜브 바로가기</a></div>
+    <div class="gs-vh"><h3>🎬 웨스턴 학생들의 성장 이야기 <small style="font-size:14px;color:var(--soft);font-weight:500">Student Growth Stories</small></h3></div>
+    <a class="yt" href="https://youtube.com/@weston_english_academy" target="_blank" rel="noopener"><span class="yt-ic"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M9 7.5v9l7.5-4.5z"/></svg></span><span class="yt-t"><b>아이들이 영어로 발표하는 모습, 영상으로 직접 보세요</b><small>웨스턴 어학원 유튜브 · 수업과 발표 영상</small></span><span class="yt-go">유튜브에서 보기 →</span></a>
     <p class="gs-vp">학생들의 영어 발표, 프레젠테이션, 인터뷰, 프로젝트 및 다양한 수업 활동을 통해 실제 영어 실력과 성장 과정을 확인할 수 있습니다.</p>
   </div>
 </section>
