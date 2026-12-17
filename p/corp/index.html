@@ -23,7 +23,7 @@ header{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-s
 header .in{height:84px;display:flex;align-items:center;gap:40px}
 .logo{display:flex;align-items:center;gap:10px;color:#fff;flex:none}
 .logo .mk{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--sky));display:grid;place-items:center}
-.logo b{font-size:23px;font-weight:800;letter-spacing:-.02em}
+.logo b{font-size:26px;font-weight:800;letter-spacing:-.02em}
 .logo small{display:block;font-size:10.5px;letter-spacing:.24em;opacity:.75;font-weight:600}
 .gnb{display:flex;gap:6px;margin-left:auto}
 .gnb>li{list-style:none;position:relative}
@@ -111,7 +111,7 @@ section{padding:130px 0}
 .num{padding:90px 0;background:var(--bg)}
 .num .g{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
 .num .c{background:#fff;border-radius:18px;padding:34px 30px;border:1px solid var(--line)}
-.num .v{font-size:46px;font-weight:800;letter-spacing:-.03em;color:var(--navy)}
+.num .v{font-size:58px;font-weight:800;letter-spacing:-.03em;color:var(--navy)}
 .num .v small{font-size:20px;margin-left:3px;color:var(--blue)}
 .num .k{margin-top:8px;color:var(--soft);font-size:15px}
 
@@ -129,6 +129,16 @@ section{padding:130px 0}
 .card p{margin-top:10px;color:var(--soft);font-size:14.5px;line-height:1.65}
 .card .more{margin-top:18px;display:inline-block;font-size:14px;font-weight:700;color:var(--ink);border-bottom:1.5px solid var(--ink);padding-bottom:2px}
 
+.proc{background:var(--navy2);color:#fff}.proc .eyebrow{color:var(--sky)}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(255,255,255,.14)}
+.ps{position:relative;padding:40px 30px 10px 0;margin-right:30px}
+.ps:not(:last-child):after{content:"";position:absolute;right:-15px;top:40px;bottom:10px;width:1px;background:rgba(255,255,255,.12)}
+.ps .no{font-size:13px;font-weight:800;color:var(--sky);letter-spacing:.1em}
+.ps svg{width:46px;height:46px;color:#fff;margin:22px 0 20px;opacity:.9}
+.ps h3{font-size:21px;font-weight:800}
+.ps p{margin-top:10px;color:rgba(255,255,255,.7);font-size:15px;line-height:1.7}
+@media(max-width:1100px){.pg{grid-template-columns:1fr 1fr}.ps:nth-child(2):after{display:none}}
+@media(max-width:680px){.pg{grid-template-columns:1fr}.ps{margin:0;padding:28px 0 4px}.ps:after{display:none}}
 /* news */
 .news{background:var(--bg)}
 .ng{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
@@ -144,7 +154,7 @@ section{padding:130px 0}
 .cl{padding:110px 0;text-align:center}
 .mq{margin-top:50px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
 .mq .row{display:flex;gap:18px;width:max-content;animation:mq 50s linear infinite}
-.mq .lg{width:210px;height:84px;border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:19px;color:#8a95a5;letter-spacing:.02em}
+.mq .lg{width:230px;height:88px;border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:16px;color:#8a95a5;letter-spacing:.02em}
 @keyframes mq{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.mq .row{animation:none}}
 
@@ -229,10 +239,10 @@ footer .f2{padding-top:26px;display:flex;justify-content:space-between;gap:20px;
       </div>
       <div class="pic" id="bpic">
         <img class="on" src="https://images.pexels.com/photos/36423820/pexels-photo-36423820.jpeg?auto=compress&w=1400" alt="2차전지 생산 설비">
-        <img src="https://images.pexels.com/photos/5982900/pexels-photo-5982900.jpeg?auto=compress&w=1400" alt="완성차 출고장" loading="lazy">
-        <img src="https://images.pexels.com/photos/3665442/pexels-photo-3665442.jpeg?auto=compress&w=1400" alt="반도체 칩 기판" loading="lazy">
-        <img src="https://images.pexels.com/photos/10087553/pexels-photo-10087553.jpeg?auto=compress&w=1400" alt="조선소 크레인" loading="lazy">
-        <img src="https://images.pexels.com/photos/3861457/pexels-photo-3861457.jpeg?auto=compress&w=1400" alt="연구소" loading="lazy">
+        <img src="https://images.pexels.com/photos/5982900/pexels-photo-5982900.jpeg?auto=compress&w=1400" alt="완성차 출고장">
+        <img src="https://images.pexels.com/photos/3665442/pexels-photo-3665442.jpeg?auto=compress&w=1400" alt="반도체 칩 기판">
+        <img src="https://images.pexels.com/photos/10087553/pexels-photo-10087553.jpeg?auto=compress&w=1400" alt="조선소 크레인">
+        <img src="https://images.pexels.com/photos/3861457/pexels-photo-3861457.jpeg?auto=compress&w=1400" alt="연구소">
         <span class="cap" id="bcap">셀 공정 검사 라인</span>
       </div>
     </div>
@@ -241,6 +251,7 @@ footer .f2{padding-top:26px;display:flex;justify-content:space-between;gap:20px;
 
 <section class="num" id="num">
   <div class="wrap">
+    <div class="head fade" style="margin-bottom:40px"><div><span class="eyebrow">Why SEONTECH</span><h2 class="h2" data-en="Numbers that prove our quality">숫자로 증명하는 기술력</h2></div><p class="lead" style="max-width:440px;margin:0">18년 동안 320개가 넘는 생산 라인에서 쌓은 현장 데이터가 세온테크 검사 알고리즘의 바탕입니다.</p></div>
     <div class="g fade">
       <div class="c"><div class="v"><span data-n="18">0</span><small>년</small></div><div class="k" data-en="Years of experience">품질 검사 한 길</div></div>
       <div class="c"><div class="v"><span data-n="320">0</span><small>+</small></div><div class="k" data-en="Lines installed">설치된 생산 라인</div></div>
@@ -264,6 +275,18 @@ footer .f2{padding-top:26px;display:flex;justify-content:space-between;gap:20px;
       <a class="card" href="#ct"><div class="im"><img src="https://images.pexels.com/photos/3520692/pexels-photo-3520692.jpeg?auto=compress&w=800" alt="회로 기판" loading="lazy"></div><div class="tx"><span class="cat">VISION</span><h3>SV-PCB 기판 검사기</h3><p>솔더링 누락·브릿지 불량을 자동으로 분류합니다.</p><span class="more">자세히 보기</span></div></a>
       <a class="card" href="#ct"><div class="im"><img src="https://images.pexels.com/photos/6804258/pexels-photo-6804258.jpeg?auto=compress&w=800" alt="철강 공정" loading="lazy"></div><div class="tx"><span class="cat">THERMAL</span><h3>TH-90 열화상 공정 감시</h3><p>고온 공정의 온도 분포를 감시해 설비 이상을 미리 알립니다.</p><span class="more">자세히 보기</span></div></a>
     </div></div>
+  </div>
+</section>
+
+<section class="proc" id="proc">
+  <div class="wrap">
+    <div class="head fade"><div><span class="eyebrow">How it works</span><h2 class="h2" data-en="From capture to report, in one flow">촬영부터 보고까지,<br>멈추지 않는 품질 흐름</h2></div></div>
+    <div class="pg fade">
+      <div class="ps"><span class="no">01</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="14" width="36" height="24" rx="4"/><circle cx="24" cy="26" r="7"/><path d="M16 14l3-5h10l3 5"/></svg><h3>고속 촬영</h3><p>라인 속도에 맞춰 초당 240장을 놓치지 않고 찍습니다.</p></div>
+      <div class="ps"><span class="no">02</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 6l15 8.5v17L24 40 9 31.5v-17z"/><path d="M24 23v17M24 23l15-8.5M24 23L9 14.5"/></svg><h3>AI 판정</h3><p>학습된 모델이 0.01초 안에 양품·불량을 가려냅니다.</p></div>
+      <div class="ps"><span class="no">03</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 8v20M14 18l10 10 10-10"/><path d="M8 34v6h32v-6"/></svg><h3>즉시 배출</h3><p>불량품은 설비와 연동해 그 자리에서 라인 밖으로 뺍니다.</p></div>
+      <div class="ps"><span class="no">04</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="32" height="32" rx="4"/><path d="M15 31V22M24 31V16M33 31v-6"/></svg><h3>품질 리포트</h3><p>모든 검사 기록이 S-Link에 쌓여 고객사 감사에 바로 씁니다.</p></div>
+    </div>
   </div>
 </section>
 
