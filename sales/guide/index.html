@@ -1,0 +1,50 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>홈페이지 이용 안내서 · 찰칵홈</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#22252B;--soft:#5E646E;--line:#E3E5EA;--blue:#2F6BFF;--mint:#E8F7EF;--yel:#FFF4C2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#EEF0F4;font-family:'Noto Sans KR',sans-serif;color:var(--ink);line-height:1.6;padding:24px 16px}
+.page{max-width:794px;margin:0 auto;background:#fff;border-radius:14px;padding:44px 48px;box-shadow:0 10px 30px rgba(20,30,60,.08)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:14px}
+.brand{font-weight:900;font-size:15px;color:var(--blue)}
+h1{font-size:26px;font-weight:900;margin-top:4px}
+.to{text-align:right;font-size:14px;color:var(--soft)}.to b{display:block;font-size:20px;color:var(--ink)}
+.intro{margin:18px 0 22px;font-size:14.5px;color:var(--soft)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:12px 10px;text-align:left;vertical-align:top}
+th{width:150px;font-weight:700;background:#F7F8FA}
+mark{background:var(--yel);padding:0 3px;border-radius:3px;font-weight:700;color:inherit}
+.ok{background:var(--mint);border-radius:10px;padding:14px 16px;margin-top:22px;font-size:14px}
+.acct{margin-top:22px;border:1.5px dashed #B9BEC8;border-radius:10px;padding:14px 16px;font-size:14.5px}
+.acct span{display:inline-block;min-width:260px;border-bottom:1px solid #9AA0AA;margin-left:8px}
+.foot{margin-top:26px;display:flex;justify-content:space-between;font-size:12.5px;color:var(--soft);border-top:1px solid var(--line);padding-top:12px}
+.pr{display:block;margin:16px auto 0;border:0;background:var(--ink);color:#fff;border-radius:99px;padding:10px 22px;font:700 14px 'Noto Sans KR';cursor:pointer}
+@media(max-width:640px){.page{padding:28px 20px}th{width:96px}.top{flex-direction:column;align-items:flex-start;gap:8px}.to{text-align:left}}
+@media print{body{background:#fff;padding:0}.page{box-shadow:none;border-radius:0;padding:28px 34px}.pr{display:none}@page{size:A4;margin:12mm}}
+</style></head><body>
+<div class="page">
+ <div class="top"><div><div class="brand">찰칵홈 · chalkakhome.com</div><h1>홈페이지 이용 안내서</h1></div><div class="to">받는 분<b id="nm">○○학원 대표님</b></div></div>
+ <p class="intro">홈페이지를 함께 만들게 되어 감사합니다. 금액과 관리 방법을 한 장에 정리했어요. 읽어 보시고 <b>"확인했어요"</b> 한마디만 남겨 주시면 됩니다.</p>
+ <table>
+  <tr><th>제작비</th><td>한 곳당 <mark>5만 원</mark> (12/31까지 연말 이벤트)<br><span id="sites" style="color:var(--soft)"></span></td></tr>
+  <tr><th>관리비</th><td>처음 <mark>2개월 무료</mark>, 그 뒤 한 곳당 <mark>월 1만 원</mark></td></tr>
+  <tr><th>수정</th><td>공지·사진·시간표 같은 <b>작은 수정은 횟수 상관없이</b> 말씀만 주시면 바로 고쳐 드려요.<br>새 페이지 추가 같은 큰 작업은 미리 견적을 드리고 진행해요.</td></tr>
+  <tr><th>관리비를 안 내면</th><td>홈페이지는 그대로 열려 있어요. 수정과 관리만 멈춰요.</td></tr>
+  <tr><th>그만두실 때</th><td>언제든 말씀만 주시면 다음 달부터 관리비가 없어요. 위약금은 없어요.</td></tr>
+  <tr><th>사진·글</th><td>모두 학원 것이에요. 찰칵홈은 제작 사례로만 소개하고, 원하지 않으시면 쓰지 않아요.</td></tr>
+  <tr><th>상담 신청</th><td>홈페이지로 들어온 상담 신청은 대표님 메일로 바로 가요. 찰칵홈은 학부모님 연락처를 따로 보관하지 않아요.</td></tr>
+  <tr><th>영수증</th><td>필요하시면 세금계산서나 현금영수증을 발행해 드려요.</td></tr>
+ </table>
+ <div class="acct"><b>입금 계좌</b><span>&nbsp;</span><br><small style="color:var(--soft)">입금자명은 학원 이름으로 해 주시면 확인이 빨라요.</small></div>
+ <div class="ok">✅ 순서: 시안 확인 → 수정 → "이대로 쓸게요" → 이 안내서 확인 → 제작비 입금 → 홈페이지 오픈</div>
+ <div class="foot"><span>찰칵홈 (리브 드 보떼) · 문의 kisthestar1@gmail.com · 인스타 @chalkak.home</span><span id="dt"></span></div>
+</div>
+<button class="pr" onclick="print()">🖨 인쇄 / PDF로 저장</button>
+<script>
+const q=new URLSearchParams(location.search),n=q.get('n'),c=parseInt(q.get('c')||'1',10);
+if(n)document.getElementById('nm').textContent=n+' 대표님';
+document.getElementById('sites').textContent=c>1?`${c}곳 × 5만 원 = 합계 ${c*5}만 원`:'';
+const d=new Date();document.getElementById('dt').textContent=d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate();
+</script>
+</body></html>
