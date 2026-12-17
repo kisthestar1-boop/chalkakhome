@@ -196,7 +196,7 @@ textarea{min-height:84px;resize:vertical}
 
 <script>
 /* ===== 데이터 (견본: 이 기기 브라우저에만 저장 · 실제 버전은 서버 연결) ===== */
-const KEY='chalkak-academy-demo-v2';
+const KEY='chalkak-academy-demo-v3';
 const today=new Date();const ymd=d=>d.toISOString().slice(0,10);const TODAY=ymd(new Date(today.getTime()+9*3600e3));
 const MONTH=TODAY.slice(0,7);
 const SEED={
@@ -211,8 +211,11 @@ const SEED={
  ],
  att:{}, /* att[date][studentId] = 'p'|'l'|'a' */
  posts:[
-  {id:'h1',type:'숙제',cls:'Dragon (7세 파닉스)',text:'Sight words 카드 p.10~11 소리 내어 3번 읽기',at:TODAY},
-  {id:'n1',type:'공지',cls:'전체',text:'12월 23일(수)·24일(목) 크리스마스 파티가 있어요. 빨강·초록 옷을 입고 와 주세요!',at:TODAY}
+  {id:'n1',type:'공지',cls:'전체',text:'🎄 12월 23일(수)·24일(목)은 반별 크리스마스 파티를 해요.\n빨강·초록 옷을 입고 오면 더 신나요! 간식은 학원에서 준비할게요 ^^',at:TODAY},
+  {id:'h1',type:'숙제',cls:'Dragon (7세 파닉스)',text:'Sight words 카드 p.10~11을 소리 내어 3번 읽어 와요.\n어려운 단어는 동그라미 쳐 오면 같이 연습할게요.',at:TODAY},
+  {id:'h2',type:'숙제',cls:'Lion',text:'원서 Frog and Toad 3장을 읽고, 마음에 드는 문장 하나를 공책에 적어 와요.',at:(n=>new Date(Date.now()+9*3600e3+n*864e5).toISOString().slice(0,10))(-1)},
+  {id:'n2',type:'공지',cls:'전체',text:'📅 12월 31일(목)~1월 1일(금)은 쉬어요.\n1월 2일(토)부터 평소처럼 수업해요. 따뜻한 연말 보내세요 ^^',at:(n=>new Date(Date.now()+9*3600e3+n*864e5).toISOString().slice(0,10))(-2)},
+  {id:'n3',type:'공지',cls:'전체',text:'❄️ 겨울방학 특강 신청을 받아요.\n1월 5일부터 4주 동안 주 2회, 반별 시간은 따로 안내드릴게요. 신청은 알림장으로 편하게 말씀 주세요.',at:(n=>new Date(Date.now()+9*3600e3+n*864e5).toISOString().slice(0,10))(-5)}
  ],
  pay:{}, /* pay[month][studentId]=true */
  notes:[], /* {id,sid,from:'t'|'p',kind,text,at} */
@@ -228,7 +231,7 @@ if(!D){D=JSON.parse(JSON.stringify(SEED));D.pay[MONTH]={s1:true,s3:true,s4:true,
  D.notes=[
   {id:'m1',sid:'s1',from:'t',kind:'진단',text:'12월 레벨 진단 결과예요. 파닉스 소리 규칙은 잘 잡혀 있고, 이중모음(ai, ee)에서 가끔 헷갈려요. 다음 주까지 단어 카드로 집중 연습할게요.',at:ago(50)},
   {id:'m2',sid:'s1',from:'p',kind:'',text:'감사합니다 선생님! 집에서도 단어 카드 같이 읽어 볼게요. 요즘 영어 노래를 자꾸 흥얼거려요 ^^',at:ago(30)},
-  {id:'m3',sid:'s1',from:'t',kind:'상태',text:'오늘 수업에서 발표를 먼저 하겠다고 손을 들었어요. 자신감이 많이 붙었어요 :)',at:ago(3)}
+  {id:'m3',sid:'s1',from:'t',kind:'상태',text:'오늘 수업에서 발표를 먼저 하겠다고 손을 들었어요. 자신감이 많이 붙었어요 ^^',at:ago(3)}
  ];}
 const addD=n=>ymd(new Date(today.getTime()+9*3600e3+n*864e5));
 if(!D.diary){D.diary=[{id:'d1',sid:'s1',text:'오늘 파닉스 ai, ee 소리를 배웠어요. 단어 카드 게임에서 1등 해서 아주 뿌듯해했어요 ^^',at:TODAY,like:false},{id:'d2',sid:'s3',text:'리딩 책 한 권을 끝까지 소리 내어 읽었어요. 발음이 많이 또렷해졌어요.',at:addD(-1),like:true}]}
@@ -554,7 +557,7 @@ function render(){setTimeout(applyQ,0);setTimeout(()=>{const t=document.getEleme
   $('#app').innerHTML=viewAdminLogin();$('#tabs').style.display='none';return;
  }
  if(mode==='admin'){
-  $('#app').innerHTML=`<div class="demo" style="display:flex;align-items:center;gap:8px">견본 화면이에요. 눌러 보는 내용은 이 기기에만 저장돼요.<button class="btn line sm" data-logout="1" style="margin-left:auto;flex:none">로그아웃</button></div>`+(tab!=='home'&&tab!=='pre'&&tab!=='ev'&&tab!=='tt'&&tab!=='album'?`<div class="pg"><button data-back="1" class="pgb">‹</button><b>${{today:'✅ 출결',diary:'📒 알림장·소통',posts:'📝 숙제·공지',pay:'💳 원비',students:'👧 학생'}[tab]||''}</b></div>`:'')+({album:()=>'<div class="pg"><button data-back="1" class="pgb">‹</button><b>📸 반별 앨범</b></div>'+viewAlbumA(),tt:()=>'<div class="pg"><button data-back="1" class="pgb">‹</button><b>📅 시간표 · 반</b></div>'+viewTT(),pre:()=>'<div class="pg"><button data-back="1" class="pgb">‹</button><b>🙋 결석 알림</b></div>'+preCard(),ev:()=>'<div class="pg"><button data-back="1" class="pgb">‹</button><b>📅 일정표</b></div>'+evCard(1),home:viewHome,today:viewToday,diary:viewDiary,posts:viewPosts,talk:viewTalk,students:viewStudents,pay:viewPay}[tab])();
+  $('#app').innerHTML=`<div class="demo" style="display:flex;align-items:center;gap:8px">견본 화면이에요. 눌러 보는 내용은 이 기기에만 저장돼요.<button class="btn line sm" data-dreset="1" style="margin-left:auto;flex:none">처음 상태로</button><button class="btn line sm" data-logout="1" style="flex:none">로그아웃</button></div>`+(tab!=='home'&&tab!=='pre'&&tab!=='ev'&&tab!=='tt'&&tab!=='album'?`<div class="pg"><button data-back="1" class="pgb">‹</button><b>${{today:'✅ 출결',diary:'📒 알림장·소통',posts:'📝 숙제·공지',pay:'💳 원비',students:'👧 학생'}[tab]||''}</b></div>`:'')+({album:()=>'<div class="pg"><button data-back="1" class="pgb">‹</button><b>📸 반별 앨범</b></div>'+viewAlbumA(),tt:()=>'<div class="pg"><button data-back="1" class="pgb">‹</button><b>📅 시간표 · 반</b></div>'+viewTT(),pre:()=>'<div class="pg"><button data-back="1" class="pgb">‹</button><b>🙋 결석 알림</b></div>'+preCard(),ev:()=>'<div class="pg"><button data-back="1" class="pgb">‹</button><b>📅 일정표</b></div>'+evCard(1),home:viewHome,today:viewToday,diary:viewDiary,posts:viewPosts,talk:viewTalk,students:viewStudents,pay:viewPay}[tab])();
   $('#tabs').style.display='';const NU=D.students.reduce((a,s)=>a+unread(s.id),0);$('#tabs').innerHTML=`<div class="in">${ATABS.map(([k,i,t])=>`<button class="${tab===k?'on':''}" data-tab="${k}" style="position:relative"><i>${i}</i>${t}${k==='talk'&&NU?`<em style="position:absolute;top:2px;right:18%;background:var(--r);color:#fff;font-style:normal;font-size:10px;border-radius:99px;padding:0 5px">${NU}</em>`:''}</button>`).join('')}</div>`;
  }else{
   $('#app').innerHTML=kid?viewKid():viewLogin();$('#tabs').style.display='none';
@@ -651,5 +654,6 @@ document.addEventListener('click',e=>{
 });
 render();
 </script>
+<script>document.addEventListener('click',e=>{if(!e.target.closest('[data-dreset]'))return;try{localStorage.removeItem(KEY)}catch(x){}location.reload()});</script>
 </body>
 </html>
