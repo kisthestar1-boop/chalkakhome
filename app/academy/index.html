@@ -144,6 +144,7 @@ const isMob=/Android|iPhone|iPad/i.test(navigator.userAgent);
 const sendSms=(ph,txt)=>{const n=(ph||'').replace(/[^0-9]/g,'');if(isMob&&n){location.href='sms:'+n+(/iPhone|iPad/i.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(txt)}else{copy(txt);if(!isMob)setTimeout(()=>toast('PC라 복사했어요 · 폰에서는 문자 앱이 바로 열려요'),1600)}};
 const copy=txt=>{(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('문자 문구를 복사했어요'),()=>{prompt('아래 문구를 복사하세요',txt)})};
 let pend=[];
+const composerP=()=>`<div id="pend" class="pend">${pendHTML()}</div><div class="up"><button type="button" class="btn line sm" data-pick="file">📷 사진 붙이기 (선택)</button></div>`;
 const composer=()=>`<div id="pend" class="pend">${pendHTML()}</div><div class="up"><button type="button" class="btn line sm" data-pick="cam">📷 사진 찍기</button><button type="button" class="btn line sm" data-pick="file">🖼 사진·파일</button><small>PC에선 캡처 후 Ctrl+V로 붙여넣기</small></div>`;
 const pendHTML=()=>pend.map((f,i)=>`<span class="pf">${f.t==='img'?`<img src="${f.d}" alt="">`:`<b>📄</b>`}<small>${esc(f.n)}</small><button type="button" data-unpend="${i}">✕</button></span>`).join('');
 const files=L=>L&&L.length?`<div class="fl">${L.map((f,i)=>f.t==='img'?`<img src="${f.d}" alt="${esc(f.n)}" data-view="1">`:`<a class="pdf" href="${f.d}" download="${esc(f.n)}">📄 ${esc(f.n)}</a>`).join('')}</div>`:'';
@@ -239,9 +240,9 @@ function viewKid(){
   <div class="stat ${a==='p'?'g':a==='a'?'r':a==='l'?'y':''}"><b style="font-size:18px">${a?ATT[a]:'아직 등원 전'}</b><small>오늘 출결</small></div></div>
  <div class="card"><h3>최근 2주 출결 <span class="sub">출석 ${days.filter(x=>x[1]==='p'||x[1]==='l').length}회 · 결석 ${days.filter(x=>x[1]==='a').length}회</span></h3><div class="cal">${days.map(([d,v])=>{const dw=new Date(d+'T00:00:00+09:00').getDay();return `<span class="${v||''}" style="${dw===0||dw===6?'opacity:.45':''}" title="${d}">${+d.slice(8)}${v?`<i style="font-style:normal;font-size:10px;display:block;line-height:1">${ATT[v]}</i>`:''}</span>`}).join('')}</div>
  <div class="hint" style="display:flex;gap:10px;justify-content:center"><span><span class="tag g">등원</span></span><span><span class="tag y">지각</span></span><span><span class="tag r">결석</span></span><span style="opacity:.6">흐린 날 = 주말</span></div></div>
- <div class="card"><h3>💬 선생님과 소통 <span class="sub">아이 상태·진단을 함께 나눠요</span></h3>${thread(s.id,'p')}
- <div class="form" style="margin-top:12px"><textarea id="kText" placeholder="예) 요즘 집에서 영어책을 스스로 읽어요. 숙제 사진도 보낼 수 있어요"></textarea>${composer()}<button class="btn main" id="kSend">선생님께 보내기</button></div></div>
  <div class="card"><h3>숙제 · 공지</h3>${posts.map(p=>`<div class="post"><div class="h"><span class="tag ${p.type==='숙제'?'b':'y'}">${p.type}</span><small>${fmtD(p.at)}</small></div><p>${esc(p.text)}</p>${files(p.files)}</div>`).join('')||'<div class="empty">새 소식이 없어요</div>'}</div>
+ <div class="card"><h3>💬 선생님과 소통 <span class="sub">아이 상태·진단을 함께 나눠요</span></h3>${thread(s.id,'p')}
+ <div class="form" style="margin-top:12px"><textarea id="kText" placeholder="예) 요즘 집에서 영어책을 스스로 읽어요. 숙제 사진도 보낼 수 있어요"></textarea>${composerP()}<button class="btn main" id="kSend">선생님께 보내기</button></div></div>
  <div class="fee">${+MONTH.slice(5)}월 원비 · ${paid?'<span style="color:var(--g)">확인됐어요 ✓ 감사합니다</span>':'아직 확인 전이에요 · 이미 보내셨다면 신경 쓰지 않으셔도 돼요'}</div>`;
 }
 let adminIn=false;
