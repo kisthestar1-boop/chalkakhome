@@ -78,6 +78,8 @@ textarea{min-height:84px;resize:vertical}
 .pend{display:flex;gap:6px;flex-wrap:wrap}.pend:empty{display:none}.pf{position:relative;display:flex;flex-direction:column;align-items:center;width:74px;font-size:11px}.pf img,.pf b{width:74px;height:74px;object-fit:cover;border-radius:10px;border:1px solid var(--ln);display:grid;place-items:center;font-size:28px;background:#fff}.pf small{width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mu)}.pf button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px}
 .fl{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.fl img{width:96px;height:96px;object-fit:cover;border-radius:10px;cursor:zoom-in;border:1px solid var(--ln)}.fl .pdf{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--ln);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--b);text-decoration:none}
 .lb{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.85);display:grid;place-items:center;padding:16px}.lb[hidden]{display:none}.lb img{max-width:100%;max-height:90vh;border-radius:8px}
+.q{margin:2px 0 6px}.bar{height:8px;border-radius:99px;background:var(--rl);overflow:hidden;margin-bottom:12px}.bar i{display:block;height:100%;background:var(--g)}
+.pt{min-width:70px;height:36px;border-radius:10px;border:1.5px solid var(--r);color:var(--r);font-weight:800;font-size:13px;background:#fff}.pt.ok{background:var(--g);border-color:var(--g);color:#fff}
 .thr{display:grid;gap:10px}.msg{max-width:86%}.msg.me{margin-left:auto;text-align:right}.msg .bub{display:inline-block;text-align:left;background:var(--bg);border-radius:14px 14px 14px 4px;padding:10px 12px;white-space:pre-wrap}.msg.me .bub{background:var(--gl);border-radius:14px 14px 4px 14px}.msg small{display:block;color:var(--mu);font-size:11.5px;margin-top:3px}
 .cal span{aspect-ratio:1;flex-direction:column;border-radius:8px;display:grid;place-items:center;font-size:12px;background:var(--bg);color:var(--mu)}
 .cal span.p{background:var(--gl);color:var(--g);font-weight:700}.cal span.l{background:var(--yl);color:var(--y);font-weight:700}.cal span.a{background:var(--rl);color:var(--r);font-weight:700}
@@ -148,7 +150,7 @@ const shrink=file=>new Promise(res=>{const r=new FileReader();r.onload=()=>{if(!
 const addFiles=async L=>{for(const f of L){const x=await shrink(f);if(x)pend.push(x);else toast('PDF는 1.5MB까지만 올릴 수 있어요 (견본)')}const el=$('#pend');if(el)el.innerHTML=pendHTML()};
 const fmtD=s=>{const d=new Date(s);return (d.getMonth()+1)+'/'+d.getDate()};
 
-let mode='admin',tab='today',cls='전체',kid=null,talk=null,addOpen=false,lastAdd=null;
+let qv='',pf='미납',mode='admin',tab='today',cls='전체',kid=null,talk=null,addOpen=false,lastAdd=null;
 try{const k=sessionStorage.getItem(KEY+'-kid');if(k)kid=k}catch(e){}
 
 /* ===== 원장님 화면 ===== */
@@ -158,8 +160,8 @@ function viewToday(){
  const c={p:0,l:0,a:0};D.students.forEach(s=>{if(a[s.id])c[a[s.id]]++});const none=D.students.length-c.p-c.l-c.a;
  return `<div class="stats"><div class="stat g"><b>${c.p}</b><small>등원</small></div><div class="stat y"><b>${c.l}</b><small>지각</small></div><div class="stat r"><b>${c.a}</b><small>결석</small></div><div class="stat"><b>${none}</b><small>미체크</small></div></div>
  <div class="card"><h3>오늘 출결 <span class="sub">${TODAY.slice(5).replace('-','월 ')}일 · 누르면 바로 저장</span></h3>
- ${chips()}
- ${list.map(s=>`<div class="row"><div class="av">${esc(s.name[0])}</div><div class="nm"><b>${esc(s.name)}</b><small>${esc(s.cls)}</small></div>
+ ${chips()}${search()}
+ ${list.map(s=>`<div class="row" data-nm="${esc(s.name)}"><div class="av">${esc(s.name[0])}</div><div class="nm"><b>${esc(s.name)}</b><small>${esc(s.cls)}</small></div>
    <div class="att">${['p','l','a'].map(k=>`<button class="${k} ${a[s.id]===k?'on':''}" data-att="${s.id}:${k}">${ATT[k]}</button>`).join('')}</div></div>`).join('')||'<div class="empty">학생이 없어요</div>'}
  </div>
  ${addOpen?`<div class="card"><h3>👧 학생 추가 <span class="sub">입장 코드는 자동으로 만들어져요</span></h3><div class="form">
@@ -189,12 +191,20 @@ function viewStudents(){
  ${D.students.filter(s=>cls==='전체'||s.cls===cls).map(s=>`<div class="row"><div class="av">${esc(s.name[0])}</div><div class="nm"><b>${esc(s.name)}</b><small>${esc(s.cls)} · ${esc(s.parent)}</small></div><span class="tag b">코드 ${s.code}</span><button class="btn line sm" data-talk="${s.id}">💬</button><button class="btn line sm" data-invite="${s.id}">📱 초대 문자</button></div>`).join('')}
  </div>`;
 }
+function search(){return `<input id="q" class="q" placeholder="🔍 학생 이름 찾기" value="${esc(qv)}" autocomplete="off">`}
 function viewPay(){
- const p=D.pay[MONTH]||{};const paid=D.students.filter(s=>p[s.id]),unpaid=D.students.filter(s=>!p[s.id]);
- return `<div class="stats" style="grid-template-columns:1fr 1fr"><div class="stat g"><b>${paid.length}</b><small>${+MONTH.slice(5)}월 납부</small></div><div class="stat r"><b>${unpaid.length}</b><small>미납</small></div></div>
- <div class="card"><h3>${+MONTH.slice(5)}월 원비 <span class="sub">입금 확인되면 눌러 주세요</span></h3>
- ${D.students.map(s=>`<div class="row"><div class="av">${esc(s.name[0])}</div><div class="nm"><b>${esc(s.name)}</b><small>${esc(s.cls)}</small></div>
-  <div class="pay">${p[s.id]?'<span class="tag g">납부 완료</span>':`<button class="btn line sm" data-paymsg="${s.id}">📱 안내 문자</button>`}<button class="btn sm ${p[s.id]?'line':'main'}" style="width:auto" data-pay="${s.id}">${p[s.id]?'취소':'납부 확인'}</button></div></div>`).join('')}
+ const p=D.pay[MONTH]||{};const all=D.students.filter(s=>cls==='전체'||s.cls===cls);
+ const paid=all.filter(s=>p[s.id]).length,un=all.length-paid,pc=all.length?Math.round(paid/all.length*100):0;
+ const L=all.filter(s=>pf==='전체'||(pf==='미납'?!p[s.id]:p[s.id]));
+ return `<div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><b>${all.length}</b><small>등록 학생</small></div><div class="stat g"><b>${paid}</b><small>납부</small></div><div class="stat r"><b>${un}</b><small>미납</small></div></div>
+ <div class="card"><h3>${+MONTH.slice(5)}월 원비 <span class="sub">${pc}% 걷힘</span></h3>
+ <div class="bar"><i style="width:${pc}%"></i></div>
+ ${chips()}
+ <div class="chips">${['미납','납부','전체'].map(x=>`<button class="chip ${pf===x?'on':''}" data-pf="${x}">${x==='미납'?'🔴 미납만':x==='납부'?'🟢 납부만':'전체'}</button>`).join('')}</div>
+ ${search()}
+ <div class="hint" style="margin:6px 0 4px">입금 확인되면 이름 옆 버튼을 한 번 눌러 주세요</div>
+ ${L.map(s=>`<div class="row" data-nm="${esc(s.name)}"><div class="av">${esc(s.name[0])}</div><div class="nm"><b>${esc(s.name)}</b><small>${esc(s.cls)}</small></div>
+  ${p[s.id]?'':`<button class="btn line sm" data-paymsg="${s.id}" title="안내 문자">📱</button>`}<button class="pt ${p[s.id]?'ok':''}" data-pay="${s.id}">${p[s.id]?'✓ 납부':'미납'}</button></div>`).join('')||`<div class="empty">${pf==='미납'?'🎉 미납 학생이 없어요':'학생이 없어요'}</div>`}
  </div>`;
 }
 const fmtT=s=>{const d=new Date(s);return (d.getMonth()+1)+'/'+d.getDate()+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
@@ -250,7 +260,8 @@ function viewAdminLogin(){return `<div class="login card" style="padding:28px 22
 </div>`}
 /* ===== 그리기 ===== */
 const ATABS=[['today','✅','출결'],['posts','📝','숙제·공지'],['talk','💬','소통'],['pay','💳','원비']];
-function render(){
+function applyQ(){if(!qv)return;document.querySelectorAll('[data-nm]').forEach(r=>{r.style.display=r.dataset.nm.includes(qv)?'':'none'})}
+function render(){setTimeout(applyQ,0);
  document.querySelectorAll('.sw button').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
  if(mode==='admin'&&!adminIn){
   $('#app').innerHTML=viewAdminLogin();$('#tabs').style.display='none';return;
@@ -263,10 +274,12 @@ function render(){
  }
 }
 ['fCam','fPick'].forEach(id=>document.getElementById(id).addEventListener('change',e=>{addFiles([...e.target.files]);e.target.value=''}));
+document.addEventListener('input',e=>{if(e.target.id!=='q')return;qv=e.target.value.trim();document.querySelectorAll('[data-nm]').forEach(r=>{r.style.display=!qv||r.dataset.nm.includes(qv)?'':'none'})});
 document.addEventListener('paste',e=>{if(!$('#pend'))return;const L=[...(e.clipboardData||{}).items||[]].filter(i=>i.kind==='file').map(i=>i.getAsFile()).filter(Boolean);if(L.length){e.preventDefault();addFiles(L);toast('붙여넣었어요')}});
 document.addEventListener('click',e=>{const v=e.target.closest('[data-view]');if(v){const lb=$('#lb');lb.querySelector('img').src=v.src;lb.hidden=false;return}if(e.target.closest('#lb')){$('#lb').hidden=true;return}});
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.pf){pf=d.pf;render();return}
  if(d.addopen){addOpen=true;lastAdd=null;render();setTimeout(()=>{const x=$('#sName');x&&x.focus()},50);return}
  if(d.addclose){addOpen=false;lastAdd=null;render();return}
  if(d.pick){(d.pick==='cam'?$('#fCam'):$('#fPick')).click();return}
@@ -278,13 +291,13 @@ document.addEventListener('click',e=>{
  if(t.id==='kSend'){const st=D.students.find(z=>z.code===kid);const x=$('#kText').value.trim();if(!x&&!pend.length){toast('내용을 적어 주세요');return}D.notes.push({id:'m'+Date.now(),sid:st.id,from:'p',kind:'',text:x,files:pend,at:new Date().toISOString()});pend=[];save();toast('선생님께 보냈어요');render();return}
  if(d.alogin){if(($('#aPw').value||'').trim()!=='1111'){toast('비밀번호가 맞지 않아요');return}adminIn=true;toast('어서 오세요, 원장님 :)');render();return}
  if(d.logout){adminIn=false;render();return}
- if(d.tab){tab=d.tab;talk=null;pend=[];cls='전체';render();scrollTo(0,0);return}
+ if(d.tab){qv='';tab=d.tab;talk=null;pend=[];cls='전체';render();scrollTo(0,0);return}
  if(d.cls!==undefined){cls=d.cls;render();return}
  if(d.att){const [id,k]=d.att.split(':');D.att[TODAY]=D.att[TODAY]||{};D.att[TODAY][id]=D.att[TODAY][id]===k?undefined:k;save();render();return}
  if(d.absmsg){const s=D.students.find(x=>x.id===d.absmsg);sendSms(s.parent,`[${$('#acName').textContent}] 안녕하세요, ${s.name} 어머님. 오늘 ${s.name}이(가) 아직 등원하지 않아 연락드려요. 혹시 일이 있으시면 편하실 때 알려 주세요.`);return}
  if(d.invite){const s=D.students.find(x=>x.id===d.invite);sendSms(s.parent,`[${$('#acName').textContent}] ${s.name} 학부모님, 학원 소식을 폰으로 보실 수 있어요.\n입장 코드: ${s.code}\n주소: ${location.href.split('#')[0]}`);return}
  if(d.paymsg){const s=D.students.find(x=>x.id===d.paymsg);sendSms(s.parent,`[${$('#acName').textContent}] 안녕하세요, ${s.name} 어머님. ${+MONTH.slice(5)}월 원비 안내드려요. 이미 보내셨다면 이 문자는 넘겨 주세요. 늘 감사합니다.`);return}
- if(d.pay){D.pay[MONTH]=D.pay[MONTH]||{};D.pay[MONTH][d.pay]=!D.pay[MONTH][d.pay];save();render();return}
+ if(d.pay){D.pay[MONTH]=D.pay[MONTH]||{};D.pay[MONTH][d.pay]=!D.pay[MONTH][d.pay];save();toast(D.pay[MONTH][d.pay]?'납부 확인했어요 ✓':'미납으로 되돌렸어요');render();return}
  if(d.del){if(confirm('이 글을 지울까요?')){D.posts=D.posts.filter(p=>p.id!==d.del);save();render()}return}
  if(t.id==='pAdd'){const tx=$('#pText').value.trim();if(!tx&&!pend.length){toast('내용을 적어 주세요');return}D.posts.push({id:'p'+Date.now(),type:$('#pType').value,cls:$('#pCls').value,text:tx,files:pend,at:TODAY});pend=[];save();toast('올렸어요');render();return}
  if(t.id==='sAdd'){const n=$('#sName').value.trim();if(!n){toast('이름을 적어 주세요');return}let code;do{code=String(1000+Math.floor(Math.random()*9000))}while(code==='1111'||D.students.some(s=>s.code===code));lastAdd='s'+Date.now();D.students.push({id:lastAdd,name:n,cls:$('#sCls').value,parent:$('#sParent').value.trim()||'-',code});save();toast(`추가했어요 · 코드 ${code}`);render();return}
