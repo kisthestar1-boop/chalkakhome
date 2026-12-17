@@ -577,13 +577,15 @@ footer b{color:#fff}
 
 <script>
 const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)};
+const TEST=new URLSearchParams(location.search).has('test');const SMS_TO=TEST?'01083878808':'01088821707';
+if(TEST){const b=document.createElement('div');b.textContent='🧪 테스트 모드 · 신청 문자가 찰칵홈(민성님) 폰으로 가요';b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99;background:#E3B649;color:#2E2A22;text-align:center;font-weight:700;padding:8px;font-size:14px';document.body.appendChild(b)}
 document.getElementById('f').addEventListener('submit',e=>{
   e.preventDefault();
   const n=document.getElementById('n').value.trim(),a=document.getElementById('a').value,p=document.getElementById('p').value.trim();
   const body=`[웨스턴 어학원 레벨테스트 신청]\n학생: ${n}\n학년: ${a}\n연락처: ${p}`;
-  try{fetch('https://script.google.com/macros/s/AKfycbz09Pualc3dVyOYhjRIBLY1lVpeZMpi8YMoUFlBcqWjJ30gKJagm0HAhio3rFaIf_E/exec',{method:'POST',keepalive:true,body:JSON.stringify({op:'hpq',site:'weston',f:{kind:'🍎 웨스턴 어학원 레벨테스트 신청',name:n,contact:p,msg:'학년: '+a}})})}catch(_){}
+  try{fetch('https://script.google.com/macros/s/AKfycbz09Pualc3dVyOYhjRIBLY1lVpeZMpi8YMoUFlBcqWjJ30gKJagm0HAhio3rFaIf_E/exec',{method:'POST',keepalive:true,body:JSON.stringify({op:'hpq',site:'weston',f:{kind:(TEST?'🧪[테스트] ':'')+'🍎 웨스턴 어학원 레벨테스트 신청',name:n,contact:p,msg:'학년: '+a}})})}catch(_){}
   const o=document.getElementById('fo');o.style.display='block';o.textContent='📱 문자 창이 열리면 [보내기]만 눌러 주세요. 대표님 폰으로 바로 전달돼요.';
-  setTimeout(()=>{location.href='sms:01088821707'+(/iPhone|iPad/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(body)},300);
+  setTimeout(()=>{location.href='sms:'+SMS_TO+(/iPhone|iPad/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(body)},300);
 });
 document.getElementById('share').addEventListener('click',async()=>{
   const d={title:'웨스턴 어학원',text:'진영 100% 원어민 미국식 영어 · 웨스턴 어학원',url:location.href.split('#')[0]};
