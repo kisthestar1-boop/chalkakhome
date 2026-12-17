@@ -80,6 +80,7 @@ textarea{min-height:84px;resize:vertical}
 .lb{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.85);display:grid;place-items:center;padding:16px}.lb[hidden]{display:none}.lb img{max-width:100%;max-height:90vh;border-radius:8px}
 .q{margin:2px 0 6px}.bar{height:8px;border-radius:99px;background:var(--rl);overflow:hidden;margin-bottom:12px}.bar i{display:block;height:100%;background:var(--g)}
 .pt{min-width:70px;height:36px;border-radius:10px;border:1.5px solid var(--r);color:var(--r);font-weight:800;font-size:13px;background:#fff}.pt.ok{background:var(--g);border-color:var(--g);color:#fff}
+.fee{text-align:center;font-size:12.5px;color:var(--mu);padding:6px 0 14px}
 .thr{display:grid;gap:10px}.msg{max-width:86%}.msg.me{margin-left:auto;text-align:right}.msg .bub{display:inline-block;text-align:left;background:var(--bg);border-radius:14px 14px 14px 4px;padding:10px 12px;white-space:pre-wrap}.msg.me .bub{background:var(--gl);border-radius:14px 14px 4px 14px}.msg small{display:block;color:var(--mu);font-size:11.5px;margin-top:3px}
 .cal span{aspect-ratio:1;flex-direction:column;border-radius:8px;display:grid;place-items:center;font-size:12px;background:var(--bg);color:var(--mu)}
 .cal span.p{background:var(--gl);color:var(--g);font-weight:700}.cal span.l{background:var(--yl);color:var(--y);font-weight:700}.cal span.a{background:var(--rl);color:var(--r);font-weight:700}
@@ -234,14 +235,14 @@ function viewKid(){
  const posts=D.posts.filter(p=>p.cls==='전체'||p.cls===s.cls).sort((x,y)=>y.at.localeCompare(x.at));
  const days=[];for(let i=13;i>=0;i--){const d=ymd(new Date(today.getTime()+9*3600e3-i*864e5));days.push([d,(D.att[d]||{})[s.id]])}
  return `<div class="card"><div class="kid"><div class="av">${esc(s.name[0])}</div><div><b>${esc(s.name)}</b><div style="color:var(--mu);font-size:13px">${esc(s.cls)}</div></div><button class="btn line sm" style="margin-left:auto" id="kOut">나가기</button></div></div>
- <div class="stats" style="grid-template-columns:1fr 1fr">
-  <div class="stat ${a==='p'?'g':a==='a'?'r':a==='l'?'y':''}"><b style="font-size:18px">${a?ATT[a]:'아직'}</b><small>오늘 출결</small></div>
-  <div class="stat ${paid?'g':'r'}"><b style="font-size:18px">${paid?'납부 완료':'미납'}</b><small>${+MONTH.slice(5)}월 원비</small></div></div>
+ <div class="stats" style="grid-template-columns:1fr">
+  <div class="stat ${a==='p'?'g':a==='a'?'r':a==='l'?'y':''}"><b style="font-size:18px">${a?ATT[a]:'아직 등원 전'}</b><small>오늘 출결</small></div></div>
  <div class="card"><h3>최근 2주 출결 <span class="sub">출석 ${days.filter(x=>x[1]==='p'||x[1]==='l').length}회 · 결석 ${days.filter(x=>x[1]==='a').length}회</span></h3><div class="cal">${days.map(([d,v])=>{const dw=new Date(d+'T00:00:00+09:00').getDay();return `<span class="${v||''}" style="${dw===0||dw===6?'opacity:.45':''}" title="${d}">${+d.slice(8)}${v?`<i style="font-style:normal;font-size:10px;display:block;line-height:1">${ATT[v]}</i>`:''}</span>`}).join('')}</div>
  <div class="hint" style="display:flex;gap:10px;justify-content:center"><span><span class="tag g">등원</span></span><span><span class="tag y">지각</span></span><span><span class="tag r">결석</span></span><span style="opacity:.6">흐린 날 = 주말</span></div></div>
  <div class="card"><h3>💬 선생님과 소통 <span class="sub">아이 상태·진단을 함께 나눠요</span></h3>${thread(s.id,'p')}
  <div class="form" style="margin-top:12px"><textarea id="kText" placeholder="예) 요즘 집에서 영어책을 스스로 읽어요. 숙제 사진도 보낼 수 있어요"></textarea>${composer()}<button class="btn main" id="kSend">선생님께 보내기</button></div></div>
- <div class="card"><h3>숙제 · 공지</h3>${posts.map(p=>`<div class="post"><div class="h"><span class="tag ${p.type==='숙제'?'b':'y'}">${p.type}</span><small>${fmtD(p.at)}</small></div><p>${esc(p.text)}</p>${files(p.files)}</div>`).join('')||'<div class="empty">새 소식이 없어요</div>'}</div>`;
+ <div class="card"><h3>숙제 · 공지</h3>${posts.map(p=>`<div class="post"><div class="h"><span class="tag ${p.type==='숙제'?'b':'y'}">${p.type}</span><small>${fmtD(p.at)}</small></div><p>${esc(p.text)}</p>${files(p.files)}</div>`).join('')||'<div class="empty">새 소식이 없어요</div>'}</div>
+ <div class="fee">${+MONTH.slice(5)}월 원비 · ${paid?'<span style="color:var(--g)">확인됐어요 ✓ 감사합니다</span>':'아직 확인 전이에요 · 이미 보내셨다면 신경 쓰지 않으셔도 돼요'}</div>`;
 }
 let adminIn=false;
 function viewAdminLogin(){return `<div class="login card" style="padding:28px 22px">
