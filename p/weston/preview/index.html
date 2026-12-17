@@ -278,6 +278,11 @@ footer b{color:#fff}
 .adm .row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .adm .vl{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #F1EBDD;font-size:14px}.adm .vl img{width:64px;height:36px;object-fit:cover;border-radius:6px}.adm .vl span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.adm .vl button{background:none;border:0;color:var(--red);cursor:pointer}
 .adm .go{width:100%;margin-top:6px}.adm .hint{font-size:12.5px;color:var(--soft);margin-top:4px}
+.editing [contenteditable]{outline:1.5px dashed rgba(90,154,54,.55);outline-offset:3px;border-radius:4px;cursor:text}.editing [contenteditable]:focus{outline:2px solid var(--leaf);background:#FFFBEA}
+.editing img[data-ii]{cursor:pointer;outline:3px dashed rgba(227,182,73,.9);outline-offset:-3px}
+.ed-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:150;display:flex;align-items:center;gap:8px;background:#23301C;color:#fff;border-radius:18px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100% - 20px);flex-wrap:wrap;justify-content:center}
+.ed-bar b{font-size:14.5px}@media(max-width:1100px){.ed-bar span{display:none}}.ed-bar span{font-size:12.5px;opacity:.8}.ed-bar button{border:0;border-radius:12px;padding:8px 12px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.14);color:#fff}.ed-bar .sv{background:var(--mustard);color:#2A1E05}
+.editing .bar{display:none!important}
 .adm-ok{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);z-index:210;background:#fff;border-radius:22px;padding:22px 30px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.18);font-weight:900;font-size:18px}
 </style>
 </head>
@@ -639,14 +644,32 @@ function panel(){const st=(k,t,o)=>`<div class="adm-s"><h4>${t}</h4><div class="
 document.addEventListener('click',e=>{const t=e.target;
  if(t.id==='admOpen'){e.preventDefault();login();return}
  if(t.dataset.x!==undefined||t.id==='adm'){$('adm').hidden=true;return}
- if(t.id==='admIn'){if($('admPw').value!=='1111'){alert('비밀번호가 맞지 않아요');return}panel();return}
+ if(t.id==='admIn'){if($('admPw').value!=='1111'){alert('비밀번호가 맞지 않아요');return}$('adm').hidden=true;edOn();return}
+ if(t.id==='edStar'){panel();$('adm').hidden=false;return}
  if(t.dataset.pick){pick=t.dataset.pick;$('admFile').click();return}
  if(t.id==='vAdd'){const u=$('vU').value.trim(),id=yid(u);if(!id){alert('유튜브 영상 링크를 붙여 주세요');return}D.vids.push({u,id,t:$('vT').value.trim()});keep();panel();return}
  if(t.dataset.dv!==undefined){D.vids.splice(+t.dataset.dv,1);keep();panel();return}
  if(t.id==='admSave'){keep();try{localStorage.setItem(K,JSON.stringify(D))}catch(x){}show();$('adm').hidden=true;const o=document.createElement('div');o.className='adm-ok';o.textContent='✅ 홈페이지에 반영됐어요';document.body.appendChild(o);setTimeout(()=>o.remove(),1500);document.getElementById('growth').scrollIntoView({behavior:'smooth'});return}
 });
+/* ===== 홈페이지 전체 바로 고치기 ===== */
+const EK='weston-edit-demo';const TSEL='section a.btn,.notice b,section h1,section h2,section h3,section p,section li,section dt,section dd,section summary,section figcaption,section .sticker small,section .sticker b,section .sticker span,section .sticker em,.strip b,.notice,section .tag,section .lv,section .full,section .open,section .eyebrow,section blockquote,section .role';
+const tEls=()=>[...document.querySelectorAll(TSEL)].filter(e=>!e.closest('#gsStars,#gsVids,.adm,.ed-bar,form,.contact'));
+const iEls=()=>[...document.querySelectorAll('section img')].filter(e=>!e.closest('#gsStars,#gsVids,.adm'));
+function edApply(){let E;try{E=JSON.parse(localStorage.getItem(EK))}catch(e){}if(!E)return;const T=tEls(),I=iEls();Object.entries(E.t||{}).forEach(([i,h])=>{if(T[i])T[i].innerHTML=h});Object.entries(E.i||{}).forEach(([i,src])=>{if(I[i])I[i].src=src})}
+edApply();
+let ed=null,ipick=null;
+function edOn(){document.body.classList.add('editing');tEls().forEach((e,i)=>{if(e.children.length&&e.querySelector('div,ul,section'))return;e.contentEditable='true';e.dataset.ti=i});iEls().forEach((e,i)=>{e.dataset.ii=i});
+ ed={t:{},i:{}};try{const o=JSON.parse(localStorage.getItem(EK));if(o)ed=o}catch(x){}
+ let b=document.querySelector('.ed-bar');if(!b){b=document.createElement('div');b.className='ed-bar';document.body.appendChild(b)}
+ b.innerHTML='<b>✏️ 원장님 편집 중</b><span>글자를 누르면 바로 고쳐요 · 사진을 누르면 바꿔요</span><button id="edStar">🥇 이달의 학생·영상</button><button id="edSave" class="sv">저장</button><button id="edOff">나가기</button>'}
+function edOff(save){document.body.classList.remove('editing');document.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));const b=document.querySelector('.ed-bar');if(b)b.remove();if(!save){location.reload()}}
+document.addEventListener('input',e=>{const el=e.target.closest('[data-ti]');if(el&&ed)ed.t[el.dataset.ti]=el.innerHTML});
+document.addEventListener('click',e=>{if(!document.body.classList.contains('editing'))return;const im=e.target.closest('img[data-ii]');if(im){e.preventDefault();ipick=im;$('admFile').dataset.mode='page';$('admFile').click();return}
+ if(e.target.closest('[contenteditable] , [contenteditable] *')&&e.target.closest('a')){e.preventDefault()}
+ if(e.target.id==='edSave'){try{localStorage.setItem(EK,JSON.stringify(ed))}catch(x){alert('사진이 너무 많아 견본에 다 저장되지 않았어요')}edOff(true);const o=document.createElement('div');o.className='adm-ok';o.textContent='✅ 홈페이지에 반영됐어요';document.body.appendChild(o);setTimeout(()=>o.remove(),1500);return}
+ if(e.target.id==='edOff'){edOff(false);return}},true);
 function keep(){document.querySelectorAll('[data-f]').forEach(i=>{const [k,f]=i.dataset.f.split('.');D[k][f]=i.value})}
-$('admFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);keep();D[pick].img=c.toDataURL('image/jpeg',.8);panel()};im.src=r.result};r.readAsDataURL(f);e.target.value=''});
+$('admFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(e.target.dataset.mode==='page'){e.target.dataset.mode='';const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',.8);ipick.src=u;ed.i[ipick.dataset.ii]=u};im.src=r.result};r.readAsDataURL(f);e.target.value='';return}const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);keep();D[pick].img=c.toDataURL('image/jpeg',.8);panel()};im.src=r.result};r.readAsDataURL(f);e.target.value=''});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='admPw')$('admIn').click()});
 })();
 </script>
