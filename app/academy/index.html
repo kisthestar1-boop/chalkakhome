@@ -162,6 +162,7 @@ function viewToday(){
  ${list.map(s=>`<div class="row"><div class="av">${esc(s.name[0])}</div><div class="nm"><b>${esc(s.name)}</b><small>${esc(s.cls)}</small></div>
    <div class="att">${['p','l','a'].map(k=>`<button class="${k} ${a[s.id]===k?'on':''}" data-att="${s.id}:${k}">${ATT[k]}</button>`).join('')}</div></div>`).join('')||'<div class="empty">학생이 없어요</div>'}
  </div>
+ <button class="btn line" data-tab="students" style="width:100%;margin-bottom:12px">👧 학생 추가 · 학부모 초대</button>
  ${c.a?`<div class="card"><h3>결석 학부모님께 알림</h3>${D.students.filter(s=>a[s.id]==='a').map(s=>`<div class="row"><div class="nm"><b>${esc(s.name)}</b><small>${esc(s.parent)}</small></div><button class="btn line sm" data-absmsg="${s.id}">📱 문자 보내기</button></div>`).join('')}</div>`:''}`;
 }
 function chips(){return `<div class="chips">${['전체',...D.classes].map(c=>`<button class="chip ${cls===c?'on':''}" data-cls="${esc(c)}">${esc(c)}</button>`).join('')}</div>`}
@@ -243,7 +244,7 @@ function viewAdminLogin(){return `<div class="login card" style="padding:28px 22
  <div class="demo" style="margin:16px 0 0;text-align:left">테스트 중 · 이메일은 아무거나, 비밀번호는 <b>1111</b></div>
 </div>`}
 /* ===== 그리기 ===== */
-const ATABS=[['today','✅','출결'],['posts','📝','숙제·공지'],['talk','💬','소통'],['students','👧','학생'],['pay','💳','원비']];
+const ATABS=[['today','✅','출결'],['posts','📝','숙제·공지'],['talk','💬','소통'],['pay','💳','원비']];
 function render(){
  document.querySelectorAll('.sw button').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
  if(mode==='admin'&&!adminIn){
