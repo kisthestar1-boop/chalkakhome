@@ -22,7 +22,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 input,select,textarea{font:inherit;width:100%;border:1.5px solid var(--ln);border-radius:12px;padding:11px 13px;background:#fff;color:var(--ink)}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g)}
 textarea{min-height:84px;resize:vertical}
-.top{position:sticky;top:0;z-index:20;background:rgba(246,245,241,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--ln)}
+.top{position:sticky;top:0;z-index:20;background:rgba(244,246,248,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--ln)}
 .top .in{max-width:720px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px}
 .logo{width:36px;height:36px;border-radius:10px;background:var(--g);color:#fff;display:grid;place-items:center;font-weight:900}
 .ttl b{display:block;font-size:17px;font-weight:900}.ttl small{color:var(--mu);font-size:12px}
@@ -65,7 +65,7 @@ textarea{min-height:84px;resize:vertical}
 .f2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--ln);padding:6px 6px calc(6px + env(safe-area-inset-bottom));display:flex;justify-content:center}
 .tabs .in{display:flex;max-width:720px;width:100%}
-.tabs button{flex:1;padding:6px 0;border-radius:12px;font-size:12px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabs button{flex:1;padding:6px 0;border-radius:12px;font-size:11.5px;color:var(--mu);display:flex;flex-direction:column;align-items:center;gap:2px}
 .tabs button i{font-style:normal;font-size:20px}
 .tabs button.on{color:var(--g);font-weight:700;background:var(--gl)}
 .empty{color:var(--mu);text-align:center;padding:16px 0;font-size:14px}
@@ -110,6 +110,9 @@ textarea{min-height:84px;resize:vertical}
 .c1{background:#FFF3D6}.c2{background:#E3EEFB}.c3{background:#FCE6E6}.c4{background:#E4F4EA}.c5{background:#F0E8FB}.c6{background:#E2F5F5}
 .igw .ig em{right:calc(50% - 32px);top:2px}
 .dash.lt{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(20,30,40,.06)}.dash.lt .dt{background:none;color:var(--ink)}.dash.lt .dt i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:2px}.dash.lt .dt span{color:var(--mu)}.dash.lt .dt.warn b{color:var(--r)}.dash.lt .dt.warn{background:none}.dash.lt .dn{color:var(--mu);opacity:1}
+.pg{display:flex;align-items:center;gap:10px;margin:-4px 0 12px}.pg b{font-size:18px;font-weight:900}.pg span{margin-left:auto;color:var(--mu);font-size:13px}.pgb{width:38px;height:38px;border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(20,30,40,.08);font-size:24px;line-height:1}
+.nh{font-weight:900;font-size:16px;margin:4px 4px 8px}
+.fd{width:100%;display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(20,30,40,.06);padding:12px;margin-bottom:8px;text-align:left}.fd i{font-style:normal;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex:none}.fd div{flex:1;min-width:0}.fd b{display:block;font-size:14px}.fd small{display:block;color:var(--mu);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fd img{width:48px;height:48px;border-radius:10px;object-fit:cover}
 .ig{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.ig button{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:12px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;font-weight:700;position:relative}.ig i{font-style:normal;font-size:24px}.ig em{position:absolute;top:6px;right:10px;background:var(--r);color:#fff;font-style:normal;font-size:10.5px;border-radius:99px;padding:0 6px}
 .qk{display:flex;gap:6px;flex-wrap:wrap}.qk button{border:1px solid var(--ln);border-radius:999px;padding:5px 11px;font-size:12.5px;background:var(--bg)}
 .rs{display:flex;gap:5px;flex-wrap:wrap;margin:-2px 0 8px 52px}.rs button{border:1px solid var(--ln);border-radius:999px;padding:3px 10px;font-size:12px;background:#fff;color:var(--mu)}.rs button.on{background:var(--rl);border-color:var(--r);color:var(--r);font-weight:700}
@@ -192,7 +195,7 @@ const shrink=file=>new Promise(res=>{const r=new FileReader();r.onload=()=>{if(!
 const addFiles=async L=>{for(const f of L){const x=await shrink(f);if(x)pend.push(x);else toast('PDF는 1.5MB까지만 올릴 수 있어요 (견본)')}const el=$('#pend');if(el)el.innerHTML=pendHTML()};
 const fmtD=s=>{const d=new Date(s);return (d.getMonth()+1)+'/'+d.getDate()};
 
-let rk='결석',pc=null,ptype='숙제',qv='',pf='미납',mode='admin',tab='today',cls='전체',kid=null,talk=null,addOpen=false,lastAdd=null;
+let kpage='',rk='결석',pc=null,ptype='숙제',qv='',pf='미납',mode='admin',tab='home',cls='전체',kid=null,talk=null,addOpen=false,lastAdd=null;
 try{const k=sessionStorage.getItem(KEY+'-kid');if(k)kid=k}catch(e){}
 
 /* ===== 원장님 화면 ===== */
@@ -220,7 +223,7 @@ function viewDiary(){
  ${list.map(s=>{const x=did(s.id);return `<button class="row" style="width:100%;text-align:left" data-dsid="${s.id}"><div class="av">${esc(s.name[0])}</div><div class="nm"><b>${esc(s.name)} ${x?'<span class="tag g">작성 ✓</span>':''}${x&&x.like?' <span style="color:var(--r)">♥</span>':''}</b><small style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${x?esc(x.text):'아직 안 썼어요 · 눌러서 한 줄 쓰기'}</small></div><span style="color:var(--mu)">›</span></button>`}).join('')}
  <div class="hint">아이마다 "오늘 이거 했어요" 한 줄 + 사진 한 장이면 충분해요 · 학부모님은 ♥로 답해요</div></div>`}
 const dyHTML=x=>`<div class="dy"><div class="h">📒 ${fmtD(x.at)} 알림장${x.like?' · <span style="color:var(--r)">학부모님 ♥</span>':''}</div><p>${esc(x.text)}</p>${files(x.files)}</div>`;
-function viewToday(){
+function viewHome(){
  const a=D.att[TODAY]||{};const list=D.students.filter(s=>cls==='전체'||s.cls===cls);
  const c={p:0,l:0,a:0};D.students.forEach(s=>{if(a[s.id])c[a[s.id]]++});const none=D.students.length-c.p-c.l-c.a;
  const dw=new Set(D.diary.filter(x=>x.at===TODAY).map(x=>x.sid)).size,npre=D.pre.filter(x=>!x.ok).length,hw=D.posts.filter(p=>p.at===TODAY&&p.type==='숙제').length,pp=D.pay[MONTH]||{},unp=D.students.filter(s=>!pp[s.id]).length,nu=D.students.reduce((x,s)=>x+unread(s.id),0);
@@ -232,8 +235,9 @@ function viewToday(){
    <button class="dt ${nu?'warn':''}" data-tab="talk"><i class="c6">💬</i><b>${nu}<small>개</small></b><span>학부모 새 글</span></button>
    <button class="dt ${dw<D.students.length?'warn':''}" data-tab="diary"><i class="c1">📒</i><b>${dw}<small>/${D.students.length}</small></b><span>오늘 알림장</span></button>
    <button class="dt ${npre?'warn':''}" data-go="preC"><i class="c5">🙋</i><b>${npre}<small>건</small></b><span>미리 알림 확인 전</span></button>
-  </div><small class="dn">눌러서 바로 처리해요 · 학부모님은 각자 폰에서 확인하니 일일이 연락하지 않아도 돼요</small></div>
- ${npre?preCard():''}<div class="card"><h3>오늘 출결 <span class="sub">${TODAY.slice(5).replace('-','월 ')}일 · 누르면 바로 저장</span></h3>
+  </div><small class="dn">눌러서 바로 처리해요 · 학부모님은 각자 폰에서 확인하니 일일이 연락하지 않아도 돼요</small></div>${preCard()}${evCard(1)}`}
+function viewToday(){const a=D.att[TODAY]||{};const list=D.students.filter(s=>cls==='전체'||s.cls===cls);const c={p:0,l:0,a:0};D.students.forEach(s=>{if(a[s.id])c[a[s.id]]++});
+ return `<div class="card"><h3>오늘 출결 <span class="sub">${TODAY.slice(5).replace('-','월 ')}일 · 누르면 바로 저장</span></h3>
  ${chips()}${search()}
  ${list.map(s=>`<div class="row" data-nm="${esc(s.name)}"><div class="av">${esc(s.name[0])}</div><div class="nm"><b>${esc(s.name)}</b><small>${esc(s.cls)}${(D.attT[TODAY]||{})[s.id]?` · <span style="color:var(--g);font-weight:700">🕒 ${D.attT[TODAY][s.id]}</span>`:''}</small></div>
    <div class="att">${['p','l','a'].map(k=>`<button class="${k} ${a[s.id]===k?'on':''}" data-att="${s.id}:${k}">${ATT[k]}</button>`).join('')}</div></div>${a[s.id]==='a'?`<div class="rs">${RS.map(r=>`<button class="${((D.absR[TODAY]||{})[s.id])===r?'on':''}" data-absr="${s.id}:${r}">${r}</button>`).join('')}</div>`:''}`).join('')||'<div class="empty">학생이 없어요</div>'}
@@ -244,7 +248,7 @@ function viewToday(){
   <button class="btn main" id="sAdd">추가하기</button></div>
   ${lastAdd?(()=>{const n=D.students.find(x=>x.id===lastAdd);return n?`<div class="post" style="margin-top:12px;display:flex;align-items:center;gap:8px"><div style="flex:1">✅ <b>${esc(n.name)}</b> 추가됨 · 입장 코드 <span class="tag b" style="font-size:14px">${n.code}</span></div><button class="btn line sm" data-invite="${n.id}">📱 초대 문자</button></div>`:''})():''}
   <div style="display:flex;gap:6px;margin-top:10px"><button class="btn line sm" data-addclose="1">닫기</button><button class="btn line sm" data-tab="students">전체 학생 목록 ›</button></div></div>`:`<button class="btn line" data-addopen="1" style="width:100%;margin-bottom:12px">👧 학생 추가 · 학부모 초대</button>`}
- ${c.a?`<div class="card"><h3>결석 학부모님께 알림</h3>${D.students.filter(s=>a[s.id]==='a'&&!(D.absR[TODAY]||{})[s.id]).map(s=>`<div class="row"><div class="nm"><b>${esc(s.name)}</b><small>${esc(s.parent)}</small></div><button class="btn line sm" data-absmsg="${s.id}">📱 문자 보내기</button></div>`).join('')||'<div class="empty">사유가 있는 결석은 연락하지 않아도 돼요</div>'}</div>`:''}${npre?'':preCard()}${evCard(1)}`;
+ ${c.a?`<div class="card"><h3>결석 학부모님께 알림</h3>${D.students.filter(s=>a[s.id]==='a'&&!(D.absR[TODAY]||{})[s.id]).map(s=>`<div class="row"><div class="nm"><b>${esc(s.name)}</b><small>${esc(s.parent)}</small></div><button class="btn line sm" data-absmsg="${s.id}">📱 문자 보내기</button></div>`).join('')||'<div class="empty">사유가 있는 결석은 연락하지 않아도 돼요</div>'}</div>`:''}`;
 }
 function chips(){return `<div class="chips">${['전체',...D.classes].map(c=>`<button class="chip ${cls===c?'on':''}" data-cls="${esc(c)}">${esc(c)}</button>`).join('')}</div>`}
 function viewPosts(){
@@ -322,20 +326,28 @@ function viewKid(){
  const nd=dys.filter(x=>x.at===TODAY).length;
  let ch=0;posts.forEach(p=>{D.reads[p.id]=D.reads[p.id]||[];if(!D.reads[p.id].includes(s.id)){D.reads[p.id].push(s.id);ch=1}});if(ch)save();
  const days=[];for(let i=13;i>=0;i--){const d=ymd(new Date(today.getTime()+9*3600e3-i*864e5));days.push([d,(D.att[d]||{})[s.id]])}
- return a2hs()+`<div class="hero"><div class="kid"><div class="av">${esc(s.name[0])}</div><div><b>${esc(s.name)}</b><div style="opacity:.85;font-size:13px">${esc(s.cls)}</div></div><button class="btn line sm" style="margin-left:auto" id="kOut">나가기</button></div><div class="hs"><span>오늘 ${a?ATT[a]:'아직 등원 전'}${(D.attT[TODAY]||{})[s.id]?' · '+D.attT[TODAY][s.id]:''}</span><span>${+TODAY.slice(5,7)}월 ${+TODAY.slice(8)}일</span></div></div>
- <div class="igw"><div class="ig"><button data-go="kD"><i class="c1">📒</i>알림장${nd?'<em>N</em>':''}</button><button data-go="kP"><i class="c2">📝</i>숙제·공지</button><button data-go="evC"><i class="c3">📅</i>일정</button><button data-go="kA"><i class="c4">✅</i>출결</button><button data-go="kR"><i class="c5">🙋</i>결석 알리기</button><button data-go="kT"><i class="c6">💬</i>선생님께</button></div></div>
- <div class="card" id="kD"><h3>📒 알림장 <span class="sub">선생님이 매일 남겨요</span></h3>${dys.map(x=>`<div class="dy"><div class="h">📒 ${fmtD(x.at)}${x.at===TODAY?' <span class="tag g">오늘</span>':''}</div><p>${esc(x.text)}</p>${files(x.files)}<div style="margin-top:8px"><button class="lk ${x.like?'on':''}" data-like="${x.id}">${x.like?'♥ 고마워요':'♡ 고마워요'}</button></div></div>`).join('')||'<div class="empty">아직 알림장이 없어요</div>'}</div>
- <div id="kA"></div><div class="stats" style="grid-template-columns:1fr">
+ const SEC={kD:['📒','알림장',`<div class="card" id="kD"><h3>📒 알림장 <span class="sub">선생님이 매일 남겨요</span></h3>${dys.map(x=>`<div class="dy"><div class="h">📒 ${fmtD(x.at)}${x.at===TODAY?' <span class="tag g">오늘</span>':''}</div><p>${esc(x.text)}</p>${files(x.files)}<div style="margin-top:8px"><button class="lk ${x.like?'on':''}" data-like="${x.id}">${x.like?'♥ 고마워요':'♡ 고마워요'}</button></div></div>`).join('')||'<div class="empty">아직 알림장이 없어요</div>'}</div>
+ `],kP:['📝','숙제·공지',`<div class="card" id="kP"><h3>숙제 · 공지</h3>${posts.map(p=>`<div class="post ${p.pin?'pin':''}"><div class="h"><span class="tag ${p.type==='숙제'?'b':'y'}">${p.type}</span>${p.pin?'<span class="pinb">📌 중요</span>':''}<small>${fmtD(p.at)}</small></div><p>${esc(p.text)}</p>${files(p.files)}</div>`).join('')||'<div class="empty">새 소식이 없어요</div>'}</div>
+ `],evC:['📅','일정',evCard(0,s.cls)],kA:['✅','출결',`<div id="kA"></div><div class="stats" style="grid-template-columns:1fr">
   <div class="stat ${a==='p'?'g':a==='a'?'r':a==='l'?'y':''}"><b style="font-size:18px">${a?ATT[a]:'아직 등원 전'}${(D.attT[TODAY]||{})[s.id]?` · ${D.attT[TODAY][s.id]}`:''}</b><small>오늘 출결${(D.attT[TODAY]||{})[s.id]?' · 학원에 도착한 시각':''}</small></div></div>
  <div class="card"><h3>최근 2주 출결 <span class="sub">출석 ${days.filter(x=>x[1]==='p'||x[1]==='l').length}회 · 결석 ${days.filter(x=>x[1]==='a').length}회</span></h3><div class="cal">${days.map(([d,v])=>{const dw=new Date(d+'T00:00:00+09:00').getDay();return `<span class="${v||''}" style="${dw===0||dw===6?'opacity:.45':''}" title="${d}">${+d.slice(8)}${v?`<i style="font-style:normal;font-size:10px;display:block;line-height:1">${ATT[v]}</i>`:''}</span>`}).join('')}</div>
  <div class="hint" style="display:flex;gap:10px;justify-content:center"><span><span class="tag g">등원</span></span><span><span class="tag y">지각</span></span><span><span class="tag r">결석</span></span><span style="opacity:.6">흐린 날 = 주말</span></div></div>
- <div class="card" id="kP"><h3>숙제 · 공지</h3>${posts.map(p=>`<div class="post ${p.pin?'pin':''}"><div class="h"><span class="tag ${p.type==='숙제'?'b':'y'}">${p.type}</span>${p.pin?'<span class="pinb">📌 중요</span>':''}<small>${fmtD(p.at)}</small></div><p>${esc(p.text)}</p>${files(p.files)}</div>`).join('')||'<div class="empty">새 소식이 없어요</div>'}</div>
- ${evCard(0,s.cls)}
- <div class="card" id="kR"><h3>🙋 결석 · 지각 · 보강 미리 알리기</h3><div class="form"><div class="seg" style="grid-template-columns:repeat(3,1fr)">${['결석','지각','보강 요청'].map(k=>`<button class="${rk===k?'on':''}" data-rk="${k}">${k}</button>`).join('')}</div>
+ `],kR:['🙋','결석 알리기',`<div class="card" id="kR"><h3>🙋 결석 · 지각 · 보강 미리 알리기</h3><div class="form"><div class="seg" style="grid-template-columns:repeat(3,1fr)">${['결석','지각','보강 요청'].map(k=>`<button class="${rk===k?'on':''}" data-rk="${k}">${k}</button>`).join('')}</div>
  <input id="rDate" type="date" value="${TODAY}" min="${TODAY}"><input id="rText" placeholder="예) 감기 기운이 있어서 하루 쉴게요"><button class="btn main" id="rSend">원장님께 알리기</button></div>
  ${myPre.map(x=>`<div class="ev"><div class="d">${dLabel(x.date)}</div><div class="t"><b>${x.kind}</b><small>${esc(x.text||'')}</small></div>${x.ok?'<span class="tag g">원장님 확인 ✓</span>':'<span class="tag y">확인 전</span>'}</div>`).join('')}</div>
- <div class="card" id="kT"><h3>💬 선생님과 소통 <span class="sub">아이 상태·진단을 함께 나눠요</span></h3>${thread(s.id,'p')}
+ `],kT:['💬','선생님께',`<div class="card" id="kT"><h3>💬 선생님과 소통 <span class="sub">아이 상태·진단을 함께 나눠요</span></h3>${thread(s.id,'p')}
  <div class="form" style="margin-top:12px"><textarea id="kText" placeholder="예) 요즘 집에서 영어책을 스스로 읽어요. 숙제 사진도 보낼 수 있어요"></textarea>${composerP()}<button class="btn main" id="kSend">선생님께 보내기</button></div></div>
+ `]};
+ if(kpage&&SEC[kpage])return `<div class="pg"><button data-kp="" class="pgb">‹</button><b>${SEC[kpage][0]} ${SEC[kpage][1]}</b><span>${esc(s.name)}</span></div>`+SEC[kpage][2];
+ const ld=dys[0],pn=posts[0],ne=D.events.filter(e=>e.date>=TODAY&&(e.cls==='전체'||e.cls===s.cls)).sort((a,b)=>a.date.localeCompare(b.date))[0],tl=D.notes.filter(n=>n.sid===s.id&&n.from==='t').sort((a,b)=>b.at.localeCompare(a.at))[0];
+ const C=['c1','c2','c3','c4','c5','c6'];
+ return a2hs()+`<div class="hero"><div class="kid"><div class="av">${esc(s.name[0])}</div><div><b>${esc(s.name)}</b><div style="opacity:.85;font-size:13px">${esc(s.cls)}</div></div><button class="btn line sm" style="margin-left:auto" id="kOut">나가기</button></div><div class="hs"><span>오늘 ${a?ATT[a]:'아직 등원 전'}${(D.attT[TODAY]||{})[s.id]?' · '+D.attT[TODAY][s.id]:''}</span><span>${+TODAY.slice(5,7)}월 ${+TODAY.slice(8)}일</span></div></div>
+ <div class="igw"><div class="ig">${Object.entries(SEC).map(([k,v],n)=>`<button data-kp="${k}"><i class="${C[n]}">${v[0]}</i>${v[1]}${k==='kD'&&nd?'<em>N</em>':''}</button>`).join('')}</div></div>
+ <div class="nh">새 소식</div>
+ ${ld?`<button class="fd" data-kp="kD"><i class="c1">📒</i><div><b>알림장 · ${fmtD(ld.at)}${ld.at===TODAY?' <span class="tag g">오늘</span>':''}</b><small>${esc(ld.text)}</small></div>${ld.files&&ld.files[0]&&ld.files[0].t==='img'?`<img src="${ld.files[0].d}" alt="">`:''}</button>`:''}
+ ${pn?`<button class="fd" data-kp="kP"><i class="c2">📝</i><div><b>${pn.pin?'📌 ':''}${pn.type} · ${fmtD(pn.at)}</b><small>${esc(pn.text)}</small></div></button>`:''}
+ ${ne?`<button class="fd" data-kp="evC"><i class="c3">📅</i><div><b>다음 일정 · ${fmtD(ne.date)}</b><small>${esc(ne.title)}</small></div></button>`:''}
+ ${tl?`<button class="fd" data-kp="kT"><i class="c6">💬</i><div><b>선생님 · ${fmtT(tl.at)}</b><small>${esc(tl.text)}</small></div></button>`:''}
  <div class="fee">${+MONTH.slice(5)}월 원비 · ${paid?'<span style="color:var(--g)">확인됐어요 ✓ 감사합니다</span>':'아직 확인 전이에요 · 이미 보내셨다면 신경 쓰지 않으셔도 돼요'}</div>`;
 }
 let adminIn=false;
@@ -354,7 +366,7 @@ function viewAdminLogin(){return `<div class="login card" style="padding:28px 22
  <div class="demo" style="margin:16px 0 0;text-align:left">테스트 중 · 이메일은 아무거나, 비밀번호는 <b>1111</b></div>
 </div>`}
 /* ===== 그리기 ===== */
-const ATABS=[['today','✅','출결'],['diary','📒','알림장'],['posts','📝','숙제·공지'],['talk','💬','소통'],['pay','💳','원비']];
+const ATABS=[['home','🏠','홈'],['today','✅','출결'],['diary','📒','알림장'],['posts','📝','숙제·공지'],['talk','💬','소통'],['pay','💳','원비']];
 function applyQ(){if(!qv)return;document.querySelectorAll('[data-nm]').forEach(r=>{r.style.display=r.dataset.nm.includes(qv)?'':'none'})}
 function render(){setTimeout(applyQ,0);
  document.querySelectorAll('.sw button').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
@@ -362,7 +374,7 @@ function render(){setTimeout(applyQ,0);
   $('#app').innerHTML=viewAdminLogin();$('#tabs').style.display='none';return;
  }
  if(mode==='admin'){
-  $('#app').innerHTML=`<div class="demo" style="display:flex;align-items:center;gap:8px">견본 화면이에요. 눌러 보는 내용은 이 기기에만 저장돼요.<button class="btn line sm" data-logout="1" style="margin-left:auto;flex:none">로그아웃</button></div>`+({today:viewToday,diary:viewDiary,posts:viewPosts,talk:viewTalk,students:viewStudents,pay:viewPay}[tab])();
+  $('#app').innerHTML=`<div class="demo" style="display:flex;align-items:center;gap:8px">견본 화면이에요. 눌러 보는 내용은 이 기기에만 저장돼요.<button class="btn line sm" data-logout="1" style="margin-left:auto;flex:none">로그아웃</button></div>`+({home:viewHome,today:viewToday,diary:viewDiary,posts:viewPosts,talk:viewTalk,students:viewStudents,pay:viewPay}[tab])();
   $('#tabs').style.display='';const NU=D.students.reduce((a,s)=>a+unread(s.id),0);$('#tabs').innerHTML=`<div class="in">${ATABS.map(([k,i,t])=>`<button class="${tab===k?'on':''}" data-tab="${k}" style="position:relative"><i>${i}</i>${t}${k==='talk'&&NU?`<em style="position:absolute;top:2px;right:18%;background:var(--r);color:#fff;font-style:normal;font-size:10px;border-radius:99px;padding:0 5px">${NU}</em>`:''}</button>`).join('')}</div>`;
  }else{
   $('#app').innerHTML=kid?viewKid():viewLogin();$('#tabs').style.display='none';
@@ -376,6 +388,7 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(t.id==='cAdd'){const n=$('#cName').value.trim();if(!n){toast('반 이름을 적어 주세요');return}if(!D.classes.includes(n))D.classes.push(n);const tm=$('#cTime').value.trim();if(tm)D.ctime[n]=tm;pc=n;save();toast('반을 추가했어요');render();return}
  if(d.pc){pc=d.pc;pend=[];render();return}
+ if(d.kp!==undefined){kpage=d.kp;render();scrollTo(0,0);return}
  if(d.go){const el=document.getElementById(d.go);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
  if(d.dsid){dsid=d.dsid;pend=[];render();scrollTo(0,0);return}
  if(d.dback){dsid=null;pend=[];render();return}
@@ -418,7 +431,7 @@ document.addEventListener('click',e=>{
  if(t.id==='pAdd'){const tx=$('#pText').value.trim();if(!tx&&!pend.length){toast('내용을 적어 주세요');return}D.posts.push({id:'p'+Date.now(),type:pc==='전체'?'공지':ptype,cls:pc,text:tx,files:pend,at:TODAY});pend=[];save();toast('올렸어요');render();return}
  if(t.id==='sAdd'){const n=$('#sName').value.trim();if(!n){toast('이름을 적어 주세요');return}let code;do{code=String(1000+Math.floor(Math.random()*9000))}while(code==='1111'||D.students.some(s=>s.code===code));lastAdd='s'+Date.now();D.students.push({id:lastAdd,name:n,cls:$('#sCls').value,parent:$('#sParent').value.trim()||'-',code});save();toast(`추가했어요 · 코드 ${code}`);render();return}
  if(t.id==='kIn'){let c=$('#kCode').value.trim();if(c==='1111')c=D.students[0].code;if(D.students.some(s=>s.code===c)){kid=c;try{sessionStorage.setItem(KEY+'-kid',c)}catch(e){}render()}else toast('코드를 다시 확인해 주세요');return}
- if(t.id==='kOut'){kid=null;try{sessionStorage.removeItem(KEY+'-kid')}catch(e){}render();return}
+ if(t.id==='kOut'){kid=null;kpage='';try{sessionStorage.removeItem(KEY+'-kid')}catch(e){}render();return}
 });
 render();
 </script>
