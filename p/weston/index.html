@@ -525,7 +525,7 @@ footer b{color:#fff}
     <div class="ct">
       <form class="form" id="f">
         <h3>무료 상담 · 레벨테스트 신청</h3>
-        <p class="s">30초면 끝나요. 원장님께 바로 전달됩니다.</p>
+        <p class="s">30초면 끝나요. 대표님 폰으로 문자가 바로 가요.</p>
         <label for="n">학생 이름</label><input id="n" required placeholder="예) 김하늘">
         <label for="a">학년 / 나이</label>
         <select id="a"><option>유치부 (5~6세)</option><option>7세</option><option>초등 저학년</option><option>초등 고학년</option><option>중학생</option><option>성인</option></select>
@@ -581,11 +581,9 @@ document.getElementById('f').addEventListener('submit',e=>{
   e.preventDefault();
   const n=document.getElementById('n').value.trim(),a=document.getElementById('a').value,p=document.getElementById('p').value.trim();
   const body=`[웨스턴 어학원 레벨테스트 신청]\n학생: ${n}\n학년: ${a}\n연락처: ${p}`;
-  const b=document.getElementById('fb'),o=document.getElementById('fo');b.disabled=true;b.textContent='보내는 중…';
-  fetch('https://script.google.com/macros/s/AKfycbz09Pualc3dVyOYhjRIBLY1lVpeZMpi8YMoUFlBcqWjJ30gKJagm0HAhio3rFaIf_E/exec',{method:'POST',body:JSON.stringify({op:'hpq',site:'weston',f:{kind:'🍎 웨스턴 어학원 레벨테스트 신청',name:n,contact:p,msg:'학년: '+a}})})
-  .then(r=>r.json()).then(j=>{if(j.error)throw 0;o.style.display='block';o.textContent='✅ 신청됐어요! 곧 연락드릴게요.';e.target.reset()})
-  .catch(()=>{location.href='sms:01088821707'+(/iPhone|iPad/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(body)})
-  .finally(()=>{b.disabled=false;b.textContent='상담 신청하기'});
+  try{fetch('https://script.google.com/macros/s/AKfycbz09Pualc3dVyOYhjRIBLY1lVpeZMpi8YMoUFlBcqWjJ30gKJagm0HAhio3rFaIf_E/exec',{method:'POST',keepalive:true,body:JSON.stringify({op:'hpq',site:'weston',f:{kind:'🍎 웨스턴 어학원 레벨테스트 신청',name:n,contact:p,msg:'학년: '+a}})})}catch(_){}
+  const o=document.getElementById('fo');o.style.display='block';o.textContent='📱 문자 창이 열리면 [보내기]만 눌러 주세요. 대표님 폰으로 바로 전달돼요.';
+  setTimeout(()=>{location.href='sms:01088821707'+(/iPhone|iPad/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(body)},300);
 });
 document.getElementById('share').addEventListener('click',async()=>{
   const d={title:'웨스턴 어학원',text:'진영 100% 원어민 미국식 영어 · 웨스턴 어학원',url:location.href.split('#')[0]};
