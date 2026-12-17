@@ -10,8 +10,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="웨스턴">
-<link rel="apple-touch-icon" href="../../../app/academy/icon-192.png">
-<link rel="icon" href="../../../app/academy/icon-192.png">
+<link rel="apple-touch-icon" href="../img/logo.jpg">
+<link rel="icon" href="../img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -400,7 +400,7 @@ let dip=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault(
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 function a2hs(){let off=false;try{off=localStorage.getItem(KEY+'-a2hs')==='1'}catch(e){}if(off||standalone())return '';
  const ios=/iPhone|iPad/i.test(navigator.userAgent);
- return `<div class="a2"><div class="a2i"><img src="../../../app/academy/icon-192.png" alt=""><div><b>📲 홈 화면에 추가하면 앱처럼 써요</b><small>${ios?'아래 <b>공유 버튼 ⬆️</b> → <b>홈 화면에 추가</b>':'오른쪽 위 <b>⋮ 메뉴</b> → <b>홈 화면에 추가</b>'}를 눌러 주세요</small></div></div><div class="a2b">${dip?'<button class="btn main sm" data-install="1" style="width:auto">바로 추가</button>':''}<button class="btn line sm" data-a2off="1">다음에</button></div></div>`}
+ return `<div class="a2"><div class="a2i"><img src="../img/logo.jpg" alt="" style="border-radius:50%"><div><b>📲 홈 화면에 추가하면 앱처럼 써요</b><small>${ios?'아래 <b>공유 버튼 ⬆️</b> → <b>홈 화면에 추가</b>':'오른쪽 위 <b>⋮ 메뉴</b> → <b>홈 화면에 추가</b>'}를 눌러 주세요</small></div></div><div class="a2b">${dip?'<button class="btn main sm" data-install="1" style="width:auto">바로 추가</button>':''}<button class="btn line sm" data-a2off="1">다음에</button></div></div>`}
 function viewKid(){
  const s=D.students.find(x=>x.code===kid);if(!s){kid=null;return viewLogin()}
  const a=(D.att[TODAY]||{})[s.id];const paid=(D.pay[MONTH]||{})[s.id];
