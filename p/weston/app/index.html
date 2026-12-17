@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>웨스턴 어학원 · 학부모</title>
+<title>웨스턴 어학원 · 학원관리</title>
 <link rel="manifest" href="../../../app/academy/manifest.webmanifest">
 <meta name="theme-color" content="#3E8E5A">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="../../../app/academy/icon-192.png">
 <link rel="icon" href="../../../app/academy/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F4F6F8;--card:#fff;--ink:#23262B;--mu:#7A7F88;--ln:#E9ECEF;--g:#3E8E5A;--gl:#E6F2EA;--r:#C2473C;--rl:#FBE8E5;--y:#C9921E;--yl:#FBF1DC;--b:#3C6FB0;--bl:#E5EEF8}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -174,12 +174,26 @@ textarea{min-height:84px;resize:vertical}
 .dy{border:1px solid var(--ln);border-radius:14px;padding:12px;margin-bottom:8px;background:#fff}.dy .h{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mu);margin-bottom:4px}.dy p{white-space:pre-wrap}
 .seg [data-ptype="숙제"]{display:none}.seg.sm2{grid-template-columns:1fr!important}.seg.sm2 [data-ptype="공지"]{display:none}
 .star{border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 1px 4px rgba(20,30,40,.08);margin-bottom:12px}.star img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.star div{padding:12px 14px}.star span{display:inline-block;background:#FFE7A6;color:#7A5300;font-weight:800;border-radius:99px;padding:3px 10px;font-size:12.5px}.star.y span{background:#E3F5DE;color:#3E8E5A}.star b{display:block;font-size:19px;margin-top:6px}.star small{color:var(--mu)}.star p{margin-top:6px;font-size:14.5px;color:#444}
+
+/* ===== 웨스턴 테마 ===== */
+:root{--bg:#FFF8EA;--ink:#2E2A22;--mu:#857561;--ln:#EADBBF;--g:#5A9A36;--gl:#E5F0D2;--y:#C9921E;--yl:#FBF1DC}
+.top{background:rgba(255,248,234,.96)!important;border-bottom:1px solid #EADBBF}
+.logo.wl{background:#fff url(../img/logo.jpg) center/cover;border:1.5px solid #EADBBF;color:transparent}
+.ttl b{font-family:'Nanum Pen Script',cursive;font-size:25px!important;font-weight:400!important;color:#3E6E24;line-height:1}
+.kc{background:#FFFBF2;border:1px solid #EADBBF;box-shadow:0 2px 10px rgba(91,71,51,.08)}
+.kc .an{color:#3E6E24!important;font-family:'Nanum Pen Script',cursive;font-size:30px!important;font-weight:400!important}
+.kc .wb{margin:4px 0 10px;border-radius:16px;overflow:hidden;position:relative;height:118px;background:#DCE8B4 url(../img/class.jpg) center 35%/cover}
+.kc .wb span{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 8px;background:linear-gradient(transparent,rgba(46,42,34,.7));color:#fff;font-size:13px;font-weight:700}
+.kc .wb em{font-style:normal;font-family:'Nanum Pen Script',cursive;font-size:20px;color:#FFE7A6;margin-right:4px}
+.kc .deco{background:linear-gradient(180deg,#FFFBF2,#F3E9D2)!important}.kc .deco i{background:#5A9A36!important}.kc .deco i+i{background:#E3B649!important}
+.tabs{background:#FFFBF2!important;border-top:1px solid #EADBBF}
+.sw button.on{background:#5A9A36!important;color:#fff!important}
 </style>
 </head>
 <body>
 <div class="top"><div class="in">
-  <div class="logo">W</div>
-  <div class="ttl"><b id="acName">웨스턴 어학원</b><small>찰칵 학원관리 · 견본</small></div>
+  <div class="logo wl">W</div>
+  <div class="ttl"><b id="acName">웨스턴 어학원</b><small>웨스턴 학원관리 · 견본</small></div>
   <div class="sw"><button data-mode="admin" class="on">원장님</button><button data-mode="parent">학부모</button></div>
 </div></div>
 <main class="wrap" id="app"></main>
@@ -288,7 +302,7 @@ function viewHome(){
  const c={p:0,l:0,a:0};D.students.forEach(s=>{if(a[s.id])c[a[s.id]]++});const none=D.students.length-c.p-c.l-c.a;
  const dw=new Set(D.diary.filter(x=>x.at===TODAY).map(x=>x.sid)).size,npre=D.pre.filter(x=>!x.ok).length,hw=D.posts.filter(p=>p.at===TODAY&&p.type==='숙제').length,pp=D.pay[MONTH]||{},unp=D.students.filter(s=>!pp[s.id]).length,nu=D.students.reduce((x,s)=>x+unread(s.id),0);
  const AI=[['tt','시간표·반',0,'data-tab="tt"'],['kids','학생',0,'data-tab="students"'],['diary','알림장·소통',nu,'data-tab="diary"'],['notice','공지사항',hw?0:'!','data-tab="posts"'],['cal','일정표',0,'data-tab="ev"'],['abs','결석 알림',npre,'data-tab="pre"'],['pay','원비',unp,'data-tab="pay"'],['album','반별 앨범',0,'data-tab="album"']];
- return `<div class="kc"><div class="an">${esc($('#acName').textContent)}</div><div class="cn">원장님 · ${+TODAY.slice(5,7)}월 ${+TODAY.slice(8)}일 · 숫자 = 오늘 할 일</div>
+ return `<div class="kc"><div class="an">${esc($('#acName').textContent)}</div><div class="wb"><span><em>Weston</em>교실 영어가 아닌, 평생 실생활 영어</span></div><div class="cn">원장님 · ${+TODAY.slice(5,7)}월 ${+TODAY.slice(8)}일 · 숫자 = 오늘 할 일</div>
  <div class="g4">${AI.map(([ic,t,n,at])=>`<button ${at}>${IC[ic]}${t}${n?`<em>${n}</em>`:''}</button>`).join('')}</div><div class="deco"></div></div>`}
 function viewToday(){const a=D.att[AD]||{};const list=D.students.filter(s=>cls==='전체'||s.cls===cls);const c={p:0,l:0,a:0};D.students.forEach(s=>{if(a[s.id])c[a[s.id]]++});
  return `<div class="qbig" style="grid-template-columns:1fr"><button data-poster="1">🚪 입구에 붙일 QR 인쇄<small>아이가 폰으로 찍으면 출결이 되고, 학부모님께 바로 알림이 가요</small></button></div><div class="card"><h3>${AD===TODAY?'오늘 출결':'출결'} <button class="dpk" data-calo="1">📅 ${+AD.slice(5,7)}월 ${+AD.slice(8)}일 (${'일월화수목금토'[new Date(AD+'T00:00:00+09:00').getDay()]}) ▾</button>${AD!==TODAY?'<button class="x" data-ad="'+TODAY+'">오늘로</button>':''}${calO?'<div class="popw">'+attCal()+'</div>':''}</h3>
@@ -405,8 +419,8 @@ function viewKid(){
  const C=['c1','c2','c3','c4','c5','c6'];
  const IK={kD:'diary',kP:'notice',kStar:'kids',evC:'tt',kPay:'pay',kAl:'album'};
  const AL=(D.alerts||[]).filter(x=>x.sid===s.id&&!x.seen).slice(-3).reverse();
- return `${AL.map(x=>`<div class="alr"><span>🔔</span><div><b>${esc(x.text)}</b><small>${fmtT(x.at)} · QR 출석</small></div><button data-alx="${x.id}">✕</button></div>`).join('')}${'Notification'in window&&Notification.permission==='default'?'<button class="btn line sm" data-nperm="1" style="width:100%;margin-bottom:10px">🔔 등원·하원 알림 받기 (폰 알림 켜기)</button>':''}<div class="kh"><div class="av">${esc(s.name[0])}</div>${esc(s.name)}<span style="font-size:13px;font-weight:500;color:var(--g)">${a?'· '+ATT[a]+((D.attT[TODAY]||{})[s.id]?' '+D.attT[TODAY][s.id]:''):''+(((D.attO||{})[TODAY]||{})[s.id]?' · 하원 '+D.attO[TODAY][s.id]:'')}</span><button id="kOut">나가기</button></div>
- <div class="kc"><div class="an">${esc($('#acName').textContent)}</div><div class="cn">${esc(s.cls)}</div>
+ return `${AL.map(x=>`<div class="alr"><span>🔔</span><div><b>${esc(x.text)}</b><small>${fmtT(x.at)} · QR 출석</small></div><button data-alx="${x.id}">✕</button></div>`).join('')}<div class="kh"><div class="av">${esc(s.name[0])}</div>${esc(s.name)}<button id="kOut">나가기</button></div>
+ <div class="kc"><div class="an">${esc($('#acName').textContent)}</div><div class="wb"><span><em>Weston</em>교실 영어가 아닌, 평생 실생활 영어</span></div><div class="cn">${esc(s.cls)}</div>
  <div class="g4 g3">${Object.keys(IK).map(k=>`<button data-kp="${k}">${IC[IK[k]]}${SEC[k][1]}${k==='kD'&&nd?'<em>N</em>':''}${k==='kPay'&&!paid?'<em>!</em>':''}</button>`).join('')}</div><div class="deco"></div></div>
  <button class="ref" data-refshare="${s.code}"><span>🎁</span><div><b>친구를 소개해 주세요</b><small>소개로 등록하면 <em>두 집 모두 한 달 원비 1/3 할인</em></small></div><i>소개하기 ›</i></button>
  ${(D.refs||[]).filter(r=>r.by===s.id).map(r=>`<div class="refd">🎉 ${esc(r.name)} 친구가 ${r.ok?'등록했어요 · 다음 달 원비 1/3 할인 적용':'상담 신청했어요 · 등록하면 할인돼요'}</div>`).join('')}${a2hs()}
@@ -636,7 +650,7 @@ document.addEventListener('click',e=>{
  if(d.talkback){talk=null;render();return}
  if(t.id==='tSend'){const x=$('#tText').value.trim();if(!x&&!pend.length){toast('내용을 적어 주세요');return}D.notes.push({id:'m'+Date.now(),sid:talk,from:'t',kind:$('#tKind').value,text:x,files:pend,at:new Date().toISOString()});pend=[];save();toast('보냈어요 · 학부모님 화면에 보여요');render();return}
  if(t.id==='kSend'){const st=D.students.find(z=>z.code===kid);const x=$('#kText').value.trim();if(!x&&!pend.length){toast('내용을 적어 주세요');return}D.notes.push({id:'m'+Date.now(),sid:st.id,from:'p',kind:'',text:x,files:pend,at:new Date().toISOString()});pend=[];save();toast('선생님께 보냈어요');render();return}
- if(d.alogin){if(($('#aPw').value||'').trim()!=='1111'){toast('비밀번호가 맞지 않아요');return}adminIn=true;toast('어서 오세요, 원장님 :)');render();return}
+ if(d.alogin){if(($('#aPw').value||'').trim()!=='1111'){toast('비밀번호가 맞지 않아요');return}adminIn=true;toast('어서 오세요, 원장님 ^^');render();return}
  if(d.logout){adminIn=false;render();return}
  if(d.tab){qv='';tab=d.tab;talk=null;dsid=null;pend=[];cls='전체';render();scrollTo(0,0);return}
  if(d.cls!==undefined){cls=d.cls;render();return}
