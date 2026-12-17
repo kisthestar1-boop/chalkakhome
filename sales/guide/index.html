@@ -18,6 +18,10 @@ mark{background:var(--yel);padding:0 3px;border-radius:3px;font-weight:700;color
 .ok{background:var(--mint);border-radius:10px;padding:14px 16px;margin-top:22px;font-size:14px}
 .acct{margin-top:22px;border:1.5px dashed #B9BEC8;border-radius:10px;padding:14px 16px;font-size:14.5px}
 .acct span{display:inline-block;min-width:260px;border-bottom:1px solid #9AA0AA;margin-left:8px}
+.sec{font-size:15px;font-weight:800;margin:6px 0 4px;color:var(--ink)}
+.promise{margin-top:26px;font-size:12.5px;color:var(--soft);line-height:1.7}
+.promise b{font-size:13px;color:var(--ink)}
+.promise ul{margin:6px 0 0 18px}
 .foot{margin-top:26px;display:flex;justify-content:space-between;font-size:12.5px;color:var(--soft);border-top:1px solid var(--line);padding-top:12px}
 .pr{display:block;margin:16px auto 0;border:0;background:var(--ink);color:#fff;border-radius:99px;padding:10px 22px;font:700 14px 'Noto Sans KR';cursor:pointer}
 @media(max-width:640px){.page{padding:28px 20px}th{width:96px}.top{flex-direction:column;align-items:flex-start;gap:8px}.to{text-align:left}}
@@ -26,19 +30,26 @@ mark{background:var(--yel);padding:0 3px;border-radius:3px;font-weight:700;color
 <div class="page">
  <div class="top"><div><div class="brand">찰칵홈 · chalkakhome.com</div><h1>홈페이지 이용 안내서</h1></div><div class="to">받는 분<b id="nm">○○학원 대표님</b></div></div>
  <p class="intro">홈페이지를 함께 만들게 되어 감사합니다. 금액과 관리 방법을 한 장에 정리했어요. 읽어 보시고 <b>"확인했어요"</b> 한마디만 남겨 주시면 됩니다.</p>
+ <h2 class="sec">🎁 찰칵홈이 해 드리는 것</h2>
  <table>
-  <tr><th>제작비</th><td>한 곳당 <mark>5만 원</mark> (12/31까지 연말 이벤트) · 홈페이지 오픈 전에 입금해 주세요.<br><span id="sites" style="color:var(--soft)"></span></td></tr>
-  <tr><th>관리비</th><td>처음 <mark>2개월 무료</mark>, 그 뒤 한 곳당 <mark>월 1만 원</mark> (매달 정해진 날 입금)<br><b>최소 6개월 이용</b> (무료 2개월 포함)<br><span style="color:var(--soft)">관리비에는 홈페이지 주소 유지·서버·보안·수정이 모두 들어 있어요.</span></td></tr>
-  <tr><th>수정</th><td>공지·사진·시간표 같은 <b>작은 수정은 횟수 상관없이</b> 말씀만 주시면 바로 고쳐 드려요.<br>새 페이지 추가 같은 큰 작업은 미리 견적을 드리고 진행해요.</td></tr>
-  <tr><th>관리비가 밀리면</th><td>1개월 밀리면 수정이 잠시 멈추고, <b>2개월 넘게 밀리면 홈페이지를 잠시 닫을 수 있어요.</b> 입금해 주시면 바로 다시 열어 드려요.</td></tr>
-  <tr><th>그만두실 때</th><td>한 달 전에 말씀해 주세요. 6개월 전에 그만두시면 무료로 드린 2개월분(한 곳당 2만 원)만 정산해요. 찰칵홈 주소의 홈페이지는 닫히고, 원하시면 그동안의 글·사진 자료를 정리해 드려요.</td></tr>
-  <tr><th>사진·글 / 디자인</th><td>학원이 주신 사진과 글은 학원 것이에요. 홈페이지 디자인과 코드는 찰칵홈 것이고, 제작 사례로 소개할 수 있어요 (원하지 않으시면 말씀해 주세요).</td></tr>
-  <tr><th>상담 신청</th><td>홈페이지로 들어온 상담 신청은 대표님 메일로 바로 가요. 찰칵홈은 학부모님 연락처를 따로 보관하지 않아요.</td></tr>
-  <tr><th>환불</th><td>시안은 무료로 보시고 결정하시면 돼요. 오픈 후에는 제작비 환불이 어려워요.</td></tr>
+  <tr><th>제작비</th><td>한 곳당 <mark>5만 원</mark> (12/31까지 연말 이벤트)<br><span id="sites" style="color:var(--soft)"></span></td></tr>
+  <tr><th>관리비</th><td>처음 <mark>2개월 무료</mark>, 그 뒤 한 곳당 <mark>월 1만 원</mark><br><span style="color:var(--soft)">주소 유지·서버·보안·수정이 모두 들어 있어요.</span></td></tr>
+  <tr><th>수정</th><td>공지·사진·시간표 같은 <b>작은 수정은 횟수 상관없이</b> 말씀만 주시면 바로 고쳐 드려요.<br><span style="color:var(--soft)">새 페이지 추가 같은 큰 작업은 미리 견적을 드려요.</span></td></tr>
+  <tr><th>상담 신청</th><td>홈페이지로 들어온 상담 신청은 대표님 메일로 바로 가요. 학부모님 연락처는 찰칵홈이 따로 보관하지 않아요.</td></tr>
+  <tr><th>사진·글</th><td>학원이 주신 사진과 글은 학원 것이에요.</td></tr>
   <tr><th>영수증</th><td>필요하시면 세금계산서나 현금영수증을 발행해 드려요.</td></tr>
  </table>
  <div class="acct"><b>입금 계좌</b><span>&nbsp;</span><br><small style="color:var(--soft)">입금자명은 학원 이름으로 해 주시면 확인이 빨라요.</small></div>
  <div class="ok">✅ 순서: 시안 확인 → 수정 → "이대로 쓸게요" → 이 안내서 확인 → 제작비 입금 → 홈페이지 오픈</div>
+ <div class="promise"><b>🤝 함께 지키는 약속</b>
+  <ul>
+   <li>제작비는 홈페이지 오픈 전에 입금해 주세요. 시안은 무료로 보시고 결정하시면 되고, 오픈 후에는 제작비 환불이 어려워요.</li>
+   <li>관리비는 매달 정해진 날 입금해 주세요. 기본 이용 기간은 6개월(무료 2개월 포함)이에요. 그 전에 그만두시면 무료 2개월분(한 곳당 2만 원)만 정산해요.</li>
+   <li>입금이 늦어지면 수정이 잠시 쉬어 가요. 2개월 넘게 늦어지면 홈페이지도 잠시 쉬고, 입금하시면 바로 다시 열려요.</li>
+   <li>그만두실 때는 한 달 전에 말씀해 주세요. 찰칵홈 주소의 홈페이지는 닫히고, 원하시면 글·사진 자료를 정리해 드려요.</li>
+   <li>홈페이지 디자인과 코드는 찰칵홈이 만든 것이라 제작 사례로 소개할 수 있어요. 원하지 않으시면 말씀해 주세요.</li>
+  </ul>
+ </div>
  <div class="foot"><span>찰칵홈 (리브 드 보떼) · 문의 kisthestar1@gmail.com · 인스타 @chalkak.home</span><span id="dt"></span></div>
 </div>
 <button class="pr" onclick="print()">🖨 인쇄 / PDF로 저장</button>
