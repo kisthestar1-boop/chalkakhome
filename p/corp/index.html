@@ -25,12 +25,13 @@ header .in{height:84px;display:flex;align-items:center;gap:40px}
 .logo .mk{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--sky));display:grid;place-items:center}
 .logo b{font-size:26px;font-weight:800;letter-spacing:-.02em}
 .logo small{display:block;font-size:10.5px;letter-spacing:.24em;opacity:.75;font-weight:600}
-.lg-mk{width:42px;height:42px;flex:none}
-.lg-wm{display:flex;flex-direction:column;line-height:1}
-.lg-en{font-size:25px;font-weight:300;letter-spacing:.16em}
-.lg-en b{font-weight:800}
-.lg-ko{margin-top:5px;font-size:11px;font-weight:600;letter-spacing:.42em;opacity:.65}
-@media(max-width:680px){.lg-mk{width:32px;height:32px}.lg-en{font-size:19px}}
+.lg-mk{width:40px;height:40px;flex:none}
+.lg-en{font-size:24px;font-weight:800;letter-spacing:.07em;line-height:1}
+.lg-en i{font-style:normal;background:linear-gradient(90deg,#4fa3ff,#53d2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header.solid .lg-en i{background:linear-gradient(90deg,#1d6fff,#2fb4ff);-webkit-background-clip:text;background-clip:text}
+.lg-bar{animation:lgb 4.5s ease-in-out infinite;transform-origin:22px 22px}
+@keyframes lgb{0%,100%{opacity:1}50%{opacity:.55}}
+@media(max-width:680px){.lg-mk{width:34px;height:34px}.lg-en{font-size:20px}}
 .gnb{display:flex;gap:6px;margin-left:auto}
 .gnb>li{list-style:none;position:relative}
 .gnb>li>a{display:block;padding:30px 22px;color:#fff;font-weight:600;font-size:16.5px}
@@ -141,28 +142,45 @@ section{padding:130px 0}
 
 /* products */
 .pd .track{display:flex;gap:24px;transition:transform .7s ease}
-.pd .vp{overflow:hidden}
-.card{flex:0 0 calc((100% - 72px)/4);border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#fff;transition:box-shadow .3s}
-.card:hover{box-shadow:0 18px 40px rgba(10,26,51,.12)}
-.card .im{aspect-ratio:4/3;overflow:hidden;background:var(--bg)}
-.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
-.card:hover .im img{transform:scale(1.04)}
-.card .tx{padding:24px 24px 28px}
-.card .cat{font-size:12.5px;font-weight:800;color:var(--blue);letter-spacing:.08em}
-.card h3{margin-top:8px;font-size:20px;font-weight:800;letter-spacing:-.02em}
-.card p{margin-top:10px;color:var(--soft);font-size:14.5px;line-height:1.65}
-.card .more{margin-top:18px;display:inline-block;font-size:14px;font-weight:700;color:var(--ink);border-bottom:1.5px solid var(--ink);padding-bottom:2px}
+.pd .vp{overflow:hidden;padding:6px 4px 40px;margin:-6px -4px -40px}
+.card{flex:0 0 calc((100% - 72px)/4);border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--line),0 10px 30px rgba(10,26,51,.06);transition:box-shadow .4s,transform .4s}
+.card:hover{box-shadow:0 1px 0 var(--line),0 22px 46px rgba(10,26,51,.14);transform:translateY(-3px)}
+.card .im{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--navy)}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform 1s ease;filter:saturate(.85)}
+.card .im:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,19,38,0) 45%,rgba(7,19,38,.55))}
+.card:hover .im img{transform:scale(1.05)}
+.card .code{position:absolute;left:18px;bottom:16px;z-index:1;color:#fff;font-size:22px;font-weight:800;letter-spacing:.02em}
+.card .tx{padding:22px 22px 22px}
+.card .cat{font-size:11.5px;font-weight:800;color:var(--blue);letter-spacing:.16em}
+.card h3{margin-top:8px;font-size:19px;font-weight:700;letter-spacing:-.02em}
+.card p{margin-top:8px;color:var(--soft);font-size:14px;line-height:1.65;min-height:46px}
+.card .ft{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card .chips{display:flex;gap:6px;flex-wrap:wrap}
+.card .chips i{font-style:normal;font-size:12px;font-weight:600;color:var(--navy);background:var(--bg);border-radius:999px;padding:5px 10px}
+.card .go{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:15px;transition:background .3s,color .3s,border-color .3s}
+.card:hover .go{background:var(--blue);border-color:var(--blue);color:#fff}
 
-.proc{background:var(--navy2);color:#fff}.proc .eyebrow{color:var(--sky)}
-.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(255,255,255,.14)}
-.ps{position:relative;padding:40px 30px 10px 0;margin-right:30px}
-.ps:not(:last-child):after{content:"";position:absolute;right:-15px;top:40px;bottom:10px;width:1px;background:rgba(255,255,255,.12)}
-.ps .no{font-size:13px;font-weight:800;color:var(--sky);letter-spacing:.1em}
-.ps svg{width:46px;height:46px;color:#fff;margin:22px 0 20px;opacity:.9}
-.ps h3{font-size:21px;font-weight:800}
-.ps p{margin-top:10px;color:rgba(255,255,255,.7);font-size:15px;line-height:1.7}
-@media(max-width:1100px){.pg{grid-template-columns:1fr 1fr}.ps:nth-child(2):after{display:none}}
-@media(max-width:680px){.pg{grid-template-columns:1fr}.ps{margin:0;padding:28px 0 4px}.ps:after{display:none}}
+.proc{position:relative;color:#fff;background:radial-gradient(900px 420px at 80% 0%,rgba(47,123,255,.22),transparent 60%),radial-gradient(700px 380px at 0% 100%,rgba(83,210,255,.12),transparent 60%),#081a36;overflow:hidden}
+.proc:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
+.proc .wrap{position:relative}.proc .eyebrow{color:var(--sky)}
+.proc .h2 em{font-style:normal;background:linear-gradient(90deg,#7cc4ff,#53d2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pipe{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:10px}
+.rail{position:absolute;left:12%;right:12%;top:74px;height:2px;background:linear-gradient(90deg,rgba(83,210,255,.15),rgba(83,210,255,.45),rgba(83,210,255,.15));overflow:hidden}
+.pulse{position:absolute;top:-1px;left:-20%;width:20%;height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,#8fe3ff,transparent);filter:blur(.5px);animation:pulse 5s linear infinite}
+@keyframes pulse{to{left:100%}}
+.ps{position:relative;text-align:center;padding:30px 14px 30px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(6px);transition:border-color .4s,transform .4s}
+.ps:hover{border-color:rgba(83,210,255,.45);transform:translateY(-4px)}
+.ps .node{width:88px;height:88px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:#0b2246;border:1px solid rgba(83,210,255,.5);box-shadow:0 0 0 8px rgba(83,210,255,.06),0 0 32px rgba(47,123,255,.35);position:relative;z-index:1}
+.ps .node svg{width:36px;height:36px;color:#9fe0ff}
+.ps .no{display:block;margin-top:22px;font-size:12px;font-weight:800;letter-spacing:.24em;color:var(--sky)}
+.ps h3{margin-top:8px;font-size:21px;font-weight:700}
+.ps p{margin:10px auto 0;max-width:230px;color:rgba(255,255,255,.66);font-size:14.5px;line-height:1.7;min-height:50px}
+.ps .mt{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08)}
+.ps .mt b{font-size:34px;font-weight:200;letter-spacing:-.03em}
+.ps .mt small{margin-left:6px;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--sky);text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+@media(max-width:1100px){.pipe{grid-template-columns:1fr 1fr}.rail{display:none}}
+@media(max-width:680px){.pipe{grid-template-columns:1fr}}
 /* news */
 .news{background:var(--bg)}
 .ng{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
@@ -204,7 +222,7 @@ footer .f2{padding-top:26px;display:flex;justify-content:space-between;gap:20px;
 
 <header id="hd">
   <div class="wrap in">
-    <a href="#top" class="logo"><svg class="lg-mk" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F7BFF"/><stop offset="1" stop-color="#53D2FF"/></linearGradient></defs><path d="M33.5 13.5A15 15 0 1 0 35 20" fill="none" stroke="url(#lgG)" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="20" r="6.2" fill="url(#lgG)"/><circle cx="33.6" cy="9.2" r="2.4" fill="#53D2FF"/></svg><span class="lg-wm"><span class="lg-en"><b>SEON</b>TECH</span><span class="lg-ko">세온테크</span></span></a>
+    <a href="#top" class="logo"><svg class="lg-mk" viewBox="0 0 44 44" aria-hidden="true"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F7BFF"/><stop offset="1" stop-color="#53D2FF"/></linearGradient></defs><path d="M34 10A15 15 0 0 0 8 18" fill="none" stroke="url(#lgG)" stroke-width="4" stroke-linecap="round"/><path d="M10 34A15 15 0 0 0 36 26" fill="none" stroke="url(#lgG)" stroke-width="4" stroke-linecap="round"/><rect x="11" y="20" width="22" height="4" rx="2" fill="currentColor" class="lg-bar"/></svg><span class="lg-en">SEON<i>TECH</i></span></a>
     <ul class="gnb">
       <li><a href="#biz" data-en="Business">사업영역</a><div class="sub"><a href="#biz" data-en="EV Battery">2차전지</a><a href="#biz" data-en="Automotive">자동차</a><a href="#biz" data-en="Electronics">전자·반도체</a><a href="#biz" data-en="Shipbuilding">조선·중공업</a><a href="#biz" data-en="R&amp;D">연구·시험</a></div></li>
       <li><a href="#pd" data-en="Products">제품소개</a><div class="sub"><a href="#pd" data-en="Vision Inspection">비전 검사 시스템</a><a href="#pd" data-en="Weld Monitoring">용접 품질 모니터링</a><a href="#pd" data-en="Precision Measuring">정밀 측정 장비</a><a href="#pd" data-en="Smart Factory">스마트 팩토리 솔루션</a></div></li>
@@ -221,7 +239,7 @@ footer .f2{padding-top:26px;display:flex;justify-content:space-between;gap:20px;
 
 <div class="sitemap" id="sm">
   <div class="wrap">
-    <div class="top"><a class="logo" href="#top"><svg class="lg-mk" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F7BFF"/><stop offset="1" stop-color="#53D2FF"/></linearGradient></defs><path d="M33.5 13.5A15 15 0 1 0 35 20" fill="none" stroke="url(#lgG)" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="20" r="6.2" fill="url(#lgG)"/><circle cx="33.6" cy="9.2" r="2.4" fill="#53D2FF"/></svg><span class="lg-wm"><span class="lg-en"><b>SEON</b>TECH</span><span class="lg-ko">세온테크</span></span></a><button class="x" id="smx" aria-label="닫기">×</button></div>
+    <div class="top"><a class="logo" href="#top"><svg class="lg-mk" viewBox="0 0 44 44" aria-hidden="true"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F7BFF"/><stop offset="1" stop-color="#53D2FF"/></linearGradient></defs><path d="M34 10A15 15 0 0 0 8 18" fill="none" stroke="url(#lgG)" stroke-width="4" stroke-linecap="round"/><path d="M10 34A15 15 0 0 0 36 26" fill="none" stroke="url(#lgG)" stroke-width="4" stroke-linecap="round"/><rect x="11" y="20" width="22" height="4" rx="2" fill="currentColor" class="lg-bar"/></svg><span class="lg-en">SEON<i>TECH</i></span></a><button class="x" id="smx" aria-label="닫기">×</button></div>
     <div class="cols">
       <div><h4 data-en="Business">사업영역</h4><a href="#biz">2차전지</a><a href="#biz">자동차</a><a href="#biz">전자·반도체</a><a href="#biz">조선·중공업</a><a href="#biz">연구·시험</a></div>
       <div><h4 data-en="Products">제품소개</h4><a href="#pd">비전 검사 시스템</a><a href="#pd">용접 품질 모니터링</a><a href="#pd">정밀 측정 장비</a><a href="#pd">스마트 팩토리 솔루션</a></div>
@@ -291,25 +309,20 @@ footer .f2{padding-top:26px;display:flex;justify-content:space-between;gap:20px;
       <div class="ctrl"><button class="arw" id="pp" aria-label="이전">←</button><span><b id="pn">01</b> / <span id="pt">02</span></span><button class="arw" id="pnx" aria-label="다음">→</button></div>
     </div>
     <div class="vp fade"><div class="track" id="tr">
-      <a class="card" href="#ct"><div class="im"><img src="https://images.pexels.com/photos/36522038/pexels-photo-36522038.jpeg?auto=compress&w=800" alt="비전 검사 장비" loading="lazy"></div><div class="tx"><span class="cat">VISION</span><h3>SV-3000 비전 검사 시스템</h3><p>초당 240장 촬영, AI 판정으로 0.01mm 결함까지 잡아냅니다.</p><span class="more">자세히 보기</span></div></a>
-      <a class="card" href="#ct"><div class="im"><img src="https://images.pexels.com/photos/27630177/pexels-photo-27630177.jpeg?auto=compress&w=800" alt="용접 작업" loading="lazy"></div><div class="tx"><span class="cat">WELDING</span><h3>WM-500 용접 품질 모니터</h3><p>레이저·아크·스폿 용접의 신호를 실시간 분석해 불량을 즉시 알립니다.</p><span class="more">자세히 보기</span></div></a>
-      <a class="card" href="#ct"><div class="im"><img src="https://images.pexels.com/photos/8865187/pexels-photo-8865187.jpeg?auto=compress&w=800" alt="정밀 가공 측정" loading="lazy"></div><div class="tx"><span class="cat">MEASURING</span><h3>PM-120 정밀 측정 장비</h3><p>부품 치수와 표면 상태를 비접촉으로 빠르게 측정합니다.</p><span class="more">자세히 보기</span></div></a>
-      <a class="card" href="#ct"><div class="im"><img src="https://images.pexels.com/photos/32845700/pexels-photo-32845700.jpeg?auto=compress&w=800" alt="통합 관제실" loading="lazy"></div><div class="tx"><span class="cat">SOLUTION</span><h3>S-Link 스마트 팩토리</h3><p>라인별 검사 데이터를 한 화면에 모아 품질 이력을 추적합니다.</p><span class="more">자세히 보기</span></div></a>
-      <a class="card" href="#ct"><div class="im"><img src="https://images.pexels.com/photos/3520692/pexels-photo-3520692.jpeg?auto=compress&w=800" alt="회로 기판" loading="lazy"></div><div class="tx"><span class="cat">VISION</span><h3>SV-PCB 기판 검사기</h3><p>솔더링 누락·브릿지 불량을 자동으로 분류합니다.</p><span class="more">자세히 보기</span></div></a>
-      <a class="card" href="#ct"><div class="im"><img src="https://images.pexels.com/photos/6804258/pexels-photo-6804258.jpeg?auto=compress&w=800" alt="철강 공정" loading="lazy"></div><div class="tx"><span class="cat">THERMAL</span><h3>TH-90 열화상 공정 감시</h3><p>고온 공정의 온도 분포를 감시해 설비 이상을 미리 알립니다.</p><span class="more">자세히 보기</span></div></a>
+      <a class="card" href="#ct"><div class="im"><img src="https://images.pexels.com/photos/36522038/pexels-photo-36522038.jpeg?auto=compress&w=800" alt="비전 검사 장비" loading="lazy"><span class="code">SV-3000</span></div><div class="tx"><span class="cat">VISION INSPECTION</span><h3>비전 검사 시스템</h3><p>초당 240장 촬영, AI 판정으로 0.01mm 결함까지 잡아냅니다.</p><div class="ft"><span class="chips"><i>240 fps</i><i>0.01 mm</i></span><span class="go" aria-hidden="true">→</span></div></div></a>
+      <a class="card" href="#ct"><div class="im"><img src="https://images.pexels.com/photos/27630177/pexels-photo-27630177.jpeg?auto=compress&w=800" alt="용접 작업" loading="lazy"><span class="code">WM-500</span></div><div class="tx"><span class="cat">WELD MONITORING</span><h3>용접 품질 모니터</h3><p>레이저·아크·스폿 용접의 신호를 실시간 분석해 불량을 즉시 알립니다.</p><div class="ft"><span class="chips"><i>Laser · Arc</i><i>실시간 분석</i></span><span class="go" aria-hidden="true">→</span></div></div></a>
+      <a class="card" href="#ct"><div class="im"><img src="https://images.pexels.com/photos/8865187/pexels-photo-8865187.jpeg?auto=compress&w=800" alt="정밀 가공 측정" loading="lazy"><span class="code">PM-120</span></div><div class="tx"><span class="cat">PRECISION MEASURING</span><h3>정밀 측정 장비</h3><p>부품 치수와 표면 상태를 비접촉으로 빠르게 측정합니다.</p><div class="ft"><span class="chips"><i>비접촉</i><i>±1 µm</i></span><span class="go" aria-hidden="true">→</span></div></div></a>
+      <a class="card" href="#ct"><div class="im"><img src="https://images.pexels.com/photos/32845700/pexels-photo-32845700.jpeg?auto=compress&w=800" alt="통합 관제실" loading="lazy"><span class="code">S-Link</span></div><div class="tx"><span class="cat">DATA PLATFORM</span><h3>스마트 팩토리</h3><p>라인별 검사 데이터를 한 화면에 모아 품질 이력을 추적합니다.</p><div class="ft"><span class="chips"><i>라인 통합</i><i>품질 이력</i></span><span class="go" aria-hidden="true">→</span></div></div></a>
+      <a class="card" href="#ct"><div class="im"><img src="https://images.pexels.com/photos/3520692/pexels-photo-3520692.jpeg?auto=compress&w=800" alt="회로 기판" loading="lazy"><span class="code">SV-PCB</span></div><div class="tx"><span class="cat">PCB INSPECTION</span><h3>기판 검사기</h3><p>솔더링 누락·브릿지 불량을 자동으로 분류합니다.</p><div class="ft"><span class="chips"><i>자동 분류</i><i>AOI</i></span><span class="go" aria-hidden="true">→</span></div></div></a>
+      <a class="card" href="#ct"><div class="im"><img src="https://images.pexels.com/photos/6804258/pexels-photo-6804258.jpeg?auto=compress&w=800" alt="철강 공정" loading="lazy"><span class="code">TH-90</span></div><div class="tx"><span class="cat">THERMAL MONITORING</span><h3>열화상 공정 감시</h3><p>고온 공정의 온도 분포를 감시해 설비 이상을 미리 알립니다.</p><div class="ft"><span class="chips"><i>-20~1500℃</i><i>이상 경보</i></span><span class="go" aria-hidden="true">→</span></div></div></a>
     </div></div>
   </div>
 </section>
 
 <section class="proc" id="proc">
   <div class="wrap">
-    <div class="head fade"><div><span class="eyebrow">How it works</span><h2 class="h2" data-en="From capture to report, in one flow">촬영부터 보고까지,<br>멈추지 않는 품질 흐름</h2></div></div>
-    <div class="pg fade">
-      <div class="ps"><span class="no">01</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="14" width="36" height="24" rx="4"/><circle cx="24" cy="26" r="7"/><path d="M16 14l3-5h10l3 5"/></svg><h3>고속 촬영</h3><p>라인 속도에 맞춰 초당 240장을 놓치지 않고 찍습니다.</p></div>
-      <div class="ps"><span class="no">02</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 6l15 8.5v17L24 40 9 31.5v-17z"/><path d="M24 23v17M24 23l15-8.5M24 23L9 14.5"/></svg><h3>AI 판정</h3><p>학습된 모델이 0.01초 안에 양품·불량을 가려냅니다.</p></div>
-      <div class="ps"><span class="no">03</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 8v20M14 18l10 10 10-10"/><path d="M8 34v6h32v-6"/></svg><h3>즉시 배출</h3><p>불량품은 설비와 연동해 그 자리에서 라인 밖으로 뺍니다.</p></div>
-      <div class="ps"><span class="no">04</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="32" height="32" rx="4"/><path d="M15 31V22M24 31V16M33 31v-6"/></svg><h3>품질 리포트</h3><p>모든 검사 기록이 S-Link에 쌓여 고객사 감사에 바로 씁니다.</p></div>
-    </div>
+    <div class="head fade"><div><span class="eyebrow">How it works</span><h2 class="h2" data-en="From capture to report, in one flow">촬영부터 보고까지,<br><em>0.01초의 품질 파이프라인</em></h2></div></div>
+    <div class="pipe fade"><div class="rail"><i class="pulse"></i></div><div class="ps"><div class="node"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="14" width="36" height="24" rx="4"/><circle cx="24" cy="26" r="7"/><path d="M16 14l3-5h10l3 5"/></svg></div><span class="no">01</span><h3>고속 촬영</h3><p>라인 속도에 맞춰 초당 240장을 놓치지 않고 찍습니다.</p><div class="mt"><b>240</b><small>fps</small></div></div><div class="ps"><div class="node"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 6l15 8.5v17L24 40 9 31.5v-17z"/><path d="M24 23v17M24 23l15-8.5M24 23L9 14.5"/></svg></div><span class="no">02</span><h3>AI 판정</h3><p>학습된 모델이 0.01초 안에 양품과 불량을 가려냅니다.</p><div class="mt"><b>0.01</b><small>sec</small></div></div><div class="ps"><div class="node"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 8v20M14 18l10 10 10-10"/><path d="M8 34v6h32v-6"/></svg></div><span class="no">03</span><h3>즉시 배출</h3><p>불량품은 설비와 연동해 그 자리에서 라인 밖으로 뺍니다.</p><div class="mt"><b>100</b><small>% auto</small></div></div><div class="ps"><div class="node"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="32" height="32" rx="4"/><path d="M15 31V22M24 31V16M33 31v-6"/></svg></div><span class="no">04</span><h3>품질 리포트</h3><p>모든 검사 기록이 S-Link에 쌓여 고객사 감사에 바로 씁니다.</p><div class="mt"><b>24</b><small>h log</small></div></div></div>
   </div>
 </section>
 
@@ -317,8 +330,8 @@ footer .f2{padding-top:26px;display:flex;justify-content:space-between;gap:20px;
   <div class="wrap">
     <div class="head fade"><div><span class="eyebrow">News Room</span><h2 class="h2" data-en="News Room">세온테크 소식</h2></div><a class="btn" style="border:1.5px solid var(--ink);padding:12px 22px;font-size:15px" href="#news">전체 보기 →</a></div>
     <div class="ng fade">
-      <a class="nc" href="#news"><div class="im"><img src="https://images.pexels.com/photos/7644016/pexels-photo-7644016.jpeg?auto=compress&w=800" alt="계약 협의" loading="lazy"></div><div class="tx"><span class="dt">2026.12.10</span><h3>유럽 배터리 기업과 비전 검사 장비 공급 계약 체결</h3><p>헝가리 신규 공장 6개 라인에 SV-3000을 공급하며 유럽 시장 진출을 본격화합니다.</p><span class="more">자세히 보기 →</span></div></a>
-      <a class="nc" href="#news"><div class="im"><img src="https://images.pexels.com/photos/7964215/pexels-photo-7964215.jpeg?auto=compress&w=800" alt="엔지니어" loading="lazy"></div><div class="tx"><span class="dt">2026.11.24</span><h3>‘스마트 제조 혁신 대상’ 산업부 장관상 수상</h3><p>용접 품질 데이터 플랫폼 S-Link가 현장 적용 성과를 인정받았습니다.</p><span class="more">자세히 보기 →</span></div></a>
+      <a class="nc" href="#news"><div class="im"><img src="https://images.pexels.com/photos/5554948/pexels-photo-5554948.jpeg?auto=compress&w=800" alt="배터리 셀 생산 라인" loading="lazy"></div><div class="tx"><span class="dt">2026.12.10</span><h3>유럽 배터리 기업과 비전 검사 장비 공급 계약 체결</h3><p>헝가리 신규 공장 6개 라인에 SV-3000을 공급하며 유럽 시장 진출을 본격화합니다.</p><span class="more">자세히 보기 →</span></div></a>
+      <a class="nc" href="#news"><div class="im"><img src="https://images.pexels.com/photos/32529354/pexels-photo-32529354.jpeg?auto=compress&w=800" alt="품질 데이터 관제 패널" loading="lazy"></div><div class="tx"><span class="dt">2026.11.24</span><h3>‘스마트 제조 혁신 대상’ 산업부 장관상 수상</h3><p>용접 품질 데이터 플랫폼 S-Link가 현장 적용 성과를 인정받았습니다.</p><span class="more">자세히 보기 →</span></div></a>
       <a class="nc" href="#news"><div class="im"><img src="https://images.pexels.com/photos/7178310/pexels-photo-7178310.jpeg?auto=compress&w=800" alt="공장 전경" loading="lazy"></div><div class="tx"><span class="dt">2026.10.30</span><h3>김해 제2공장 준공 · 생산 능력 2배 확대</h3><p>늘어나는 수주에 맞춰 조립·시험 라인을 새로 갖췄습니다.</p><span class="more">자세히 보기 →</span></div></a>
     </div>
   </div>
@@ -339,7 +352,7 @@ footer .f2{padding-top:26px;display:flex;justify-content:space-between;gap:20px;
 <footer>
   <div class="wrap">
     <div class="f1">
-      <a class="logo" href="#top"><svg class="lg-mk" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F7BFF"/><stop offset="1" stop-color="#53D2FF"/></linearGradient></defs><path d="M33.5 13.5A15 15 0 1 0 35 20" fill="none" stroke="url(#lgG)" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="20" r="6.2" fill="url(#lgG)"/><circle cx="33.6" cy="9.2" r="2.4" fill="#53D2FF"/></svg><span class="lg-wm"><span class="lg-en"><b>SEON</b>TECH</span><span class="lg-ko">세온테크</span></span></a>
+      <a class="logo" href="#top"><svg class="lg-mk" viewBox="0 0 44 44" aria-hidden="true"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F7BFF"/><stop offset="1" stop-color="#53D2FF"/></linearGradient></defs><path d="M34 10A15 15 0 0 0 8 18" fill="none" stroke="url(#lgG)" stroke-width="4" stroke-linecap="round"/><path d="M10 34A15 15 0 0 0 36 26" fill="none" stroke="url(#lgG)" stroke-width="4" stroke-linecap="round"/><rect x="11" y="20" width="22" height="4" rx="2" fill="currentColor" class="lg-bar"/></svg><span class="lg-en">SEON<i>TECH</i></span></a>
       <div class="sns"><a href="#top">IN</a><a href="#top">YT</a><a href="#top">BL</a></div>
     </div>
     <div class="f2">
