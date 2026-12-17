@@ -149,8 +149,12 @@ header .btn{height:42px;font-size:14.5px;padding:0 18px}
 .tbl div:last-child{border-bottom:0}
 .tbl dt{font-weight:700;color:var(--pine)}
 .tbl mark{background:#FFE7A3;padding:0 4px;border-radius:4px;font-weight:700}
+.tbl .ln{display:inline-block;white-space:nowrap}
+.tbl .pill{display:inline-block;white-space:nowrap;color:#fff;background:#D9534F;border-radius:7px;padding:1px 9px;line-height:1.55}
+.tbl .warn{display:block;margin-top:4px;color:#B03A2E;font-weight:700}
 .seats{background:var(--pine);color:#fff;border-radius:22px;padding:28px}
 .seats h3{font-family:'Noto Serif KR',serif;font-size:22px}
+.seats .sh{font-size:24px}
 .seats .slots{display:flex;gap:6px;margin:18px 0 8px}
 .seats .slots i{flex:1;height:34px;border-radius:8px;background:rgba(255,255,255,.12);display:grid;place-items:center;font-style:normal;font-size:16px}
 .seats .slots i.on{background:var(--sun)}
@@ -206,7 +210,10 @@ footer .made{margin-top:12px;opacity:.6;font-size:12px}
  .ld{grid-template-columns:1fr}.ld .ph{aspect-ratio:4/3.4}
  .bar{display:flex}
  header .btn{display:none}
- .tbl div{grid-template-columns:86px 1fr}
+ .tbl{padding:6px 18px}
+ .tbl div{grid-template-columns:70px 1fr;gap:10px;padding:14px 0;font-size:15px}
+ .seats .sh{font-size:clamp(16px,5.2vw,24px)}
+ .tbl .ln{display:block}.tbl .dot{display:none}
 }
 @media(prefers-reduced-motion:reduce){.badge{animation:none}.reveal{opacity:1;transform:none;transition:none}}
 </style>
@@ -347,17 +354,17 @@ footer .made{margin-top:12px;opacity:.6;font-size:12px}
   <p class="lead">2년 연속 참가를 바탕으로 미국 캠프 측에서 정원 9명까지 자리를 더 확보해 주었어요. 남은 자리만 선착순으로 모집합니다.</p>
   <div class="rc">
    <dl class="tbl">
-    <div><dt>캠프 일정</dt><dd>2027년 7월 16일(금) ~ 8월 1일(일) · <mark>17일</mark></dd></div>
-    <div><dt>장소</dt><dd>미국 미네소타 · 현지 캠프 2곳 + 주말 문화체험</dd></div>
+    <div><dt>캠프 일정</dt><dd><span class="ln">2027년 7월 16일(금)</span> <span class="ln">~ 8월 1일(일) <mark>17일</mark></span></dd></div>
+    <div><dt>장소</dt><dd><span class="ln"><b>미국 미네소타</b></span><span class="dot"> · </span><span class="ln">현지 캠프 2곳 + 주말 문화체험</span></dd></div>
     <div><dt>대상</dt><dd>초등 4학년 ~ 중학 3학년</dd></div>
     <div><dt>출발</dt><dd>부산 출발</dd></div>
-    <div><dt>모집 인원</dt><dd>총 정원 9명 중 <b style="color:#fff;background:#D9534F;border-radius:6px;padding:1px 8px">남은 자리 <span class="leftn">5</span>석</b> · 선착순</dd></div>
-    <div><dt>모집 마감</dt><dd><mark>2027년 2월 28일</mark> <b style="color:#D9534F">(마감까지 <span class="dd2">D-</span>)</b><br><span style="color:#B03A2E;font-weight:700">⚠ 정원이 차면 마감일 전이라도 바로 마감돼요</span></dd></div>
-    <div><dt>참가 비용</dt><dd>정규 등록 금액 적용 · 상담 시 자세히 안내드려요</dd></div>
-    <div><dt>인솔</dt><dd>Weston 원장 & 신혜민 대표 부부 직접 인솔</dd></div>
+    <div><dt>모집 인원</dt><dd><span class="ln"><b class="pill">남은 자리 <span class="leftn">5</span>석</b></span> <span class="ln">총 정원 9명 · 선착순</span></dd></div>
+    <div><dt>모집 마감</dt><dd><span class="ln"><mark>2027년 2월 28일</mark> <b class="pill dd2">D-</b></span><span class="ln warn">⚠ 정원이 차면 먼저 마감돼요</span></dd></div>
+    <div><dt>참가 비용</dt><dd><span class="ln">정규 등록 금액 적용</span><span class="dot"> · </span><span class="ln">상담 시 자세히 안내드려요</span></dd></div>
+    <div><dt>인솔</dt><dd><span class="ln">Weston 원장 &amp; 신혜민 대표</span> <span class="ln">부부 직접 인솔</span></dd></div>
    </dl>
    <div class="seats">
-    <h3 style="font-size:24px">정원 9명 중 <span id="left" style="color:#1F3D2E;background:var(--sun);border-radius:10px;padding:0 10px;font-size:30px">5자리</span> 남았어요</h3>
+    <h3 class="sh">정원 9명 중 <span id="left" style="color:#1F3D2E;background:var(--sun);border-radius:10px;padding:0 .35em;font-size:1.25em;white-space:nowrap">5자리</span> 남았어요</h3>
     <div class="slots" id="slots"></div>
     <div style="display:flex;justify-content:space-between;font-size:12px;opacity:.8;margin-top:6px"><span>● 예약 완료</span><span>○ 남은 자리</span></div>
     <div style="margin-top:14px;display:grid;gap:8px">
