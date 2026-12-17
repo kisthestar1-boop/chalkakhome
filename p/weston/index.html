@@ -583,7 +583,7 @@ document.getElementById('f').addEventListener('submit',e=>{
   e.preventDefault();
   const n=document.getElementById('n').value.trim(),a=document.getElementById('a').value,p=document.getElementById('p').value.trim();
   const body=`[웨스턴 어학원 레벨테스트 신청]\n학생: ${n}\n학년: ${a}\n연락처: ${p}`;
-  try{fetch('https://script.google.com/macros/s/AKfycbz09Pualc3dVyOYhjRIBLY1lVpeZMpi8YMoUFlBcqWjJ30gKJagm0HAhio3rFaIf_E/exec',{method:'POST',keepalive:true,body:JSON.stringify({op:'hpq',site:'weston',f:{kind:(TEST?'🧪[테스트] ':'')+'🍎 웨스턴 어학원 레벨테스트 신청',name:n,contact:p,msg:'학년: '+a}})})}catch(_){}
+  if(TEST)try{fetch('https://script.google.com/macros/s/AKfycbz09Pualc3dVyOYhjRIBLY1lVpeZMpi8YMoUFlBcqWjJ30gKJagm0HAhio3rFaIf_E/exec',{method:'POST',keepalive:true,body:JSON.stringify({op:'hpq',site:'weston',f:{kind:(TEST?'🧪[테스트] ':'')+'🍎 웨스턴 어학원 레벨테스트 신청',name:n,contact:p,msg:'학년: '+a}})})}catch(_){}
   const u='sms:'+SMS_TO+(/iPhone|iPad/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(body);
   const o=document.getElementById('fo');o.style.display='block';o.innerHTML='';
   if(!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)){try{fetch('https://script.google.com/macros/s/AKfycbwi_eOzLR1TIF2mNf2bWZHdq4aVNep68-S-IV7hjEK-IxFfpg2AeNoEmatCEap_eg/exec',{method:'POST',keepalive:true,body:JSON.stringify({site:'weston',test:TEST?1:0,name:n,grade:a,contact:p})})}catch(_){}o.innerHTML='✅ 신청이 접수됐어요. 대표님이 곧 연락드릴게요.<br>급하시면 <a href="tel:01088821707" style="font-weight:700">010-8882-1707</a>로 연락 주세요.';document.getElementById('fb').style.display='none';return}
