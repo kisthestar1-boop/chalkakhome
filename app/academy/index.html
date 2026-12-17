@@ -125,6 +125,9 @@ textarea{min-height:84px;resize:vertical}
 .qg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}.qd{border:1.5px dashed #bbb;border-radius:14px;padding:12px;text-align:center;break-inside:avoid}.qd b{display:block;font-size:17px}.qd small{color:var(--mu);font-size:12px}.qd svg{width:120px;height:120px;display:block;margin:8px auto}
 .qbig{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.qbig button{background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(20,30,40,.06);padding:14px 10px;text-align:left;font-weight:700;font-size:14.5px}.qbig small{display:block;color:var(--mu);font-weight:500;font-size:12px;margin-top:2px}
 @media print{body>*:not(#qc){display:none!important}.qc{position:static}.no-print{display:none}}
+.alr{display:flex;align-items:center;gap:10px;background:#E9F6EE;border:1px solid #BFE3CB;border-radius:16px;padding:10px 12px;margin-bottom:8px}.alr span{font-size:22px}.alr div{flex:1}.alr b{display:block;font-size:14.5px}.alr small{color:var(--mu);font-size:12px}.alr button{color:var(--mu)}
+.pst{max-width:520px;margin:0 auto;text-align:center;border:3px solid #3E8E5A;border-radius:28px;padding:30px 20px}.pa{font-size:22px;font-weight:900;color:#3E7BD6}.pt1{font-size:40px;font-weight:900;margin:6px 0 10px}.pq svg{width:300px;height:300px}.pt2{font-size:24px;font-weight:900;margin-top:8px}.pt3{color:var(--mu);font-size:15px;margin-top:8px;line-height:1.6}
+.ok1{text-align:center;background:#fff;border-radius:26px;padding:40px 20px;margin:20px 0 12px;box-shadow:0 2px 10px rgba(20,30,40,.07)}.ok1 .e{font-size:64px}.ok1 b{display:block;font-size:34px;font-weight:900;margin-top:6px}.ok1 .m{font-size:22px;font-weight:700;color:var(--g);margin-top:6px}.ok1.out .m{color:var(--b)}.ok1.same .m{color:var(--mu)}.ok1 .s{margin-top:14px;color:var(--mu)}
 .pg{display:flex;align-items:center;gap:10px;margin:-4px 0 12px}.pg b{font-size:18px;font-weight:900}.pg span{margin-left:auto;color:var(--mu);font-size:13px}.pgb{width:38px;height:38px;border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(20,30,40,.08);font-size:24px;line-height:1}
 .nh{font-weight:900;font-size:16px;margin:4px 4px 8px}
 .fd{width:100%;display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(20,30,40,.06);padding:12px;margin-bottom:8px;text-align:left}.fd i{font-style:normal;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex:none}.fd div{flex:1;min-width:0}.fd b{display:block;font-size:14px}.fd small{display:block;color:var(--mu);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fd img{width:48px;height:48px;border-radius:10px;object-fit:cover}
@@ -153,7 +156,7 @@ textarea{min-height:84px;resize:vertical}
 <div class="kb"><div class="kv"><video id="kv" playsinline muted></video><div class="kf"></div><small id="kvMsg">카메라를 켜는 중…</small></div>
 <div class="kp"><div class="kd" id="kd">• • • •</div><div class="kk"></div></div></div>
 <div class="kr" id="kr" hidden></div></div>
-<div id="qc" class="qc" hidden><div class="qct no-print"><b>🪪 학생 QR 카드</b><span>잘라서 가방에 달아 주세요</span><button class="btn main sm" style="width:auto" onclick="print()">🖨 인쇄</button><button class="btn line sm" data-qcx="1">닫기</button></div><div class="qg" id="qg"></div></div>
+<div id="qc" class="qc" hidden><div class="qct no-print"><b>🚪 입구 QR</b><span>인쇄해서 입구에 붙여 주세요</span><button class="btn main sm" style="width:auto" onclick="print()">🖨 인쇄</button><button class="btn line sm" data-qcx="1">닫기</button></div><div class="qg" id="qg"></div></div>
 <div id="sm" class="smm" hidden><div class="smb"><b>📱 보내기 전에 확인해 주세요</b><small id="smTo"></small><textarea id="smTx"></textarea><small>문구는 고쳐서 보내셔도 돼요</small><div class="smf"><button class="btn line" data-smx="1">취소</button><button class="btn main" data-smgo="1">보내기</button></div></div></div>
 
 <script>
@@ -251,9 +254,9 @@ function viewHome(){
  return `<div class="kc"><div class="an">${esc($('#acName').textContent)}</div><div class="cn">원장님 · ${+TODAY.slice(5,7)}월 ${+TODAY.slice(8)}일 · 숫자 = 오늘 할 일</div>
  <div class="g4">${AI.map(([ic,t,n,at])=>`<button ${at}>${IC[ic]}${t}${n?`<em>${n}</em>`:''}</button>`).join('')}</div><div class="deco"></div></div>`}
 function viewToday(){const a=D.att[TODAY]||{};const list=D.students.filter(s=>cls==='전체'||s.cls===cls);const c={p:0,l:0,a:0};D.students.forEach(s=>{if(a[s.id])c[a[s.id]]++});
- return `<div class="qbig"><button data-kiosk="1">📲 QR 출석 켜기<small>입구 태블릿·폰에 켜 두면 아이가 찍고 들어가요</small></button><button data-qcard="1">🪪 학생 QR 카드<small>인쇄해서 가방에 달아 주세요</small></button></div><div class="card"><h3>오늘 출결 <span class="sub">${TODAY.slice(5).replace('-','월 ')}일 · 누르면 바로 저장</span></h3>
+ return `<div class="qbig" style="grid-template-columns:1fr"><button data-poster="1">🚪 입구에 붙일 QR 인쇄<small>아이가 폰으로 찍으면 출결이 되고, 학부모님께 바로 알림이 가요</small></button></div><div class="card"><h3>오늘 출결 <span class="sub">${TODAY.slice(5).replace('-','월 ')}일 · 누르면 바로 저장</span></h3>
  ${chips()}${search()}
- ${list.map(s=>`<div class="row" data-nm="${esc(s.name)}"><div class="av">${esc(s.name[0])}</div><div class="nm"><b>${esc(s.name)}</b><small>${esc(s.cls)}${(D.attT[TODAY]||{})[s.id]?` · <span style="color:var(--g);font-weight:700">🕒 ${D.attT[TODAY][s.id]}${((D.attO||{})[TODAY]||{})[s.id]?' → 하원 '+D.attO[TODAY][s.id]:''}</span>`:''}</small></div>
+ ${list.map(s=>`<div class="row" data-nm="${esc(s.name)}"><div class="av">${esc(s.name[0])}</div><div class="nm"><b>${esc(s.name)}</b><small>${esc(s.cls)}${(D.attT[TODAY]||{})[s.id]?` · <span style="color:var(--g);font-weight:700">🕒 ${D.attT[TODAY][s.id]}${((D.attO||{})[TODAY]||{})[s.id]?' → 하원 '+D.attO[TODAY][s.id]:''}</span>${((D.attQ||{})[TODAY]||{})[s.id]?' <span class="tag b">📱 QR 출석</span>':''}`:''}</small></div>
    <div class="att">${['p','l','a'].map(k=>`<button class="${k} ${a[s.id]===k?'on':''}" data-att="${s.id}:${k}">${ATT[k]}</button>`).join('')}</div></div>${a[s.id]==='a'?`<div class="rs">${RS.map(r=>`<button class="${((D.absR[TODAY]||{})[s.id])===r?'on':''}" data-absr="${s.id}:${r}">${r}</button>`).join('')}</div>`:''}`).join('')||'<div class="empty">학생이 없어요</div>'}
  </div>
  ${addOpen?`<div class="card"><h3>👧 학생 추가 <span class="sub">입장 코드는 자동으로 만들어져요</span></h3><div class="form">
@@ -356,7 +359,8 @@ function viewKid(){
  const ld=dys[0],pn=posts[0],ne=D.events.filter(e=>e.date>=TODAY&&(e.cls==='전체'||e.cls===s.cls)).sort((a,b)=>a.date.localeCompare(b.date))[0],tl=D.notes.filter(n=>n.sid===s.id&&n.from==='t').sort((a,b)=>b.at.localeCompare(a.at))[0];
  const C=['c1','c2','c3','c4','c5','c6'];
  const IK={kD:'diary',kP:'notice',evC:'cal',kA:'att',kR:'abs',kT:'talk',kPay:'pay',kAl:'album'};
- return `<div class="kh"><div class="av">${esc(s.name[0])}</div>${esc(s.name)}<span style="font-size:13px;font-weight:500;color:var(--g)">${a?'· '+ATT[a]+((D.attT[TODAY]||{})[s.id]?' '+D.attT[TODAY][s.id]:''):''+(((D.attO||{})[TODAY]||{})[s.id]?' · 하원 '+D.attO[TODAY][s.id]:'')}</span><button id="kOut">나가기</button></div>
+ const AL=(D.alerts||[]).filter(x=>x.sid===s.id&&!x.seen).slice(-3).reverse();
+ return `${AL.map(x=>`<div class="alr"><span>🔔</span><div><b>${esc(x.text)}</b><small>${fmtT(x.at)} · QR 출석</small></div><button data-alx="${x.id}">✕</button></div>`).join('')}${'Notification'in window&&Notification.permission==='default'?'<button class="btn line sm" data-nperm="1" style="width:100%;margin-bottom:10px">🔔 등원·하원 알림 받기 (폰 알림 켜기)</button>':''}<div class="kh"><div class="av">${esc(s.name[0])}</div>${esc(s.name)}<span style="font-size:13px;font-weight:500;color:var(--g)">${a?'· '+ATT[a]+((D.attT[TODAY]||{})[s.id]?' '+D.attT[TODAY][s.id]:''):''+(((D.attO||{})[TODAY]||{})[s.id]?' · 하원 '+D.attO[TODAY][s.id]:'')}</span><button id="kOut">나가기</button></div>
  <div class="kc"><div class="an">${esc($('#acName').textContent)}</div><div class="cn">${esc(s.cls)}</div>
  <div class="g4">${Object.keys(IK).map(k=>`<button data-kp="${k}">${IC[IK[k]]}${SEC[k][1]}${k==='kD'&&nd?'<em>N</em>':''}${k==='kPay'&&!paid?'<em>!</em>':''}</button>`).join('')}</div><div class="deco"></div></div>${a2hs()}
 `;
@@ -397,8 +401,27 @@ async function openCards(){const q=$('#qc');q.hidden=false;const g=$('#qg');g.in
  try{await loadJS(QRG)}catch(e){g.innerHTML='<div class="empty">인터넷 연결을 확인해 주세요</div>';return}
  g.innerHTML=D.students.map(s=>{const qr=qrcode(0,'M');qr.addData('CHK:'+s.code);qr.make();return `<div class="qd"><small>${esc($('#acName').textContent)}</small><b>${esc(s.name)}</b>${qr.createSvgTag({cellSize:4,margin:2,scalable:true})}<small>${esc(s.cls)} · 번호 ${s.code}</small></div>`}).join('')}
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
- if(d.kiosk)openKiosk();else if(d.kx)closeKiosk();else if(d.qcard)openCards();else if(d.qcx)$('#qc').hidden=true;
+ if(d.poster)openPoster();else if(t.id==='inGo'){const c=$('#inCode').value.trim();if(!D.students.some(x=>x.code===c)){toast('번호를 다시 확인해 주세요');return}try{localStorage.setItem(KEY+'-me',c)}catch(e){}render()}else if(d.notme!==undefined){}else if(d.kiosk)openKiosk();else if(d.kx)closeKiosk();else if(d.qcard)openCards();else if(d.qcx)$('#qc').hidden=true;
  else if(d.kn!==undefined){if(d.kn==='지움')kcode=kcode.slice(0,-1);else if(d.kn==='확인'){if(kcode.length===4)checkIn(kcode);kcode=''}else if(kcode.length<4){kcode+=d.kn;if(kcode.length===4){const c=kcode;kcode='';setTimeout(()=>{checkIn(c);kpad()},150)}}kpad()}});
+const IN_URL=()=>location.href.split('#')[0].split('?')[0]+'?in=1';
+async function openPoster(){const q=$('#qc');q.hidden=false;const g=$('#qg');g.style.display='block';g.innerHTML='<div class="empty">만드는 중…</div>';
+ try{await loadJS(QRG)}catch(e){g.innerHTML='<div class="empty">인터넷 연결을 확인해 주세요</div>';return}
+ const qr=qrcode(0,'M');qr.addData(IN_URL());qr.make();
+ g.innerHTML=`<div class="pst"><div class="pa">${esc($('#acName').textContent)}</div><div class="pt1">등원 · 하원 체크</div><div class="pq">${qr.createSvgTag({cellSize:8,margin:2,scalable:true})}</div><div class="pt2">📱 카메라로 찍어 주세요</div><div class="pt3">처음 한 번만 내 번호 4자리를 넣으면, 다음부터는 찍기만 하면 돼요<br>찍으면 부모님께 바로 알림이 가요</div></div>`}
+function inPage(){let code='';try{code=localStorage.getItem(KEY+'-me')||''}catch(e){}
+ const st=D.students.find(x=>x.code===code);
+ if(!st)return `<div class="login card" style="padding:28px 22px"><div class="logo">W</div><div class="big">${esc($('#acName').textContent)}<br>등원·하원 체크</div><p>처음 한 번만 내 번호 4자리를 넣어 주세요<br>다음부터는 QR만 찍으면 바로 돼요</p><div class="form"><input id="inCode" inputmode="numeric" maxlength="4" placeholder="예) 2741" style="text-align:center;font-size:24px;letter-spacing:.3em"><button class="btn main" id="inGo">출석하기</button></div><div class="hint">번호는 원장님이 알려 줘요 · 테스트: 2741 (김하늘)</div></div>`;
+ const r=doCheck(st);
+ return `<div class="ok1 ${r.k}"><div class="e">${r.k==='in'?'😊':r.k==='out'?'👋':'✅'}</div><b>${esc(st.name)}</b><div class="m">${r.msg}</div><div class="s">${r.k==='same'?'':'🔔 부모님께 알림을 보냈어요'}</div></div><div class="hint" style="text-align:center">${esc(st.cls)} · 내가 아니라면 <u data-notme="1" style="cursor:pointer">여기를 눌러 주세요</u></div>`}
+let inDone=null;
+function doCheck(st){if(inDone&&inDone.sid===st.id)return inDone.r;
+ D.att[TODAY]=D.att[TODAY]||{};D.attT[TODAY]=D.attT[TODAY]||{};D.attO=D.attO||{};D.attO[TODAY]=D.attO[TODAY]||{};D.alerts=D.alerts||[];
+ const mins=t=>{const[h,m]=(t||'0:0').split(':');return +h*60+ +m};const t=hm();let r;
+ if(D.att[TODAY][st.id]==='p'||D.att[TODAY][st.id]==='l'){if(mins(t)-mins(D.attT[TODAY][st.id])<10)r={k:'same',msg:`이미 ${D.attT[TODAY][st.id]}에 등원했어요`};else{D.attO[TODAY][st.id]=t;r={k:'out',msg:`하원 ${t} · 잘 가요`};D.alerts.push({id:'al'+Date.now(),sid:st.id,text:`${st.name} ${t} 하원했어요 👋`,at:new Date().toISOString()})}}
+ else{D.att[TODAY][st.id]='p';D.attT[TODAY][st.id]=t;D.attQ=D.attQ||{};D.attQ[TODAY]=D.attQ[TODAY]||{};D.attQ[TODAY][st.id]=1;if(D.absR[TODAY])delete D.absR[TODAY][st.id];r={k:'in',msg:`등원 ${t} · 어서 와요`};D.alerts.push({id:'al'+Date.now(),sid:st.id,text:`${st.name} ${t} 학원에 도착했어요 😊`,at:new Date().toISOString()})}
+ save();inDone={sid:st.id,r};try{if(r.k!=='same'&&'Notification'in window&&Notification.permission==='granted')new Notification($('#acName').textContent,{body:D.alerts[D.alerts.length-1].text})}catch(e){}return r}
+window.addEventListener('storage',e=>{if(e.key!==KEY)return;try{D=JSON.parse(e.newValue)}catch(x){return}if(!IS_IN)render()});
+const IS_IN=/[?&]in=1/.test(location.search);
 let adminIn=false;
 function viewAdminLogin(){return `<div class="login card" style="padding:28px 22px">
  <div class="logo">W</div>
@@ -418,6 +441,7 @@ function viewAdminLogin(){return `<div class="login card" style="padding:28px 22
 const ATABS=[['home','🏠','홈'],['today','✅','출결'],['diary','📒','알림장'],['posts','📝','숙제·공지'],['talk','💬','소통'],['pay','💳','원비']];
 function applyQ(){if(!qv)return;document.querySelectorAll('[data-nm]').forEach(r=>{r.style.display=r.dataset.nm.includes(qv)?'':'none'})}
 function render(){setTimeout(applyQ,0);
+ if(IS_IN){$('.sw').style.display='none';$('#tabs').style.display='none';$('#app').innerHTML=inPage();return}
  document.querySelectorAll('.sw button').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
  if(mode==='admin'&&!adminIn){
   $('#app').innerHTML=viewAdminLogin();$('#tabs').style.display='none';return;
@@ -432,11 +456,13 @@ function render(){setTimeout(applyQ,0);
 ['fCam','fPick'].forEach(id=>document.getElementById(id).addEventListener('change',e=>{addFiles([...e.target.files]);e.target.value=''}));
 document.addEventListener('input',e=>{if(e.target.id!=='q')return;qv=e.target.value.trim();document.querySelectorAll('[data-nm]').forEach(r=>{r.style.display=!qv||r.dataset.nm.includes(qv)?'':'none'})});
 document.addEventListener('paste',e=>{if(!$('#pend'))return;const L=[...(e.clipboardData||{}).items||[]].filter(i=>i.kind==='file').map(i=>i.getAsFile()).filter(Boolean);if(L.length){e.preventDefault();addFiles(L);toast('붙여넣었어요')}});
-document.addEventListener('click',e=>{const v=e.target.closest('[data-view]');if(v){const lb=$('#lb');lb.querySelector('img').src=v.src;lb.hidden=false;return}if(e.target.closest('#lb')){$('#lb').hidden=true;return}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-notme]')){try{localStorage.removeItem(KEY+'-me')}catch(x){}inDone=null;render();return}const v=e.target.closest('[data-view]');if(v){const lb=$('#lb');lb.querySelector('img').src=v.src;lb.hidden=false;return}if(e.target.closest('#lb')){$('#lb').hidden=true;return}});
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(t.id==='cAdd'){const n=$('#cName').value.trim();if(!n){toast('반 이름을 적어 주세요');return}if(!D.classes.includes(n))D.classes.push(n);const tm=$('#cTime').value.trim();if(tm)D.ctime[n]=tm;pc=n;save();toast('반을 추가했어요');render();return}
  if(d.pc){pc=d.pc;pend=[];render();return}
+ if(d.alx){const x=(D.alerts||[]).find(y=>y.id===d.alx);if(x)x.seen=1;save();render();return}
+ if(d.nperm){Notification.requestPermission().then(()=>render());return}
  if(d.kp!==undefined){kpage=d.kp;render();scrollTo(0,0);return}
  if(d.go){const el=document.getElementById(d.go);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
  if(d.dsid){dsid=d.dsid;pend=[];render();scrollTo(0,0);return}
