@@ -347,11 +347,13 @@ footer .made{margin-top:12px;opacity:.6;font-size:12px}
     <div><dt>인솔</dt><dd>Weston 원장 & 신혜민 대표 부부 직접 인솔</dd></div>
    </dl>
    <div class="seats">
-    <h3>정원 9명, 남은 자리를 확인하세요</h3>
-    <div class="slots"><i class="on">●</i><i class="on">●</i><i class="on">●</i><i class="on">●</i><i>○</i><i>○</i><i>○</i><i>○</i><i>○</i></div>
+    <h3>정원 9명 중 <span style="color:var(--sun)" id="left">5자리</span> 남았어요</h3>
+    <div class="slots" id="slots"></div>
+    <p style="margin:12px 0 0;font-size:13.5px;line-height:1.7;opacity:.92">✋ <b>9명뿐인 이유</b> — 두 분 선생님이 아이 한 명 한 명을 직접 챙길 수 있는 인원이에요.<br>⏳ 자리가 다 차면 <b>다음 기회는 2028년 여름</b>이에요.</p>
     <small>※ 시안용 예시 표시예요. 실제 남은 자리는 대표님이 알려 주시면 맞춰 드려요.</small>
-    <div class="dday">모집 마감까지 <b id="dday">D-</b><br><small>2027년 2월 28일</small></div>
-    <a class="btn btn-sun" href="#contact" style="width:100%;margin-top:18px">잔여석 문의하기</a>
+    <div class="dday">모집 마감까지 <b id="dday">D-</b><br><small>2027년 2월 28일 · 정원이 차면 먼저 마감돼요</small></div>
+    <a class="btn btn-sun" href="#contact" style="width:100%;margin-top:18px">우리 아이 자리 문의하기</a>
+    <script>(function(){var T=9,F=4,h='';for(var i=0;i<T;i++)h+=i<F?'<i class="on" title="예약 완료">●</i>':'<i title="남은 자리">○</i>';document.getElementById('slots').innerHTML=h;document.getElementById('left').textContent=(T-F)+'자리'})()</script>
    </div>
   </div>
  </div>
