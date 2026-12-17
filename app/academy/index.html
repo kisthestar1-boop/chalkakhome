@@ -148,7 +148,7 @@ const shrink=file=>new Promise(res=>{const r=new FileReader();r.onload=()=>{if(!
 const addFiles=async L=>{for(const f of L){const x=await shrink(f);if(x)pend.push(x);else toast('PDF는 1.5MB까지만 올릴 수 있어요 (견본)')}const el=$('#pend');if(el)el.innerHTML=pendHTML()};
 const fmtD=s=>{const d=new Date(s);return (d.getMonth()+1)+'/'+d.getDate()};
 
-let mode='admin',tab='today',cls='전체',kid=null,talk=null;
+let mode='admin',tab='today',cls='전체',kid=null,talk=null,addOpen=false,lastAdd=null;
 try{const k=sessionStorage.getItem(KEY+'-kid');if(k)kid=k}catch(e){}
 
 /* ===== 원장님 화면 ===== */
@@ -162,7 +162,12 @@ function viewToday(){
  ${list.map(s=>`<div class="row"><div class="av">${esc(s.name[0])}</div><div class="nm"><b>${esc(s.name)}</b><small>${esc(s.cls)}</small></div>
    <div class="att">${['p','l','a'].map(k=>`<button class="${k} ${a[s.id]===k?'on':''}" data-att="${s.id}:${k}">${ATT[k]}</button>`).join('')}</div></div>`).join('')||'<div class="empty">학생이 없어요</div>'}
  </div>
- <button class="btn line" data-tab="students" style="width:100%;margin-bottom:12px">👧 학생 추가 · 학부모 초대</button>
+ ${addOpen?`<div class="card"><h3>👧 학생 추가 <span class="sub">입장 코드는 자동으로 만들어져요</span></h3><div class="form">
+  <div class="f2"><input id="sName" placeholder="학생 이름"><select id="sCls">${D.classes.map(c=>`<option>${esc(c)}</option>`).join('')}</select></div>
+  <input id="sParent" placeholder="학부모 연락처 (010-0000-0000)" inputmode="tel">
+  <button class="btn main" id="sAdd">추가하기</button></div>
+  ${lastAdd?(()=>{const n=D.students.find(x=>x.id===lastAdd);return n?`<div class="post" style="margin-top:12px;display:flex;align-items:center;gap:8px"><div style="flex:1">✅ <b>${esc(n.name)}</b> 추가됨 · 입장 코드 <span class="tag b" style="font-size:14px">${n.code}</span></div><button class="btn line sm" data-invite="${n.id}">📱 초대 문자</button></div>`:''})():''}
+  <div style="display:flex;gap:6px;margin-top:10px"><button class="btn line sm" data-addclose="1">닫기</button><button class="btn line sm" data-tab="students">전체 학생 목록 ›</button></div></div>`:`<button class="btn line" data-addopen="1" style="width:100%;margin-bottom:12px">👧 학생 추가 · 학부모 초대</button>`}
  ${c.a?`<div class="card"><h3>결석 학부모님께 알림</h3>${D.students.filter(s=>a[s.id]==='a').map(s=>`<div class="row"><div class="nm"><b>${esc(s.name)}</b><small>${esc(s.parent)}</small></div><button class="btn line sm" data-absmsg="${s.id}">📱 문자 보내기</button></div>`).join('')}</div>`:''}`;
 }
 function chips(){return `<div class="chips">${['전체',...D.classes].map(c=>`<button class="chip ${cls===c?'on':''}" data-cls="${esc(c)}">${esc(c)}</button>`).join('')}</div>`}
@@ -262,6 +267,8 @@ document.addEventListener('paste',e=>{if(!$('#pend'))return;const L=[...(e.clipb
 document.addEventListener('click',e=>{const v=e.target.closest('[data-view]');if(v){const lb=$('#lb');lb.querySelector('img').src=v.src;lb.hidden=false;return}if(e.target.closest('#lb')){$('#lb').hidden=true;return}});
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.addopen){addOpen=true;lastAdd=null;render();setTimeout(()=>{const x=$('#sName');x&&x.focus()},50);return}
+ if(d.addclose){addOpen=false;lastAdd=null;render();return}
  if(d.pick){(d.pick==='cam'?$('#fCam'):$('#fPick')).click();return}
  if(d.unpend!==undefined){pend.splice(+d.unpend,1);$('#pend').innerHTML=pendHTML();return}
  if(d.mode){mode=d.mode;pend=[];render();return}
@@ -280,7 +287,7 @@ document.addEventListener('click',e=>{
  if(d.pay){D.pay[MONTH]=D.pay[MONTH]||{};D.pay[MONTH][d.pay]=!D.pay[MONTH][d.pay];save();render();return}
  if(d.del){if(confirm('이 글을 지울까요?')){D.posts=D.posts.filter(p=>p.id!==d.del);save();render()}return}
  if(t.id==='pAdd'){const tx=$('#pText').value.trim();if(!tx&&!pend.length){toast('내용을 적어 주세요');return}D.posts.push({id:'p'+Date.now(),type:$('#pType').value,cls:$('#pCls').value,text:tx,files:pend,at:TODAY});pend=[];save();toast('올렸어요');render();return}
- if(t.id==='sAdd'){const n=$('#sName').value.trim();if(!n){toast('이름을 적어 주세요');return}let code;do{code=String(1000+Math.floor(Math.random()*9000))}while(D.students.some(s=>s.code===code));D.students.push({id:'s'+Date.now(),name:n,cls:$('#sCls').value,parent:$('#sParent').value.trim()||'-',code});save();toast(`추가했어요 · 코드 ${code}`);render();return}
+ if(t.id==='sAdd'){const n=$('#sName').value.trim();if(!n){toast('이름을 적어 주세요');return}let code;do{code=String(1000+Math.floor(Math.random()*9000))}while(code==='1111'||D.students.some(s=>s.code===code));lastAdd='s'+Date.now();D.students.push({id:lastAdd,name:n,cls:$('#sCls').value,parent:$('#sParent').value.trim()||'-',code});save();toast(`추가했어요 · 코드 ${code}`);render();return}
  if(t.id==='kIn'){let c=$('#kCode').value.trim();if(c==='1111')c=D.students[0].code;if(D.students.some(s=>s.code===c)){kid=c;try{sessionStorage.setItem(KEY+'-kid',c)}catch(e){}render()}else toast('코드를 다시 확인해 주세요');return}
  if(t.id==='kOut'){kid=null;try{sessionStorage.removeItem(KEY+'-kid')}catch(e){}render();return}
 });
