@@ -25,12 +25,12 @@ header .in{height:84px;display:flex;align-items:center;gap:40px}
 .logo .mk{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--sky));display:grid;place-items:center}
 .logo b{font-size:26px;font-weight:800;letter-spacing:-.02em}
 .logo small{display:block;font-size:10.5px;letter-spacing:.24em;opacity:.75;font-weight:600}
-.lg-svg{height:44px;width:auto;display:block}
-.lg-ko{font-size:15px;font-weight:700;padding-left:12px;border-left:1px solid currentColor;opacity:.8;letter-spacing:.04em}
-.lg-scan{animation:scan 4s ease-in-out infinite}
-@keyframes scan{0%,100%{transform:translateY(-9px);opacity:.15}50%{transform:translateY(9px);opacity:.6}}
-@media(prefers-reduced-motion:reduce){.lg-scan{animation:none}}
-@media(max-width:680px){.lg-svg{height:36px}.lg-ko{display:none}}
+.lg-mk{width:42px;height:42px;flex:none}
+.lg-wm{display:flex;flex-direction:column;line-height:1}
+.lg-en{font-size:25px;font-weight:300;letter-spacing:.16em}
+.lg-en b{font-weight:800}
+.lg-ko{margin-top:5px;font-size:11px;font-weight:600;letter-spacing:.42em;opacity:.65}
+@media(max-width:680px){.lg-mk{width:32px;height:32px}.lg-en{font-size:19px}}
 .gnb{display:flex;gap:6px;margin-left:auto}
 .gnb>li{list-style:none;position:relative}
 .gnb>li>a{display:block;padding:30px 22px;color:#fff;font-weight:600;font-size:16.5px}
@@ -77,8 +77,8 @@ header.solid .burger i{background:var(--ink)}
 .hero .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center}
 .hero .tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--sky);margin-bottom:22px}
 .hero .tag:before{content:"";width:28px;height:2px;background:var(--sky)}
-.hero h1{font-size:clamp(36px,5.4vw,72px);line-height:1.22;font-weight:800;letter-spacing:-.03em}
-.hero h1 em{font-style:normal;color:var(--sky)}
+.hero h1{font-size:clamp(34px,5vw,66px);line-height:1.25;font-weight:700;letter-spacing:-.035em}
+.hero h1 em{font-style:normal;font-weight:800;background:linear-gradient(90deg,#7cc4ff,#53d2ff 60%,#b9ecff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{margin-top:24px;font-size:clamp(16px,1.5vw,20px);line-height:1.7;color:rgba(255,255,255,.85);max-width:620px}
 .hero .bts{margin-top:38px;display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:16px 28px;border-radius:999px;font-weight:700;font-size:16px}
@@ -195,7 +195,7 @@ footer .f2{padding-top:26px;display:flex;justify-content:space-between;gap:20px;
 
 <header id="hd">
   <div class="wrap in">
-    <a href="#top" class="logo"><svg class="lg-svg" viewBox="0 0 196 46" aria-label="SEONTECH 세온테크"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F86FF"/><stop offset="1" stop-color="#5FD0FF"/></linearGradient></defs><path d="M4 14V5h12M4 32v9h12M96 5h12v9M96 41h12v-9" fill="none" stroke="url(#lgG)" stroke-width="3.2" stroke-linecap="round"/><rect x="10" y="22" width="92" height="2" rx="1" fill="url(#lgG)" opacity=".55" class="lg-scan"/><text x="56" y="31.5" text-anchor="middle" font-family="Pretendard,sans-serif" font-weight="900" font-size="22" letter-spacing="1.5" fill="url(#lgG)">SEON</text><text x="114" y="31.5" font-family="Pretendard,sans-serif" font-weight="700" font-size="22" letter-spacing="1.5" fill="currentColor">TECH</text></svg><span class="lg-ko">세온테크</span></a>
+    <a href="#top" class="logo"><svg class="lg-mk" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F7BFF"/><stop offset="1" stop-color="#53D2FF"/></linearGradient></defs><path d="M33.5 13.5A15 15 0 1 0 35 20" fill="none" stroke="url(#lgG)" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="20" r="6.2" fill="url(#lgG)"/><circle cx="33.6" cy="9.2" r="2.4" fill="#53D2FF"/></svg><span class="lg-wm"><span class="lg-en"><b>SEON</b>TECH</span><span class="lg-ko">세온테크</span></span></a>
     <ul class="gnb">
       <li><a href="#biz" data-en="Business">사업영역</a><div class="sub"><a href="#biz" data-en="EV Battery">2차전지</a><a href="#biz" data-en="Automotive">자동차</a><a href="#biz" data-en="Electronics">전자·반도체</a><a href="#biz" data-en="Shipbuilding">조선·중공업</a><a href="#biz" data-en="R&amp;D">연구·시험</a></div></li>
       <li><a href="#pd" data-en="Products">제품소개</a><div class="sub"><a href="#pd" data-en="Vision Inspection">비전 검사 시스템</a><a href="#pd" data-en="Weld Monitoring">용접 품질 모니터링</a><a href="#pd" data-en="Precision Measuring">정밀 측정 장비</a><a href="#pd" data-en="Smart Factory">스마트 팩토리 솔루션</a></div></li>
@@ -212,7 +212,7 @@ footer .f2{padding-top:26px;display:flex;justify-content:space-between;gap:20px;
 
 <div class="sitemap" id="sm">
   <div class="wrap">
-    <div class="top"><a class="logo" href="#top"><svg class="lg-svg" viewBox="0 0 196 46" aria-label="SEONTECH 세온테크"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F86FF"/><stop offset="1" stop-color="#5FD0FF"/></linearGradient></defs><path d="M4 14V5h12M4 32v9h12M96 5h12v9M96 41h12v-9" fill="none" stroke="url(#lgG)" stroke-width="3.2" stroke-linecap="round"/><rect x="10" y="22" width="92" height="2" rx="1" fill="url(#lgG)" opacity=".55" class="lg-scan"/><text x="56" y="31.5" text-anchor="middle" font-family="Pretendard,sans-serif" font-weight="900" font-size="22" letter-spacing="1.5" fill="url(#lgG)">SEON</text><text x="114" y="31.5" font-family="Pretendard,sans-serif" font-weight="700" font-size="22" letter-spacing="1.5" fill="currentColor">TECH</text></svg><span class="lg-ko">세온테크</span></a><button class="x" id="smx" aria-label="닫기">×</button></div>
+    <div class="top"><a class="logo" href="#top"><svg class="lg-mk" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F7BFF"/><stop offset="1" stop-color="#53D2FF"/></linearGradient></defs><path d="M33.5 13.5A15 15 0 1 0 35 20" fill="none" stroke="url(#lgG)" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="20" r="6.2" fill="url(#lgG)"/><circle cx="33.6" cy="9.2" r="2.4" fill="#53D2FF"/></svg><span class="lg-wm"><span class="lg-en"><b>SEON</b>TECH</span><span class="lg-ko">세온테크</span></span></a><button class="x" id="smx" aria-label="닫기">×</button></div>
     <div class="cols">
       <div><h4 data-en="Business">사업영역</h4><a href="#biz">2차전지</a><a href="#biz">자동차</a><a href="#biz">전자·반도체</a><a href="#biz">조선·중공업</a><a href="#biz">연구·시험</a></div>
       <div><h4 data-en="Products">제품소개</h4><a href="#pd">비전 검사 시스템</a><a href="#pd">용접 품질 모니터링</a><a href="#pd">정밀 측정 장비</a><a href="#pd">스마트 팩토리 솔루션</a></div>
@@ -226,9 +226,9 @@ footer .f2{padding-top:26px;display:flex;justify-content:space-between;gap:20px;
   <div class="hv" id="hv"><video muted playsinline preload="auto" data-cap="Welding Process &amp; Quality Analysis" data-ko="용접 공정 · 품질 분석" poster="https://images.pexels.com/videos/11800598/pexels-photo-11800598.jpeg?auto=compress&w=1600" class="on" autoplay><source src="https://videos.pexels.com/video-files/11800598/11800598-hd_1920_1080_30fps.mp4" type="video/mp4"></video><video muted playsinline preload="none" data-cap="Real-time Vision Inspection" data-ko="실시간 비전 검사" poster="https://images.pexels.com/videos/32386532/pexels-photo-32386532.jpeg?auto=compress&w=1600"><source src="https://videos.pexels.com/video-files/32386532/13814823_1920_1080_100fps.mp4" type="video/mp4"></video><video muted playsinline preload="none" data-cap="Smart Factory Data Platform" data-ko="스마트 팩토리 데이터" poster="https://images.pexels.com/videos/3195703/free-video-3195703.jpg?auto=compress&w=1600"><source src="https://videos.pexels.com/video-files/3195703/3195703-hd_1920_1080_25fps.mp4" type="video/mp4"></video><video muted playsinline preload="none" data-cap="Precision for Heavy Industry" data-ko="중공업 현장의 정밀함" poster="https://images.pexels.com/videos/10641848/construction-worker-flare-industrial-machinery-industrial-plant-10641848.jpeg?auto=compress&w=1600"><source src="https://videos.pexels.com/video-files/10641848/10641848-hd_1920_1080_25fps.mp4" type="video/mp4"></video></div>
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="wrap">
-    <span class="tag">REAL-TIME QUALITY INSPECTION</span>
-    <h1 data-en="Catching defects<br><em>in 0.01 seconds</em>,<br>right on the line.">불량은 라인 위에서,<br><em>0.01초 만에</em> 잡아냅니다.</h1>
-    <p data-en="SEONTECH builds vision inspection and weld monitoring systems trusted by battery, automotive and shipbuilding manufacturers.">세온테크는 2차전지·자동차·조선 현장에서 검증된 비전 검사와 용접 품질 모니터링 시스템으로, 제조 기업의 품질 비용을 줄여 드립니다.</p>
+    <span class="tag">VISION · WELDING · DATA</span>
+    <h1 data-en="Every weld, every part &mdash;<br><em>proven by data.</em>">보이지 않는 결함까지,<br><em>데이터로 증명합니다.</em></h1>
+    <p data-en="Vision inspection and weld monitoring that record every process on your line and turn quality into numbers you can trust.">비전 검사와 용접 품질 모니터링으로 라인 위 모든 공정을 기록하고,<br>제조 현장의 품질을 신뢰할 수 있는 숫자로 바꿉니다.</p>
     <div class="bts"><a class="btn pri" href="#pd" data-en="View Products →">제품 보러 가기 →</a><a class="btn ghost" href="#ct" data-en="Request a Demo">데모 신청</a></div>
   </div>
   <div class="hcap"><div class="hc-t" id="hct">Welding Process &amp; Quality Analysis</div><div class="hc-i" id="hci"></div></div>
@@ -330,7 +330,7 @@ footer .f2{padding-top:26px;display:flex;justify-content:space-between;gap:20px;
 <footer>
   <div class="wrap">
     <div class="f1">
-      <a class="logo" href="#top"><svg class="lg-svg" viewBox="0 0 196 46" aria-label="SEONTECH 세온테크"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F86FF"/><stop offset="1" stop-color="#5FD0FF"/></linearGradient></defs><path d="M4 14V5h12M4 32v9h12M96 5h12v9M96 41h12v-9" fill="none" stroke="url(#lgG)" stroke-width="3.2" stroke-linecap="round"/><rect x="10" y="22" width="92" height="2" rx="1" fill="url(#lgG)" opacity=".55" class="lg-scan"/><text x="56" y="31.5" text-anchor="middle" font-family="Pretendard,sans-serif" font-weight="900" font-size="22" letter-spacing="1.5" fill="url(#lgG)">SEON</text><text x="114" y="31.5" font-family="Pretendard,sans-serif" font-weight="700" font-size="22" letter-spacing="1.5" fill="currentColor">TECH</text></svg><span class="lg-ko">세온테크</span></a>
+      <a class="logo" href="#top"><svg class="lg-mk" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F7BFF"/><stop offset="1" stop-color="#53D2FF"/></linearGradient></defs><path d="M33.5 13.5A15 15 0 1 0 35 20" fill="none" stroke="url(#lgG)" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="20" r="6.2" fill="url(#lgG)"/><circle cx="33.6" cy="9.2" r="2.4" fill="#53D2FF"/></svg><span class="lg-wm"><span class="lg-en"><b>SEON</b>TECH</span><span class="lg-ko">세온테크</span></span></a>
       <div class="sns"><a href="#top">IN</a><a href="#top">YT</a><a href="#top">BL</a></div>
     </div>
     <div class="f2">
