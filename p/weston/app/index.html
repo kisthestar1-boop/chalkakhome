@@ -176,6 +176,13 @@ textarea{min-height:84px;resize:vertical}
 .star{border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 1px 4px rgba(20,30,40,.08);margin-bottom:12px}.star img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.star div{padding:12px 14px}.star span{display:inline-block;background:#FFE7A6;color:#7A5300;font-weight:800;border-radius:99px;padding:3px 10px;font-size:12.5px}.star.y span{background:#E3F5DE;color:#3E8E5A}.star b{display:block;font-size:19px;margin-top:6px}.star small{color:var(--mu)}.star p{margin-top:6px;font-size:14.5px;color:#444}
 
 /* ===== 웨스턴 테마 ===== */
+.wlg{background:#FFFBF2!important;border:1px solid #EADBBF;overflow:hidden}
+.wlb{margin:0 -22px;height:130px;position:relative;background:#DCE8B4}.wlb>img{width:100%;height:100%;object-fit:cover;object-position:center 35%;display:block;filter:saturate(.9)}
+.wlb:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,251,242,0) 40%,#FFFBF2)}
+.wll{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);width:72px;height:72px;border-radius:50%;background:#fff;border:3px solid #fff;box-shadow:0 3px 10px rgba(91,71,51,.18);overflow:hidden;z-index:2}.wll img{width:100%;height:100%;object-fit:cover}
+.wlw{margin-top:38px;font-family:'Nanum Pen Script',cursive;font-size:24px;color:#C79E6E;line-height:1}
+.wlg .big{color:#3E6E24}.wlg input{background:#fff;border-color:#EADBBF}.wlg .demo{background:#F3E9D2!important;color:#5B4733!important}
+
 :root{--bg:#FFF8EA;--ink:#2E2A22;--mu:#857561;--ln:#EADBBF;--g:#5A9A36;--gl:#E5F0D2;--y:#C9921E;--yl:#FBF1DC}
 .top{background:rgba(255,248,234,.96)!important;border-bottom:1px solid #EADBBF}
 .logo.wl{background:#fff url(../img/logo.jpg) center/cover;border:1.5px solid #EADBBF;color:transparent}
@@ -485,8 +492,9 @@ function doCheck(st){if(inDone&&inDone.sid===st.id)return inDone.r;
 window.addEventListener('storage',e=>{if(e.key!==KEY)return;try{D=JSON.parse(e.newValue)}catch(x){return}if(!IS_IN)render()});
 const IS_IN=/[?&]in=1/.test(location.search);
 let adminIn=false;
-function viewAdminLogin(){return `<div class="login card" style="padding:28px 22px">
- <div class="logo">W</div>
+function viewAdminLogin(){return `<div class="login card wlg" style="padding:0 22px 26px">
+ <div class="wlb"><img src="../img/class.jpg" alt=""><div class="wll"><img src="../img/logo.jpg" alt="웨스턴 어학원"></div></div>
+ <div class="wlw">Welcome, Director</div>
  <div class="big">원장님 로그인</div>
  <p>${esc($('#acName').textContent)} 관리 화면이에요</p>
  <div class="form" style="text-align:left">
