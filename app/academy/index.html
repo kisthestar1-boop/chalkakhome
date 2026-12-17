@@ -110,6 +110,11 @@ textarea{min-height:84px;resize:vertical}
 .c1{background:#FFF3D6}.c2{background:#E3EEFB}.c3{background:#FCE6E6}.c4{background:#E4F4EA}.c5{background:#F0E8FB}.c6{background:#E2F5F5}
 .igw .ig em{right:calc(50% - 32px);top:2px}
 .dash.lt{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(20,30,40,.06)}.dash.lt .dt{background:none;color:var(--ink)}.dash.lt .dt i{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:2px}.dash.lt .dt span{color:var(--mu)}.dash.lt .dt.warn b{color:var(--r)}.dash.lt .dt.warn{background:none}.dash.lt .dn{color:var(--mu);opacity:1}
+.kh{display:flex;align-items:center;gap:8px;margin:4px 4px 10px;font-size:20px;font-weight:900}.kh .av{width:34px;height:34px;font-size:15px}.kh button{margin-left:auto;font-size:13px;font-weight:500;color:var(--mu)}
+.kc{background:#fff;border-radius:22px;box-shadow:0 2px 10px rgba(20,30,40,.07);padding:18px 14px 0;margin-bottom:14px;overflow:hidden}
+.kc .an{font-size:20px;font-weight:900;color:#3E7BD6;padding:0 4px}.kc .cn{color:var(--mu);font-size:13.5px;padding:2px 4px 10px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:2px 0}.g4 button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0 12px;font-size:13px;color:var(--ink);position:relative}.g4 svg{width:46px;height:46px}.g4 em{position:absolute;top:4px;right:calc(50% - 30px);background:#F25A4A;color:#fff;font-style:normal;font-size:10.5px;font-weight:700;border-radius:99px;padding:0 6px;line-height:17px}
+.kc .deco{height:34px;margin:0 -14px;background:linear-gradient(180deg,#fff, #FFF4E3);display:flex;align-items:flex-end;justify-content:center;gap:5px;padding-bottom:8px}.kc .deco i{width:6px;height:6px;border-radius:50%;background:#3E7BD6}.kc .deco i+i{background:#D9DEE5}
 .pg{display:flex;align-items:center;gap:10px;margin:-4px 0 12px}.pg b{font-size:18px;font-weight:900}.pg span{margin-left:auto;color:var(--mu);font-size:13px}.pgb{width:38px;height:38px;border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(20,30,40,.08);font-size:24px;line-height:1}
 .nh{font-weight:900;font-size:16px;margin:4px 4px 8px}
 .fd{width:100%;display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(20,30,40,.06);padding:12px;margin-bottom:8px;text-align:left}.fd i{font-style:normal;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;flex:none}.fd div{flex:1;min-width:0}.fd b{display:block;font-size:14px}.fd small{display:block;color:var(--mu);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.fd img{width:48px;height:48px;border-radius:10px;object-fit:cover}
@@ -195,8 +200,8 @@ const shrink=file=>new Promise(res=>{const r=new FileReader();r.onload=()=>{if(!
 const addFiles=async L=>{for(const f of L){const x=await shrink(f);if(x)pend.push(x);else toast('PDF는 1.5MB까지만 올릴 수 있어요 (견본)')}const el=$('#pend');if(el)el.innerHTML=pendHTML()};
 const fmtD=s=>{const d=new Date(s);return (d.getMonth()+1)+'/'+d.getDate()};
 
-let kpage='',rk='결석',pc=null,ptype='숙제',qv='',pf='미납',mode='admin',tab='home',cls='전체',kid=null,talk=null,addOpen=false,lastAdd=null;
-try{const k=sessionStorage.getItem(KEY+'-kid');if(k)kid=k}catch(e){}
+let kpage='',rk='결석',pc=null,ptype='숙제',qv='',pf='미납',mode='parent',tab='home',cls='전체',kid=null,talk=null,addOpen=false,lastAdd=null;
+try{const k=sessionStorage.getItem(KEY+'-kid');if(k)kid=k}catch(e){}if(!kid)kid=D.students[0].code;
 
 /* ===== 원장님 화면 ===== */
 const ATT={p:'등원',l:'지각',a:'결석'};
@@ -227,15 +232,9 @@ function viewHome(){
  const a=D.att[TODAY]||{};const list=D.students.filter(s=>cls==='전체'||s.cls===cls);
  const c={p:0,l:0,a:0};D.students.forEach(s=>{if(a[s.id])c[a[s.id]]++});const none=D.students.length-c.p-c.l-c.a;
  const dw=new Set(D.diary.filter(x=>x.at===TODAY).map(x=>x.sid)).size,npre=D.pre.filter(x=>!x.ok).length,hw=D.posts.filter(p=>p.at===TODAY&&p.type==='숙제').length,pp=D.pay[MONTH]||{},unp=D.students.filter(s=>!pp[s.id]).length,nu=D.students.reduce((x,s)=>x+unread(s.id),0);
- return `<div class="dash lt"><b class="dh">📋 오늘 한눈에 · ${+TODAY.slice(5,7)}월 ${+TODAY.slice(8)}일</b>
-  <div class="dg">
-   <button class="dt" data-tab="today"><i class="c4">✅</i><b>${c.p+c.l}<small>/${D.students.length}</small></b><span>등원${c.a?` · 결석 ${c.a}`:''}${none?` · 미체크 ${none}`:''}</span></button>
-   <button class="dt ${hw?'':'warn'}" data-tab="posts"><i class="c2">📝</i><b>${hw}<small>개</small></b><span>${hw?'오늘 숙제 올림':'오늘 숙제 아직'}</span></button>
-   <button class="dt ${unp?'warn':''}" data-tab="pay"><i class="c3">💳</i><b>${unp}<small>명</small></b><span>${+MONTH.slice(5)}월 원비 미납</span></button>
-   <button class="dt ${nu?'warn':''}" data-tab="talk"><i class="c6">💬</i><b>${nu}<small>개</small></b><span>학부모 새 글</span></button>
-   <button class="dt ${dw<D.students.length?'warn':''}" data-tab="diary"><i class="c1">📒</i><b>${dw}<small>/${D.students.length}</small></b><span>오늘 알림장</span></button>
-   <button class="dt ${npre?'warn':''}" data-go="preC"><i class="c5">🙋</i><b>${npre}<small>건</small></b><span>미리 알림 확인 전</span></button>
-  </div><small class="dn">눌러서 바로 처리해요 · 학부모님은 각자 폰에서 확인하니 일일이 연락하지 않아도 돼요</small></div>${preCard()}${evCard(1)}`}
+ const AI=[['att','출결',c.a+c.p+c.l<D.students.length?none:0,'data-tab="today"'],['diary','알림장',D.students.length-dw,'data-tab="diary"'],['notice','공지사항',hw?0:'!','data-tab="posts"'],['cal','일정표',0,'data-go="evC"'],['abs','결석 알림',npre,'data-go="preC"'],['talk','소통',nu,'data-tab="talk"'],['pay','원비',unp,'data-tab="pay"'],['kids','학생',0,'data-tab="students"']];
+ return `<div class="kc"><div class="an">${esc($('#acName').textContent)}</div><div class="cn">원장님 · ${+TODAY.slice(5,7)}월 ${+TODAY.slice(8)}일 · 숫자 = 오늘 할 일</div>
+ <div class="g4">${AI.map(([ic,t,n,at])=>`<button ${at}>${IC[ic]}${t}${n?`<em>${n}</em>`:''}</button>`).join('')}</div><div class="deco"></div></div>${preCard()}${evCard(1)}`}
 function viewToday(){const a=D.att[TODAY]||{};const list=D.students.filter(s=>cls==='전체'||s.cls===cls);const c={p:0,l:0,a:0};D.students.forEach(s=>{if(a[s.id])c[a[s.id]]++});
  return `<div class="card"><h3>오늘 출결 <span class="sub">${TODAY.slice(5).replace('-','월 ')}일 · 누르면 바로 저장</span></h3>
  ${chips()}${search()}
@@ -327,22 +326,24 @@ function viewKid(){
  let ch=0;posts.forEach(p=>{D.reads[p.id]=D.reads[p.id]||[];if(!D.reads[p.id].includes(s.id)){D.reads[p.id].push(s.id);ch=1}});if(ch)save();
  const days=[];for(let i=13;i>=0;i--){const d=ymd(new Date(today.getTime()+9*3600e3-i*864e5));days.push([d,(D.att[d]||{})[s.id]])}
  const SEC={kD:['📒','알림장',`<div class="card" id="kD"><h3>📒 알림장 <span class="sub">선생님이 매일 남겨요</span></h3>${dys.map(x=>`<div class="dy"><div class="h">📒 ${fmtD(x.at)}${x.at===TODAY?' <span class="tag g">오늘</span>':''}</div><p>${esc(x.text)}</p>${files(x.files)}<div style="margin-top:8px"><button class="lk ${x.like?'on':''}" data-like="${x.id}">${x.like?'♥ 고마워요':'♡ 고마워요'}</button></div></div>`).join('')||'<div class="empty">아직 알림장이 없어요</div>'}</div>
- `],kP:['📝','숙제·공지',`<div class="card" id="kP"><h3>숙제 · 공지</h3>${posts.map(p=>`<div class="post ${p.pin?'pin':''}"><div class="h"><span class="tag ${p.type==='숙제'?'b':'y'}">${p.type}</span>${p.pin?'<span class="pinb">📌 중요</span>':''}<small>${fmtD(p.at)}</small></div><p>${esc(p.text)}</p>${files(p.files)}</div>`).join('')||'<div class="empty">새 소식이 없어요</div>'}</div>
- `],evC:['📅','일정',evCard(0,s.cls)],kA:['✅','출결',`<div id="kA"></div><div class="stats" style="grid-template-columns:1fr">
+ `],kP:['📝','공지사항',`<div class="card" id="kP"><h3>숙제 · 공지</h3>${posts.map(p=>`<div class="post ${p.pin?'pin':''}"><div class="h"><span class="tag ${p.type==='숙제'?'b':'y'}">${p.type}</span>${p.pin?'<span class="pinb">📌 중요</span>':''}<small>${fmtD(p.at)}</small></div><p>${esc(p.text)}</p>${files(p.files)}</div>`).join('')||'<div class="empty">새 소식이 없어요</div>'}</div>
+ `],evC:['📅','일정표',evCard(0,s.cls)],kA:['✅','출결',`<div id="kA"></div><div class="stats" style="grid-template-columns:1fr">
   <div class="stat ${a==='p'?'g':a==='a'?'r':a==='l'?'y':''}"><b style="font-size:18px">${a?ATT[a]:'아직 등원 전'}${(D.attT[TODAY]||{})[s.id]?` · ${D.attT[TODAY][s.id]}`:''}</b><small>오늘 출결${(D.attT[TODAY]||{})[s.id]?' · 학원에 도착한 시각':''}</small></div></div>
  <div class="card"><h3>최근 2주 출결 <span class="sub">출석 ${days.filter(x=>x[1]==='p'||x[1]==='l').length}회 · 결석 ${days.filter(x=>x[1]==='a').length}회</span></h3><div class="cal">${days.map(([d,v])=>{const dw=new Date(d+'T00:00:00+09:00').getDay();return `<span class="${v||''}" style="${dw===0||dw===6?'opacity:.45':''}" title="${d}">${+d.slice(8)}${v?`<i style="font-style:normal;font-size:10px;display:block;line-height:1">${ATT[v]}</i>`:''}</span>`}).join('')}</div>
  <div class="hint" style="display:flex;gap:10px;justify-content:center"><span><span class="tag g">등원</span></span><span><span class="tag y">지각</span></span><span><span class="tag r">결석</span></span><span style="opacity:.6">흐린 날 = 주말</span></div></div>
- `],kR:['🙋','결석 알리기',`<div class="card" id="kR"><h3>🙋 결석 · 지각 · 보강 미리 알리기</h3><div class="form"><div class="seg" style="grid-template-columns:repeat(3,1fr)">${['결석','지각','보강 요청'].map(k=>`<button class="${rk===k?'on':''}" data-rk="${k}">${k}</button>`).join('')}</div>
+ `],kR:['🙋','결석 알림',`<div class="card" id="kR"><h3>🙋 결석 · 지각 · 보강 미리 알리기</h3><div class="form"><div class="seg" style="grid-template-columns:repeat(3,1fr)">${['결석','지각','보강 요청'].map(k=>`<button class="${rk===k?'on':''}" data-rk="${k}">${k}</button>`).join('')}</div>
  <input id="rDate" type="date" value="${TODAY}" min="${TODAY}"><input id="rText" placeholder="예) 감기 기운이 있어서 하루 쉴게요"><button class="btn main" id="rSend">원장님께 알리기</button></div>
  ${myPre.map(x=>`<div class="ev"><div class="d">${dLabel(x.date)}</div><div class="t"><b>${x.kind}</b><small>${esc(x.text||'')}</small></div>${x.ok?'<span class="tag g">원장님 확인 ✓</span>':'<span class="tag y">확인 전</span>'}</div>`).join('')}</div>
- `],kT:['💬','선생님께',`<div class="card" id="kT"><h3>💬 선생님과 소통 <span class="sub">아이 상태·진단을 함께 나눠요</span></h3>${thread(s.id,'p')}
+ `],kPay:['💳','원비',`<div class="card"><h3>💳 ${+MONTH.slice(5)}월 원비</h3><div class="big" style="color:${paid?'var(--g)':'var(--y)'}">${paid?'확인됐어요 ✓':'아직 확인 전이에요'}</div><div class="hint">${paid?'감사합니다 ^^':'이미 보내셨다면 신경 쓰지 않으셔도 돼요 · 원장님이 확인하면 여기 바로 표시돼요'}</div></div>`],kAl:['🖼','앨범',(()=>{const ph=[...D.diary.filter(x=>x.sid===s.id),...posts].flatMap(x=>(x.files||[]).filter(f=>f.t==='img'));return `<div class="card"><h3>🖼 앨범 <span class="sub">알림장·공지 사진이 모여요</span></h3>${ph.length?`<div class="fl">${ph.map(f=>`<img src="${f.d}" data-view="1" alt="">`).join('')}</div>`:'<div class="empty">아직 사진이 없어요 · 선생님이 사진을 올리면 여기 모여요</div>'}</div>`})()],kT:['💬','선생님께',`<div class="card" id="kT"><h3>💬 선생님과 소통 <span class="sub">아이 상태·진단을 함께 나눠요</span></h3>${thread(s.id,'p')}
  <div class="form" style="margin-top:12px"><textarea id="kText" placeholder="예) 요즘 집에서 영어책을 스스로 읽어요. 숙제 사진도 보낼 수 있어요"></textarea>${composerP()}<button class="btn main" id="kSend">선생님께 보내기</button></div></div>
  `]};
  if(kpage&&SEC[kpage])return `<div class="pg"><button data-kp="" class="pgb">‹</button><b>${SEC[kpage][0]} ${SEC[kpage][1]}</b><span>${esc(s.name)}</span></div>`+SEC[kpage][2];
  const ld=dys[0],pn=posts[0],ne=D.events.filter(e=>e.date>=TODAY&&(e.cls==='전체'||e.cls===s.cls)).sort((a,b)=>a.date.localeCompare(b.date))[0],tl=D.notes.filter(n=>n.sid===s.id&&n.from==='t').sort((a,b)=>b.at.localeCompare(a.at))[0];
  const C=['c1','c2','c3','c4','c5','c6'];
- return a2hs()+`<div class="hero"><div class="kid"><div class="av">${esc(s.name[0])}</div><div><b>${esc(s.name)}</b><div style="opacity:.85;font-size:13px">${esc(s.cls)}</div></div><button class="btn line sm" style="margin-left:auto" id="kOut">나가기</button></div><div class="hs"><span>오늘 ${a?ATT[a]:'아직 등원 전'}${(D.attT[TODAY]||{})[s.id]?' · '+D.attT[TODAY][s.id]:''}</span><span>${+TODAY.slice(5,7)}월 ${+TODAY.slice(8)}일</span></div></div>
- <div class="igw"><div class="ig">${Object.entries(SEC).map(([k,v],n)=>`<button data-kp="${k}"><i class="${C[n]}">${v[0]}</i>${v[1]}${k==='kD'&&nd?'<em>N</em>':''}</button>`).join('')}</div></div>
+ const IK={kD:'diary',kP:'notice',evC:'cal',kA:'att',kR:'abs',kT:'talk',kPay:'pay',kAl:'album'};
+ return `<div class="kh"><div class="av">${esc(s.name[0])}</div>${esc(s.name)}<span style="font-size:13px;font-weight:500;color:var(--g)">${a?'· '+ATT[a]+((D.attT[TODAY]||{})[s.id]?' '+D.attT[TODAY][s.id]:''):''}</span><button id="kOut">나가기</button></div>
+ <div class="kc"><div class="an">${esc($('#acName').textContent)}</div><div class="cn">${esc(s.cls)}</div>
+ <div class="g4">${Object.keys(IK).map(k=>`<button data-kp="${k}">${IC[IK[k]]}${SEC[k][1]}${k==='kD'&&nd?'<em>N</em>':''}${k==='kPay'&&!paid?'<em>!</em>':''}</button>`).join('')}</div><div class="deco"></div></div>${a2hs()}
  <div class="nh">새 소식</div>
  ${ld?`<button class="fd" data-kp="kD"><i class="c1">📒</i><div><b>알림장 · ${fmtD(ld.at)}${ld.at===TODAY?' <span class="tag g">오늘</span>':''}</b><small>${esc(ld.text)}</small></div>${ld.files&&ld.files[0]&&ld.files[0].t==='img'?`<img src="${ld.files[0].d}" alt="">`:''}</button>`:''}
  ${pn?`<button class="fd" data-kp="kP"><i class="c2">📝</i><div><b>${pn.pin?'📌 ':''}${pn.type} · ${fmtD(pn.at)}</b><small>${esc(pn.text)}</small></div></button>`:''}
@@ -350,6 +351,17 @@ function viewKid(){
  ${tl?`<button class="fd" data-kp="kT"><i class="c6">💬</i><div><b>선생님 · ${fmtT(tl.at)}</b><small>${esc(tl.text)}</small></div></button>`:''}
  <div class="fee">${+MONTH.slice(5)}월 원비 · ${paid?'<span style="color:var(--g)">확인됐어요 ✓ 감사합니다</span>':'아직 확인 전이에요 · 이미 보내셨다면 신경 쓰지 않으셔도 돼요'}</div>`;
 }
+const IC={
+diary:'<svg viewBox="0 0 40 40"><rect x="7" y="6" width="26" height="29" rx="4" fill="#FFF1DC"/><rect x="7" y="6" width="26" height="8" rx="4" fill="#F0644F"/><rect x="7" y="10" width="26" height="4" fill="#F0644F"/><rect x="12" y="19" width="16" height="2.6" rx="1.3" fill="#F4A64A"/><rect x="12" y="25" width="11" height="2.6" rx="1.3" fill="#F4A64A"/></svg>',
+notice:'<svg viewBox="0 0 40 40"><rect x="8" y="7" width="24" height="28" rx="4" fill="#FFE2C7" stroke="#F29A55" stroke-width="2"/><rect x="14" y="4" width="12" height="6" rx="2" fill="#F29A55"/><path d="M14 22l4.5 4.5L27 18" fill="none" stroke="#3F8FE0" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+cal:'<svg viewBox="0 0 40 40"><rect x="6" y="8" width="28" height="27" rx="5" fill="#F25A4A"/><rect x="12" y="4" width="3" height="8" rx="1.5" fill="#5A3B3B"/><rect x="25" y="4" width="3" height="8" rx="1.5" fill="#5A3B3B"/><text x="20" y="30" text-anchor="middle" font-size="14" font-weight="900" fill="#fff" font-family="Arial">17</text></svg>',
+att:'<svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="7" fill="#FFC94A"/><g fill="#fff"><rect x="11" y="11" width="7" height="7" rx="2"/><rect x="22" y="11" width="7" height="7" rx="2"/><rect x="11" y="22" width="7" height="7" rx="2"/></g><path d="M22.5 25.5l2.5 2.5 4.5-5" fill="none" stroke="#3E8E5A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+abs:'<svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="7" fill="#3F8FE0"/><circle cx="20" cy="15" r="4.5" fill="#fff"/><path d="M11.5 30c1-5.5 4.5-8 8.5-8s7.5 2.5 8.5 8z" fill="#fff"/><circle cx="29" cy="11" r="5" fill="#F25A4A"/><rect x="28" y="8" width="2" height="4" rx="1" fill="#fff"/><circle cx="29" cy="13.6" r="1" fill="#fff"/></svg>',
+talk:'<svg viewBox="0 0 40 40"><path d="M7 11a5 5 0 015-5h16a5 5 0 015 5v11a5 5 0 01-5 5H17l-7 6v-6.3A5 5 0 017 22z" fill="#5CC08A"/><circle cx="14" cy="16.5" r="2" fill="#fff"/><circle cx="20" cy="16.5" r="2" fill="#fff"/><circle cx="26" cy="16.5" r="2" fill="#fff"/></svg>',
+pay:'<svg viewBox="0 0 40 40"><rect x="5" y="10" width="30" height="21" rx="4" fill="#8B6CE0"/><rect x="5" y="15" width="30" height="4" fill="#5B43B0"/><rect x="10" y="23" width="10" height="3" rx="1.5" fill="#fff"/><circle cx="29" cy="25" r="3" fill="#FFC94A"/></svg>',
+album:'<svg viewBox="0 0 40 40"><rect x="6" y="8" width="28" height="24" rx="4" fill="#E6F4FF" stroke="#3F8FE0" stroke-width="2"/><circle cx="14" cy="15" r="3" fill="#FFC94A"/><path d="M8 30l9-9 6 6 4-4 7 7z" fill="#5CC08A"/></svg>',
+kids:'<svg viewBox="0 0 40 40"><circle cx="14" cy="14" r="5" fill="#F29A55"/><circle cx="27" cy="15" r="4.5" fill="#3F8FE0"/><path d="M5 32c.8-6 4.5-9 9-9s8.2 3 9 9z" fill="#F29A55"/><path d="M19.5 32c.7-5.2 3.8-8 7.5-8s6.8 2.8 7.5 8z" fill="#3F8FE0"/></svg>',
+home:'<svg viewBox="0 0 40 40"><path d="M6 19L20 7l14 12v14a2 2 0 01-2 2H8a2 2 0 01-2-2z" fill="#FFC94A"/><rect x="16" y="24" width="8" height="11" rx="1.5" fill="#F25A4A"/></svg>'};
 let adminIn=false;
 function viewAdminLogin(){return `<div class="login card" style="padding:28px 22px">
  <div class="logo">W</div>
