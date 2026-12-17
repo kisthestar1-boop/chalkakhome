@@ -46,14 +46,15 @@ h2{font-size:17px;font-weight:800;margin-bottom:12px}
   <div class="big">
    <div class="y"><small>제작비 <s>29만</s></small><b>5만 원</b></div>
    <div class="y"><small>처음</small><b>2개월 무료</b></div>
-   <div><small>관리비 <s>월 2만</s></small><b>월 1만 원</b></div>
+   <div><small>관리비 <s>월 2만</s></small><b>월 1만 5천 원</b></div>
   </div>
-    <p class="sum" id="sites">한 곳 기준 · 원장님 응원 특별가 · 12/31까지</p>
+    <p class="sum" id="sites">한 곳 기준 · 원장님 응원 특별가 · 정식 주소는 원하실 때 따로(곳당 5만 원)</p>
  </div>
 
  <div class="card">
   <h2>🎁 이렇게 해 드려요</h2>
   <div class="li"><i>✏️</i><div><b>작은 수정은 횟수 상관없이</b><span>공지·사진·시간표, 말씀만 주시면 하루 이틀 안에 고쳐 드려요. 새 페이지처럼 큰 작업만 미리 견적을 드려요.</span></div></div>
+  <div class="li"><i>🌐</i><div><b>정식 오픈은 원하실 때 (곳당 5만 원)</b><span>학원 이름으로 된 주소(.co.kr 등)를 등록하고, 구글에 등록해서 학원 이름으로 찾으면 나오게 해 드려요. 주소 연장비는 관리비에 들어 있어요.</span></div></div>
   <div class="li"><i>📩</i><div><b>상담 신청은 대표님 메일로</b><span>학부모님 신청이 바로 가요. 연락처는 따로 보관하지 않아요.</span></div></div>
   <div class="li"><i>🔒</i><div><b>홈페이지 주소·서버·보안 관리</b><span>관리비 안에 모두 들어 있어요. 학부모 로그인(출결·숙제·공지)은 학원 관리 프로그램으로 따로 안내드려요.</span></div></div>
   <div class="li"><i>🖼️</i><div><b>사진과 글은 학원 것</b><span>대표님이 주신 사진과 글은 언제나 학원 것이에요.</span></div></div>
@@ -77,14 +78,14 @@ h2{font-size:17px;font-weight:800;margin-bottom:12px}
   <p>· 특별가로 만든 홈페이지라, 찰칵홈 제작 사례로 소개하게 해 주세요. 원하지 않으시면 말씀만 주세요.</p>
  </div>
 
- <div class="ok">읽어 보시고 "확인했어요" 한마디만 남겨 주세요 :)</div>
+ <div class="ok">읽어 보시고 "확인했어요" 한마디만 남겨 주세요 ^^</div>
  <div class="foot">찰칵홈 (리브 드 보떼) · kisthestar1@gmail.com · 인스타 @chalkak.home<br><span id="dt"></span></div>
  <button class="pr" onclick="print()">🖨 인쇄 / PDF 저장</button>
 </div>
 <script>
 const q=new URLSearchParams(location.search),n=q.get('n'),c=parseInt(q.get('c')||'1',10);
 if(n)document.getElementById('nm').textContent=n+' 대표님께';
-if(c>1)document.getElementById('sites').textContent=`${c}곳이라 제작비 합계 ${c*5}만 원 · 관리비 월 ${c}만 원 · 원장님 응원 특별가 · 12/31까지`;
+if(c>1)document.getElementById('sites').textContent=`${c}곳이라 제작비 합계 ${c*5}만 원 · 관리비 월 ${(c*1.5).toLocaleString()}만 원 · 정식 주소는 원하실 때 따로(곳당 5만 원)`;
 const d=new Date();document.getElementById('dt').textContent=d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate();
 </script>
 </body></html>
