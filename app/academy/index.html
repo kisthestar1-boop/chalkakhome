@@ -203,7 +203,7 @@ function render(){
   $('#app').innerHTML=viewAdminLogin();$('#tabs').style.display='none';return;
  }
  if(mode==='admin'){
-  $('#app').innerHTML=`<div class="demo" style="display:flex;align-items:center;gap:8px">견본 화면이에요. 눌러 보는 내용은 이 기기에만 저장돼요.<button class="btn line sm" data-logout="1" style="margin-left:auto;flex:none">로그아웃</button></div>견본 화면이에요. 눌러 보는 내용은 이 기기에만 저장돼요.</div>`+({today:viewToday,posts:viewPosts,students:viewStudents,pay:viewPay}[tab])();
+  $('#app').innerHTML=`<div class="demo" style="display:flex;align-items:center;gap:8px">견본 화면이에요. 눌러 보는 내용은 이 기기에만 저장돼요.<button class="btn line sm" data-logout="1" style="margin-left:auto;flex:none">로그아웃</button></div>`+({today:viewToday,posts:viewPosts,students:viewStudents,pay:viewPay}[tab])();
   $('#tabs').style.display='';$('#tabs').innerHTML=`<div class="in">${ATABS.map(([k,i,t])=>`<button class="${tab===k?'on':''}" data-tab="${k}"><i>${i}</i>${t}</button>`).join('')}</div>`;
  }else{
   $('#app').innerHTML=kid?viewKid():viewLogin();$('#tabs').style.display='none';
