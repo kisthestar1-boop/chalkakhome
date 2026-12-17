@@ -352,7 +352,7 @@ function viewKid(){
  <input id="rDate" type="date" value="${TODAY}" min="${TODAY}"><input id="rText" placeholder="예) 감기 기운이 있어서 하루 쉴게요"><button class="btn main" id="rSend">원장님께 알리기</button></div>
  ${myPre.map(x=>`<div class="ev"><div class="d">${dLabel(x.date)}</div><div class="t"><b>${x.kind}</b><small>${esc(x.text||'')}</small></div>${x.ok?'<span class="tag g">원장님 확인 ✓</span>':'<span class="tag y">확인 전</span>'}</div>`).join('')}</div>
  `],kPay:['💳','원비',`<div class="card"><h3>💳 ${+MONTH.slice(5)}월 원비</h3><div class="big" style="color:${paid?'var(--g)':'var(--y)'}">${paid?'확인됐어요 ✓':'아직 확인 전이에요'}</div><div class="hint">${paid?'감사합니다 ^^':'이미 보내셨다면 신경 쓰지 않으셔도 돼요 · 원장님이 확인하면 여기 바로 표시돼요'}</div></div>`],kAl:['🖼','앨범',(()=>{const ph=[...D.diary.filter(x=>x.sid===s.id),...posts].flatMap(x=>(x.files||[]).filter(f=>f.t==='img'));return `<div class="card"><h3>🖼 앨범 <span class="sub">알림장·공지 사진이 모여요</span></h3>${ph.length?`<div class="fl">${ph.map(f=>`<img src="${f.d}" data-view="1" alt="">`).join('')}</div>`:'<div class="empty">아직 사진이 없어요 · 선생님이 사진을 올리면 여기 모여요</div>'}</div>`})()],kCall:['📞','학원 전화',`<div class="card" style="text-align:center"><div class="big">${esc($('#acName').textContent)}</div><p style="color:var(--mu);margin:6px 0 14px">급한 일은 전화나 문자로 연락 주세요</p><div style="display:grid;gap:8px"><a class="btn main" href="tel:01088821707" style="text-decoration:none">📞 전화 걸기</a><a class="btn line" href="sms:01088821707" style="text-decoration:none">💬 문자 보내기</a></div></div>`]};
- if(kpage&&SEC[kpage])return `<div class="pg"><button data-kp="" class="pgb">‹</button><b>${SEC[kpage][0]} ${SEC[kpage][1]}</b><span>${esc(s.name)}</span></div>`+SEC[kpage][2];
+ if(kpage&&SEC[kpage])return `<div class="pg"><button data-back="1" class="pgb">‹</button><b>${SEC[kpage][0]} ${SEC[kpage][1]}</b><span>${esc(s.name)}</span></div>`+SEC[kpage][2];
  const ld=dys[0],pn=posts[0],ne=D.events.filter(e=>e.date>=TODAY&&(e.cls==='전체'||e.cls===s.cls)).sort((a,b)=>a.date.localeCompare(b.date))[0],tl=D.notes.filter(n=>n.sid===s.id&&n.from==='t').sort((a,b)=>b.at.localeCompare(a.at))[0];
  const C=['c1','c2','c3','c4','c5','c6'];
  const IK={kD:'diary',kP:'notice',evC:'cal',kA:'att',kR:'abs',kCall:'talk',kPay:'pay',kAl:'album'};
@@ -437,14 +437,18 @@ function viewAdminLogin(){return `<div class="login card" style="padding:28px 22
 /* ===== 그리기 ===== */
 const ATABS=[['home','🏠','홈'],['today','✅','출결'],['diary','📒','알림장·소통'],['posts','📝','숙제·공지'],['pay','💳','원비']];
 function applyQ(){if(!qv)return;document.querySelectorAll('[data-nm]').forEach(r=>{r.style.display=r.dataset.nm.includes(qv)?'':'none'})}
-function render(){setTimeout(applyQ,0);
+let navKey=null,popping=false;
+const goBack=()=>{if(mode==='admin'){if(dsid){dsid=null;pend=[]}else if(talk){talk=null}else{tab='home'}}else{kpage=''}};
+window.addEventListener('popstate',()=>{popping=true;goBack();render();popping=false});
+function trackNav(){const k=[mode,tab,kpage,dsid||'',talk||''].join('|');if(navKey!==null&&k!==navKey&&!popping){const home=(mode==='admin'?tab==='home'&&!dsid:!kpage);if(!home)history.pushState({k},'')}navKey=k}
+function render(){setTimeout(applyQ,0);setTimeout(trackNav,0);
  if(IS_IN){$('.sw').style.display='none';$('#tabs').style.display='none';$('#app').innerHTML=inPage();return}
  document.querySelectorAll('.sw button').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
  if(mode==='admin'&&!adminIn){
   $('#app').innerHTML=viewAdminLogin();$('#tabs').style.display='none';return;
  }
  if(mode==='admin'){
-  $('#app').innerHTML=`<div class="demo" style="display:flex;align-items:center;gap:8px">견본 화면이에요. 눌러 보는 내용은 이 기기에만 저장돼요.<button class="btn line sm" data-logout="1" style="margin-left:auto;flex:none">로그아웃</button></div>`+({pre:()=>'<div class="pg"><button data-tab="home" class="pgb">‹</button><b>🙋 결석 알림</b></div>'+preCard(),ev:()=>'<div class="pg"><button data-tab="home" class="pgb">‹</button><b>📅 일정표</b></div>'+evCard(1),home:viewHome,today:viewToday,diary:viewDiary,posts:viewPosts,talk:viewTalk,students:viewStudents,pay:viewPay}[tab])();
+  $('#app').innerHTML=`<div class="demo" style="display:flex;align-items:center;gap:8px">견본 화면이에요. 눌러 보는 내용은 이 기기에만 저장돼요.<button class="btn line sm" data-logout="1" style="margin-left:auto;flex:none">로그아웃</button></div>`+(tab!=='home'&&tab!=='pre'&&tab!=='ev'?`<div class="pg"><button data-back="1" class="pgb">‹</button><b>${{today:'✅ 출결',diary:'📒 알림장·소통',posts:'📝 숙제·공지',pay:'💳 원비',students:'👧 학생'}[tab]||''}</b></div>`:'')+({pre:()=>'<div class="pg"><button data-back="1" class="pgb">‹</button><b>🙋 결석 알림</b></div>'+preCard(),ev:()=>'<div class="pg"><button data-back="1" class="pgb">‹</button><b>📅 일정표</b></div>'+evCard(1),home:viewHome,today:viewToday,diary:viewDiary,posts:viewPosts,talk:viewTalk,students:viewStudents,pay:viewPay}[tab])();
   $('#tabs').style.display='';const NU=D.students.reduce((a,s)=>a+unread(s.id),0);$('#tabs').innerHTML=`<div class="in">${ATABS.map(([k,i,t])=>`<button class="${tab===k?'on':''}" data-tab="${k}" style="position:relative"><i>${i}</i>${t}${k==='talk'&&NU?`<em style="position:absolute;top:2px;right:18%;background:var(--r);color:#fff;font-style:normal;font-size:10px;border-radius:99px;padding:0 5px">${NU}</em>`:''}</button>`).join('')}</div>`;
  }else{
   $('#app').innerHTML=kid?viewKid():viewLogin();$('#tabs').style.display='none';
@@ -460,10 +464,11 @@ document.addEventListener('click',e=>{
  if(d.pc){pc=d.pc;pend=[];render();return}
  if(d.alx){const x=(D.alerts||[]).find(y=>y.id===d.alx);if(x)x.seen=1;save();render();return}
  if(d.nperm){Notification.requestPermission().then(()=>render());return}
+ if(d.back){if(history.state&&history.state.k)history.back();else{goBack();render()}scrollTo(0,0);return}
  if(d.kp!==undefined){kpage=d.kp;render();scrollTo(0,0);return}
  if(d.go){const el=document.getElementById(d.go);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
  if(d.dsid){dsid=d.dsid;pend=[];render();scrollTo(0,0);return}
- if(d.dback){dsid=null;pend=[];render();return}
+ if(d.dback){if(history.state&&history.state.k){history.back();return}dsid=null;pend=[];render();return}
  if(false&&d.qk){const x=$('#dText');x.value=(x.value?x.value.replace(/\s*$/,' '):'')+d.qk+'.';return}
  if(t.id==='dAdd'){const x=$('#dText').value.trim();if(!x&&!pend.length){toast('내용을 적어 주세요');return}const k=$('#dKind').value;if(k==='알림장')D.diary.push({id:'d'+Date.now(),sid:dsid,text:x,files:pend,at:TODAY,ts:new Date().toISOString(),like:false});else D.notes.push({id:'m'+Date.now(),sid:dsid,from:'t',kind:k,text:x,files:pend,at:new Date().toISOString()});pend=[];save();toast('보냈어요 · 학부모님 화면에 보여요');render();return}
  if(d.like){const x=D.diary.find(y=>y.id===d.like);x.like=!x.like;save();render();return}
