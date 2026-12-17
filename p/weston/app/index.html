@@ -287,7 +287,7 @@ function viewHome(){
  const a=D.att[TODAY]||{};const list=D.students.filter(s=>cls==='전체'||s.cls===cls);
  const c={p:0,l:0,a:0};D.students.forEach(s=>{if(a[s.id])c[a[s.id]]++});const none=D.students.length-c.p-c.l-c.a;
  const dw=new Set(D.diary.filter(x=>x.at===TODAY).map(x=>x.sid)).size,npre=D.pre.filter(x=>!x.ok).length,hw=D.posts.filter(p=>p.at===TODAY&&p.type==='숙제').length,pp=D.pay[MONTH]||{},unp=D.students.filter(s=>!pp[s.id]).length,nu=D.students.reduce((x,s)=>x+unread(s.id),0);
- const AI=[['tt','시간표·반',0,'data-tab="tt"'],['home','홈페이지',0,'onclick="location.href=\'../preview/?edit=1\'"'],['diary','알림장·소통',nu,'data-tab="diary"'],['notice','공지사항',hw?0:'!','data-tab="posts"'],['cal','일정표',0,'data-tab="ev"'],['abs','결석 알림',npre,'data-tab="pre"'],['pay','원비',unp,'data-tab="pay"'],['album','반별 앨범',0,'data-tab="album"']];
+ const AI=[['tt','시간표·반',0,'data-tab="tt"'],['kids','학생',0,'data-tab="students"'],['diary','알림장·소통',nu,'data-tab="diary"'],['notice','공지사항',hw?0:'!','data-tab="posts"'],['cal','일정표',0,'data-tab="ev"'],['abs','결석 알림',npre,'data-tab="pre"'],['pay','원비',unp,'data-tab="pay"'],['album','반별 앨범',0,'data-tab="album"']];
  return `<div class="kc"><div class="an">${esc($('#acName').textContent)}</div><div class="cn">원장님 · ${+TODAY.slice(5,7)}월 ${+TODAY.slice(8)}일 · 숫자 = 오늘 할 일</div>
  <div class="g4">${AI.map(([ic,t,n,at])=>`<button ${at}>${IC[ic]}${t}${n?`<em>${n}</em>`:''}</button>`).join('')}</div><div class="deco"></div></div>`}
 function viewToday(){const a=D.att[AD]||{};const list=D.students.filter(s=>cls==='전체'||s.cls===cls);const c={p:0,l:0,a:0};D.students.forEach(s=>{if(a[s.id])c[a[s.id]]++});
