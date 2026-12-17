@@ -58,7 +58,9 @@ header.solid .burger i{background:var(--ink)}
 /* hero */
 .hero{position:relative;height:100vh;min-height:620px;color:#fff;overflow:hidden;background:var(--navy)}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,16,34,.82) 0%,rgba(6,16,34,.45) 55%,rgba(6,16,34,.25) 100%)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,14,32,.88) 0%,rgba(4,18,40,.6) 55%,rgba(4,18,40,.45) 100%),linear-gradient(0deg,rgba(0,40,70,.55),transparent 60%)}
+.hero #net{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hero:after{z-index:0}
 .hero .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center}
 .hero .tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--sky);margin-bottom:22px}
 .hero .tag:before{content:"";width:28px;height:2px;background:var(--sky)}
@@ -211,6 +213,7 @@ footer .f2{padding-top:26px;display:flex;justify-content:space-between;gap:20px;
   <video autoplay muted loop playsinline preload="auto" poster="https://images.pexels.com/photos/36423820/pexels-photo-36423820.jpeg?auto=compress&w=1600">
     <source src="https://videos.pexels.com/video-files/32386532/13814823_1920_1080_100fps.mp4" type="video/mp4">
   </video>
+  <canvas id="net" aria-hidden="true"></canvas>
   <div class="wrap">
     <span class="tag">REAL-TIME QUALITY INSPECTION</span>
     <h1 data-en="Catching defects<br><em>in 0.01 seconds</em>,<br>right on the line.">불량은 라인 위에서,<br><em>0.01초 만에</em> 잡아냅니다.</h1>
@@ -359,6 +362,18 @@ document.getElementById('pp').onclick=()=>pgo(pi-1);document.getElementById('pnx
 // clients
 const names=['HANSEONG MOTORS','K-CELL ENERGY','DAEYANG HEAVY','NOVA SEMICON','GAYA STEEL','ORION BATTERY','PUSAN MARINE','MIRAE ELECTRIC'];
 document.getElementById('mq').innerHTML=[...names,...names].map(n=>`<div class="lg">${n}</div>`).join('');
+
+
+// tech network overlay (calm)
+(()=>{const c=document.getElementById('net');if(!c)return;const x=c.getContext('2d');let W,H,N=[],B=[];const dpr=Math.min(2,devicePixelRatio||1);
+function rs(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);const n=Math.round(W/22);N=[...Array(n)].map(()=>({x:Math.random()*W,y:H*(.45+Math.random()*.55),vx:(Math.random()-.5)*.12,vy:(Math.random()-.5)*.08}));B=[...Array(Math.round(W/60))].map(()=>({x:Math.random()*W,y:H*(.4+Math.random()*.6),t:Math.random()<.5?'0110':'1001'.split('').sort(()=>Math.random()-.5).join(''),a:Math.random(),s:.002+Math.random()*.004}))}
+rs();addEventListener('resize',rs);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function d(){x.clearRect(0,0,W,H);for(const p of N){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<H*.4||p.y>H)p.vy*=-1}
+for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j],dx=a.x-b.x,dy=a.y-b.y,q=dx*dx+dy*dy;if(q<150*150){x.strokeStyle=`rgba(95,200,255,${(1-Math.sqrt(q)/150)*.35})`;x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+for(const p of N){x.fillStyle='rgba(170,230,255,.9)';x.beginPath();x.arc(p.x,p.y,1.8,0,7);x.fill()}
+x.font='600 12px ui-monospace,Menlo,monospace';for(const b of B){b.a+=b.s;const o=(Math.sin(b.a*6)+1)/2*.45;x.fillStyle=`rgba(150,215,255,${o})`;x.fillText(b.t,b.x,b.y)}
+if(!still)requestAnimationFrame(d)}d()})();
 
 // language
 const store=new Map();document.querySelectorAll('[data-en]').forEach(el=>store.set(el,el.innerHTML));
