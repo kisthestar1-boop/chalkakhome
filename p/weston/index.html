@@ -586,7 +586,7 @@ document.getElementById('f').addEventListener('submit',e=>{
   try{fetch('https://script.google.com/macros/s/AKfycbz09Pualc3dVyOYhjRIBLY1lVpeZMpi8YMoUFlBcqWjJ30gKJagm0HAhio3rFaIf_E/exec',{method:'POST',keepalive:true,body:JSON.stringify({op:'hpq',site:'weston',f:{kind:(TEST?'🧪[테스트] ':'')+'🍎 웨스턴 어학원 레벨테스트 신청',name:n,contact:p,msg:'학년: '+a}})})}catch(_){}
   const u='sms:'+SMS_TO+(/iPhone|iPad/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(body);
   const o=document.getElementById('fo');o.style.display='block';o.innerHTML='';
-  if(!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)){o.innerHTML='✅ 신청이 접수됐어요. 대표님이 곧 연락드릴게요.<br>급하시면 <a href="tel:01088821707" style="font-weight:700">010-8882-1707</a>로 연락 주세요.';document.getElementById('fb').style.display='none';return}
+  if(!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)){try{fetch('https://script.google.com/macros/s/AKfycbwi_eOzLR1TIF2mNf2bWZHdq4aVNep68-S-IV7hjEK-IxFfpg2AeNoEmatCEap_eg/exec',{method:'POST',keepalive:true,body:JSON.stringify({site:'weston',test:TEST?1:0,name:n,grade:a,contact:p})})}catch(_){}o.innerHTML='✅ 신청이 접수됐어요. 대표님이 곧 연락드릴게요.<br>급하시면 <a href="tel:01088821707" style="font-weight:700">010-8882-1707</a>로 연락 주세요.';document.getElementById('fb').style.display='none';return}
   const l=document.createElement('a');l.href=u;l.className='btn btn-main';l.style.cssText='display:block;margin:4px 0 8px;background:#2E2A22';l.textContent='📱 문자 보내기 (눌러 주세요)';
   const t=document.createElement('span');t.textContent='문자 창이 열리면 [보내기]만 누르시면 대표님 폰으로 바로 가요.';
   o.append(l,t);document.getElementById('fb').style.display='none';
