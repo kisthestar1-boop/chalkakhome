@@ -239,7 +239,7 @@ footer .f2{padding-top:26px;display:flex;justify-content:space-between;gap:20px;
       </div>
       <div class="pic" id="bpic">
         <img class="on" src="https://images.pexels.com/photos/36423820/pexels-photo-36423820.jpeg?auto=compress&w=1400" alt="2차전지 생산 설비">
-        <img src="https://images.pexels.com/photos/5982900/pexels-photo-5982900.jpeg?auto=compress&w=1400" alt="완성차 출고장">
+        <img src="https://images.pexels.com/photos/19233057/pexels-photo-19233057.jpeg?auto=compress&w=1400" alt="자동차 차체 용접 라인">
         <img src="https://images.pexels.com/photos/3665442/pexels-photo-3665442.jpeg?auto=compress&w=1400" alt="반도체 칩 기판">
         <img src="https://images.pexels.com/photos/10087553/pexels-photo-10087553.jpeg?auto=compress&w=1400" alt="조선소 크레인">
         <img src="https://images.pexels.com/photos/3861457/pexels-photo-3861457.jpeg?auto=compress&w=1400" alt="연구소">
@@ -338,7 +338,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.fade').forEach(el=>io.observe(el));
 
 // business slider
-const caps=['셀 공정 검사 라인','완성차 품질 관리','반도체·PCB 검사','대형 구조물 용접','공정 연구·시험'];
+const caps=['셀 공정 검사 라인','차체 용접 라인','반도체·PCB 검사','대형 구조물 용접','공정 연구·시험'];
 const lis=[...document.querySelectorAll('#bl li')],imgs=[...document.querySelectorAll('#bpic img')],bb=document.getElementById('bb');
 let bi=0,bt,bs;const DUR=6000;
 function bgo(i){bi=(i+5)%5;lis.forEach((l,k)=>l.classList.toggle('on',k==bi));imgs.forEach((m,k)=>m.classList.toggle('on',k==bi));document.getElementById('bn').textContent='0'+(bi+1);document.getElementById('bcap').textContent=caps[bi];bs=performance.now();clearTimeout(bt);bt=setTimeout(()=>bgo(bi+1),DUR)}
