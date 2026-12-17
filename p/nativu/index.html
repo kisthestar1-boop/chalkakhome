@@ -115,7 +115,11 @@ header .btn{height:42px;font-size:14.5px;padding:0 18px}
 .proof h2.t{color:#fff}
 .proof .lead{color:rgba(255,255,255,.8)}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
-.num{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:22px 20px}
+.num{background:rgba(255,255,255,.07);border:1px solid rgba(242,193,78,.45);border-radius:18px;padding:22px 20px;position:relative;overflow:hidden;box-shadow:0 0 18px rgba(242,193,78,.12)}
+.num::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.16) 50%,transparent 60%) 0 0/250% 100%;animation:keyshine 5s linear infinite;pointer-events:none}
+.num:nth-child(2)::after{animation-delay:.6s}.num:nth-child(3)::after{animation-delay:1.2s}.num:nth-child(4)::after{animation-delay:1.8s}
+.num b{text-shadow:0 0 14px rgba(242,193,78,.45)}
+@media (prefers-reduced-motion:reduce){.num::after{animation:none}}
 .num b{font-family:'Noto Serif KR',serif;font-size:38px;color:var(--sun);line-height:1.1}
 .num small{display:block;font-size:14px;opacity:.85;margin-top:6px}
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
@@ -258,7 +262,7 @@ footer .made{margin-top:12px;opacity:.6;font-size:12px}
   <p class="lead">미국 문화에 익숙한 미국인 선생님과, 학부모님과 편하게 소통하는 한국인 선생님. 두 사람이 처음부터 끝까지 곁에 있습니다.</p>
   <div class="ld-grid">
    <div class="ld reveal"><div class="ph" style="background-image:url(img/weston_v3.jpg)"></div><div class="tx"><span class="flag">🇺🇸 미국인 인솔자</span><h3>Weston 원장</h3><ul><li>웨스턴 어학원 원장</li><li><mark>미국 초·중·고 교사 면허</mark> 보유</li><li>미국 주립대학교 <mark>언어학·TESOL 전공</mark></li><li>미국 고등학교·교육기관 수업 경력</li><li>『Burri and the Magic Fan』 『Alber's First Books』 <mark>교보문고 종합 베스트셀러 1위</mark> 저자</li></ul><div class="note">🌲 캠프가 열리는 미네소타가 <b>원장님의 고향</b>이에요.</div></div></div>
-   <div class="ld reveal"><div class="ph" style="background-image:url(img/shin_v2.jpg)"></div><div class="tx"><span class="flag">🇰🇷 한국인 인솔자</span><h3>신혜민 대표</h3><ul><li>네이티브유 대표 · 웨스턴 어학원 상담 담당</li><li><mark>미국 TESOL 자격</mark> 보유</li><li><b>서울과학기술대학교</b> 강의 경력</li><li><b>건양대학교</b> 강의·특강 경력</li><li><mark>교보문고 종합 베스트셀러 1위</mark> 도서 편집</li></ul><div class="note">📱 현지 소식과 아이 상황을 한국어로 편하게 전해 드려요.</div></div></div>
+   <div class="ld reveal"><div class="ph" style="background-image:url(img/shin_v2.jpg);background-position:60% center"></div><div class="tx"><span class="flag">🇰🇷 한국인 인솔자</span><h3>신혜민 대표</h3><ul><li>네이티브유 대표 · 웨스턴 어학원 상담 담당</li><li><mark>미국 TESOL 자격</mark> 보유</li><li><b>서울과학기술대학교</b> 강의 경력</li><li><b>건양대학교</b> 강의·특강 경력</li><li><mark>교보문고 종합 베스트셀러 1위</mark> 도서 편집</li></ul><div class="note">📱 현지 소식과 아이 상황을 한국어로 편하게 전해 드려요.</div></div></div>
   </div>
  </div>
 </section>
@@ -348,8 +352,8 @@ footer .made{margin-top:12px;opacity:.6;font-size:12px}
     <div><dt>장소</dt><dd>미국 미네소타 · 현지 캠프 2곳 + 주말 문화체험</dd></div>
     <div><dt>대상</dt><dd>초등 4학년 ~ 중학 3학년</dd></div>
     <div><dt>출발</dt><dd>부산 출발</dd></div>
-    <div><dt>모집 인원</dt><dd>총 정원 9명 중 <mark>잔여석</mark></dd></div>
-    <div><dt>모집 마감</dt><dd><mark>2027년 2월 28일</mark> · 선착순, 정원이 차면 조기 마감</dd></div>
+    <div><dt>모집 인원</dt><dd>총 정원 9명 중 <b style="color:#fff;background:#D9534F;border-radius:6px;padding:1px 8px">남은 자리 <span class="leftn">5</span>석</b> · 선착순</dd></div>
+    <div><dt>모집 마감</dt><dd><mark>2027년 2월 28일</mark> <b style="color:#D9534F">(마감까지 <span class="dd2">D-</span>)</b><br><span style="color:#B03A2E;font-weight:700">⚠ 정원이 차면 마감일 전이라도 바로 마감돼요</span></dd></div>
     <div><dt>참가 비용</dt><dd>정규 등록 금액 적용 · 상담 시 자세히 안내드려요</dd></div>
     <div><dt>인솔</dt><dd>Weston 원장 & 신혜민 대표 부부 직접 인솔</dd></div>
    </dl>
@@ -364,7 +368,7 @@ footer .made{margin-top:12px;opacity:.6;font-size:12px}
     <small>※ 시안용 예시 표시예요. 실제 남은 자리는 대표님이 알려 주시면 맞춰 드려요.</small>
     <div class="dday">모집 마감까지 <b id="dday">D-</b><br><small>2027년 2월 28일 · 정원이 차면 먼저 마감돼요</small></div>
     <a class="btn btn-sun" href="#contact" style="width:100%;margin-top:18px">우리 아이 자리 문의하기</a>
-    <script>(function(){var T=9,F=4,h='';for(var i=0;i<T;i++)h+=i<F?'<i class="on" title="예약 완료">●</i>':'<i title="남은 자리">○</i>';document.getElementById('slots').innerHTML=h;document.getElementById('left').textContent=(T-F)+'자리'})()</script>
+    <script>(function(){var T=9,F=4,h='';for(var i=0;i<T;i++)h+=i<F?'<i class="on" title="예약 완료">●</i>':'<i title="남은 자리">○</i>';document.getElementById('slots').innerHTML=h;document.getElementById('left').textContent=(T-F)+'자리';document.querySelectorAll('.leftn').forEach(x=>x.textContent=T-F)})()</script>
    </div>
   </div>
  </div>
@@ -422,7 +426,7 @@ footer .made{margin-top:12px;opacity:.6;font-size:12px}
 <div class="bar"><a class="btn btn-line" href="tel:01088821707">📞 전화</a><a class="btn btn-sun" href="#contact">잔여석 상담</a></div>
 
 <script>
-(()=>{const d=Math.ceil((new Date('2027-02-28T23:59:59+09:00')-new Date())/864e5);document.getElementById('dday').textContent=d>0?'D-'+d:'마감';
+(()=>{const d=Math.ceil((new Date('2027-02-28T23:59:59+09:00')-new Date())/864e5);document.getElementById('dday').textContent=d>0?'D-'+d:'마감';document.querySelectorAll('.dd2').forEach(x=>x.textContent=d>0?'D-'+d:'마감');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
  const n=document.getElementById('n').value.trim(),a=document.getElementById('a').value,p=document.getElementById('p').value.trim();
