@@ -21,10 +21,16 @@ img{display:block;max-width:100%}
 /* header */
 header{position:fixed;inset:0 0 auto;z-index:50;transition:background .35s,box-shadow .35s}
 header .in{height:84px;display:flex;align-items:center;gap:40px}
-.logo{display:flex;align-items:center;gap:10px;color:#fff;flex:none}
+.logo{display:flex;align-items:center;gap:12px;color:#fff;flex:none}
 .logo .mk{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--blue),var(--sky));display:grid;place-items:center}
 .logo b{font-size:26px;font-weight:800;letter-spacing:-.02em}
 .logo small{display:block;font-size:10.5px;letter-spacing:.24em;opacity:.75;font-weight:600}
+.lg-svg{height:44px;width:auto;display:block}
+.lg-ko{font-size:15px;font-weight:700;padding-left:12px;border-left:1px solid currentColor;opacity:.8;letter-spacing:.04em}
+.lg-scan{animation:scan 4s ease-in-out infinite}
+@keyframes scan{0%,100%{transform:translateY(-9px);opacity:.15}50%{transform:translateY(9px);opacity:.6}}
+@media(prefers-reduced-motion:reduce){.lg-scan{animation:none}}
+@media(max-width:680px){.lg-svg{height:36px}.lg-ko{display:none}}
 .gnb{display:flex;gap:6px;margin-left:auto}
 .gnb>li{list-style:none;position:relative}
 .gnb>li>a{display:block;padding:30px 22px;color:#fff;font-weight:600;font-size:16.5px}
@@ -182,7 +188,7 @@ footer .f2{padding-top:26px;display:flex;justify-content:space-between;gap:20px;
 
 <header id="hd">
   <div class="wrap in">
-    <a href="#top" class="logo"><span class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/></svg></span><span><b data-en="SEONTECH">세온테크</b><small>SEONTECH CO., LTD.</small></span></a>
+    <a href="#top" class="logo"><svg class="lg-svg" viewBox="0 0 196 46" aria-label="SEONTECH 세온테크"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F86FF"/><stop offset="1" stop-color="#5FD0FF"/></linearGradient></defs><path d="M4 14V5h12M4 32v9h12M96 5h12v9M96 41h12v-9" fill="none" stroke="url(#lgG)" stroke-width="3.2" stroke-linecap="round"/><rect x="10" y="22" width="92" height="2" rx="1" fill="url(#lgG)" opacity=".55" class="lg-scan"/><text x="56" y="31.5" text-anchor="middle" font-family="Pretendard,sans-serif" font-weight="900" font-size="22" letter-spacing="1.5" fill="url(#lgG)">SEON</text><text x="114" y="31.5" font-family="Pretendard,sans-serif" font-weight="700" font-size="22" letter-spacing="1.5" fill="currentColor">TECH</text></svg><span class="lg-ko">세온테크</span></a>
     <ul class="gnb">
       <li><a href="#biz" data-en="Business">사업영역</a><div class="sub"><a href="#biz" data-en="EV Battery">2차전지</a><a href="#biz" data-en="Automotive">자동차</a><a href="#biz" data-en="Electronics">전자·반도체</a><a href="#biz" data-en="Shipbuilding">조선·중공업</a><a href="#biz" data-en="R&amp;D">연구·시험</a></div></li>
       <li><a href="#pd" data-en="Products">제품소개</a><div class="sub"><a href="#pd" data-en="Vision Inspection">비전 검사 시스템</a><a href="#pd" data-en="Weld Monitoring">용접 품질 모니터링</a><a href="#pd" data-en="Precision Measuring">정밀 측정 장비</a><a href="#pd" data-en="Smart Factory">스마트 팩토리 솔루션</a></div></li>
@@ -199,7 +205,7 @@ footer .f2{padding-top:26px;display:flex;justify-content:space-between;gap:20px;
 
 <div class="sitemap" id="sm">
   <div class="wrap">
-    <div class="top"><a class="logo" href="#top"><span class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/></svg></span><span><b>세온테크</b><small>SEONTECH CO., LTD.</small></span></a><button class="x" id="smx" aria-label="닫기">×</button></div>
+    <div class="top"><a class="logo" href="#top"><svg class="lg-svg" viewBox="0 0 196 46" aria-label="SEONTECH 세온테크"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F86FF"/><stop offset="1" stop-color="#5FD0FF"/></linearGradient></defs><path d="M4 14V5h12M4 32v9h12M96 5h12v9M96 41h12v-9" fill="none" stroke="url(#lgG)" stroke-width="3.2" stroke-linecap="round"/><rect x="10" y="22" width="92" height="2" rx="1" fill="url(#lgG)" opacity=".55" class="lg-scan"/><text x="56" y="31.5" text-anchor="middle" font-family="Pretendard,sans-serif" font-weight="900" font-size="22" letter-spacing="1.5" fill="url(#lgG)">SEON</text><text x="114" y="31.5" font-family="Pretendard,sans-serif" font-weight="700" font-size="22" letter-spacing="1.5" fill="currentColor">TECH</text></svg><span class="lg-ko">세온테크</span></a><button class="x" id="smx" aria-label="닫기">×</button></div>
     <div class="cols">
       <div><h4 data-en="Business">사업영역</h4><a href="#biz">2차전지</a><a href="#biz">자동차</a><a href="#biz">전자·반도체</a><a href="#biz">조선·중공업</a><a href="#biz">연구·시험</a></div>
       <div><h4 data-en="Products">제품소개</h4><a href="#pd">비전 검사 시스템</a><a href="#pd">용접 품질 모니터링</a><a href="#pd">정밀 측정 장비</a><a href="#pd">스마트 팩토리 솔루션</a></div>
@@ -319,7 +325,7 @@ footer .f2{padding-top:26px;display:flex;justify-content:space-between;gap:20px;
 <footer>
   <div class="wrap">
     <div class="f1">
-      <a class="logo" href="#top"><span class="mk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/></svg></span><span><b>세온테크</b><small>SEONTECH CO., LTD.</small></span></a>
+      <a class="logo" href="#top"><svg class="lg-svg" viewBox="0 0 196 46" aria-label="SEONTECH 세온테크"><defs><linearGradient id="lgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F86FF"/><stop offset="1" stop-color="#5FD0FF"/></linearGradient></defs><path d="M4 14V5h12M4 32v9h12M96 5h12v9M96 41h12v-9" fill="none" stroke="url(#lgG)" stroke-width="3.2" stroke-linecap="round"/><rect x="10" y="22" width="92" height="2" rx="1" fill="url(#lgG)" opacity=".55" class="lg-scan"/><text x="56" y="31.5" text-anchor="middle" font-family="Pretendard,sans-serif" font-weight="900" font-size="22" letter-spacing="1.5" fill="url(#lgG)">SEON</text><text x="114" y="31.5" font-family="Pretendard,sans-serif" font-weight="700" font-size="22" letter-spacing="1.5" fill="currentColor">TECH</text></svg><span class="lg-ko">세온테크</span></a>
       <div class="sns"><a href="#top">IN</a><a href="#top">YT</a><a href="#top">BL</a></div>
     </div>
     <div class="f2">
