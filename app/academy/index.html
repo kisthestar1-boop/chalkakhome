@@ -116,6 +116,8 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)};
+const isMob=/Android|iPhone|iPad/i.test(navigator.userAgent);
+const sendSms=(ph,txt)=>{const n=(ph||'').replace(/[^0-9]/g,'');if(isMob&&n){location.href='sms:'+n+(/iPhone|iPad/i.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(txt)}else{copy(txt);if(!isMob)setTimeout(()=>toast('PC라 복사했어요 · 폰에서는 문자 앱이 바로 열려요'),1600)}};
 const copy=txt=>{(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('문자 문구를 복사했어요'),()=>{prompt('아래 문구를 복사하세요',txt)})};
 const fmtD=s=>{const d=new Date(s);return (d.getMonth()+1)+'/'+d.getDate()};
 
@@ -133,7 +135,7 @@ function viewToday(){
  ${list.map(s=>`<div class="row"><div class="av">${esc(s.name[0])}</div><div class="nm"><b>${esc(s.name)}</b><small>${esc(s.cls)}</small></div>
    <div class="att">${['p','l','a'].map(k=>`<button class="${k} ${a[s.id]===k?'on':''}" data-att="${s.id}:${k}">${ATT[k]}</button>`).join('')}</div></div>`).join('')||'<div class="empty">학생이 없어요</div>'}
  </div>
- ${c.a?`<div class="card"><h3>결석 학부모님께 알림</h3>${D.students.filter(s=>a[s.id]==='a').map(s=>`<div class="row"><div class="nm"><b>${esc(s.name)}</b><small>${esc(s.parent)}</small></div><button class="btn line sm" data-absmsg="${s.id}">문자 문구 복사</button></div>`).join('')}</div>`:''}`;
+ ${c.a?`<div class="card"><h3>결석 학부모님께 알림</h3>${D.students.filter(s=>a[s.id]==='a').map(s=>`<div class="row"><div class="nm"><b>${esc(s.name)}</b><small>${esc(s.parent)}</small></div><button class="btn line sm" data-absmsg="${s.id}">📱 문자 보내기</button></div>`).join('')}</div>`:''}`;
 }
 function chips(){return `<div class="chips">${['전체',...D.classes].map(c=>`<button class="chip ${cls===c?'on':''}" data-cls="${esc(c)}">${esc(c)}</button>`).join('')}</div>`}
 function viewPosts(){
@@ -151,7 +153,7 @@ function viewStudents(){
   <input id="sParent" placeholder="학부모 연락처 (010-0000-0000)" inputmode="tel">
   <button class="btn main" id="sAdd">추가 · 학부모 입장 코드가 자동으로 만들어져요</button></div></div>
  <div class="card"><h3>학생 목록 <span class="sub">${D.students.length}명</span></h3>${chips()}
- ${D.students.filter(s=>cls==='전체'||s.cls===cls).map(s=>`<div class="row"><div class="av">${esc(s.name[0])}</div><div class="nm"><b>${esc(s.name)}</b><small>${esc(s.cls)} · ${esc(s.parent)}</small></div><span class="tag b">코드 ${s.code}</span><button class="btn line sm" data-invite="${s.id}">초대 문구</button></div>`).join('')}
+ ${D.students.filter(s=>cls==='전체'||s.cls===cls).map(s=>`<div class="row"><div class="av">${esc(s.name[0])}</div><div class="nm"><b>${esc(s.name)}</b><small>${esc(s.cls)} · ${esc(s.parent)}</small></div><span class="tag b">코드 ${s.code}</span><button class="btn line sm" data-invite="${s.id}">📱 초대 문자</button></div>`).join('')}
  </div>`;
 }
 function viewPay(){
@@ -159,7 +161,7 @@ function viewPay(){
  return `<div class="stats" style="grid-template-columns:1fr 1fr"><div class="stat g"><b>${paid.length}</b><small>${+MONTH.slice(5)}월 납부</small></div><div class="stat r"><b>${unpaid.length}</b><small>미납</small></div></div>
  <div class="card"><h3>${+MONTH.slice(5)}월 원비 <span class="sub">입금 확인되면 눌러 주세요</span></h3>
  ${D.students.map(s=>`<div class="row"><div class="av">${esc(s.name[0])}</div><div class="nm"><b>${esc(s.name)}</b><small>${esc(s.cls)}</small></div>
-  <div class="pay">${p[s.id]?'<span class="tag g">납부 완료</span>':`<button class="btn line sm" data-paymsg="${s.id}">안내 문구</button>`}<button class="btn sm ${p[s.id]?'line':'main'}" style="width:auto" data-pay="${s.id}">${p[s.id]?'취소':'납부 확인'}</button></div></div>`).join('')}
+  <div class="pay">${p[s.id]?'<span class="tag g">납부 완료</span>':`<button class="btn line sm" data-paymsg="${s.id}">📱 안내 문자</button>`}<button class="btn sm ${p[s.id]?'line':'main'}" style="width:auto" data-pay="${s.id}">${p[s.id]?'취소':'납부 확인'}</button></div></div>`).join('')}
  </div>`;
 }
 /* ===== 학부모 화면 ===== */
@@ -217,9 +219,9 @@ document.addEventListener('click',e=>{
  if(d.tab){tab=d.tab;cls='전체';render();scrollTo(0,0);return}
  if(d.cls!==undefined){cls=d.cls;render();return}
  if(d.att){const [id,k]=d.att.split(':');D.att[TODAY]=D.att[TODAY]||{};D.att[TODAY][id]=D.att[TODAY][id]===k?undefined:k;save();render();return}
- if(d.absmsg){const s=D.students.find(x=>x.id===d.absmsg);copy(`[${$('#acName').textContent}] 안녕하세요, ${s.name} 어머님. 오늘 ${s.name}이(가) 아직 등원하지 않아 연락드려요. 혹시 일이 있으시면 편하실 때 알려 주세요.`);return}
- if(d.invite){const s=D.students.find(x=>x.id===d.invite);copy(`[${$('#acName').textContent}] ${s.name} 학부모님, 학원 소식을 폰으로 보실 수 있어요.\n입장 코드: ${s.code}\n주소: ${location.href.split('#')[0]}`);return}
- if(d.paymsg){const s=D.students.find(x=>x.id===d.paymsg);copy(`[${$('#acName').textContent}] 안녕하세요, ${s.name} 어머님. ${+MONTH.slice(5)}월 원비 안내드려요. 이미 보내셨다면 이 문자는 넘겨 주세요. 늘 감사합니다.`);return}
+ if(d.absmsg){const s=D.students.find(x=>x.id===d.absmsg);sendSms(s.parent,`[${$('#acName').textContent}] 안녕하세요, ${s.name} 어머님. 오늘 ${s.name}이(가) 아직 등원하지 않아 연락드려요. 혹시 일이 있으시면 편하실 때 알려 주세요.`);return}
+ if(d.invite){const s=D.students.find(x=>x.id===d.invite);sendSms(s.parent,`[${$('#acName').textContent}] ${s.name} 학부모님, 학원 소식을 폰으로 보실 수 있어요.\n입장 코드: ${s.code}\n주소: ${location.href.split('#')[0]}`);return}
+ if(d.paymsg){const s=D.students.find(x=>x.id===d.paymsg);sendSms(s.parent,`[${$('#acName').textContent}] 안녕하세요, ${s.name} 어머님. ${+MONTH.slice(5)}월 원비 안내드려요. 이미 보내셨다면 이 문자는 넘겨 주세요. 늘 감사합니다.`);return}
  if(d.pay){D.pay[MONTH]=D.pay[MONTH]||{};D.pay[MONTH][d.pay]=!D.pay[MONTH][d.pay];save();render();return}
  if(d.del){if(confirm('이 글을 지울까요?')){D.posts=D.posts.filter(p=>p.id!==d.del);save();render()}return}
  if(t.id==='pAdd'){const tx=$('#pText').value.trim();if(!tx){toast('내용을 적어 주세요');return}D.posts.push({id:'p'+Date.now(),type:$('#pType').value,cls:$('#pCls').value,text:tx,at:TODAY});save();toast('올렸어요');render();return}
