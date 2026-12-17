@@ -525,12 +525,13 @@ footer b{color:#fff}
     <div class="ct">
       <form class="form" id="f">
         <h3>무료 상담 · 레벨테스트 신청</h3>
-        <p class="s">30초면 끝나요. 문자로 바로 전달됩니다.</p>
+        <p class="s">30초면 끝나요. 원장님께 바로 전달됩니다.</p>
         <label for="n">학생 이름</label><input id="n" required placeholder="예) 김하늘">
         <label for="a">학년 / 나이</label>
         <select id="a"><option>유치부 (5~6세)</option><option>7세</option><option>초등 저학년</option><option>초등 고학년</option><option>중학생</option><option>성인</option></select>
         <label for="p">연락받을 번호</label><input id="p" required inputmode="tel" placeholder="010-0000-0000">
-        <button class="btn btn-main" type="submit">신청 문자 보내기</button>
+        <button class="btn btn-main" type="submit" id="fb">상담 신청하기</button>
+        <p class="s" id="fo" style="margin:10px 0 0;text-align:center;display:none"></p>
         <div class="alt"><a class="btn btn-line" href="tel:01088821707">📞 전화 상담</a><a class="btn btn-line" href="https://www.instagram.com/weston_english_academy/" target="_blank" rel="noopener">💬 인스타 DM</a></div>
       </form>
       <div class="map">
@@ -580,7 +581,11 @@ document.getElementById('f').addEventListener('submit',e=>{
   e.preventDefault();
   const n=document.getElementById('n').value.trim(),a=document.getElementById('a').value,p=document.getElementById('p').value.trim();
   const body=`[웨스턴 어학원 레벨테스트 신청]\n학생: ${n}\n학년: ${a}\n연락처: ${p}`;
-  location.href='sms:01088821707'+(/iPhone|iPad/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(body);
+  const b=document.getElementById('fb'),o=document.getElementById('fo');b.disabled=true;b.textContent='보내는 중…';
+  fetch('https://script.google.com/macros/s/AKfycbz09Pualc3dVyOYhjRIBLY1lVpeZMpi8YMoUFlBcqWjJ30gKJagm0HAhio3rFaIf_E/exec',{method:'POST',body:JSON.stringify({op:'hpq',site:'weston',f:{kind:'🍎 웨스턴 어학원 레벨테스트 신청',name:n,contact:p,msg:'학년: '+a}})})
+  .then(r=>r.json()).then(j=>{if(j.error)throw 0;o.style.display='block';o.textContent='✅ 신청됐어요! 곧 연락드릴게요.';e.target.reset()})
+  .catch(()=>{location.href='sms:01088821707'+(/iPhone|iPad/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(body)})
+  .finally(()=>{b.disabled=false;b.textContent='상담 신청하기'});
 });
 document.getElementById('share').addEventListener('click',async()=>{
   const d={title:'웨스턴 어학원',text:'진영 100% 원어민 미국식 영어 · 웨스턴 어학원',url:location.href.split('#')[0]};
