@@ -180,12 +180,30 @@ function viewKid(){
  <div class="card"><h3>최근 2주 출결</h3><div class="cal">${days.map(([d,v])=>`<span class="${v||''}" title="${d}">${+d.slice(8)}</span>`).join('')}</div></div>
  <div class="card"><h3>숙제 · 공지</h3>${posts.map(p=>`<div class="post"><div class="h"><span class="tag ${p.type==='숙제'?'b':'y'}">${p.type}</span><small>${fmtD(p.at)}</small></div><p>${esc(p.text)}</p></div>`).join('')||'<div class="empty">새 소식이 없어요</div>'}</div>`;
 }
+let adminIn=false;
+function viewAdminLogin(){return `<div class="login card" style="padding:28px 22px">
+ <div class="logo">W</div>
+ <div class="big">원장님 로그인</div>
+ <p>${esc($('#acName').textContent)} 관리 화면이에요</p>
+ <div class="form" style="text-align:left">
+  <label style="font-size:13px;font-weight:700">이메일</label><input id="aEmail" type="email" placeholder="director@weston.kr" autocomplete="username">
+  <label style="font-size:13px;font-weight:700">비밀번호</label><input id="aPw" type="password" placeholder="비밀번호" autocomplete="current-password">
+  <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mu)"><input type="checkbox" id="aKeep" style="width:auto" checked> 이 기기에서 로그인 유지</label>
+  <button class="btn main" data-alogin="1">로그인</button>
+ </div>
+ <div class="hint" style="margin-top:14px">비밀번호를 잊으셨나요? <u>메일로 재설정 링크 받기</u></div>
+ <div class="hint">🔒 학원 데이터는 서울 서버에 안전하게 보관돼요</div>
+ <div class="demo" style="margin:16px 0 0;text-align:left">견본이라 아무 값이나 넣고 로그인을 누르면 들어가요.</div>
+</div>`}
 /* ===== 그리기 ===== */
 const ATABS=[['today','✅','출결'],['posts','📝','숙제·공지'],['students','👧','학생'],['pay','💳','원비']];
 function render(){
  document.querySelectorAll('.sw button').forEach(b=>b.classList.toggle('on',b.dataset.mode===mode));
+ if(mode==='admin'&&!adminIn){
+  $('#app').innerHTML=viewAdminLogin();$('#tabs').style.display='none';return;
+ }
  if(mode==='admin'){
-  $('#app').innerHTML=`<div class="demo">견본 화면이에요. 눌러 보는 내용은 이 기기에만 저장돼요.</div>`+({today:viewToday,posts:viewPosts,students:viewStudents,pay:viewPay}[tab])();
+  $('#app').innerHTML=`<div class="demo" style="display:flex;align-items:center;gap:8px">견본 화면이에요. 눌러 보는 내용은 이 기기에만 저장돼요.<button class="btn line sm" data-logout="1" style="margin-left:auto;flex:none">로그아웃</button></div>견본 화면이에요. 눌러 보는 내용은 이 기기에만 저장돼요.</div>`+({today:viewToday,posts:viewPosts,students:viewStudents,pay:viewPay}[tab])();
   $('#tabs').style.display='';$('#tabs').innerHTML=`<div class="in">${ATABS.map(([k,i,t])=>`<button class="${tab===k?'on':''}" data-tab="${k}"><i>${i}</i>${t}</button>`).join('')}</div>`;
  }else{
   $('#app').innerHTML=kid?viewKid():viewLogin();$('#tabs').style.display='none';
@@ -194,6 +212,8 @@ function render(){
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.mode){mode=d.mode;render();return}
+ if(d.alogin){adminIn=true;toast('어서 오세요, 원장님 :)');render();return}
+ if(d.logout){adminIn=false;render();return}
  if(d.tab){tab=d.tab;cls='전체';render();scrollTo(0,0);return}
  if(d.cls!==undefined){cls=d.cls;render();return}
  if(d.att){const [id,k]=d.att.split(':');D.att[TODAY]=D.att[TODAY]||{};D.att[TODAY][id]=D.att[TODAY][id]===k?undefined:k;save();render();return}
