@@ -185,7 +185,7 @@ textarea{min-height:84px;resize:vertical}
 
 :root{--bg:#FFF8EA;--ink:#2E2A22;--mu:#857561;--ln:#EADBBF;--g:#5A9A36;--gl:#E5F0D2;--y:#C9921E;--yl:#FBF1DC}
 .top{background:rgba(255,248,234,.96)!important;border-bottom:1px solid #EADBBF}
-.logo.wl{background:#fff url(../img/logo.jpg) center/cover;border:1.5px solid #EADBBF;color:transparent}
+[data-home]{cursor:pointer}.logo.wl{background:#fff url(../img/logo.jpg) center/cover;border:1.5px solid #EADBBF;color:transparent}
 .ttl b{font-family:'Nanum Pen Script',cursive;font-size:25px!important;font-weight:400!important;color:#3E6E24;line-height:1}
 .kc{background:#FFFBF2;border:1px solid #EADBBF;box-shadow:0 2px 10px rgba(91,71,51,.08)}
 .kc .an{color:#3E6E24!important;font-family:'Nanum Pen Script',cursive;font-size:30px!important;font-weight:400!important}
@@ -199,8 +199,8 @@ textarea{min-height:84px;resize:vertical}
 </head>
 <body>
 <div class="top"><div class="in">
-  <div class="logo wl">W</div>
-  <div class="ttl"><b id="acName">웨스턴 어학원</b><small>웨스턴 학원관리 · 견본</small></div>
+  <div class="logo wl" data-home="1" title="처음 화면">W</div>
+  <div class="ttl" data-home="1" title="처음 화면"><b id="acName">웨스턴 어학원</b><small>웨스턴 학원관리 · 견본</small></div>
   <div class="sw"><button data-mode="admin" class="on">원장님</button><button data-mode="parent">학부모</button></div>
 </div></div>
 <main class="wrap" id="app"></main>
@@ -674,6 +674,9 @@ document.addEventListener('click',e=>{
  if(t.id==='kOut'){kid=null;kpage='';try{sessionStorage.removeItem(KEY+'-kid')}catch(e){}render();return}
 });
 render();
+</script>
+<script>
+document.addEventListener('click',e=>{if(!e.target.closest('[data-home]'))return;try{tab='home';kpage='';dsid=null;talk=null;pend=[]}catch(x){}render();scrollTo({top:0,behavior:'smooth'})});
 </script>
 </body>
 </html>
