@@ -247,9 +247,9 @@ function viewHome(){
  const a=D.att[TODAY]||{};const list=D.students.filter(s=>cls==='전체'||s.cls===cls);
  const c={p:0,l:0,a:0};D.students.forEach(s=>{if(a[s.id])c[a[s.id]]++});const none=D.students.length-c.p-c.l-c.a;
  const dw=new Set(D.diary.filter(x=>x.at===TODAY).map(x=>x.sid)).size,npre=D.pre.filter(x=>!x.ok).length,hw=D.posts.filter(p=>p.at===TODAY&&p.type==='숙제').length,pp=D.pay[MONTH]||{},unp=D.students.filter(s=>!pp[s.id]).length,nu=D.students.reduce((x,s)=>x+unread(s.id),0);
- const AI=[['att','출결',c.a+c.p+c.l<D.students.length?none:0,'data-tab="today"'],['diary','알림장',D.students.length-dw,'data-tab="diary"'],['notice','공지사항',hw?0:'!','data-tab="posts"'],['cal','일정표',0,'data-go="evC"'],['abs','결석 알림',npre,'data-go="preC"'],['talk','소통',nu,'data-tab="talk"'],['pay','원비',unp,'data-tab="pay"'],['kids','학생',0,'data-tab="students"']];
+ const AI=[['att','출결',c.a+c.p+c.l<D.students.length?none:0,'data-tab="today"'],['diary','알림장',D.students.length-dw,'data-tab="diary"'],['notice','공지사항',hw?0:'!','data-tab="posts"'],['cal','일정표',0,'data-tab="ev"'],['abs','결석 알림',npre,'data-tab="pre"'],['talk','소통',nu,'data-tab="talk"'],['pay','원비',unp,'data-tab="pay"'],['kids','학생',0,'data-tab="students"']];
  return `<div class="kc"><div class="an">${esc($('#acName').textContent)}</div><div class="cn">원장님 · ${+TODAY.slice(5,7)}월 ${+TODAY.slice(8)}일 · 숫자 = 오늘 할 일</div>
- <div class="g4">${AI.map(([ic,t,n,at])=>`<button ${at}>${IC[ic]}${t}${n?`<em>${n}</em>`:''}</button>`).join('')}</div><div class="deco"></div></div>${preCard()}${evCard(1)}`}
+ <div class="g4">${AI.map(([ic,t,n,at])=>`<button ${at}>${IC[ic]}${t}${n?`<em>${n}</em>`:''}</button>`).join('')}</div><div class="deco"></div></div>`}
 function viewToday(){const a=D.att[TODAY]||{};const list=D.students.filter(s=>cls==='전체'||s.cls===cls);const c={p:0,l:0,a:0};D.students.forEach(s=>{if(a[s.id])c[a[s.id]]++});
  return `<div class="qbig"><button data-kiosk="1">📲 QR 출석 켜기<small>입구 태블릿·폰에 켜 두면 아이가 찍고 들어가요</small></button><button data-qcard="1">🪪 학생 QR 카드<small>인쇄해서 가방에 달아 주세요</small></button></div><div class="card"><h3>오늘 출결 <span class="sub">${TODAY.slice(5).replace('-','월 ')}일 · 누르면 바로 저장</span></h3>
  ${chips()}${search()}
@@ -428,7 +428,7 @@ function render(){setTimeout(applyQ,0);
   $('#app').innerHTML=viewAdminLogin();$('#tabs').style.display='none';return;
  }
  if(mode==='admin'){
-  $('#app').innerHTML=`<div class="demo" style="display:flex;align-items:center;gap:8px">견본 화면이에요. 눌러 보는 내용은 이 기기에만 저장돼요.<button class="btn line sm" data-logout="1" style="margin-left:auto;flex:none">로그아웃</button></div>`+({home:viewHome,today:viewToday,diary:viewDiary,posts:viewPosts,talk:viewTalk,students:viewStudents,pay:viewPay}[tab])();
+  $('#app').innerHTML=`<div class="demo" style="display:flex;align-items:center;gap:8px">견본 화면이에요. 눌러 보는 내용은 이 기기에만 저장돼요.<button class="btn line sm" data-logout="1" style="margin-left:auto;flex:none">로그아웃</button></div>`+({pre:()=>'<div class="pg"><button data-tab="home" class="pgb">‹</button><b>🙋 결석 알림</b></div>'+preCard(),ev:()=>'<div class="pg"><button data-tab="home" class="pgb">‹</button><b>📅 일정표</b></div>'+evCard(1),home:viewHome,today:viewToday,diary:viewDiary,posts:viewPosts,talk:viewTalk,students:viewStudents,pay:viewPay}[tab])();
   $('#tabs').style.display='';const NU=D.students.reduce((a,s)=>a+unread(s.id),0);$('#tabs').innerHTML=`<div class="in">${ATABS.map(([k,i,t])=>`<button class="${tab===k?'on':''}" data-tab="${k}" style="position:relative"><i>${i}</i>${t}${k==='talk'&&NU?`<em style="position:absolute;top:2px;right:18%;background:var(--r);color:#fff;font-style:normal;font-size:10px;border-radius:99px;padding:0 5px">${NU}</em>`:''}</button>`).join('')}</div>`;
  }else{
   $('#app').innerHTML=kid?viewKid():viewLogin();$('#tabs').style.display='none';
