@@ -123,12 +123,21 @@ section{padding:130px 0}
 .bar i{display:block;height:100%;width:0;background:var(--sky)}
 
 /* numbers */
-.num{padding:90px 0;background:var(--bg)}
-.num .g{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
-.num .c{background:#fff;border-radius:18px;padding:34px 30px;border:1px solid var(--line)}
-.num .v{font-size:58px;font-weight:800;letter-spacing:-.03em;color:var(--navy)}
-.num .v small{font-size:20px;margin-left:3px;color:var(--blue)}
-.num .k{margin-top:8px;color:var(--soft);font-size:15px}
+.num{position:relative;padding:130px 0;color:#fff;background:#071326 url(https://images.pexels.com/photos/5115940/pexels-photo-5115940.jpeg?auto=compress&w=1800) center/cover no-repeat;overflow:hidden}
+.num:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,19,38,.93),rgba(7,19,38,.86))}
+.num .wrap{position:relative}
+.num .eyebrow{color:var(--sky)}
+.num .lead{color:rgba(255,255,255,.62)}
+.num .g{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.14)}
+.num .c{position:relative;padding:38px 28px 6px;border-left:1px solid rgba(255,255,255,.1)}
+.num .c:first-child{border-left:0;padding-left:0}
+.num .c:before{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:linear-gradient(90deg,#2F7BFF,#53D2FF);transition:width 1.6s ease}
+.num .fade.in .c:before{width:64px}
+.num .lb{font-size:12px;font-weight:700;letter-spacing:.2em;color:rgba(255,255,255,.5)}
+.num .v{margin-top:16px;font-size:clamp(48px,5.2vw,76px);font-weight:200;letter-spacing:-.04em;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.num .v small{font-size:.32em;font-weight:600;margin-left:6px;letter-spacing:0;background:linear-gradient(90deg,#7cc4ff,#53d2ff);-webkit-background-clip:text;background-clip:text;color:transparent;vertical-align:top;position:relative;top:.35em}
+.num .k{margin-top:16px;color:rgba(255,255,255,.72);font-size:15px;line-height:1.6}
+@media(max-width:1100px){.num .g{grid-template-columns:1fr 1fr}.num .c:nth-child(3){border-left:0;padding-left:0}.num .c{padding-bottom:30px}}
 
 /* products */
 .pd .track{display:flex;gap:24px;transition:transform .7s ease}
@@ -223,7 +232,7 @@ footer .f2{padding-top:26px;display:flex;justify-content:space-between;gap:20px;
 </div>
 
 <section class="hero" id="top" style="padding:0">
-  <div class="hv" id="hv"><video muted playsinline preload="auto" data-cap="Welding Process &amp; Quality Analysis" data-ko="용접 공정 · 품질 분석" poster="https://images.pexels.com/videos/11800598/pexels-photo-11800598.jpeg?auto=compress&w=1600" class="on" autoplay><source src="https://videos.pexels.com/video-files/11800598/11800598-hd_1920_1080_30fps.mp4" type="video/mp4"></video><video muted playsinline preload="none" data-cap="Real-time Vision Inspection" data-ko="실시간 비전 검사" poster="https://images.pexels.com/videos/32386532/pexels-photo-32386532.jpeg?auto=compress&w=1600"><source src="https://videos.pexels.com/video-files/32386532/13814823_1920_1080_100fps.mp4" type="video/mp4"></video><video muted playsinline preload="none" data-cap="Smart Factory Data Platform" data-ko="스마트 팩토리 데이터" poster="https://images.pexels.com/videos/3195703/free-video-3195703.jpg?auto=compress&w=1600"><source src="https://videos.pexels.com/video-files/3195703/3195703-hd_1920_1080_25fps.mp4" type="video/mp4"></video><video muted playsinline preload="none" data-cap="Precision for Heavy Industry" data-ko="중공업 현장의 정밀함" poster="https://images.pexels.com/videos/10641848/construction-worker-flare-industrial-machinery-industrial-plant-10641848.jpeg?auto=compress&w=1600"><source src="https://videos.pexels.com/video-files/10641848/10641848-hd_1920_1080_25fps.mp4" type="video/mp4"></video></div>
+  <div class="hv" id="hv"><video muted playsinline preload="auto" data-cap="Welding Process &amp; Quality Analysis" data-ko="용접 공정 · 품질 분석" poster="https://images.pexels.com/videos/11800598/pexels-photo-11800598.jpeg?auto=compress&w=1600" class="on" autoplay><source src="https://videos.pexels.com/video-files/11800598/11800598-hd_1920_1080_30fps.mp4" type="video/mp4"></video><video muted playsinline preload="none" data-cap="Real-time Vision Inspection" data-ko="실시간 비전 검사" poster="https://images.pexels.com/videos/32386532/pexels-photo-32386532.jpeg?auto=compress&w=1600"><source src="https://videos.pexels.com/video-files/32386532/13814823_1920_1080_100fps.mp4" type="video/mp4"></video><video muted playsinline preload="none" data-cap="Smart Factory Data Platform" data-ko="스마트 팩토리 데이터" poster="https://images.pexels.com/videos/32386617/pexels-photo-32386617.jpeg?auto=compress&w=1600"><source src="https://videos.pexels.com/video-files/32386617/13814645_1920_1080_30fps.mp4" type="video/mp4"></video><video muted playsinline preload="none" data-cap="Precision for Heavy Industry" data-ko="중공업 현장의 정밀함" poster="https://images.pexels.com/videos/10641848/construction-worker-flare-industrial-machinery-industrial-plant-10641848.jpeg?auto=compress&w=1600"><source src="https://videos.pexels.com/video-files/10641848/10641848-hd_1920_1080_25fps.mp4" type="video/mp4"></video></div>
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="wrap">
     <span class="tag">VISION · WELDING · DATA</span>
@@ -266,12 +275,12 @@ footer .f2{padding-top:26px;display:flex;justify-content:space-between;gap:20px;
 <section class="num" id="num">
   <div class="wrap">
     <div class="head fade" style="margin-bottom:40px"><div><span class="eyebrow">Why SEONTECH</span><h2 class="h2" data-en="Numbers that prove our quality">숫자로 증명하는 기술력</h2></div><p class="lead" style="max-width:440px;margin:0">18년 동안 320개가 넘는 생산 라인에서 쌓은 현장 데이터가 세온테크 검사 알고리즘의 바탕입니다.</p></div>
-    <div class="g fade">
-      <div class="c"><div class="v"><span data-n="18">0</span><small>년</small></div><div class="k" data-en="Years of experience">품질 검사 한 길</div></div>
-      <div class="c"><div class="v"><span data-n="320">0</span><small>+</small></div><div class="k" data-en="Lines installed">설치된 생산 라인</div></div>
-      <div class="c"><div class="v"><span data-n="47">0</span><small>건</small></div><div class="k" data-en="Patents">등록 특허·인증</div></div>
-      <div class="c"><div class="v"><span data-n="12">0</span><small>개국</small></div><div class="k" data-en="Countries exported">수출 국가</div></div>
-    </div>
+    <div class="fade"><div class="g">
+      <div class="c"><div class="lb">EXPERIENCE</div><div class="v"><span data-n="18">0</span><small>YEARS</small></div><div class="k">품질 검사 한 길만 걸어온 시간</div></div>
+      <div class="c"><div class="lb">INSTALLATIONS</div><div class="v"><span data-n="320">0</span><small>+ LINES</small></div><div class="k">국내외 생산 라인에 설치된 시스템</div></div>
+      <div class="c"><div class="lb">PATENTS</div><div class="v"><span data-n="47">0</span><small>CASES</small></div><div class="k">검사·용접 분석 특허와 인증</div></div>
+      <div class="c"><div class="lb">GLOBAL</div><div class="v"><span data-n="12">0</span><small>COUNTRIES</small></div><div class="k">유럽·아시아·북미 수출 국가</div></div>
+    </div></div>
   </div>
 </section>
 
@@ -284,8 +293,8 @@ footer .f2{padding-top:26px;display:flex;justify-content:space-between;gap:20px;
     <div class="vp fade"><div class="track" id="tr">
       <a class="card" href="#ct"><div class="im"><img src="https://images.pexels.com/photos/36522038/pexels-photo-36522038.jpeg?auto=compress&w=800" alt="비전 검사 장비" loading="lazy"></div><div class="tx"><span class="cat">VISION</span><h3>SV-3000 비전 검사 시스템</h3><p>초당 240장 촬영, AI 판정으로 0.01mm 결함까지 잡아냅니다.</p><span class="more">자세히 보기</span></div></a>
       <a class="card" href="#ct"><div class="im"><img src="https://images.pexels.com/photos/27630177/pexels-photo-27630177.jpeg?auto=compress&w=800" alt="용접 작업" loading="lazy"></div><div class="tx"><span class="cat">WELDING</span><h3>WM-500 용접 품질 모니터</h3><p>레이저·아크·스폿 용접의 신호를 실시간 분석해 불량을 즉시 알립니다.</p><span class="more">자세히 보기</span></div></a>
-      <a class="card" href="#ct"><div class="im"><img src="https://images.pexels.com/photos/35155421/pexels-photo-35155421.jpeg?auto=compress&w=800" alt="정밀 측정 작업" loading="lazy"></div><div class="tx"><span class="cat">MEASURING</span><h3>PM-120 정밀 측정 장비</h3><p>부품 치수와 표면 상태를 비접촉으로 빠르게 측정합니다.</p><span class="more">자세히 보기</span></div></a>
-      <a class="card" href="#ct"><div class="im"><img src="https://images.pexels.com/photos/31091544/pexels-photo-31091544.jpeg?auto=compress&w=800" alt="스마트 공장" loading="lazy"></div><div class="tx"><span class="cat">SOLUTION</span><h3>S-Link 스마트 팩토리</h3><p>라인별 검사 데이터를 한 화면에 모아 품질 이력을 추적합니다.</p><span class="more">자세히 보기</span></div></a>
+      <a class="card" href="#ct"><div class="im"><img src="https://images.pexels.com/photos/8865187/pexels-photo-8865187.jpeg?auto=compress&w=800" alt="정밀 가공 측정" loading="lazy"></div><div class="tx"><span class="cat">MEASURING</span><h3>PM-120 정밀 측정 장비</h3><p>부품 치수와 표면 상태를 비접촉으로 빠르게 측정합니다.</p><span class="more">자세히 보기</span></div></a>
+      <a class="card" href="#ct"><div class="im"><img src="https://images.pexels.com/photos/32845700/pexels-photo-32845700.jpeg?auto=compress&w=800" alt="통합 관제실" loading="lazy"></div><div class="tx"><span class="cat">SOLUTION</span><h3>S-Link 스마트 팩토리</h3><p>라인별 검사 데이터를 한 화면에 모아 품질 이력을 추적합니다.</p><span class="more">자세히 보기</span></div></a>
       <a class="card" href="#ct"><div class="im"><img src="https://images.pexels.com/photos/3520692/pexels-photo-3520692.jpeg?auto=compress&w=800" alt="회로 기판" loading="lazy"></div><div class="tx"><span class="cat">VISION</span><h3>SV-PCB 기판 검사기</h3><p>솔더링 누락·브릿지 불량을 자동으로 분류합니다.</p><span class="more">자세히 보기</span></div></a>
       <a class="card" href="#ct"><div class="im"><img src="https://images.pexels.com/photos/6804258/pexels-photo-6804258.jpeg?auto=compress&w=800" alt="철강 공정" loading="lazy"></div><div class="tx"><span class="cat">THERMAL</span><h3>TH-90 열화상 공정 감시</h3><p>고온 공정의 온도 분포를 감시해 설비 이상을 미리 알립니다.</p><span class="more">자세히 보기</span></div></a>
     </div></div>
@@ -308,8 +317,8 @@ footer .f2{padding-top:26px;display:flex;justify-content:space-between;gap:20px;
   <div class="wrap">
     <div class="head fade"><div><span class="eyebrow">News Room</span><h2 class="h2" data-en="News Room">세온테크 소식</h2></div><a class="btn" style="border:1.5px solid var(--ink);padding:12px 22px;font-size:15px" href="#news">전체 보기 →</a></div>
     <div class="ng fade">
-      <a class="nc" href="#news"><div class="im"><img src="https://images.pexels.com/photos/6285147/pexels-photo-6285147.jpeg?auto=compress&w=800" alt="기술 협의" loading="lazy"></div><div class="tx"><span class="dt">2026.12.10</span><h3>유럽 배터리 기업과 비전 검사 장비 공급 계약 체결</h3><p>헝가리 신규 공장 6개 라인에 SV-3000을 공급하며 유럽 시장 진출을 본격화합니다.</p><span class="more">자세히 보기 →</span></div></a>
-      <a class="nc" href="#news"><div class="im"><img src="https://images.pexels.com/photos/32845660/pexels-photo-32845660.jpeg?auto=compress&w=800" alt="엔지니어" loading="lazy"></div><div class="tx"><span class="dt">2026.11.24</span><h3>‘스마트 제조 혁신 대상’ 산업부 장관상 수상</h3><p>용접 품질 데이터 플랫폼 S-Link가 현장 적용 성과를 인정받았습니다.</p><span class="more">자세히 보기 →</span></div></a>
+      <a class="nc" href="#news"><div class="im"><img src="https://images.pexels.com/photos/7644016/pexels-photo-7644016.jpeg?auto=compress&w=800" alt="계약 협의" loading="lazy"></div><div class="tx"><span class="dt">2026.12.10</span><h3>유럽 배터리 기업과 비전 검사 장비 공급 계약 체결</h3><p>헝가리 신규 공장 6개 라인에 SV-3000을 공급하며 유럽 시장 진출을 본격화합니다.</p><span class="more">자세히 보기 →</span></div></a>
+      <a class="nc" href="#news"><div class="im"><img src="https://images.pexels.com/photos/7964215/pexels-photo-7964215.jpeg?auto=compress&w=800" alt="엔지니어" loading="lazy"></div><div class="tx"><span class="dt">2026.11.24</span><h3>‘스마트 제조 혁신 대상’ 산업부 장관상 수상</h3><p>용접 품질 데이터 플랫폼 S-Link가 현장 적용 성과를 인정받았습니다.</p><span class="more">자세히 보기 →</span></div></a>
       <a class="nc" href="#news"><div class="im"><img src="https://images.pexels.com/photos/7178310/pexels-photo-7178310.jpeg?auto=compress&w=800" alt="공장 전경" loading="lazy"></div><div class="tx"><span class="dt">2026.10.30</span><h3>김해 제2공장 준공 · 생산 능력 2배 확대</h3><p>늘어나는 수주에 맞춰 조립·시험 라인을 새로 갖췄습니다.</p><span class="more">자세히 보기 →</span></div></a>
     </div>
   </div>
