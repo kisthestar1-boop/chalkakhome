@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#3E8E5A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="웨스턴">
+<meta name="apple-mobile-web-app-title" content="찰칵 학원">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -177,7 +177,7 @@ textarea{min-height:84px;resize:vertical}
 <body>
 <div class="top"><div class="in">
   <div class="logo">W</div>
-  <div class="ttl"><b id="acName">웨스턴 어학원</b><small>찰칵 학원관리 · 견본</small></div>
+  <div class="ttl"><b id="acName">찰칵 영어학원</b><small>찰칵 학원관리 · 견본</small></div>
   <div class="sw"><button data-mode="admin" class="on">원장님</button><button data-mode="parent">학부모</button></div>
 </div></div>
 <main class="wrap" id="app"></main>
@@ -233,7 +233,7 @@ if(!D){D=JSON.parse(JSON.stringify(SEED));D.pay[MONTH]={s1:true,s3:true,s4:true,
 const addD=n=>ymd(new Date(today.getTime()+9*3600e3+n*864e5));
 if(!D.diary){D.diary=[{id:'d1',sid:'s1',text:'오늘 파닉스 ai, ee 소리를 배웠어요. 단어 카드 게임에서 1등 해서 아주 뿌듯해했어요 ^^',at:TODAY,like:false},{id:'d2',sid:'s3',text:'리딩 책 한 권을 끝까지 소리 내어 읽었어요. 발음이 많이 또렷해졌어요.',at:addD(-1),like:true}]}
 if(!D.albums){const im=(f,n)=>({t:'img',n:n||f,d:'../../p/weston/img/'+f});D.albums=[{id:'a1',cls:'Dragon (7세 파닉스)',cap:'레고로 알파벳 만들기 🧱 다들 집중해서 멋지게 완성했어요!',files:[im('lego.jpg'),im('class.jpg')],at:addD(-1)},{id:'a2',cls:'전체',cap:'할로윈 파티 🎃 귀여운 친구들 모두 모였어요',files:[im('halloween.jpg'),im('room.jpg')],at:addD(-9)},{id:'a3',cls:'Octopus',cap:'오늘의 스토리 타임 📚',files:[im('story.jpg'),im('story2.jpg')],at:addD(-2)},{id:'a4',cls:'Lion',cap:'겨울 단어 배우기 ❄️',files:[im('winter.jpg'),im('class2.jpg')],at:addD(-3)}]}
-if(!D.fee)D.fee={amt:'280,000',day:5,bank:'신한 110-000-000000',owner:'웨스턴어학원'};
+if(!D.fee)D.fee={amt:'280,000',day:5,bank:'신한 110-000-000000',owner:'찰칵영어학원'};
 if(!D.payH){D.payH=1;const pm=(n)=>{const d=new Date(today.getTime()+9*3600e3);d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-n);return ymd(d).slice(0,7)};[1,2].forEach(n=>{const m=pm(n);D.pay[m]=D.pay[m]||{};D.students.forEach(x=>D.pay[m][x.id]=true)})}
 if(!D.absR)D.absR={};if(!D.refs)D.refs=[{id:'f1',by:'s3',name:'윤서진',code:'1907',at:addD(-2).slice(5).replace('-','/'),ok:false}];if(!D.pre)D.pre=[{id:'r1',sid:'s4',date:addD(1),kind:'결석',text:'가족 행사가 있어서 하루 쉬어요. 보강 가능할까요?',ok:false}];
 if(!D.events)D.events=[{id:'e1',date:addD(3),title:'단어 시험',cls:'Lion'},{id:'e2',date:addD(6),title:'크리스마스 파티 (빨강·초록 옷)',cls:'전체'},{id:'e3',date:addD(13),title:'겨울방학 특강 시작',cls:'전체'}];
