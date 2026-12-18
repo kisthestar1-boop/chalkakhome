@@ -10,7 +10,7 @@
 <style>
 :root{--pk:#e9822e;--pkd:#b85d17;--cream:#fff8ee;--leaf:#4f7a3f;--ink:#2b241d;--sub:#6e6256;--line:#f0e2cf;--card:#fff}
 *{margin:0;padding:0;box-sizing:border-box;min-width:0}
-body{font:17px/1.65 "Noto Sans KR",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
+body{font:18px/1.7 "Noto Sans KR",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 .in{max-width:1160px;margin:0 auto;padding:0 18px}
 h2{font-family:"Gowun Batang",serif;font-size:34px;line-height:1.3;margin-top:6px}
@@ -44,7 +44,7 @@ header nav a:hover{color:var(--pkd)}
   <svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="28" rx="20" ry="16" fill="#e9822e"/><ellipse cx="24" cy="28" rx="8" ry="16" fill="#f39a4a"/><path d="M14 18q-4 10 0 20M34 18q4 10 0 20" stroke="#c96a1e" stroke-width="2" fill="none"/><path d="M24 13q0-6 5-8" stroke="#4f7a3f" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M26 10q7-4 10 2-6 2-10-2z" fill="#6c9a56"/></svg>
   <span><b>호박부동산</b><small>공인중개사사무소 · 김해 관동동</small></span>
  </a>
- <nav><a href="#apt">단지별 매물</a><a href="#why">호박부동산은</a><a href="#town">율하 생활</a><a href="#ceo">대표 인사</a><a href="#contact">오시는 길</a></nav>
+ <nav><a href="#apt">단지별 매물</a><a href="#ask">조건 남기기</a><a href="#why">호박부동산은</a><a href="#town">율하 생활</a><a href="#contact">오시는 길</a></nav>
  <a class="call" href="#contact">📞 24시간 상담</a>
 </div></header>
 
@@ -86,6 +86,8 @@ header nav a:hover{color:var(--pkd)}
 .deal button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .empty{grid-column:1/-1;background:var(--cream);border-radius:16px;padding:26px;text-align:center}
 .empty a{display:inline-block;margin-top:10px;background:var(--pk);color:#fff;border-radius:10px;padding:10px 20px;font-weight:700}
+.lg{font-size:12px;color:var(--sub);margin-top:8px}
+#aptInfo{display:none;margin-top:14px;background:var(--cream);border-radius:12px;padding:10px 14px;font-size:16px}
 .law{margin-top:14px;font-size:13px;color:var(--sub)}
 </style>
 <section id="apt"><div class="in">
@@ -93,6 +95,7 @@ header nav a:hover{color:var(--pkd)}
  <p class="sl">사진은 대표가 직접 가서 찍은 것만 올립니다. 마음에 드는 매물은 눌러서 바로 물어보세요.</p>
  <div class="chips" id="aptChips" style="margin-top:18px"></div>
  <div class="deal" id="deal"><button class="on" data-d="all">전체</button><button data-d="매매">매매</button><button data-d="전세">전세</button><button data-d="월세">월세</button></div>
+ <div id="aptInfo"></div>
  <div class="ls" id="ls"></div>
  <p class="law">※ 시안용 예시 매물입니다. 실제 홈페이지에는 공인중개사법에 따라 매물마다 소재지·면적·가격·층·방향·입주 가능일과 중개사무소 정보를 함께 표시합니다.</p>
 </div></section>
@@ -173,6 +176,30 @@ footer b{color:var(--ink)}
 .bar a{text-align:center;border-radius:12px;padding:13px;font-weight:900}
 @media(max-width:860px){.ct{grid-template-columns:1fr;padding:28px}.bar{display:grid}h2{font-size:28px}}
 </style>
+<style>
+.ask{background:var(--cream)}
+.af{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:20px}
+.af label{font-weight:700;font-size:16px}
+.af input,.af select{display:block;width:100%;margin-top:4px;font:inherit;font-size:18px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+.out{margin-top:14px;background:#fff;border:1.5px dashed var(--pk);border-radius:12px;padding:14px;white-space:pre-wrap;display:none}
+.go{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.go button{border:0;border-radius:12px;padding:15px 22px;font-weight:900;font-size:18px;background:var(--pk);color:#fff}
+.go button.s{background:var(--ink)}
+</style>
+<section id="ask" class="ask"><div class="in">
+ <div class="eb">조건 남기기</div><h2>찾는 집을 알려 주시면<br>맞는 매물부터 먼저 연락드려요</h2>
+ <p class="sl">아래 몇 가지만 고르시면 문자로 보낼 내용이 자동으로 만들어져요.</p>
+ <div class="af">
+  <label>단지<select id="qApt"></select></label>
+  <label>거래<select id="qDeal"><option>매매</option><option>전세</option><option>월세</option></select></label>
+  <label>평형<select id="qSize"><option>상관없음</option><option>20평대</option><option>30평대</option><option>40평 이상</option></select></label>
+  <label>예산<input id="qBud" placeholder="예: 3억 이내"></label>
+  <label>입주 시기<input id="qWhen" placeholder="예: 3월쯤"></label>
+ </div>
+ <div class="go"><button id="mk">문자 내용 만들기</button><button class="s" id="cp" hidden>내용 복사하기</button></div>
+ <div class="out" id="out"></div>
+</div></section>
+
 <section id="contact"><div class="in"><div class="ct">
  <div><div class="eb" style="color:#f6b77c">상담·오시는 길</div><h2>편하게 물어보세요</h2>
   <p style="opacity:.85;margin-top:10px">24시간 상담 가능 · 방문은 미리 연락 주시면 좋아요<br>경남 김해시 관동동 (상세 주소 입력 예정)</p>
@@ -186,17 +213,17 @@ footer b{color:var(--ink)}
  경남 김해시 관동동 (상세 주소 입력 예정) · 전화 (입력 예정)<br>
  <span style="font-size:13px">홈페이지 제작 찰칵홈</span>
 </div></footer>
-<div class="bar"><a href="#contact" style="background:var(--pk);color:#fff">📞 전화</a><a href="#apt" style="background:var(--cream)">🏠 단지별 매물</a></div>
+<div class="bar"><a href="#contact" style="background:var(--pk);color:#fff">📞 전화</a><a href="#ask" style="background:var(--cream)">📝 조건 남기기</a></div>
 
 <script>
 {
 const L=[
  {apt:"팔판마을 3단지 부영",id:"palpan3",t:"매매",p:"2억 9,000만",n:"32평 · 중간층",img:"img/living.jpg",s:["남향","방3·욕2","율하천 도보"]},
  {apt:"팔판마을 3단지 부영",id:"palpan3",t:"전세",p:"2억 1,000만",n:"25평 · 저층",img:"img/kitchen.jpg",s:["동남향","방3·욕1","즉시 입주"]},
- {apt:"율하 ○○단지",id:"sample2",t:"매매",p:"3억 8,000만",n:"34평 · 고층",img:"img/apt.jpg",s:["남향","방3·욕2","학교 도보"]},
- {apt:"율하 ○○단지",id:"sample2",t:"월세",p:"1,000 / 70",n:"24평 · 중간층",img:"img/kitchen.jpg",s:["남서향","방2·욕1","주차 1대"]},
- {apt:"관동동 ○○아파트",id:"sample3",t:"전세",p:"2억 4,000만",n:"30평 · 중간층",img:"img/living.jpg",s:["남향","방3·욕2","리모델링"]}];
-const APTS=[...new Map(L.map(x=>[x.id,x.apt])).entries()];
+ {apt:"팔판마을 1단지 부영",id:"palpan1",t:"매매",p:"2억 6,500만",n:"32평 · 고층",img:"img/apt.jpg",s:["남향","방3·욕2","단지 조망"]},
+ {apt:"힐스테이트김해",id:"hills",t:"전세",p:"3억",n:"34평 · 중간층",img:"img/kitchen.jpg",s:["남향","방3·욕2","즉시 입주"]}];
+const APTS=[["palpan1","팔판마을 1단지 부영"],["palpan2","팔판마을 2단지 부영"],["palpan3","팔판마을 3단지 부영"],["palpan4","팔판마을 4단지 푸르지오"],["palpan6","팔판마을 6단지 푸르지오"],["jukrim14","죽림마을 14단지 동원로얄듀크"],["hills","힐스테이트김해"],["seohee","김해율하서희스타힐스"]];
+const INFO={palpan3:"1,304세대 · 2004년 사용승인 · 김해시 덕정로 68"};
 const cls={매매:"",전세:"j",월세:"w"};
 let A="all",D="all";
 const $=i=>document.getElementById(i);
@@ -206,13 +233,19 @@ function draw(){
  document.querySelectorAll("#deal button").forEach(b=>b.classList.toggle("on",b.dataset.d===D));
  const nm=A==="all"?"":APTS.find(a=>a[0]===A)[1];
  $("aptTitle").textContent=nm?nm+" 매물":"이번 주 매물";
+ $("aptInfo").innerHTML=nm?`<b>${nm}</b>${INFO[A]?" · "+INFO[A]:""} · <a href="https://rt.molit.go.kr/" target="_blank" rel="noopener" style="color:var(--pkd);text-decoration:underline">국토부 실거래가 보기</a>`:"";$("aptInfo").style.display=nm?"block":"none";
  const r=L.filter(x=>(A==="all"||x.id===A)&&(D==="all"||x.t===D));
- $("ls").innerHTML=r.length?r.map(x=>`<div class="card"><div class="im" style="background-image:url(${x.img})"><span class="tg ${cls[x.t]}">${x.t}</span></div><div class="bd"><div class="nm">${x.apt}</div><div class="pr">${x.p}</div><div style="color:var(--sub)">${x.n}</div><div class="sp">${x.s.map(s=>`<span>${s}</span>`).join("")}</div><a class="ask" href="#contact">이 매물 물어보기</a></div></div>`).join(""):`<div class="empty"><b>${nm||"이 조건"} 매물은 지금 정리 중이에요.</b><br>원하시는 조건을 알려 주시면 나오는 대로 먼저 연락드릴게요.<br><a href="#contact">조건 남기기</a></div>`;
+ $("ls").innerHTML=r.length?r.map(x=>`<div class="card"><div class="im" style="background-image:url(${x.img})"><span class="tg ${cls[x.t]}">${x.t}</span></div><div class="bd"><div class="nm">${x.apt}</div><div class="pr">${x.p}</div><div style="color:var(--sub)">${x.n}</div><div class="sp">${x.s.map(s=>`<span>${s}</span>`).join("")}</div><a class="ask" href="#ask" data-q="${x.apt} ${x.n} ${x.t} ${x.p}">이 매물 물어보기</a><div class="lg">호박부동산공인중개사사무소 · 등록번호 (입력 예정) · 대표 (입력 예정)</div></div></div>`).join(""):`<div class="empty"><b>${nm||"이 조건"} 매물은 지금 정리 중이에요.</b><br>원하시는 조건을 알려 주시면 나오는 대로 먼저 연락드릴게요.<br><a href="#ask" data-q="${nm}">조건 남기기</a></div>`;
 }
 function pick(a,go){A=a;draw();try{history.replaceState(null,"",a==="all"?location.pathname:"#"+a)}catch(_){} if(go)$("apt").scrollIntoView()}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.a){pick(b.dataset.a,b.closest("#heroChips"))}
  else if(b.dataset.d){D=b.dataset.d;draw()}});
+$("qApt").innerHTML=["상관없음",...APTS.map(a=>a[1])].map(n=>`<option>${n}</option>`).join("");
+const msg=()=>`[호박부동산 홈페이지 보고 연락드려요]\n단지: ${$("qApt").value}\n거래: ${$("qDeal").value}\n평형: ${$("qSize").value}\n예산: ${$("qBud").value||"-"}\n입주: ${$("qWhen").value||"-"}`;
+$("mk").onclick=()=>{$("out").textContent=msg()+"\n\n(문자 받을 번호는 대표님 확인 후 연결돼요)";$("out").style.display="block";$("cp").hidden=false};
+$("cp").onclick=async()=>{try{await navigator.clipboard.writeText(msg());$("cp").textContent="복사됐어요"}catch(_){$("cp").textContent="길게 눌러 복사해 주세요"}};
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-q]");if(!a)return;const q=a.dataset.q;const m=APTS.find(x=>q.startsWith(x[1]));if(m)$("qApt").value=m[1];["매매","전세","월세"].forEach(d=>{if(q.includes(" "+d+" "))$("qDeal").value=d})});
 const h=location.hash.slice(1);
 if(APTS.some(a=>a[0]===h)){A=h;draw();setTimeout(()=>$("apt").scrollIntoView(),50)}else draw();
 }
