@@ -71,7 +71,7 @@ header nav a:hover{color:var(--pkd)}
 <style>
 .ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-top:22px}
 .card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
-.card .im{height:200px;background-size:cover;background-position:center;position:relative}
+.card .im{height:230px;background-size:cover;background-position:center;position:relative}
 .card .tg{position:absolute;left:12px;top:12px;color:#fff;font-weight:700;font-size:14px;padding:4px 12px;border-radius:8px;background:var(--pkd)}
 .card .tg.j{background:var(--leaf)}.card .tg.w{background:#8a5fa8}
 .card .bd{padding:18px}
@@ -88,15 +88,18 @@ header nav a:hover{color:var(--pkd)}
 .lg{font-size:12px;color:var(--sub);margin-top:8px}
 .gl{width:100%;font-weight:700;color:var(--pkd);font-size:15px;margin-top:8px}
 #aptInfo{display:none;margin-top:14px;background:var(--cream);border-radius:12px;padding:10px 14px;font-size:16px}
+.find2{margin-top:34px;background:var(--cream);border-radius:18px;padding:18px 20px}
+.find2>b{font-size:19px}
+@media(min-width:900px){.ls .card:first-child{grid-column:span 2}.ls .card:first-child .im{height:330px}.ls .card:first-child .pr{font-size:32px}}
 .law{margin-top:14px;font-size:13px;color:var(--sub)}
 </style>
 <section id="apt"><div class="in">
- <div class="eb">단지별 매물</div><h2 id="aptTitle">이번 주 매물</h2>
- <p class="sl">사진은 대표가 직접 가서 찍은 것만 올립니다. 마음에 드는 매물은 눌러서 바로 물어보세요.</p>
- <div class="chips" id="aptChips" style="margin-top:18px"></div>
+ <div class="eb">단지별 매물</div><h2 id="aptTitle">이번 주 추천하는 집</h2>
+ <p class="sl">소장님이 직접 다녀와 본 집만 골라 올립니다. 마음에 드는 집은 눌러서 바로 물어보세요.</p>
  <div class="deal" id="deal"><button class="on" data-d="all">전체</button><button data-d="매매">매매</button><button data-d="전세">전세</button><button data-d="월세">월세</button></div>
  <div id="aptInfo"></div>
  <div class="ls" id="ls"></div>
+ <div class="find2"><b>단지로 찾기</b><div class="chips" id="aptChips"></div></div>
  <p class="law">※ 시안용 예시 매물입니다. 실제 홈페이지에는 공인중개사법에 따라 매물마다 소재지·면적·가격·층·방향·입주 가능일과 중개사무소 정보를 함께 표시합니다.</p>
 </div></section>
 
@@ -241,14 +244,14 @@ function draw(){
  chips();
  document.querySelectorAll("#deal button").forEach(b=>b.classList.toggle("on",b.dataset.d===D));
  const G=A.startsWith("g-")?A.slice(2):"";const nm=A==="all"?"":G?G:APTS.find(a=>a[0]===A)[1];
- $("aptTitle").textContent=nm?nm+" 매물":"이번 주 매물";
+ $("aptTitle").textContent=nm?nm+" 매물":"이번 주 추천하는 집";
  $("aptInfo").innerHTML=nm&&!G?`<b>${nm}</b>${INFO[A]?" · "+INFO[A]:""} · <a href="https://rt.molit.go.kr/" target="_blank" rel="noopener" style="color:var(--pkd);text-decoration:underline">국토부 실거래가 보기</a>`:"";$("aptInfo").style.display=nm&&!G?"block":"none";
  const r=L.filter(x=>(A==="all"||x.id===A||(G&&grpOf(x.id)===G))&&(D==="all"||x.t===D));
  $("ls").innerHTML=r.length?r.map(x=>`<div class="card"><div class="im" style="background-image:url(${x.img})"><span class="tg ${cls[x.t]}">${x.t}</span></div><div class="bd"><div class="nm">${x.apt}</div><div class="pr">${x.p}</div><div style="color:var(--sub)">${x.n}</div><div class="sp">${x.s.map(s=>`<span>${s}</span>`).join("")}</div><a class="ask" href="#ask" data-q="${x.apt} ${x.n} ${x.t} ${x.p}">이 매물 물어보기</a><div class="lg">호박부동산공인중개사사무소 · 소장 박선경 · 055-313-0811 · 등록번호 (입력 예정)</div></div></div>`).join(""):`<div class="empty"><b>${nm||"이 조건"} 매물은 지금 정리 중이에요.</b><br>원하시는 조건을 알려 주시면 나오는 대로 먼저 연락드릴게요.<br><a href="#ask" data-q="${nm}">조건 남기기</a></div>`;
 }
 function pick(a,go){A=a;draw();try{history.replaceState(null,"",a==="all"?location.pathname:"#"+a)}catch(_){} if(go)$("apt").scrollIntoView()}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
- if(b.dataset.a){pick(b.dataset.a,b.closest("#heroChips"))}
+ if(b.dataset.a){pick(b.dataset.a,true)}
  else if(b.dataset.d){D=b.dataset.d;draw()}});
 $("qApt").innerHTML=["상관없음",...APTS.map(a=>a[1])].map(n=>`<option>${n}</option>`).join("");
 const msg=()=>`[호박부동산 홈페이지 보고 연락드려요]\n단지: ${$("qApt").value}\n거래: ${$("qDeal").value}\n평형: ${$("qSize").value}\n예산: ${$("qBud").value||"-"}\n입주: ${$("qWhen").value||"-"}`;
