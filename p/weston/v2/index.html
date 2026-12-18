@@ -78,7 +78,8 @@ nav a:hover{color:var(--leaf)}
 .st2 b{font-size:24px;font-weight:900;letter-spacing:-.02em;margin:2px 0}
 .st2 em{font-style:normal;font-weight:900;font-size:15px;background:#fff;color:var(--red);border-radius:6px;padding:1px 8px}
 .hero .note{position:absolute;right:30px;bottom:-34px;z-index:2;font-size:28px;color:var(--leaf-d);transform:rotate(-4deg)}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:36px}.hero-photo{max-width:420px;margin:44px auto 56px;width:100%}.st1{right:-4px;bottom:-48px;transform:scale(.82);transform-origin:right bottom}.st2{left:-4px;top:-50px;transform:rotate(-3deg) scale(.78);transform-origin:left top}.hero-photo .note{left:8px;right:auto;bottom:-46px}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:36px}.hero-photo{max-width:420px;margin:44px auto 56px;width:100%}.st1{right:-4px;bottom:-48px;transform:scale(.82);transform-origin:right bottom}.st2{left:-4px;top:-50px;transform:rotate(-3deg) scale(.78);transform-origin:left top}.hero-photo .note{left:8px;right:auto;bottom:-46px}
+@media(max-width:700px){.note{display:none}}}
 
 .strip{background:var(--ink);color:#F6EEDC;padding:26px 0}
 .strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
@@ -215,6 +216,7 @@ nav a:hover{color:var(--leaf)}
 .form h3{font-size:20px;font-weight:900;margin-bottom:4px}
 .form p.s{font-size:14px;color:var(--soft);margin-bottom:18px}
 .form label{display:block;font-size:13.5px;font-weight:700;margin:12px 0 6px}
+.form textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15.5px;font-family:inherit;background:var(--paper);color:var(--ink);resize:vertical}.form input[type=checkbox]{height:auto}
 .form input,.form select{width:100%;height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font-size:15.5px;font-family:inherit;background:var(--paper);color:var(--ink)}
 .form input:focus,.form select:focus{outline:none;border-color:var(--leaf)}
 .form .btn{width:100%;margin-top:20px}
@@ -333,12 +335,12 @@ footer b{color:#fff}
     <p class="lead">서로 다른 두 강점이 만나 아이 한 명 한 명을 위한 영어교육을 만듭니다.</p>
     <div class="leaders">
       <article class="leader">
-        <div class="ph"><img class="w" src="../img/weston_v3.jpg" alt="웨스턴 원장"><span class="flag">🇺🇸 원장</span></div>
+        <div class="ph"><img class="w" src="../img/weston_v4.jpg" alt="웨스턴 원장"><span class="flag">🇺🇸 원장</span></div>
         <div class="bd">
           <div class="role">Academic Director</div>
           <h3>웨스턴 원장</h3>
           <div class="rn">Weston Bouchard</div>
-          <blockquote>“교실 안에서만 쓰는 영어가 아니라, 평생 실생활에서 자연스럽게 쓰는 살아 있는 영어를 가르칩니다.”</blockquote>
+          <blockquote>“우리의 목표는 교실 안에서만 사용하는 영어가 아닙니다. 아이들이 평생 실생활에서 자연스럽게 활용할 수 있는 살아있는 영어를 가르치는 것입니다.”</blockquote>
           <div class="ct-h"><svg class="cap" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 1 8.5 12 14l9-4.5V16h2V8.5L12 3Zm-6 9.2V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.8l-6 3-6-3Z" fill="#3E6E24"/></svg> 주요 경력 및 전문 분야</div>
           <ul>
             <li>St. Cloud State University 언어학 및 TESOL 전공</li>
@@ -411,7 +413,7 @@ footer b{color:#fff}
     <p class="lead">웨스턴 어학원은 학생 개개인의 노력과 성장, 성취를 소중하게 생각합니다. 지속적인 학습 동기 부여와 긍정적인 성장을 위해 매월 ‘이달의 학생’, 매년 ‘올해의 학생’을 선정합니다.</p>
     <div class="gs-grid">
       <article class="gs-card"><div class="ph"><img src="../img/story.jpg" alt="이달의 학생"><span class="bdg">🥇 이달의 학생</span></div><div class="bd"><div class="mon">Student of the Month</div><p>우수한 학업 성취도, 눈에 띄는 실력 향상, 적극적인 수업 참여 및 모범적인 학습 태도를 보여준 학생을 선정하여 미국인 원장이 직접 작성한 축하와 격려의 편지를 전달합니다.</p></div></article>
-      <article class="gs-card y"><div class="ph"><img src="../img/story2.jpg" alt="올해의 학생"><span class="bdg">🏆 올해의 학생</span></div><div class="bd"><div class="mon">Student of the Year</div><p>한 해 동안 꾸준한 노력과 뛰어난 성장, 모범적인 학습 태도를 보여준 학생을 선정하여 그 성취를 함께 축하합니다.</p></div></article>
+      <article class="gs-card y"><div class="ph"><img src="../img/story2.jpg" alt="올해의 학생"><span class="bdg">🏆 올해의 학생</span></div><div class="bd"><div class="mon">Student of the Year</div><p>한 해 동안 꾸준한 노력과 뛰어난 성장, 모범적인 학습 태도를 보여준 학생을 선정하여 그 성취를 함께 축하합니다.</p><a href="https://youtu.be/4nAXQOSIlaU" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;font-weight:700;color:#d9261c">▶ 2026 올해의 학생 Zack · 1학년 알파벳부터 5학년 자유 영어 인터뷰</a></div></article>
     </div>
     <div class="gs-vh"><h3>🎬 웨스턴 학생들의 성장 이야기 <small style="font-size:14px;color:var(--soft);font-weight:500">Student Growth Stories</small></h3></div>
     <a class="yt" href="https://youtube.com/@weston_english_academy" target="_blank" rel="noopener"><span class="yt-ic"><svg viewBox="5 4 14 16" width="34" height="34" aria-hidden="true"><path fill="#fff" d="M9 7.5v9l7.5-4.5z"/></svg></span><span class="yt-t"><b>아이들이 <mark>영어로 발표하는 모습</mark>, 영상으로 직접 보세요</b><small>웨스턴 어학원 유튜브 · 수업과 발표 영상</small></span><span class="yt-go">▶ 유튜브 영상 보기</span></a>
@@ -457,15 +459,15 @@ footer b{color:#fff}
   <div class="wrap">
     <span class="eyebrow" style="color:var(--mustard)">Books by Weston</span>
     <span class="best shine">🏆 교보문고 종합 1위 베스트셀러</span>
-    <h2>원장님이 직접 쓴 <em>영어 원서</em></h2>
-    <p class="lead">수업에서 만나는 원장님의 이야기를 집에서도 아이와 함께 읽어 보세요.</p>
+    <h2>웨스턴 원장이 직접 집필한 <em>영어 원서</em></h2>
+    <p class="lead">영어 교육 현장의 경험과 전문성을 바탕으로 직접 집필·출간한 영어 원서입니다. 영어 학습을 넘어 읽는 즐거움과 사고력을 키웁니다.</p>
     <div class="bk-grid">
       <article class="book">
         <img src="../img/book_alber.jpg" alt="Alber's First Books 표지">
         <div>
           <span class="who">유아 · 초등 저학년 · 영어 첫걸음</span>
           <h3>Alber's First Books</h3>
-          <p>귀여운 악어 <b>알버</b>와 함께하는 영어 입문 동화 시리즈. 짧고 반복되는 문장을 듣고 따라 하며 영어 문장의 기초를 쌓고 자신감을 키웁니다. 좋아하는 것·관찰·놀이 세 가지 생활 주제로 구성했어요.</p>
+          <p>귀여운 악어 <b>알버</b>와 함께하는 유아·초등 저학년 영어 입문 동화. 일상생활 속 친숙한 세 가지 주제와 짧고 반복적인 문장을 통해 자연스럽게 영어 문장 구조를 익히고, 영어에 대한 흥미와 자신감을 키웁니다.</p>
           <div class="buy"><a href="https://product.kyobobook.co.kr/detail/S000216949982" target="_blank" rel="noopener">📘 교보문고에서 보기</a></div>
         </div>
       </article>
@@ -474,7 +476,7 @@ footer b{color:#fff}
         <div>
           <span class="who">초등 고학년 · 중등 · 영어 원서 읽기</span>
           <h3>Burri and the Magic Fan</h3>
-          <p>지루하고 힘든 순간을 건너뛰게 해 주는 마법 부채를 만난 소년 버리. 부채에 기대던 버리가 뜻밖의 결과를 마주하며 삶의 진짜 가치를 깨닫는 이야기예요. 원서를 읽으며 독해력과 어휘력을 함께 키웁니다.</p>
+          <p>지루하고 힘든 순간을 건너뛸 수 있는 마법의 부채를 만난 소년 버리. 예상치 못한 결과를 마주하며 삶의 진정한 가치를 깨닫는 신비롭고 철학적인 영어 원서입니다. 흥미로운 이야기를 통해 영어 독해력과 어휘력은 물론, 사고력까지 함께 키웁니다.</p>
           <div class="buy">
             <a href="https://product.kyobobook.co.kr/detail/S000214918589" target="_blank" rel="noopener">📗 종이책</a>
             <a href="https://ebook-product.kyobobook.co.kr/dig/epd/ebook/E000010484394" target="_blank" rel="noopener">📱 전자책</a>
@@ -493,7 +495,8 @@ footer b{color:#fff}
     <div class="info-grid">
       <div class="price">
         <dl>
-          <dt>대상</dt><dd>유치부 · 초등 · 중등 · 성인</dd>
+          <dt>대상</dt><dd>유치부 · 초등 · 중등 · 고등 · 성인</dd>
+          <dt>수업 시간</dt><dd>오후 1:30 ~ 8:30<small>운영 시간 안에서 반별로 진행합니다</small></dd>
           <dt>교습비</dt><dd>월 15만 ~ 25.5만 원<small>주 2~3회 · 반과 횟수에 따라 다릅니다</small></dd>
           <dt>수업</dt><dd>100% 원어민 · 소수 정예<small>반별 최대 9명</small></dd>
           <dt>7세 파닉스</dt><dd>월·수·금 / 화·목 오후 2:10~3:10</dd>
@@ -526,15 +529,25 @@ footer b{color:#fff}
     <p class="lead">신청을 남기시면 대표가 직접 연락드려 일정을 잡아 드립니다.</p>
     <div class="ct">
       <form class="form" id="f">
-        <h3>무료 상담 · 레벨테스트 신청</h3>
-        <p class="s">30초면 끝나요. 대표님 폰으로 문자가 바로 가요.</p>
-        <label for="n">학생 이름</label><input id="n" required placeholder="예) 김하늘">
-        <label for="a">학년 / 나이</label>
-        <select id="a"><option>유치부 (5~6세)</option><option>7세</option><option>초등 저학년</option><option>초등 고학년</option><option>중학생</option><option>성인</option></select>
-        <label for="p">연락받을 번호</label><input id="p" required inputmode="tel" placeholder="010-0000-0000">
-        <button class="btn btn-main" type="submit" id="fb">상담 신청하기</button>
+        <h3>무료 상담 및 레벨테스트 신청</h3>
+        <p class="s">대표님 폰으로 바로 전달돼요.</p>
+        <label for="n">1. 학생 이름</label><input id="n" required placeholder="예) 김하늘">
+        <label for="pn">2. 학부모님 성함</label><input id="pn" placeholder="예) 김OO (성인 수강생은 비워 두셔도 돼요)">
+        <label for="p">3. 연락처</label><input id="p" required inputmode="tel" placeholder="010-0000-0000">
+        <label for="a">4. 연령 및 학년</label>
+        <select id="a"><option>5세</option><option>6세</option><option>7세</option><option>초등 1학년</option><option>초등 2학년</option><option>초등 3학년</option><option>초등 4학년</option><option>초등 5학년</option><option>초등 6학년</option><option>중등 1학년</option><option>중등 2학년</option><option>중등 3학년</option><option>고등 1학년</option><option>고등 2학년</option><option>고등 3학년</option><option>성인</option></select>
+        <label for="sc">5. 재학 중인 학교 또는 유치원</label><input id="sc" placeholder="예) 진영초등학교">
+        <label for="st">6. 영어 학습 시작 나이</label><input id="st" placeholder="예) 6세 / 아직 시작 전">
+        <label for="nx">7. 원어민 선생님과의 수업 경험</label>
+        <select id="nx"><option>없음</option><option>있음</option></select>
+        <label for="ms">8. 바라시는 영어 교육 방향 · 상담 희망 사항</label><textarea id="ms" rows="3" placeholder="자유롭게 적어 주세요"></textarea>
+        <label for="rt">9. 웨스턴 어학원을 알게 된 경로</label>
+        <select id="rt"><option>지인 소개</option><option>인스타그램</option><option>네이버</option><option>유튜브</option><option>기타</option></select>
+        <label class="agree" style="display:flex;gap:8px;align-items:flex-start;font-weight:500;margin-top:12px"><input type="checkbox" id="ag" required style="width:auto;margin-top:3px"> 10. 개인정보 수집 및 이용에 동의합니다 <small style="opacity:.7">(상담 목적으로만 사용)</small></label>
+        <button class="btn btn-main" type="submit" id="fb">무료 상담 및 레벨테스트 신청하기</button>
+        <p class="s" style="margin:8px 0 0;text-align:center">※ 레벨테스트 후 학생에게 적합한 클래스 및 수업 일정을 안내해 드립니다.</p>
         <p class="s" id="fo" style="margin:10px 0 0;text-align:center;display:none"></p>
-        <div class="alt"><a class="btn btn-line" href="tel:01088821707">📞 전화 상담</a><a class="btn btn-line" href="https://www.instagram.com/weston_english_academy/" target="_blank" rel="noopener">💬 인스타 DM</a></div>
+        <div class="alt"><a class="btn btn-line" href="tel:01088821707">📞 전화 상담</a></div>
       </form>
       <div class="map">
         <div class="addr">경남 김해시 진영읍 장등로 7<br>성빈빌딩 5층<small>진영 소방서 맞은편</small></div>
@@ -583,12 +596,12 @@ const TEST=new URLSearchParams(location.search).has('test');const SMS_TO=TEST?'0
 if(TEST){const b=document.createElement('div');b.textContent='🧪 테스트 모드 · 신청 문자가 찰칵홈(민성님) 폰으로 가요';b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99;background:#E3B649;color:#2E2A22;text-align:center;font-weight:700;padding:8px;font-size:14px';document.body.appendChild(b)}
 document.getElementById('f').addEventListener('submit',e=>{
   e.preventDefault();
-  const n=document.getElementById('n').value.trim(),a=document.getElementById('a').value,p=document.getElementById('p').value.trim();
-  const body=`[웨스턴 어학원 레벨테스트 신청]\n학생: ${n}\n학년: ${a}\n연락처: ${p}`;
-  if(TEST)try{fetch('https://script.google.com/macros/s/AKfycbz09Pualc3dVyOYhjRIBLY1lVpeZMpi8YMoUFlBcqWjJ30gKJagm0HAhio3rFaIf_E/exec',{method:'POST',keepalive:true,body:JSON.stringify({op:'hpq',site:'weston',f:{kind:(TEST?'🧪[테스트] ':'')+'🍎 웨스턴 어학원 레벨테스트 신청',name:n,contact:p,msg:'학년: '+a}})})}catch(_){}
+  const g=id=>(document.getElementById(id).value||'').trim(),n=g('n'),a=g('a'),p=g('p'),ex=`학부모: ${g('pn')}\n학교: ${g('sc')}\n영어 시작 나이: ${g('st')}\n원어민 수업 경험: ${g('nx')}\n알게 된 경로: ${g('rt')}\n상담 희망: ${g('ms')}`;
+  const body=`[웨스턴 어학원 레벨테스트 신청]\n학생: ${n}\n학년: ${a}\n연락처: ${p}\n${ex}`;
+  if(TEST)try{fetch('https://script.google.com/macros/s/AKfycbz09Pualc3dVyOYhjRIBLY1lVpeZMpi8YMoUFlBcqWjJ30gKJagm0HAhio3rFaIf_E/exec',{method:'POST',keepalive:true,body:JSON.stringify({op:'hpq',site:'weston',f:{kind:(TEST?'🧪[테스트] ':'')+'🍎 웨스턴 어학원 레벨테스트 신청',name:n,contact:p,msg:'학년: '+a+'\n'+ex}})})}catch(_){}
   const u='sms:'+SMS_TO+(/iPhone|iPad/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(body);
   const o=document.getElementById('fo');o.style.display='block';o.innerHTML='';
-  if(!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)){try{fetch('https://script.google.com/macros/s/AKfycbwi_eOzLR1TIF2mNf2bWZHdq4aVNep68-S-IV7hjEK-IxFfpg2AeNoEmatCEap_eg/exec',{method:'POST',keepalive:true,body:JSON.stringify({site:'weston',test:TEST?1:0,name:n,grade:a,contact:p})})}catch(_){}o.innerHTML='✅ 신청이 접수됐어요. 대표님이 곧 연락드릴게요.<br>급하시면 <a href="tel:01088821707" style="font-weight:700">010-8882-1707</a>로 연락 주세요.';document.getElementById('fb').style.display='none';return}
+  if(!/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)){try{fetch('https://script.google.com/macros/s/AKfycbwi_eOzLR1TIF2mNf2bWZHdq4aVNep68-S-IV7hjEK-IxFfpg2AeNoEmatCEap_eg/exec',{method:'POST',keepalive:true,body:JSON.stringify({site:'weston',test:TEST?1:0,name:n,grade:a,contact:p,msg:ex})})}catch(_){}o.innerHTML='✅ 신청이 접수됐어요. 대표님이 곧 연락드릴게요.<br>급하시면 <a href="tel:01088821707" style="font-weight:700">010-8882-1707</a>로 연락 주세요.';document.getElementById('fb').style.display='none';return}
   const l=document.createElement('a');l.href=u;l.className='btn btn-main';l.style.cssText='display:block;margin:4px 0 8px;background:#2E2A22';l.textContent='📱 문자 보내기 (눌러 주세요)';
   const t=document.createElement('span');t.textContent='문자 창이 열리면 [보내기]만 누르시면 대표님 폰으로 바로 가요.';
   o.append(l,t);document.getElementById('fb').style.display='none';
