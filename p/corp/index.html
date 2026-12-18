@@ -66,7 +66,7 @@ header.solid .burger i{background:var(--ink)}
 .hero{position:relative;height:100vh;min-height:620px;color:#fff;overflow:hidden;background:var(--navy)}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,14,32,.88) 0%,rgba(4,18,40,.6) 55%,rgba(4,18,40,.45) 100%),linear-gradient(0deg,rgba(0,40,70,.55),transparent 60%)}
-.hv{position:absolute;inset:0}.hv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}.hv video.on{opacity:1}
+.hv{position:absolute;inset:0}.hv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}.hv video.on{opacity:1}
 .hcap{position:absolute;left:0;right:0;bottom:46px;z-index:2;text-align:center;pointer-events:none}
 .hc-t{font-size:clamp(24px,3.6vw,52px);font-weight:800;letter-spacing:.01em;color:#fff;text-shadow:0 0 18px rgba(95,200,255,.55),0 2px 6px rgba(0,0,0,.6);transition:opacity .8s ease}
 .hc-i{display:flex;justify-content:center;gap:8px;margin-top:18px;pointer-events:auto}
@@ -399,7 +399,7 @@ document.getElementById('mq').innerHTML=[...names,...names].map(n=>`<div class="
 
 
 // hero video playlist
-(()=>{const vs=[...document.querySelectorAll('#hv video')],ct=document.getElementById('hct'),ci=document.getElementById('hci');if(!vs.length)return;const D=4500;let k=0,t0=performance.now(),tm;
+(()=>{const vs=[...document.querySelectorAll('#hv video')],ct=document.getElementById('hct'),ci=document.getElementById('hci');if(!vs.length)return;const D=3500;let k=0,t0=performance.now(),tm;
 ci.innerHTML=vs.map((_,i)=>`<button aria-label="장면 ${i+1}"><i></i></button>`).join('');const bs=[...ci.children];
 function go(n){vs[k].classList.remove('on');const old=vs[k];setTimeout(()=>{try{old.pause()}catch(_){}},1500);k=(n+vs.length)%vs.length;const v=vs[k];v.preload='auto';try{v.currentTime=0}catch(_){};v.play().catch(()=>{});v.classList.add('on');ct.style.opacity=0;setTimeout(()=>{ct.innerHTML=document.documentElement.lang=='en'?v.dataset.cap:v.dataset.cap;ct.style.opacity=1},500);const nx=vs[(k+1)%vs.length];nx.preload='auto';t0=performance.now();clearTimeout(tm);tm=setTimeout(()=>go(k+1),D)}
 bs.forEach((b,i)=>b.onclick=()=>go(i));
