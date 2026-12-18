@@ -8,7 +8,7 @@
 <meta name="description" content="김해 관동동·율하 아파트 매매·전세·월세. 24시간 상담하는 동네 부동산, 호박부동산공인중개사사무소.">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--pk:#e9822e;--pkd:#b85d17;--cream:#fff8ee;--leaf:#4f7a3f;--ink:#2b241d;--sub:#6e6256;--line:#f0e2cf;--card:#fff}
+:root{--pk:#e4087e;--pkd:#b3005f;--cream:#fff5fa;--yl:#ffe600;--leaf:#4f7a3f;--ink:#2b241d;--sub:#6e6256;--line:#f6dce9;--card:#fff}
 *{margin:0;padding:0;box-sizing:border-box;min-width:0}
 body{font:18px/1.7 "Noto Sans KR",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
 a{color:inherit;text-decoration:none}
@@ -30,7 +30,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
 header .in{display:flex;align-items:center;gap:22px;height:78px}
 .brand{display:flex;align-items:center;gap:10px}
-.brand svg{width:46px;height:46px;flex:none}
+.lg1{font-family:"Noto Sans KR",sans-serif!important;font-weight:900;color:var(--ink)!important;letter-spacing:-1px}.lg1 i{font-style:normal;color:var(--yl);-webkit-text-stroke:1.2px #222;paint-order:stroke fill;text-shadow:1px 1px 0 #222}
 .brand b{display:block;font-family:"Gowun Batang",serif;font-size:28px;line-height:1.1;color:var(--pkd)}
 .brand small{display:block;font-size:13px;color:var(--sub)}
 header nav{display:flex;gap:22px;font-weight:500;margin-left:auto}
@@ -38,21 +38,20 @@ header nav a:hover{color:var(--pkd)}
 .call{background:var(--pk);color:#fff;border-radius:99px;padding:11px 20px;font-weight:700;white-space:nowrap}
 @media(max-width:900px){header nav{display:none}.call{margin-left:auto;padding:9px 14px;font-size:15px}.brand b{font-size:22px}header .in{height:66px}}
 </style>
-<div class="demo">호박부동산 홈페이지 <b>시안</b>입니다 · 연락처·매물·사진은 대표님 확인 후 실제 내용으로 바뀝니다</div>
+<div class="demo">호박부동산 홈페이지 <b>시안</b>입니다 · 매물·사진은 소장님 확인 후 실제 내용으로 바뀝니다</div>
 <header><div class="in">
  <a class="brand" href="#top" aria-label="호박부동산 처음으로">
-  <svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="28" rx="20" ry="16" fill="#e9822e"/><ellipse cx="24" cy="28" rx="8" ry="16" fill="#f39a4a"/><path d="M14 18q-4 10 0 20M34 18q4 10 0 20" stroke="#c96a1e" stroke-width="2" fill="none"/><path d="M24 13q0-6 5-8" stroke="#4f7a3f" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M26 10q7-4 10 2-6 2-10-2z" fill="#6c9a56"/></svg>
-  <span><b>호박부동산</b><small>공인중개사사무소 · 김해 관동동</small></span>
+  <span><b class="lg1"><i>호박</i>부동산</b><small>공인중개사사무소 · 팔판마을 3단지 상가</small></span>
  </a>
  <nav><a href="#apt">단지별 매물</a><a href="#ask">조건 남기기</a><a href="#why">호박부동산은</a><a href="#town">율하 생활</a><a href="#contact">오시는 길</a></nav>
- <a class="call" href="#contact">📞 24시간 상담</a>
+ <a class="call" href="tel:0553130811">📞 313-0811</a>
 </div></header>
 
 <style>
 .hero{position:relative;background:url(img/apt.jpg) center 55%/cover;min-height:560px;display:flex;align-items:center}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(60,30,8,.80),rgba(60,30,8,.35) 65%,rgba(60,30,8,.1))}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(70,0,40,.82),rgba(70,0,40,.35) 65%,rgba(70,0,40,.1))}
 .hero .in{position:relative;z-index:2;color:#fff;width:100%}
-.badge{display:inline-block;background:var(--pk);color:#fff;font-weight:700;border-radius:99px;padding:5px 14px;font-size:15px}
+.badge{display:inline-block;background:var(--yl);color:#222;font-weight:700;border-radius:99px;padding:5px 14px;font-size:15px}
 .hero h1{font-family:"Gowun Batang",serif;font-size:50px;line-height:1.28;margin-top:16px}
 .hero p{font-size:20px;opacity:.95;margin-top:12px;max-width:560px}
 .find{margin-top:28px;background:#fff;border-radius:18px;padding:16px;max-width:640px;color:var(--ink)}
@@ -112,7 +111,7 @@ header nav a:hover{color:var(--pkd)}
  <div class="eb">호박부동산은</div><h2>집 구할 때 마음 편한 곳</h2>
  <div class="wg">
   <div><i>🌙</i><b>24시간 상담</b><small>퇴근 후 늦은 밤에도, 주말에도 편하게 연락 주세요.</small></div>
-  <div><i>🏘️</i><b>관동동 동네 사무소</b><small>율하 단지 사정을 오래 보아 온 동네 부동산입니다.</small></div>
+  <div><i>🏘️</i><b>팔판마을 3단지 상가</b><small>단지 바로 안에 있어 팔판마을·율하 사정을 가장 가까이서 봅니다.</small></div>
   <div><i>📷</i><b>직접 찍은 사진</b><small>다녀와 본 매물만, 있는 그대로 보여 드립니다.</small></div>
   <div><i>🔍</i><b>꼼꼼한 계약</b><small>등기부와 권리관계를 함께 확인하고 쉽게 설명합니다.</small></div>
  </div>
@@ -152,9 +151,9 @@ header nav a:hover{color:var(--pkd)}
 </style>
 <section id="ceo" class="ceo"><div class="in">
  <img src="img/office.jpg" alt="중개사무소 상담 공간 (시안용 사진, 실제 사무소 사진으로 바뀝니다)">
- <div><div class="eb">대표 인사</div>
+ <div><div class="eb">소장 인사</div>
   <blockquote>“내 가족이 살 집을 찾는 마음으로<br>한 집 한 집 보여 드리겠습니다.”</blockquote>
-  <p>좋은 점만이 아니라 아쉬운 점도 먼저 말씀드립니다. 계약이 끝난 뒤에도 궁금한 건 언제든 연락 주세요.<br><b style="color:var(--ink)">대표 공인중개사 (성함 입력 예정)</b></p>
+  <p>좋은 점만이 아니라 아쉬운 점도 먼저 말씀드립니다. 계약이 끝난 뒤에도 궁금한 건 언제든 연락 주세요.<br><b style="color:var(--ink)">공인중개사·소장 박선경</b></p>
   <div class="steps">
    <div><em>1</em><b>조건 듣기</b><small>예산·단지·입주 시기</small></div>
    <div><em>2</em><b>매물 추천</b><small>사진과 함께 먼저 보내 드림</small></div>
@@ -196,24 +195,24 @@ footer b{color:var(--ink)}
   <label>예산<input id="qBud" placeholder="예: 3억 이내"></label>
   <label>입주 시기<input id="qWhen" placeholder="예: 3월쯤"></label>
  </div>
- <div class="go"><button id="mk">문자 내용 만들기</button><button class="s" id="cp" hidden>내용 복사하기</button></div>
+ <div class="go"><button id="mk">문자 내용 만들기</button><button class="s" id="cp" hidden>내용 복사하기</button><a id="sm" hidden href="#" style="border-radius:12px;padding:15px 22px;font-weight:900;font-size:18px;background:var(--yl);color:#222">💬 소장님께 문자 보내기</a></div>
  <div class="out" id="out"></div>
 </div></section>
 
 <section id="contact"><div class="in"><div class="ct">
  <div><div class="eb" style="color:#f6b77c">상담·오시는 길</div><h2>편하게 물어보세요</h2>
-  <p style="opacity:.85;margin-top:10px">24시간 상담 가능 · 방문은 미리 연락 주시면 좋아요<br>경남 김해시 관동동 (상세 주소 입력 예정)</p>
+  <p style="opacity:.85;margin-top:10px">사무소 055-313-0811 · 문자 010-6551-1591<br>24시간 상담 가능 · 방문은 미리 연락 주시면 좋아요<br>경남 김해시 덕정로 70<br>(관동동, 팔판마을 부영e그린3차 상가동)</p>
   <p style="opacity:.7;font-size:14px;margin-top:8px">문의하실 때 “홈페이지 보고 연락드려요”라고 해 주시면 더 빠르게 안내해 드려요.</p></div>
- <div class="bt"><a class="b1" href="#contact" id="tel">📞 전화 상담 (번호 입력 예정)</a><a class="b2" href="#contact">💬 문자로 매물 물어보기</a><a class="b3" href="https://map.naver.com/p/search/%ED%98%B8%EB%B0%95%EB%B6%80%EB%8F%99%EC%82%B0%EA%B3%B5%EC%9D%B8%EC%A4%91%EA%B0%9C%EC%82%AC%EC%82%AC%EB%AC%B4%EC%86%8C" target="_blank" rel="noopener">📍 네이버 지도에서 보기</a></div>
+ <div class="bt"><a class="b1" href="tel:0553130811" id="tel">📞 사무소 055-313-0811</a><a class="b2" href="sms:01065511591">💬 문자로 매물 물어보기</a><a class="b3" href="https://map.naver.com/p/search/%ED%98%B8%EB%B0%95%EB%B6%80%EB%8F%99%EC%82%B0%EA%B3%B5%EC%9D%B8%EC%A4%91%EA%B0%9C%EC%82%AC%EC%82%AC%EB%AC%B4%EC%86%8C" target="_blank" rel="noopener">📍 네이버 지도에서 보기</a></div>
 </div></div></section>
 
 <footer><div class="in">
  <b>호박부동산공인중개사사무소</b><br>
- 대표 공인중개사 (입력 예정) · 중개사무소 등록번호 (입력 예정) · 사업자등록번호 (입력 예정)<br>
- 경남 김해시 관동동 (상세 주소 입력 예정) · 전화 (입력 예정)<br>
+ 공인중개사·소장 박선경 · 중개사무소 등록번호 (입력 예정)<br>
+ 경남 김해시 덕정로 70 (관동동, 팔판마을 부영e그린3차 상가동) · 전화 055-313-0811 · 팩스 055-311-0822<br>
  <span style="font-size:13px">홈페이지 제작 찰칵홈</span>
 </div></footer>
-<div class="bar"><a href="#contact" style="background:var(--pk);color:#fff">📞 전화</a><a href="#ask" style="background:var(--cream)">📝 조건 남기기</a></div>
+<div class="bar"><a href="tel:0553130811" style="background:var(--pk);color:#fff">📞 전화</a><a href="#ask" style="background:var(--cream)">📝 조건 남기기</a></div>
 
 <script>
 {
@@ -235,7 +234,7 @@ function draw(){
  $("aptTitle").textContent=nm?nm+" 매물":"이번 주 매물";
  $("aptInfo").innerHTML=nm?`<b>${nm}</b>${INFO[A]?" · "+INFO[A]:""} · <a href="https://rt.molit.go.kr/" target="_blank" rel="noopener" style="color:var(--pkd);text-decoration:underline">국토부 실거래가 보기</a>`:"";$("aptInfo").style.display=nm?"block":"none";
  const r=L.filter(x=>(A==="all"||x.id===A)&&(D==="all"||x.t===D));
- $("ls").innerHTML=r.length?r.map(x=>`<div class="card"><div class="im" style="background-image:url(${x.img})"><span class="tg ${cls[x.t]}">${x.t}</span></div><div class="bd"><div class="nm">${x.apt}</div><div class="pr">${x.p}</div><div style="color:var(--sub)">${x.n}</div><div class="sp">${x.s.map(s=>`<span>${s}</span>`).join("")}</div><a class="ask" href="#ask" data-q="${x.apt} ${x.n} ${x.t} ${x.p}">이 매물 물어보기</a><div class="lg">호박부동산공인중개사사무소 · 등록번호 (입력 예정) · 대표 (입력 예정)</div></div></div>`).join(""):`<div class="empty"><b>${nm||"이 조건"} 매물은 지금 정리 중이에요.</b><br>원하시는 조건을 알려 주시면 나오는 대로 먼저 연락드릴게요.<br><a href="#ask" data-q="${nm}">조건 남기기</a></div>`;
+ $("ls").innerHTML=r.length?r.map(x=>`<div class="card"><div class="im" style="background-image:url(${x.img})"><span class="tg ${cls[x.t]}">${x.t}</span></div><div class="bd"><div class="nm">${x.apt}</div><div class="pr">${x.p}</div><div style="color:var(--sub)">${x.n}</div><div class="sp">${x.s.map(s=>`<span>${s}</span>`).join("")}</div><a class="ask" href="#ask" data-q="${x.apt} ${x.n} ${x.t} ${x.p}">이 매물 물어보기</a><div class="lg">호박부동산공인중개사사무소 · 소장 박선경 · 055-313-0811 · 등록번호 (입력 예정)</div></div></div>`).join(""):`<div class="empty"><b>${nm||"이 조건"} 매물은 지금 정리 중이에요.</b><br>원하시는 조건을 알려 주시면 나오는 대로 먼저 연락드릴게요.<br><a href="#ask" data-q="${nm}">조건 남기기</a></div>`;
 }
 function pick(a,go){A=a;draw();try{history.replaceState(null,"",a==="all"?location.pathname:"#"+a)}catch(_){} if(go)$("apt").scrollIntoView()}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
@@ -243,7 +242,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  else if(b.dataset.d){D=b.dataset.d;draw()}});
 $("qApt").innerHTML=["상관없음",...APTS.map(a=>a[1])].map(n=>`<option>${n}</option>`).join("");
 const msg=()=>`[호박부동산 홈페이지 보고 연락드려요]\n단지: ${$("qApt").value}\n거래: ${$("qDeal").value}\n평형: ${$("qSize").value}\n예산: ${$("qBud").value||"-"}\n입주: ${$("qWhen").value||"-"}`;
-$("mk").onclick=()=>{$("out").textContent=msg()+"\n\n(문자 받을 번호는 대표님 확인 후 연결돼요)";$("out").style.display="block";$("cp").hidden=false};
+$("mk").onclick=()=>{$("out").textContent=msg();$("out").style.display="block";$("cp").hidden=false;const sm=$("sm");sm.hidden=false;sm.href="sms:01065511591?body="+encodeURIComponent(msg())};
 $("cp").onclick=async()=>{try{await navigator.clipboard.writeText(msg());$("cp").textContent="복사됐어요"}catch(_){$("cp").textContent="길게 눌러 복사해 주세요"}};
 document.addEventListener("click",e=>{const a=e.target.closest("a[data-q]");if(!a)return;const q=a.dataset.q;const m=APTS.find(x=>q.startsWith(x[1]));if(m)$("qApt").value=m[1];["매매","전세","월세"].forEach(d=>{if(q.includes(" "+d+" "))$("qDeal").value=d})});
 const h=location.hash.slice(1);
