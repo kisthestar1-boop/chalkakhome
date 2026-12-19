@@ -48,6 +48,8 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 .editing .card.sel{outline:4px solid var(--yl);outline-offset:3px}.editing .card.sel .cm{background:var(--pk)}
 .cadd{display:none}.editing .cadd{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px;border:3px dashed #f3a6cd!important;background:#fff6fa!important;color:var(--pk);cursor:pointer;gap:6px}.cadd b{font-size:56px;line-height:1}.cadd span{font-weight:900;font-size:20px}
 .af2{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin-top:10px}.af2 label{font-size:14px}.adm-m select,.adm-m input{width:100%;border:1px solid #e8c9d8;border-radius:10px;padding:9px;font:inherit;margin-top:3px}
+.card .sp{min-height:78px}.sp i.tt{font-style:normal;outline:none}.sp .tx{display:none}.editing .sp .tx{display:inline;margin-left:6px;color:#c33;font-weight:900;cursor:pointer}
+.tadd{display:none!important}.editing .tadd{display:inline-block!important;border:1.5px dashed var(--pk)!important;background:#fff!important;color:var(--pk)!important;font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
@@ -347,7 +349,9 @@ function login(){const m=modal('<b style="font-size:18px">🔑 소장님 관리�
 let SEL=null;
 const parseP=t=>{t=t.replace(/\s/g,'');const ek=t.match(/(\d+)억/),mn=t.match(/([\d,]+)만/);return (ek?+ek[1]*10000:0)+(mn?+mn[1].replace(/,/g,''):0)};
 window.edCards=()=>{if(!document.body.classList.contains('editing'))return;
- document.querySelectorAll('#ls .card[data-li]').forEach(c=>{c.querySelectorAll('.pr,.sp span').forEach(e=>e.contentEditable='true');const im=c.querySelector('.im');if(!im)return;im.dataset.ci=c.dataset.li;
+ document.querySelectorAll('#ls .card[data-li]').forEach(c=>{c.querySelectorAll('.pr').forEach(e=>e.contentEditable='true');
+  const sp=c.querySelector('.sp');if(sp&&!sp.dataset.ed){sp.dataset.ed=1;sp.querySelectorAll('span').forEach(t=>{const v=t.textContent;t.innerHTML='';const i=document.createElement('i');i.className='tt';i.contentEditable='true';i.textContent=v;t.appendChild(i);t.insertAdjacentHTML('beforeend','<b class="tx" title="빼기">×</b>')});
+   if(sp.querySelectorAll('span').length<3)sp.insertAdjacentHTML('beforeend','<span class="tadd">＋ 추가</span>')}const im=c.querySelector('.im');if(!im)return;im.dataset.ci=c.dataset.li;
   if(!im.querySelector('.cx')){im.insertAdjacentHTML('beforeend','<button class="cx" title="삭제">✕</button><button class="cm" title="자리 바꾸기">⇄ 자리 바꾸기</button>')}
   if(SEL!==null&&+c.dataset.li===SEL)c.classList.add('sel')});
  const ls=$('ls');if(ls&&!ls.querySelector('.cadd'))ls.insertAdjacentHTML('beforeend','<div class="card cadd"><b>＋</b><span>매물 추가</span></div>')};
@@ -383,11 +387,13 @@ function shrink(f,cb){const r=new FileReader();r.onload=()=>{const im=new Image(
 $('edFile').onchange=e=>{const f=e.target.files[0];if(!f)return;shrink(f,u=>{if(pick&&pick.dataset&&pick.dataset.ci!==undefined){window.RAW[+pick.dataset.ci].img=u;pick.style.backgroundImage=`url(${u})`;const r=pick.querySelector('.rf');if(r)r.remove()}else if(pick==='bg'){ed.bg=u;document.documentElement.style.setProperty('--herobg',`url(${u})`)}else{pick.src=u;ed.i[pick.dataset.ii]=u}});e.target.value=''};
 document.addEventListener('input',e=>{const c=e.target.closest('#ls .card[data-li]');if(c){const x=window.RAW[+c.dataset.li];if(!x)return;
  if(e.target.closest('.pr')){const v=parseP(c.querySelector('.pr').textContent);if(v&&x.deal!=='월세')x.price=v}
- else{const tg=[...c.querySelectorAll('.sp span')].map(t=>t.textContent.trim()).filter(Boolean);const rest=(x.memo||'').split(/[,，]/).map(t=>t.trim()).filter(Boolean).slice(3);x.memo=[...tg,...rest].join(', ')}return}
+ else{const tg=[...c.querySelectorAll('.sp span:not(.tadd)')].map(t=>(t.querySelector('.tt')||t).textContent.trim()).filter(Boolean);const rest=(x.memo||'').split(/[,，]/).map(t=>t.trim()).filter(Boolean).slice(3);x.memo=[...tg,...rest].join(', ')}return}
  const el=e.target.closest('[data-ti]');if(el&&ed)ed.t[el.dataset.ti]=el.innerHTML});
 document.addEventListener('click',e=>{if(e.target.id==='admOpen'||e.target.closest('.admBtn')){e.preventDefault();let s;try{s=sessionStorage.getItem('hbk')}catch(x){}s?on():login();return}
  if(!document.body.classList.contains('editing'))return;
  if(e.target.id==='edSave'){e.preventDefault();save();return}if(e.target.id==='edOff'){off();return}if(e.target.id==='edBg'){pick='bg';$('edFile').click();return}
+ const tx=e.target.closest('.tx');if(tx){e.preventDefault();e.stopPropagation();const c=tx.closest('.card'),x=window.RAW[+c.dataset.li];const k=[...c.querySelectorAll('.sp span:not(.tadd)')].indexOf(tx.closest('span'));const l=(x.memo||'').split(/[,，]/).map(t=>t.trim()).filter(Boolean);l.splice(k,1);x.memo=l.join(', ');window.hbSet(window.RAW);return}
+ const ta=e.target.closest('.tadd');if(ta){e.preventDefault();e.stopPropagation();const c=ta.closest('.card'),x=window.RAW[+c.dataset.li];const v=(prompt('추가할 꼬리표 (예: 남향, 즉시 입주)')||'').trim();if(!v)return;const n=c.querySelectorAll('.sp span:not(.tadd)').length;const l=(x.memo||'').split(/[,，]/).map(t=>t.trim()).filter(Boolean);l.splice(n,0,v);x.memo=l.join(', ');window.hbSet(window.RAW);return}
  const cx=e.target.closest('.cx');if(cx){e.preventDefault();e.stopPropagation();const i=+cx.closest('.card').dataset.li,x=window.RAW[i];if(confirm('정말 삭제할까요?\n'+x.dong+'동 '+x.floor+'층 · '+x.deal+' '+(x.price||'')+'만')){window.RAW.splice(i,1);SEL=null;window.hbSet(window.RAW)}return}
  const cm=e.target.closest('.cm');if(cm){e.preventDefault();e.stopPropagation();const i=+cm.closest('.card').dataset.li;
   if(SEL===null){SEL=i;cm.closest('.card').classList.add('sel');document.querySelectorAll('#ls .cm').forEach(b=>{if(b!==cm)b.textContent='⇄ 여기로'});cm.textContent='✓ 선택됨 (다시 누르면 취소)'}
