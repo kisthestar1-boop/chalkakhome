@@ -50,8 +50,9 @@ header nav a:hover{color:var(--pkd)}
 <style>
 .hero{position:relative;background:#fff0f7;overflow:hidden}
 .hero .wrap2{display:grid;grid-template-columns:1.05fr 1fr;min-height:600px}
-.hero .ph{position:relative;background:url(img/apt.jpg) center 55%/cover;clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}
-.hero .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(228,8,126,.15),rgba(120,0,60,.45))}
+.hero .ph{position:relative;clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}
+.hero .ph:before{content:"";position:absolute;inset:0;background:url(img/apt.jpg) center 55%/cover;filter:brightness(1.12) saturate(1.05)}
+.hero .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,240,247,.28),rgba(255,182,216,.18))}
 .dia{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:330px;height:330px}
 .dia a{position:absolute;width:118px;height:118px;transform:rotate(45deg);border-radius:14px;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 10px 24px rgba(120,0,60,.25);transition:filter .2s}
 .dia a:hover{filter:brightness(1.08)}
