@@ -48,24 +48,55 @@ header nav a:hover{color:var(--pkd)}
 </div></header>
 
 <style>
-.hero{position:relative;background:url(img/apt.jpg) center 55%/cover;min-height:560px;display:flex;align-items:center}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(70,0,40,.82),rgba(70,0,40,.35) 65%,rgba(70,0,40,.1))}
-.hero .in{position:relative;z-index:2;color:#fff;width:100%}
-.badge{display:inline-block;background:var(--yl);color:#222;font-weight:700;border-radius:99px;padding:5px 14px;font-size:15px}
-.hero h1{font-family:"Gowun Batang",serif;font-size:50px;line-height:1.28;margin-top:16px}
-.hero p{font-size:20px;opacity:.95;margin-top:12px;max-width:560px}
-.find{margin-top:28px;background:#fff;border-radius:18px;padding:16px;max-width:640px;color:var(--ink)}
-.find b{font-size:16px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chips button{border:1.5px solid var(--line);background:var(--cream);border-radius:99px;padding:9px 16px;font-weight:700;font-size:16px}
+.hero{position:relative;background:#fff0f7;overflow:hidden}
+.hero .wrap2{display:grid;grid-template-columns:1.05fr 1fr;min-height:600px}
+.hero .ph{position:relative;background:url(img/apt.jpg) center 55%/cover;clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}
+.hero .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(228,8,126,.15),rgba(120,0,60,.45))}
+.dia{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:330px;height:330px}
+.dia a{position:absolute;width:118px;height:118px;transform:rotate(45deg);border-radius:14px;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 10px 24px rgba(120,0,60,.25);transition:filter .2s}
+.dia a:hover{filter:brightness(1.08)}
+.dia a span{transform:rotate(-45deg);text-align:center;font-weight:800;font-size:16px;line-height:1.3}
+.dia a span i{display:block;font-style:normal;font-size:26px;margin-bottom:2px}
+.dia .d1{left:106px;top:0;background:var(--pk);color:#fff}
+.dia .d2{left:22px;top:84px;background:#fff;color:var(--pkd)}
+.dia .d3{left:190px;top:84px;background:var(--yl);color:#222}
+.dia .d4{left:106px;top:168px;background:#fff;color:var(--pkd)}
+.dia .d5{left:190px;top:252px;background:var(--pkd);color:#fff;width:90px;height:90px}
+.hero .tx{position:relative;z-index:2;padding:46px 48px 40px 8px;display:flex;flex-direction:column;justify-content:center}
+.badge{display:inline-block;align-self:flex-start;background:var(--yl);color:#222;font-weight:700;border-radius:99px;padding:5px 14px;font-size:15px}
+.hero h1{font-family:"Gowun Batang",serif;font-size:42px;line-height:1.3;margin-top:14px;color:#3a0a24}
+.hero h1 em{font-style:normal;color:var(--pk)}
+.hero p{font-size:18px;margin-top:10px;color:#5a3a4a}
+.nc{margin-top:22px;background:var(--pk);border-radius:20px;padding:8px;max-width:520px;box-shadow:0 14px 30px rgba(228,8,126,.25)}
+.nc .w{background:#fff;border-radius:14px;padding:16px 18px;display:flex;gap:16px;align-items:center}
+.nc img{width:96px;height:96px;border-radius:50%;border:4px solid var(--pk);flex:none}
+.nc .l1{font-size:26px;font-weight:900;color:var(--pk);letter-spacing:-1px}.nc .l1 i{font-style:normal;color:var(--yl);-webkit-text-stroke:1.5px #111;paint-order:stroke fill}
+.nc .l2{font-size:13px;color:#666;margin-top:2px}.nc .l3{font-size:22px;font-weight:900;margin-top:4px}.nc .l3 small{font-size:13px;color:#666;font-weight:500;margin-left:4px}
+.nc .tel{display:block;margin-top:4px;font-size:24px;font-weight:900;color:var(--pk);text-decoration:none}
+.find{margin-top:18px;max-width:520px}
+.find b{font-size:15px;color:#3a0a24}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{border:1.5px solid #f7c2dd;background:#fff;border-radius:99px;padding:9px 16px;font-weight:700;font-size:16px}
 .chips button.on{background:var(--pk);border-color:var(--pk);color:#fff}
-@media(max-width:700px){.hero h1{font-size:34px}.hero{min-height:600px}.hero p{font-size:18px}}
+@media(max-width:860px){.hero .wrap2{grid-template-columns:1fr}.hero .ph{min-height:380px;clip-path:none}.hero .tx{padding:26px 20px 30px}.hero h1{font-size:32px}.dia{transform:translate(-50%,-50%) scale(.85)}}
 </style>
-<div class="hero" id="top"><div class="in">
- <span class="badge">밤에도, 주말에도 · 24시간 상담</span>
- <h1>팔판마을·갑오마을·율하 아파트,<br>호박부동산에 먼저 물어보세요</h1>
- <p>살고 싶은 단지 이름만 알려 주세요. 매매·전세·월세, 그 단지 매물부터 바로 찾아 드립니다.</p>
- <div class="find"><b>어느 동네를 찾으세요?</b><div class="chips" id="heroChips"></div></div>
+<div class="hero" id="top"><div class="wrap2">
+ <div class="ph"><div class="dia">
+  <a class="d1" href="#apt" data-g="팔판마을"><span><i>🏡</i>팔판마을</span></a>
+  <a class="d2" href="#apt" data-g="갑오마을"><span><i>🌳</i>갑오마을</span></a>
+  <a class="d3" href="#apt" data-g="율하"><span><i>🏙️</i>율하</span></a>
+  <a class="d4" href="#ask"><span><i>📝</i>조건<br>남기기</span></a>
+  <a class="d5" href="#contact"><span style="font-size:14px"><i style="font-size:20px">📍</i>오시는 길</span></a>
+ </div></div>
+ <div class="tx">
+  <span class="badge">밤에도, 주말에도 · 24시간 상담</span>
+  <h1>팔판마을·갑오마을·율하 아파트,<br><em>호박부동산</em>에 먼저 물어보세요</h1>
+  <p>살고 싶은 단지 이름만 알려 주세요. 그 단지 매물부터 바로 찾아 드립니다.</p>
+  <div class="nc"><div class="w"><img src="img/ceo.png" alt="박선경 소장">
+   <div><div class="l1"><i>호박</i>부동산</div><div class="l2">공인중개사사무소 · 팔판마을 3단지 상가</div><div class="l3">박선경<small>소장 · 공인중개사</small></div><a class="tel" href="tel:0553130811">055-313-0811</a></div></div></div>
+  <div class="find"><b>어느 동네를 찾으세요?</b><div class="chips" id="heroChips"></div></div>
+ </div>
+</div></div>
 </div></div>
 
 <style>
@@ -263,5 +294,6 @@ const h=location.hash.slice(1);
 if(APTS.some(a=>a[0]===h)||GR.some(g=>"g-"+g[0]===decodeURIComponent(h))){A=decodeURIComponent(h);draw();setTimeout(()=>$("apt").scrollIntoView(),50)}else draw();
 }
 </script>
+<script>document.querySelectorAll('.dia a[data-g]').forEach(a=>a.addEventListener('click',()=>{const b=[...document.querySelectorAll('#heroChips button')].find(x=>x.textContent.trim()===a.dataset.g);if(b)b.click();}));</script>
 </body>
 </html>
