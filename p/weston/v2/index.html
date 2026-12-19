@@ -600,7 +600,7 @@ if(TEST){const b=document.createElement('div');b.textContent='🧪 테스트 모
 document.getElementById('f').addEventListener('submit',e=>{
   e.preventDefault();
   const g=id=>(document.getElementById(id).value||'').trim(),n=g('n'),a=g('a'),p=g('p'),ex=`학부모: ${g('pn')}\n학교: ${g('sc')}\n영어 시작 나이: ${g('st')}\n원어민 수업 경험: ${g('nx')}\n알게 된 경로: ${g('rt')}\n상담 희망: ${g('ms')}`;
-  const body=`[웨스턴 어학원 레벨테스트 신청]\n학생: ${n}\n학년: ${a}\n연락처: ${p}\n${ex}`;
+  const body=`[웨스턴 어학원 레벨테스트 신청]\n학생: ${n}\n학년: ${a}\n연락처: ${p}\n${ex}\n유입: ${(new URLSearchParams(location.search).get("src"))||"직접 방문"}`;
   if(TEST)try{fetch('https://script.google.com/macros/s/AKfycbz09Pualc3dVyOYhjRIBLY1lVpeZMpi8YMoUFlBcqWjJ30gKJagm0HAhio3rFaIf_E/exec',{method:'POST',keepalive:true,body:JSON.stringify({op:'hpq',site:'weston',f:{kind:(TEST?'🧪[테스트] ':'')+'🍎 웨스턴 어학원 레벨테스트 신청',name:n,contact:p,msg:'학년: '+a+'\n'+ex}})})}catch(_){}
   const u='sms:'+SMS_TO+(/iPhone|iPad/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(body);
   const o=document.getElementById('fo');o.style.display='block';o.innerHTML='';
