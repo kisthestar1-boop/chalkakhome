@@ -47,13 +47,13 @@ header nav a:hover{color:var(--pkd)}
 .call{background:var(--pk);color:#fff;border-radius:99px;padding:11px 20px;font-weight:700;white-space:nowrap}
 @media(max-width:900px){header nav{display:none}.call{margin-left:auto;padding:9px 14px;font-size:15px}.brand b{font-size:22px}header .in{height:66px}}
 </style>
-<div class="demo">호박부동산 홈페이지 <b>시안</b>입니다 · 매물·사진은 소장님 확인 후 실제 내용으로 바뀝니다 · <a href="#" class="admBtn" style="color:inherit;font-weight:800;text-decoration:underline">🔑 관리자</a></div>
+<div class="demo">호박부동산 홈페이지 <b>시안</b>입니다 · 매물·사진은 소장님 확인 후 실제 내용으로 바뀝니다</div>
 <header><div class="in">
  <a class="brand" href="#top" aria-label="호박부동산 처음으로">
   <span><b class="lg1"><i>호박</i>부동산</b><small>공인중개사사무소 · 팔판마을 3단지 상가</small></span>
  </a>
  <nav><a href="#apt">단지별 매물</a><a href="#ask">조건 남기기</a><a href="#why">호박부동산은</a><a href="#town">율하 생활</a><a href="#contact">오시는 길</a></nav>
- <a class="call" href="tel:0553130811">📞 <span class="cn">055-313-0811</span><span class="cs">전화</span></a>
+ <a href="#" class="admBtn" title="관리" style="font-size:14px;color:#9a7a8a;text-decoration:none;margin-right:10px;white-space:nowrap">⚙ 관리</a><a class="call" href="tel:0553130811">📞 <span class="cn">055-313-0811</span><span class="cs">전화</span></a>
 </div></header>
 
 <style>
@@ -352,7 +352,6 @@ document.addEventListener('click',e=>{if(e.target.id==='admOpen'||e.target.close
  if(e.target.closest('[contenteditable]')){e.preventDefault();return}
  if(e.target.matches('[data-bi]')){pick='bg';$('edFile').click();return}
  if(e.target.closest('a')&&!e.target.closest('.ed-bar'))e.preventDefault()},true);
-if(/[?&]edit=1/.test(location.search))setTimeout(login,300);
 })();
 </script>
 </body>
