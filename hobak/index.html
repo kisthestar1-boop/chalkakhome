@@ -24,6 +24,12 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 .call .cs{display:none}
 .bar a{white-space:nowrap}.bar a:first-child{flex:1.6}
 @media(max-width:860px){.call .cn{display:none}.call .cs{display:inline}}
+.editing [contenteditable]{outline:1.5px dashed rgba(228,8,126,.55);outline-offset:3px;border-radius:4px;cursor:text}.editing [contenteditable]:focus{outline:2px solid var(--pk);background:#fffbea}
+.editing img[data-ii],.editing [data-bi]{outline:3px dashed var(--yl);cursor:pointer}
+.ed-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;background:#2a0a1c;color:#fff;border-radius:16px;padding:10px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:96vw}
+.ed-bar span{font-size:13px;opacity:.8}.ed-bar button,.ed-bar a{border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;background:#fff;color:#2a0a1c;text-decoration:none}.ed-bar .sv{background:var(--pk);color:#fff}
+.adm-m{position:fixed;inset:0;z-index:100;background:rgba(30,0,20,.45);display:flex;align-items:center;justify-content:center}.adm-m>div{background:#fff;border-radius:18px;padding:22px;width:min(360px,92vw)}.adm-m input{width:100%;border:1px solid #e8c9d8;border-radius:10px;padding:10px;font:inherit;margin:10px 0}.adm-m button{width:100%;border:0;border-radius:10px;padding:11px;font:inherit;font-weight:800;background:var(--pk);color:#fff;margin-top:6px}.adm-m .x{background:#f4e6ee;color:#7a3a5a}
+.ed-ok{position:fixed;left:50%;top:30%;transform:translateX(-50%);background:#2a0a1c;color:#fff;padding:14px 22px;border-radius:14px;z-index:101;font-weight:800}
 </style>
 </head>
 <body>
@@ -54,7 +60,7 @@ header nav a:hover{color:var(--pkd)}
 .hero{position:relative;background:#fff0f7;overflow:hidden}
 .hero .wrap2{display:grid;grid-template-columns:1.05fr 1fr;min-height:600px}
 .hero .ph{position:relative;clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}
-.hero .ph:before{content:"";position:absolute;inset:0;background:url(img/apt-autumn.jpg) center 55%/cover;filter:brightness(1.12) saturate(1.05)}
+.hero .ph:before{content:"";position:absolute;inset:0;background:var(--herobg,url(img/apt-autumn.jpg)) center 55%/cover;filter:brightness(1.12) saturate(1.05)}
 .hero .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,240,247,.28),rgba(255,182,216,.18))}
 .dia{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);width:330px;height:330px}
 .dia a{position:absolute;width:118px;height:118px;transform:rotate(45deg);border-radius:14px;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 10px 24px rgba(120,0,60,.25);transition:filter .2s}
@@ -251,7 +257,7 @@ footer b{color:var(--ink)}
  <b id="fName">호박부동산공인중개사사무소</b><br>
  공인중개사·소장 <span id="fCeo">박선경</span> · 중개사무소 등록번호 <span id="fReg">(입력 예정)</span><br>
  <span id="fAddr">경남 김해시 덕정로 70 (관동동, 팔판마을 부영e그린3차 상가동)</span> · 전화 <span id="fTel">055-313-0811</span> · 팩스 <span id="fFax">055-311-0822</span><br>
- <span style="font-size:13px">홈페이지 제작 찰칵홈</span>
+ <span style="font-size:13px">홈페이지 제작 찰칵홈 · <a href="#" id="admOpen" style="color:inherit;opacity:.6">관리자</a></span>
 </div></footer>
 <div class="bar"><a href="tel:0553130811" style="background:var(--pk);color:#fff">📞 055-313-0811</a><a href="#ask" style="background:var(--cream)">📝 조건 남기기</a></div>
 
@@ -306,5 +312,48 @@ if(APTS.some(a=>a[0]===h)||GR.some(g=>"g-"+g[0]===decodeURIComponent(h))){A=deco
 }
 </script>
 <script>document.querySelectorAll('.dia a[data-g]').forEach(a=>a.addEventListener('click',()=>{const b=[...document.querySelectorAll('#heroChips button')].find(x=>x.textContent.trim()===a.dataset.g);if(b)b.click();}));</script>
+<input type="file" id="edFile" accept="image/*" hidden>
+<script>
+(()=>{const REPO='kisthestar1-boop/chalkakhome',PINH='9d6b22a8',$=i=>document.getElementById(i);
+const TSEL='.hero .badge,.hero h1,.hero .tx>p,.nc .l2,.nc .l3,.dia a span,section .eb,section h2,section h3,section .sl,section p,section li,section b,section small,section strong,section .t,section .d';
+const tEls=()=>[...document.querySelectorAll(TSEL)].filter(e=>!e.closest('#ls,#aptChips,#heroChips,#deal,#aptInfo,.ask .f,.go,#out,.ed-bar,.adm-m,.bt')&&!e.querySelector('input,select,button,#ls')&&e.textContent.trim());
+const iEls=()=>[...document.querySelectorAll('.hero img,section img')];
+const bEl=()=>document.querySelector('.hero .ph');
+let E={t:{},i:{},bg:''},ed=null,pick=null;
+function apply(x){if(!x)return;E=Object.assign({t:{},i:{},bg:''},x);const T=tEls(),I=iEls();Object.entries(E.t).forEach(([i,h])=>{if(T[i])T[i].innerHTML=h});Object.entries(E.i).forEach(([i,src])=>{if(I[i])I[i].src=src});if(E.bg)document.documentElement.style.setProperty('--herobg',`url(${E.bg})`)}
+fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>apply(d.edits)).catch(()=>{});
+async function hh(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('hobak:'+s));return [...new Uint8Array(b)].slice(0,4).map(x=>x.toString(16).padStart(2,'0')).join('')}
+function modal(html){const m=document.createElement('div');m.className='adm-m';m.innerHTML='<div>'+html+'</div>';document.body.appendChild(m);m.addEventListener('click',e=>{if(e.target===m||e.target.classList.contains('x'))m.remove()});return m}
+function login(){const m=modal('<b style="font-size:18px">🔑 소장님 관리자</b><p style="font-size:14px;color:#7a5868;margin-top:6px">글자와 사진을 홈페이지에서 바로 고칠 수 있어요.</p><input type="password" inputmode="numeric" placeholder="관리자 번호" id="edPin"><button id="edIn">들어가기</button><button class="x">닫기</button><p id="edMsg" style="font-size:13px;color:#c33;margin-top:6px"></p>');
+ const go=async()=>{if(await hh($('edPin').value)!==PINH){$('edMsg').textContent='번호가 맞지 않아요';return}try{sessionStorage.setItem('hbk',1)}catch(e){}m.remove();on()};$('edIn').onclick=go;$('edPin').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>$('edPin').focus(),50)}
+function on(){document.body.classList.add('editing');tEls().forEach((e,i)=>{e.contentEditable='true';e.dataset.ti=i});iEls().forEach((e,i)=>e.dataset.ii=i);const b0=bEl();if(b0)b0.dataset.bi=1;
+ ed=JSON.parse(JSON.stringify(E));let b=document.createElement('div');b.className='ed-bar';
+ b.innerHTML='<b>✏️ 편집 중</b><span>글자 누르면 고침 · 노란 테두리 사진 누르면 교체</span><button id="edBg">🖼 메인 배경</button><a href="admin.html" target="_blank">🏠 매물·사무소</a><button id="edSave" class="sv">💾 저장</button><button id="edOff">나가기</button>';document.body.appendChild(b)}
+function off(){location.href=location.pathname+'?t='+Date.now()}
+const b64b=buf=>{let s='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
+async function gh(path,contentB64,msg){const tk=(localStorage.getItem('hbk-tok')||'').trim();if(!tk)throw 'nokey';const H={Authorization:'Bearer '+tk,Accept:'application/vnd.github+json'};const u=`https://api.github.com/repos/${REPO}/contents/${path}`;
+ let sha;const g=await fetch(u+'?ref=main&t='+Date.now(),{headers:H});if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw g.status;
+ const r=await fetch(u,{method:'PUT',headers:H,body:JSON.stringify({message:msg,content:contentB64,branch:'main',...(sha?{sha}:{})})});if(!r.ok)throw r.status}
+async function save(){const bt=$('edSave');bt.textContent='저장 중…';
+ try{const up=async v=>{if(!v||!v.startsWith('data:'))return v;const p='hobak/img/u'+Date.now()+Math.floor(Math.random()*999)+'.jpg';await gh(p,v.split(',')[1],'호박 사진 올림');return p.replace('hobak/','')};
+  for(const k in ed.i)ed.i[k]=await up(ed.i[k]);ed.bg=await up(ed.bg);
+  const d=await (await fetch('data.json?t='+Date.now(),{cache:'no-store'})).json();d.edits=ed;
+  await gh('hobak/data.json',b64b(new TextEncoder().encode(JSON.stringify(d,null,1))),'호박 홈페이지 글·사진 수정');
+  const o=document.createElement('div');o.className='ed-ok';o.textContent='✅ 저장됐어요 · 1~2분 뒤 손님 화면에도 바뀌어요';document.body.appendChild(o);setTimeout(()=>{o.remove();document.body.classList.remove('editing');document.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));document.querySelector('.ed-bar').remove()},1800)}
+ catch(err){bt.textContent='💾 저장';if(err==='nokey'){const m=modal('<b>저장 열쇠가 필요해요</b><p style="font-size:14px;color:#7a5868;margin-top:6px">찰칵홈에서 받은 저장 열쇠를 이 컴퓨터에 한 번만 넣어 주세요.</p><input id="edTok" type="password" placeholder="저장 열쇠"><button id="edTokOk">넣고 저장하기</button><button class="x">닫기</button>');$('edTokOk').onclick=()=>{try{localStorage.setItem('hbk-tok',$('edTok').value.trim())}catch(e){}m.remove();save()}}
+  else alert(err===401||err===403||err===404?'저장 열쇠가 맞지 않거나 권한이 없어요':'저장하지 못했어요 ('+err+')')}}
+function shrink(f,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.82))};im.src=r.result};r.readAsDataURL(f)}
+$('edFile').onchange=e=>{const f=e.target.files[0];if(!f)return;shrink(f,u=>{if(pick==='bg'){ed.bg=u;document.documentElement.style.setProperty('--herobg',`url(${u})`)}else{pick.src=u;ed.i[pick.dataset.ii]=u}});e.target.value=''};
+document.addEventListener('input',e=>{const el=e.target.closest('[data-ti]');if(el&&ed)ed.t[el.dataset.ti]=el.innerHTML});
+document.addEventListener('click',e=>{if(e.target.id==='admOpen'){e.preventDefault();let s;try{s=sessionStorage.getItem('hbk')}catch(x){}s?on():login();return}
+ if(!document.body.classList.contains('editing'))return;
+ if(e.target.id==='edSave'){e.preventDefault();save();return}if(e.target.id==='edOff'){off();return}if(e.target.id==='edBg'){pick='bg';$('edFile').click();return}
+ const im=e.target.closest('img[data-ii]');if(im){e.preventDefault();pick=im;$('edFile').click();return}
+ if(e.target.closest('[contenteditable]')){e.preventDefault();return}
+ if(e.target.matches('[data-bi]')){pick='bg';$('edFile').click();return}
+ if(e.target.closest('a')&&!e.target.closest('.ed-bar'))e.preventDefault()},true);
+if(/[?&]edit=1/.test(location.search))setTimeout(login,300);
+})();
+</script>
 </body>
 </html>
