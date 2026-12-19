@@ -21,6 +21,9 @@ button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--pk);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
+.call .cs{display:none}
+.bar a{white-space:nowrap}.bar a:first-child{flex:1.6}
+@media(max-width:860px){.call .cn{display:none}.call .cs{display:inline}}
 </style>
 </head>
 <body>
@@ -44,7 +47,7 @@ header nav a:hover{color:var(--pkd)}
   <span><b class="lg1"><i>호박</i>부동산</b><small>공인중개사사무소 · 팔판마을 3단지 상가</small></span>
  </a>
  <nav><a href="#apt">단지별 매물</a><a href="#ask">조건 남기기</a><a href="#why">호박부동산은</a><a href="#town">율하 생활</a><a href="#contact">오시는 길</a></nav>
- <a class="call" href="tel:0553130811">📞 313-0811</a>
+ <a class="call" href="tel:0553130811">📞 <span class="cn">055-313-0811</span><span class="cs">전화</span></a>
 </div></header>
 
 <style>
@@ -79,7 +82,7 @@ header nav a:hover{color:var(--pkd)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .chips button{border:1.5px solid #f7c2dd;background:#fff;border-radius:99px;padding:9px 16px;font-weight:700;font-size:16px}
 .chips button.on{background:var(--pk);border-color:var(--pk);color:#fff}
-@media(max-width:860px){.hero .wrap2{grid-template-columns:1fr}.hero .ph{min-height:380px;clip-path:none}.hero .tx{padding:26px 20px 30px}.hero h1{font-size:32px}.dia{transform:translate(-50%,-50%) scale(.85)}}
+@media(max-width:860px){.hero .wrap2{grid-template-columns:1fr}.hero .ph{min-height:380px;clip-path:none}.hero .tx{padding:26px 20px 30px;order:-1}.hero .ph{min-height:300px}.hero h1{font-size:32px}.dia{transform:translate(-50%,-50%) scale(.85)}}
 </style>
 <div class="hero" id="top"><div class="wrap2">
  <div class="ph"><div class="dia">
@@ -249,7 +252,7 @@ footer b{color:var(--ink)}
  경남 김해시 덕정로 70 (관동동, 팔판마을 부영e그린3차 상가동) · 전화 055-313-0811 · 팩스 055-311-0822<br>
  <span style="font-size:13px">홈페이지 제작 찰칵홈</span>
 </div></footer>
-<div class="bar"><a href="tel:0553130811" style="background:var(--pk);color:#fff">📞 전화</a><a href="#ask" style="background:var(--cream)">📝 조건 남기기</a></div>
+<div class="bar"><a href="tel:0553130811" style="background:var(--pk);color:#fff">📞 055-313-0811</a><a href="#ask" style="background:var(--cream)">📝 조건 남기기</a></div>
 
 <script>
 {
