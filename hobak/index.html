@@ -47,7 +47,7 @@ header nav a:hover{color:var(--pkd)}
 .call{background:var(--pk);color:#fff;border-radius:99px;padding:11px 20px;font-weight:700;white-space:nowrap}
 @media(max-width:900px){header nav{display:none}.call{margin-left:auto;padding:9px 14px;font-size:15px}.brand b{font-size:22px}header .in{height:66px}}
 </style>
-<div class="demo">호박부동산 홈페이지 <b>시안</b>입니다 · 매물·사진은 소장님 확인 후 실제 내용으로 바뀝니다</div>
+<div class="demo">호박부동산 홈페이지 <b>시안</b>입니다 · 매물·사진은 소장님 확인 후 실제 내용으로 바뀝니다 · <a href="#" class="admBtn" style="color:inherit;font-weight:800;text-decoration:underline">🔑 관리자</a></div>
 <header><div class="in">
  <a class="brand" href="#top" aria-label="호박부동산 처음으로">
   <span><b class="lg1"><i>호박</i>부동산</b><small>공인중개사사무소 · 팔판마을 3단지 상가</small></span>
@@ -345,7 +345,7 @@ async function save(){const bt=$('edSave');bt.textContent='저장 중…';
 function shrink(f,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.82))};im.src=r.result};r.readAsDataURL(f)}
 $('edFile').onchange=e=>{const f=e.target.files[0];if(!f)return;shrink(f,u=>{if(pick==='bg'){ed.bg=u;document.documentElement.style.setProperty('--herobg',`url(${u})`)}else{pick.src=u;ed.i[pick.dataset.ii]=u}});e.target.value=''};
 document.addEventListener('input',e=>{const el=e.target.closest('[data-ti]');if(el&&ed)ed.t[el.dataset.ti]=el.innerHTML});
-document.addEventListener('click',e=>{if(e.target.id==='admOpen'){e.preventDefault();let s;try{s=sessionStorage.getItem('hbk')}catch(x){}s?on():login();return}
+document.addEventListener('click',e=>{if(e.target.id==='admOpen'||e.target.closest('.admBtn')){e.preventDefault();let s;try{s=sessionStorage.getItem('hbk')}catch(x){}s?on():login();return}
  if(!document.body.classList.contains('editing'))return;
  if(e.target.id==='edSave'){e.preventDefault();save();return}if(e.target.id==='edOff'){off();return}if(e.target.id==='edBg'){pick='bg';$('edFile').click();return}
  const im=e.target.closest('img[data-ii]');if(im){e.preventDefault();pick=im;$('edFile').click();return}
