@@ -256,7 +256,7 @@ footer b{color:#fff}
 .gs{background:linear-gradient(180deg,#FBF6EA,#fff)}
 .gs-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}
 .gs-card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 8px 24px rgba(62,110,36,.08)}
-.gs-card .ph{position:relative;aspect-ratio:4/3;background:#EEE}.gs-card .ph img{width:100%;height:100%;object-fit:cover}
+.gs-card .ph{position:relative;aspect-ratio:4/3;background:#EEE}.gs-card .ph img{width:100%;height:100%;object-fit:cover;display:block}.gs-card .ph .sw2{position:absolute;inset:0;animation:gsw 8s ease-in-out infinite}@keyframes gsw{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}.gs-card .ph a{display:block;height:100%}.gs-card .playb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;background:rgba(217,38,28,.92);color:#fff;display:grid;place-items:center;font-size:24px;box-shadow:0 6px 18px rgba(0,0,0,.3)}@media (prefers-reduced-motion:reduce){.gs-card .ph .sw2{animation:none;opacity:0}}@media(max-width:1240px){.ig-hd{display:none}}
 .gs-card .bdg{position:absolute;left:14px;top:14px;background:var(--mustard);color:#3A2A08;font-weight:900;border-radius:99px;padding:6px 14px;font-size:14px;box-shadow:0 4px 10px rgba(0,0,0,.12)}
 .gs-card.y .bdg{background:var(--leaf);color:#fff}
 .gs-card .bd{padding:18px 20px}.gs-card h3{font-size:22px}.gs-card h3 small{font-size:14px;color:var(--soft);font-weight:500;margin-left:6px}
@@ -276,7 +276,7 @@ footer b{color:#fff}
 </head>
 <body>
 
-<div class="notice" id="ntc"><span>❄️ <b>2027 겨울방학 특강</b> | 초급반 마감 · 중상급반 모집 중</span><span>📚 <b>7세·초등 파닉스</b> 및 <b>영어회화반</b> 신규 모집</span><span>⭐ <b>유치부 놀이영어</b> 잔여 1석! 선착순 모집</span></div>
+<div class="notice" id="ntc"><span>❄️ <b>2027 겨울방학 특강</b> | 초급반 마감 · 중상급반 모집 중</span><span>📚 <b>초등 파닉스</b> 및 <b>영어회화반</b> 신규 모집</span><span>⭐ <b>유치부 놀이영어</b> 잔여 1석! 선착순 모집</span></div>
 <script>(()=>{const n=document.getElementById('ntc'),s=[...n.children];let i=0;s.forEach((e,k)=>e.style.display=k?'none':'');setInterval(()=>{s[i].style.display='none';i=(i+1)%s.length;s[i].style.display='';s[i].animate([{opacity:0},{opacity:1}],{duration:500})},4500)})()</script>
 
 <header>
@@ -289,6 +289,7 @@ footer b{color:#fff}
       <a href="#about">원장·대표</a><a href="#classes">교육과정</a><a href="#growth">성장 이야기</a><a href="#programs">특강·캠프</a><a href="#info">수업 안내</a><a href="#faq">FAQ</a>
     </nav>
     <div class="hd-cta">
+      <a class="btn btn-line ig-hd" href="https://www.instagram.com/weston_english_academy/" target="_blank" rel="noopener" aria-label="웨스턴 어학원 인스타그램">📷 인스타</a>
       <a class="btn btn-line" href="tel:01088821707">📞 010-8882-1707</a>
       <a class="btn btn-main" href="#contact">레벨테스트 신청</a>
     </div>
@@ -413,8 +414,8 @@ footer b{color:#fff}
     <h2>아이들의 성장이 증명하는 <em>웨스턴의 교육</em></h2>
     <p class="lead">웨스턴 어학원은 학생 개개인의 노력과 성장, 성취를 소중하게 생각합니다. 지속적인 학습 동기 부여와 긍정적인 성장을 위해 매월 ‘이달의 학생’, 매년 ‘올해의 학생’을 선정합니다.</p>
     <div class="gs-grid">
-      <article class="gs-card"><div class="ph"><img src="../img/story.jpg" alt="이달의 학생"><span class="bdg">🥇 이달의 학생</span></div><div class="bd"><div class="mon">Student of the Month</div><p>우수한 학업 성취도, 눈에 띄는 실력 향상, 적극적인 수업 참여 및 모범적인 학습 태도를 보여준 학생을 선정하여 미국인 원장이 직접 작성한 축하와 격려의 편지를 전달합니다.</p></div></article>
-      <article class="gs-card y"><div class="ph"><img src="../img/story2.jpg" alt="올해의 학생"><span class="bdg">🏆 올해의 학생</span></div><div class="bd"><div class="mon">Student of the Year</div><p>한 해 동안 꾸준한 노력과 뛰어난 성장, 모범적인 학습 태도를 보여준 학생을 선정하여 그 성취를 함께 축하합니다.</p><a href="https://youtu.be/4nAXQOSIlaU" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;font-weight:700;color:#d9261c">▶ 2026 올해의 학생 Zack · 1학년 알파벳부터 5학년 자유 영어 인터뷰</a></div></article>
+      <article class="gs-card"><div class="ph"><img src="../img/month_hugh.jpg" alt="2026년 12월 이달의 학생 Hugh"><img class="sw2" src="../img/month_nia.jpg" alt="2026년 12월 이달의 학생 Nia"><span class="bdg">🥇 이달의 학생</span></div><div class="bd"><div class="mon">Student of the Month · 2026년 12월 Hugh · Nia</div><p>우수한 학업 성취도, 눈에 띄는 실력 향상, 적극적인 수업 참여 및 모범적인 학습 태도를 보여준 학생을 선정하여 미국인 원장이 직접 작성한 축하와 격려의 편지를 전달합니다.</p></div></article>
+      <article class="gs-card y"><div class="ph"><a href="https://youtu.be/4nAXQOSIlaU" target="_blank" rel="noopener" aria-label="2026 올해의 학생 Zack 인터뷰 영상"><img src="../img/year_zack.jpg" alt="2026 올해의 학생 Zack"><span class="playb">▶</span></a><span class="bdg">🏆 올해의 학생</span></div><div class="bd"><div class="mon">Student of the Year · 2026 Zack</div><p>한 해 동안 꾸준한 노력과 뛰어난 성장, 모범적인 학습 태도를 보여준 학생을 선정하여 그 성취를 함께 축하합니다.</p><a href="https://youtu.be/4nAXQOSIlaU" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;font-weight:700;color:#d9261c">▶ 2026 올해의 학생 Zack · 1학년 알파벳부터 5학년 자유 영어 인터뷰</a></div></article>
     </div>
     <div class="gs-vh"><h3>🎬 웨스턴 학생들의 성장 이야기 <small style="font-size:14px;color:var(--soft);font-weight:500">Student Growth Stories</small></h3></div>
     <a class="yt" href="https://youtube.com/@weston_english_academy" target="_blank" rel="noopener"><span class="yt-ic"><svg viewBox="5 4 14 16" width="34" height="34" aria-hidden="true"><path fill="#fff" d="M9 7.5v9l7.5-4.5z"/></svg></span><span class="yt-t"><b>아이들이 <mark>영어로 발표하는 모습</mark>, 영상으로 직접 보세요</b><small>웨스턴 어학원 유튜브 · 수업과 발표 영상</small></span><span class="yt-go">▶ 유튜브 영상 보기</span></a>
@@ -502,7 +503,6 @@ footer b{color:#fff}
           <dt>수업 시간</dt><dd>오후 1:30 ~ 8:30<small>운영 시간 안에서 반별로 진행합니다</small></dd>
           <dt>교습비</dt><dd>월 15만 ~ 25.5만 원<small>주 2~3회 · 반과 횟수에 따라 다릅니다</small></dd>
           <dt>수업</dt><dd>100% 원어민 · 소수 정예<small>반별 최대 9명</small></dd>
-          <dt>7세 파닉스</dt><dd>월·수·금 / 화·목 오후 2:10~3:10</dd>
           <dt>차량</dt><dd>운행하지 않습니다<small>진영 소방서 맞은편이라 찾아오기 쉬워요</small></dd>
           <dt>등록</dt><dd>교습소 제4221호 (외국어)</dd>
         </dl>
@@ -582,8 +582,9 @@ footer b{color:#fff}
   <div class="wrap">
     <b>웨스턴 어학원 Weston English Academy</b><br>
     경남 김해시 진영읍 장등로 7, 성빈빌딩 5층 · 교육 상담 010-8882-1707 · 교습소 제4221호(외국어)<br>
-    대표 신혜민 · 원장 Weston Bouchard
-    <div class="made">이 페이지는 찰칵홈이 제작한 시안입니다.</div>
+    대표 신혜민 · 원장 Weston Bouchard<br>
+    <a href="https://www.instagram.com/weston_english_academy/" target="_blank" rel="noopener" style="color:#fff">📷 인스타그램 @weston_english_academy</a> · <a href="https://youtube.com/@weston_english_academy" target="_blank" rel="noopener" style="color:#fff">▶ 유튜브</a>
+    <div class="made">홈페이지 제작 · 찰칵홈</div>
   </div>
 </footer>
 
