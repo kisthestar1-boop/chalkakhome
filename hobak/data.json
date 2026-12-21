@@ -28,7 +28,9 @@
     "img/l-palpan1-104-2.jpg",
     "img/l-palpan1-104-3.jpg"
    ],
-   "hot": true
+   "hot": true,
+   "desc": "화이트톤 올수리 된 집,거실.주방 확장,안방붙박이장,입주일정 협의",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -49,7 +51,9 @@
     "img/l-palpan3-303-2.jpg",
     "img/l-palpan3-303-3.jpg"
    ],
-   "hot": true
+   "hot": true,
+   "desc": "올인테리어 첫입주,입주청소완료,즉시입주.",
+   "hy": "동향"
   },
   {
    "deal": "매매",
@@ -71,7 +75,9 @@
     "img/l-gabo6-603-3.jpg",
     "img/l-gabo6-603-4.jpg"
    ],
-   "hot": true
+   "hot": true,
+   "desc": "올수리 되어 깨끗하게 관리된 남향 고층,폴딩도어설치,입주일정 협의.",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -92,7 +98,9 @@
     "img/l-palpan3-310-2.jpg",
     "img/l-palpan3-310-3.jpg"
    ],
-   "hot": true
+   "hot": true,
+   "desc": "폴딩도어설치,올인테리어 된 고층,붙박이장설치,트인뷰,깨끗하게 관리된 집.",
+   "hy": "동향"
   },
   {
    "deal": "매매",
@@ -107,7 +115,9 @@
    "dong": "302",
    "memo": "고급 올인테리어, 탑층",
    "img": "img/basic-apt2.jpg",
-   "hot": true
+   "hot": true,
+   "desc": "정남향 탑층,고급올인테리어,입주일정 협의.",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -121,7 +131,9 @@
    "apt": "팔판마을 3단지 부영",
    "dong": "307",
    "memo": "남향",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -135,7 +147,9 @@
    "apt": "팔판마을 3단지 부영",
    "dong": "316",
    "memo": "화이트톤, 동향",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "화이트톤 수리되어 깨끗관리,입주협의.",
+   "hy": "동향"
   },
   {
    "deal": "매매",
@@ -149,7 +163,9 @@
    "apt": "팔판마을 3단지 부영",
    "dong": "309",
    "memo": "올수리, 화이트톤, 남향",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "화이트톤 올수리 되어 깨끗하게 관리된집,입주일정 협의.",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -163,7 +179,9 @@
    "apt": "팔판마을 3단지 부영",
    "dong": "305",
    "memo": "올수리, 화이트톤, 시스템에어컨",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "화이트톤 올수리4년전,시스템에어컨설치,깨끗관리.",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -177,7 +195,9 @@
    "apt": "팔판마을 1단지 부영",
    "dong": "104",
    "memo": "공실, 화이트톤, 화장실 수리",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "공실,화이트톤 수리씽크대,화장실,신발장교체 등",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -191,7 +211,9 @@
    "apt": "팔판마을 1단지 부영",
    "dong": "109",
    "memo": "화이트톤, 싱크대 교체, 거실 확장",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "화이트톤,씽크대교체,공용화장실수리,거실확장 된 남향 저층",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -205,7 +227,9 @@
    "apt": "팔판마을 3단지 부영",
    "dong": "307",
    "memo": "정남향, 화이트톤",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "화이트톤 수리되어 빠른입주 가능,정남향 동간거리 넓음.",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -219,7 +243,9 @@
    "apt": "팔판마을 6단지 푸르지오",
    "dong": "602",
    "memo": "공실, 즉시 입주, 화이트톤",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "공실,화이트톤 수리,깨끗관리,즉시입주.",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -233,7 +259,9 @@
    "apt": "팔판마을 1단지 부영",
    "dong": "101",
    "memo": "샷시 교체, 남향",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "샷시교체,화단철거,마루바닥시공,입주협의.",
+   "hy": "남향"
   },
   {
    "deal": "월세",
@@ -247,7 +275,9 @@
    "apt": "율하 카페거리 다가구 3층 독채",
    "dong": "다가구",
    "memo": "수변뷰, 3층 독채, 조망 좋음",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "율하 카페거리 수변뷰로 조망좋음,3층독채,입주협의. 15년이내방두개화장실두개고층",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -261,7 +291,9 @@
    "apt": "팔판마을 1단지 부영",
    "dong": "107",
    "memo": "공실, 싱크대 교체, 화장실 수리",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "공실,안방화장실수리,씽크대교체.",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -275,7 +307,9 @@
    "apt": "팔판마을 3단지 부영",
    "dong": "311",
    "memo": "기본, 남향",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "남향 중간라인 기본집.",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -289,7 +323,9 @@
    "apt": "팔판마을 3단지 부영",
    "dong": "313",
    "memo": "공원 앞 동, 조망 좋음, 화이트톤",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "화이트톤 시트 외 부분수리,공원동 남향 고층,조망권 우수,입주일정 협의.",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -303,7 +339,9 @@
    "apt": "팔판마을 3단지 부영",
    "dong": "301",
    "memo": "기본, 남향",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "남향 중층 기본집,입주일정 협의.",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -317,7 +355,9 @@
    "apt": "팔판마을 2단지 부영",
    "dong": "204",
    "memo": "올수리, 거실 확장, 남향",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "거실확장,올수리시간경과,빠른 입주협의 가능.",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -331,7 +371,9 @@
    "apt": "팔판마을 3단지 부영",
    "dong": "312",
    "memo": "정남향, 기본",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "정남향 1층 기본집,입주일정 협의.",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -345,7 +387,9 @@
    "apt": "팔판마을 3단지 부영",
    "dong": "315",
    "memo": "올인테리어, 거실 확장, 필로티",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "거실확장,올인테리어 되어 깨끗하게 관리된집,입주일정 협의,필로티1층.",
+   "hy": "동향"
   },
   {
    "deal": "매매",
@@ -359,7 +403,9 @@
    "apt": "팔판마을 3단지 부영",
    "dong": "309",
    "memo": "공실, 정남향, 화장실 수리",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "공실,수리 된 정남향 고층안방 화장실 수리 제외",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -373,7 +419,9 @@
    "apt": "팔판마을 3단지 부영",
    "dong": "317",
    "memo": "공원 앞 동, 화장실 수리, 기본",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "공원동 저층,공용화장실 수리 외 기본,입주일정 협의.",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -387,7 +435,9 @@
    "apt": "팔판마을 1단지 부영",
    "dong": "110",
    "memo": "올수리, 거실·주방 확장, 남향",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "주방.거실 확장 된 올수리, 26.9월경 입주협의.",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -401,7 +451,9 @@
    "apt": "팔판마을 3단지 부영",
    "dong": "316",
    "memo": "조망 좋음, 기본, 동향",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "조망나옴,기본집,입주일정 협의.",
+   "hy": "동향"
   },
   {
    "deal": "매매",
@@ -415,7 +467,9 @@
    "apt": "팔판마을 2단지 부영",
    "dong": "203",
    "memo": "남향",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "수리되어 깨끗관리,주인거주 입주협의.",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -429,7 +483,9 @@
    "apt": "팔판마을 3단지 부영",
    "dong": "309",
    "memo": "정남향, 싱크대 교체",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "정남향 고층,씽크대교체,입주협의.",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -443,7 +499,9 @@
    "apt": "갑오마을 3단지 대동다숲",
    "dong": "304",
    "memo": "화이트톤, 남동향",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "화이트톤 수리되어 깨끗관리,입주일정 협의",
+   "hy": "남동향"
   },
   {
    "deal": "매매",
@@ -457,7 +515,9 @@
    "apt": "팔판마을 3단지 부영",
    "dong": "301",
    "memo": "정남향, 필로티, 기본",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "정남향 필로티1층,깨끗하게 관리된 기본집,입주협의.",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -471,7 +531,9 @@
    "apt": "팔판마을 3단지 부영",
    "dong": "313",
    "memo": "정남향, 공원뷰, 화이트톤",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "정남향 공원뷰,중문설치,화장실수리,화이트톤,화단철거 등.",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -485,7 +547,9 @@
    "apt": "팔판마을 3단지 부영",
    "dong": "304",
    "memo": "정남향, 중문, 전세 안고 매매",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "인테리어 되어 깨끗한 집,중문설치,정남향 고층,전세안고 매매.",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -499,7 +563,9 @@
    "apt": "팔판마을 3단지 부영",
    "dong": "310",
    "memo": "폴딩도어, 중문, 싱크대 교체",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "폴딩도어 및 중문설치,씽크대교체,화장실수리,입주협의.",
+   "hy": "동향"
   },
   {
    "deal": "매매",
@@ -513,7 +579,9 @@
    "apt": "팔판마을 3단지 부영",
    "dong": "304",
    "memo": "정남향, 전세 안고 매매, 기본",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "정남향 고층,기본,전세안고 매매.",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -527,7 +595,9 @@
    "apt": "팔판마을 3단지 부영",
    "dong": "314",
    "memo": "올수리, 공원 앞 동, 폴딩도어",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "공원동,폴딩도어설치 된 올수리,샷시교체,27.2월말입주가능.",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -541,7 +611,9 @@
    "apt": "팔판마을 3단지 부영",
    "dong": "312",
    "memo": "남향",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -555,7 +627,9 @@
    "apt": "팔판마을 3단지 부영",
    "dong": "316",
    "memo": "화이트톤, 붙박이장, 동향",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "작은방 붙박이장,화이트 시트,27.2월입주협의",
+   "hy": "동향"
   },
   {
    "deal": "매매",
@@ -569,7 +643,9 @@
    "apt": "팔판마을 3단지 부영",
    "dong": "301",
    "memo": "공실, 폴딩도어, 중문",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "공실,폴딩도어 및 중문 설치,수리된 집.",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -583,7 +659,9 @@
    "apt": "팔판마을 3단지 부영",
    "dong": "313",
    "memo": "올수리, 공원뷰, 샷시 교체",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "공원뷰 남향,샷시교체 된 올수리,입주협의.",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -597,7 +675,9 @@
    "apt": "팔판마을 3단지 부영",
    "dong": "305",
    "memo": "공실, 화이트톤, 중문",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "공실,화이트톤,욕실수리,씽크대교체,중문설치.",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -611,7 +691,9 @@
    "apt": "팔판마을 3단지 부영",
    "dong": "313",
    "memo": "공실, 즉시 입주, 공원 앞 동",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "공원동,공실,거실확장,화장실 수리,즉시입주가능.",
+   "hy": "남향"
   },
   {
    "deal": "매매",
@@ -625,7 +707,9 @@
    "apt": "팔판마을 3단지 부영",
    "dong": "303",
    "memo": "기본, 동향",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "깨끗한 기본 중층,입주협의.",
+   "hy": "동향"
   },
   {
    "deal": "매매",
@@ -639,7 +723,9 @@
    "apt": "갑오마을 2단지 주공",
    "dong": "202",
    "memo": "첫 입주, 올수리, 남동향",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "올수리 첫입주,샷시제외됨.",
+   "hy": "남동향"
   },
   {
    "deal": "매매",
@@ -653,7 +739,9 @@
    "apt": "팔판마을 3단지 부영",
    "dong": "307",
    "memo": "공실, 화이트톤, 중문",
-   "img": "img/basic-apt2.jpg"
+   "img": "img/basic-apt2.jpg",
+   "desc": "공실,화이트톤 수리,중문설치,씽크대교체,깨끗관리된집,남향고층. 부산시부산진구읍/면/동단지",
+   "hy": "남향"
   }
  ]
 }
