@@ -59,7 +59,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "공실, 수리된 집, 정남향 고층",
-   "img": "img/apt-autumn.jpg"
+   "img": ""
   },
   {
    "id": "palpan3",
@@ -112,7 +112,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "필로티 1층, 기본 깨끗, 입주일정 협의",
-   "img": "img/living.jpg"
+   "img": ""
   },
   {
    "id": "palpan3",
@@ -125,7 +125,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "공실, 올수리(7년 전), 폴딩도어",
-   "img": "img/kitchen.jpg"
+   "img": ""
   },
   {
    "id": "palpan3",
@@ -138,7 +138,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "기본, 주인 거주중",
-   "img": "img/apt-autumn.jpg"
+   "img": ""
   },
   {
    "id": "palpan3",
@@ -151,7 +151,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "기본, 입주 협의",
-   "img": "img/living.jpg"
+   "img": ""
   },
   {
    "id": "palpan3",
@@ -164,7 +164,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "올인테리어, 작은방 확장, 탑층",
-   "img": "img/kitchen.jpg"
+   "img": ""
   },
   {
    "id": "palpan3",
@@ -177,7 +177,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "거실 확장, 화단 철거, 이사 협의",
-   "img": "img/apt-autumn.jpg"
+   "img": ""
   },
   {
    "id": "palpan3",
@@ -190,7 +190,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "거실 확장, 중문, 화단 철거",
-   "img": "img/living.jpg"
+   "img": ""
   },
   {
    "id": "palpan3",
@@ -203,7 +203,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "기본",
-   "img": "img/kitchen.jpg"
+   "img": ""
   },
   {
    "id": "palpan3",
@@ -216,7 +216,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "깨끗한 기본, 입주 협의",
-   "img": "img/apt-autumn.jpg"
+   "img": ""
   },
   {
    "id": "palpan3",
@@ -229,7 +229,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "기본, 전세 안고 매매",
-   "img": "img/kitchen.jpg"
+   "img": ""
   },
   {
    "id": "palpan3",
@@ -242,7 +242,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "화이트 올수리(4년 전), 중문, 전세 안고 매매",
-   "img": "img/apt-autumn.jpg"
+   "img": ""
   },
   {
    "id": "palpan3",
@@ -255,7 +255,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "탑층, 화단 철거, 화장실 수리",
-   "img": "img/living.jpg"
+   "img": ""
   },
   {
    "id": "palpan3",
@@ -268,7 +268,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "기본, 주인 거주중",
-   "img": "img/kitchen.jpg"
+   "img": ""
   },
   {
    "id": "palpan3",
@@ -281,7 +281,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "공실, 화이트톤, 욕실·싱크대 교체",
-   "img": "img/apt-autumn.jpg"
+   "img": ""
   },
   {
    "id": "palpan3",
@@ -294,7 +294,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "화이트 올수리(4년 전), 시스템에어컨",
-   "img": "img/living.jpg"
+   "img": ""
   },
   {
    "id": "palpan3",
@@ -307,7 +307,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "기본, 주인 거주중",
-   "img": "img/kitchen.jpg"
+   "img": ""
   },
   {
    "id": "palpan3",
@@ -320,7 +320,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "올수리(4년 전)",
-   "img": "img/apt-autumn.jpg"
+   "img": ""
   },
   {
    "id": "palpan3",
@@ -333,7 +333,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "싱크대 교체",
-   "img": "img/living.jpg"
+   "img": ""
   },
   {
    "id": "palpan3",
@@ -346,7 +346,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "화이트톤 수리(5년 전), 빠른 입주",
-   "img": "img/kitchen.jpg"
+   "img": ""
   }
  ]
 }
