@@ -357,7 +357,7 @@ if(APTS.some(a=>a[0]===h)||GR.some(g=>"g-"+g[0]===decodeURIComponent(h))){A=deco
 <script>
 (()=>{const REPO='kisthestar1-boop/chalkakhome',PINH='9d6b22a8',$=i=>document.getElementById(i);
 const TSEL='.hero .badge,.hero h1,.hero .tx>p,.nc .l2,.nc .l3,.dia a span,section .eb,section h2,section h3,section .sl,section p,section li,section b,section small,section strong,section .t,section .d';
-const tEls=()=>[...[...document.querySelectorAll(TSEL)].filter(e=>!e.closest('#ls,#aptChips,#heroChips,#deal,#aptInfo,.ask .f,.go,#out,.ed-bar,.adm-m,.bt')&&!e.querySelector('input,select,button,#ls')&&e.textContent.trim())].concat([...document.querySelectorAll('header .lg1,header .brand small,header nav a')]);
+const tEls=()=>[...[...document.querySelectorAll(TSEL)].filter(e=>!e.closest('#ls,#aptChips,#heroChips,#deal,#aptInfo,.ask .f,.go,#out,.ed-bar,.adm-m,.bt')&&!e.querySelector('input,select,button,#ls')&&e.textContent.trim())].concat([...document.querySelectorAll('header .lg1,header .brand small,header nav a,.nc .l1,.nc a.tel')]);
 const iEls=()=>[...document.querySelectorAll('.hero img,section img')];
 const bEl=()=>document.querySelector('.hero .ph');
 let selShape=null,E={t:{},i:{},bg:'',s:{}},ed=null,pick=null,CI={};
