@@ -456,10 +456,10 @@ function prep(){if(!cur)return false;cur.focus();const s=getSelection();s.remove
 function done(){if(!cur||!ed)return;const sh=cur.closest('.shp');if(sh){const o=(ed.shapes||[]).find(x=>x.id===sh.dataset.sid);if(o)o.text=cur.innerHTML;return}ed.t[cur.dataset.ti]=cur.innerHTML;ed.s=ed.s||{};ed.s[cur.dataset.ti]=cur.getAttribute('style')||''}
 function run(cmd,v){if(!prep())return;document.execCommand(cmd,false,v);if(cmd==='removeFormat'){cur.querySelectorAll('span[style],font').forEach(x=>x.replaceWith(...x.childNodes))}done()}
 function size(dl,abs){if(!prep())return;const s=getSelection(),n=s.anchorNode,el=n&&(n.nodeType===1?n:n.parentElement);const px=parseFloat(getComputedStyle(el||cur).fontSize)||16;document.execCommand('fontSize',false,'7');cur.querySelectorAll('span[style*="xxx-large"],font[size="7"]').forEach(x=>{if(x.tagName==='FONT'){const sp=document.createElement('span');sp.append(...x.childNodes);x.replaceWith(sp);x=sp}x.style.fontSize=(abs||Math.max(10,px+dl))+'px'});done()}
-function on(){document.body.classList.add('editing');fmtPanel();tEls().forEach((e,i)=>{e.contentEditable='true';e.dataset.ti=i});iEls().forEach((e,i)=>e.dataset.ii=i);const b0=bEl();if(b0)b0.dataset.bi=1;
+function on(){try{window.hbMe&&window.hbMe();fetch('https://chalkakhome.goatcounter.com/counter/'+encodeURIComponent('/hobak/')+'.json').then(r=>r.ok?r.json():null).then(j=>{const b=document.getElementById('edVis');if(b&&j)b.textContent='📊 방문자 '+j.count})}catch(e){}document.body.classList.add('editing');fmtPanel();tEls().forEach((e,i)=>{e.contentEditable='true';e.dataset.ti=i});iEls().forEach((e,i)=>e.dataset.ii=i);const b0=bEl();if(b0)b0.dataset.bi=1;
  window.edCards();
  ed=JSON.parse(JSON.stringify(E));setTimeout(drawShapes,0);let b=document.createElement('div');b.className='ed-bar';
- b.innerHTML='<b>✏️ 편집 중</b><button id="edBg">🖼 메인 배경</button><button id="edSh">◆ 도형</button><a href="admin.html" target="_blank">🏠 매물·사무소</a><a href="https://pf.kakao.com/_bRxaDX/chat" target="_blank" rel="noopener" style="background:#fee500;color:#191919">💬 수정 요청</a><button id="edSave" class="sv">💾 저장</button><button id="edOff">나가기</button>';document.body.appendChild(b)}
+ b.innerHTML='<b>✏️ 편집 중</b><button id="edBg">🖼 메인 배경</button><a href="https://chalkakhome.goatcounter.com/?filter=hobak" target="_blank" rel="noopener" id="edVis">📊 방문자</a><button id="edSh">◆ 도형</button><a href="admin.html" target="_blank">🏠 매물·사무소</a><a href="https://pf.kakao.com/_bRxaDX/chat" target="_blank" rel="noopener" style="background:#fee500;color:#191919">💬 수정 요청</a><button id="edSave" class="sv">💾 저장</button><button id="edOff">나가기</button>';document.body.appendChild(b)}
 function off(){location.href=location.pathname+'?t='+Date.now()}
 const b64b=buf=>{let s='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
 async function gh(path,contentB64,msg){const tk=(localStorage.getItem('hbk-tok')||'').trim();if(!tk)throw 'nokey';const H={Authorization:'Bearer '+tk,Accept:'application/vnd.github+json'};const u=`https://api.github.com/repos/${REPO}/contents/${path}`;
@@ -516,6 +516,12 @@ function open(x){const tags=(x.s||[]).join(', ');
  setTimeout(()=>{t.focus();t.setSelectionRange(t.value.length,t.value.length)},80)}
 document.addEventListener('click',e=>{const a=e.target.closest('a.ask[data-li]');if(!a||document.body.classList.contains('editing'))return;const x=window.getL()[+a.dataset.li];if(!x)return;e.preventDefault();e.stopImmediatePropagation();open(x)},true);
 })();
+</script>
+<script>
+(function(){var me=false;try{if(/[?&]me\b/.test(location.search))localStorage.setItem('hbk-me','1');me=!!localStorage.getItem('hbk-me')||!!localStorage.getItem('hbk-local')||/[?&]edit\b/.test(location.search)}catch(e){}
+window.goatcounter={no_onload:true};window.hbMe=function(){try{localStorage.setItem('hbk-me','1')}catch(e){}};
+if(me)return;var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.dataset.goatcounter='https://chalkakhome.goatcounter.com/count';
+s.onload=function(){try{window.goatcounter.count({path:'/hobak/',title:'호박부동산'})}catch(e){}};document.head.appendChild(s)})();
 </script>
 </body>
 </html>
