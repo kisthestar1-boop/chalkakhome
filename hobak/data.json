@@ -10,6 +10,19 @@
  },
  "listings": [
   {
+   "id": "palpan1",
+   "deal": "매매",
+   "dong": "104",
+   "floor": 10,
+   "top": 17,
+   "price": 21000,
+   "deposit": 0,
+   "rent": 0,
+   "size": "32평(공급 105㎡)",
+   "memo": "화이트톤 올수리, 거실·주방 확장, 남향",
+   "img": "img/l-palpan1-104.jpg"
+  },
+  {
    "id": "palpan3",
    "deal": "매매",
    "dong": "301",
