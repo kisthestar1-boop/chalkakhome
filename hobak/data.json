@@ -27,7 +27,8 @@
     "img/l-palpan1-104-1.jpg",
     "img/l-palpan1-104-2.jpg",
     "img/l-palpan1-104-3.jpg"
-   ]
+   ],
+   "hot": true
   },
   {
    "id": "palpan3",
@@ -46,20 +47,8 @@
     "img/l-palpan3-303-1.jpg",
     "img/l-palpan3-303-2.jpg",
     "img/l-palpan3-303-3.jpg"
-   ]
-  },
-  {
-   "id": "palpan3",
-   "deal": "매매",
-   "dong": "309",
-   "floor": 13,
-   "top": 14,
-   "price": 14500,
-   "deposit": 0,
-   "rent": 0,
-   "size": "23평(공급 76㎡)",
-   "memo": "공실, 수리된 집, 정남향 고층",
-   "img": ""
+   ],
+   "hot": true
   },
   {
    "id": "palpan3",
@@ -78,7 +67,8 @@
     "img/l-palpan3-310-1.jpg",
     "img/l-palpan3-310-2.jpg",
     "img/l-palpan3-310-3.jpg"
-   ]
+   ],
+   "hot": true
   },
   {
    "id": "gabo6",
@@ -99,59 +89,8 @@
     "img/l-gabo6-603-2.jpg",
     "img/l-gabo6-603-3.jpg",
     "img/l-gabo6-603-4.jpg"
-   ]
-  },
-  {
-   "id": "palpan3",
-   "deal": "매매",
-   "dong": "301",
-   "floor": 1,
-   "top": 15,
-   "price": 12500,
-   "deposit": 0,
-   "rent": 0,
-   "size": "23평(공급 76㎡)",
-   "memo": "필로티 1층, 기본 깨끗, 입주일정 협의",
-   "img": ""
-  },
-  {
-   "id": "palpan3",
-   "deal": "매매",
-   "dong": "301",
-   "floor": 4,
-   "top": 15,
-   "price": 13200,
-   "deposit": 0,
-   "rent": 0,
-   "size": "23평(공급 76㎡)",
-   "memo": "공실, 올수리(7년 전), 폴딩도어",
-   "img": ""
-  },
-  {
-   "id": "palpan3",
-   "deal": "매매",
-   "dong": "301",
-   "floor": 6,
-   "top": 15,
-   "price": 16500,
-   "deposit": 0,
-   "rent": 0,
-   "size": "23평(공급 76㎡)",
-   "memo": "기본, 주인 거주중",
-   "img": ""
-  },
-  {
-   "id": "palpan3",
-   "deal": "매매",
-   "dong": "301",
-   "floor": 8,
-   "top": 15,
-   "price": 13000,
-   "deposit": 0,
-   "rent": 0,
-   "size": "23평(공급 76㎡)",
-   "memo": "기본, 입주 협의",
-   "img": ""
+   ],
+   "hot": true
   },
   {
    "id": "palpan3",
@@ -164,7 +103,73 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "올인테리어, 작은방 확장, 탑층",
-   "img": ""
+   "img": "img/basic-apt.jpg",
+   "hot": true
+  },
+  {
+   "id": "palpan3",
+   "deal": "매매",
+   "dong": "309",
+   "floor": 13,
+   "top": 14,
+   "price": 14500,
+   "deposit": 0,
+   "rent": 0,
+   "size": "23평(공급 76㎡)",
+   "memo": "공실, 수리된 집, 정남향 고층",
+   "img": "img/basic-apt.jpg"
+  },
+  {
+   "id": "palpan3",
+   "deal": "매매",
+   "dong": "301",
+   "floor": 1,
+   "top": 15,
+   "price": 12500,
+   "deposit": 0,
+   "rent": 0,
+   "size": "23평(공급 76㎡)",
+   "memo": "필로티 1층, 기본 깨끗, 입주일정 협의",
+   "img": "img/basic-apt.jpg"
+  },
+  {
+   "id": "palpan3",
+   "deal": "매매",
+   "dong": "301",
+   "floor": 4,
+   "top": 15,
+   "price": 13200,
+   "deposit": 0,
+   "rent": 0,
+   "size": "23평(공급 76㎡)",
+   "memo": "공실, 올수리(7년 전), 폴딩도어",
+   "img": "img/basic-apt.jpg"
+  },
+  {
+   "id": "palpan3",
+   "deal": "매매",
+   "dong": "301",
+   "floor": 6,
+   "top": 15,
+   "price": 16500,
+   "deposit": 0,
+   "rent": 0,
+   "size": "23평(공급 76㎡)",
+   "memo": "기본, 주인 거주중",
+   "img": "img/basic-apt.jpg"
+  },
+  {
+   "id": "palpan3",
+   "deal": "매매",
+   "dong": "301",
+   "floor": 8,
+   "top": 15,
+   "price": 13000,
+   "deposit": 0,
+   "rent": 0,
+   "size": "23평(공급 76㎡)",
+   "memo": "기본, 입주 협의",
+   "img": "img/basic-apt.jpg"
   },
   {
    "id": "palpan3",
@@ -177,7 +182,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "거실 확장, 화단 철거, 이사 협의",
-   "img": ""
+   "img": "img/basic-apt.jpg"
   },
   {
    "id": "palpan3",
@@ -190,7 +195,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "거실 확장, 중문, 화단 철거",
-   "img": ""
+   "img": "img/basic-apt.jpg"
   },
   {
    "id": "palpan3",
@@ -203,7 +208,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "기본",
-   "img": ""
+   "img": "img/basic-apt.jpg"
   },
   {
    "id": "palpan3",
@@ -216,7 +221,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "깨끗한 기본, 입주 협의",
-   "img": ""
+   "img": "img/basic-apt.jpg"
   },
   {
    "id": "palpan3",
@@ -229,7 +234,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "기본, 전세 안고 매매",
-   "img": ""
+   "img": "img/basic-apt.jpg"
   },
   {
    "id": "palpan3",
@@ -242,7 +247,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "화이트 올수리(4년 전), 중문, 전세 안고 매매",
-   "img": ""
+   "img": "img/basic-apt.jpg"
   },
   {
    "id": "palpan3",
@@ -255,7 +260,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "탑층, 화단 철거, 화장실 수리",
-   "img": ""
+   "img": "img/basic-apt.jpg"
   },
   {
    "id": "palpan3",
@@ -268,7 +273,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "기본, 주인 거주중",
-   "img": ""
+   "img": "img/basic-apt.jpg"
   },
   {
    "id": "palpan3",
@@ -281,7 +286,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "공실, 화이트톤, 욕실·싱크대 교체",
-   "img": ""
+   "img": "img/basic-apt.jpg"
   },
   {
    "id": "palpan3",
@@ -294,7 +299,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "화이트 올수리(4년 전), 시스템에어컨",
-   "img": ""
+   "img": "img/basic-apt.jpg"
   },
   {
    "id": "palpan3",
@@ -307,7 +312,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "기본, 주인 거주중",
-   "img": ""
+   "img": "img/basic-apt.jpg"
   },
   {
    "id": "palpan3",
@@ -320,7 +325,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "올수리(4년 전)",
-   "img": ""
+   "img": "img/basic-apt.jpg"
   },
   {
    "id": "palpan3",
@@ -333,7 +338,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "싱크대 교체",
-   "img": ""
+   "img": "img/basic-apt.jpg"
   },
   {
    "id": "palpan3",
@@ -346,7 +351,7 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "화이트톤 수리(5년 전), 빠른 입주",
-   "img": ""
+   "img": "img/basic-apt.jpg"
   }
  ]
 }
