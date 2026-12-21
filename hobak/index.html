@@ -6,7 +6,7 @@
 <title>호박부동산공인중개사사무소 · 김해 관동동 율하</title>
 <meta name="claude:search" content="김해 관동동 율하 아파트를 다루는 동네 공인중개사사무소의 홈페이지 시안입니다. 단지 이름으로 매물을 찾고, 매매·전세·월세를 골라 보고, 전화나 문자로 바로 문의합니다. 따뜻한 호박색과 크림색, 큰 상호와 사진이 있는 친근한 동네 부동산 사이트입니다.">
 <meta name="description" content="김해 관동동·율하 아파트 매매·전세·월세. 24시간 상담하는 동네 부동산, 호박부동산공인중개사사무소.">
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&family=Gowun+Dodum&family=Nanum+Myeongjo:wght@400;800&family=Black+Han+Sans&family=Do+Hyeon&family=Jua&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
 <style>
 :root{--pk:#e4087e;--pkd:#b3005f;--cream:#fff5fa;--yl:#ffe600;--leaf:#4f7a3f;--ink:#2b241d;--sub:#6e6256;--line:#f6dce9;--card:#fff}
 *{margin:0;padding:0;box-sizing:border-box;min-width:0}
@@ -48,8 +48,17 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 .editing .card.sel{outline:4px solid var(--yl);outline-offset:3px}.editing .card.sel .cm{background:var(--pk)}
 .cadd{display:none}.editing .cadd{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px;border:3px dashed #f3a6cd!important;background:#fff6fa!important;color:var(--pk);cursor:pointer;gap:6px}.cadd b{font-size:56px;line-height:1}.cadd span{font-weight:900;font-size:20px}
 .af2{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin-top:10px}.af2 label{font-size:14px}.adm-m select,.adm-m input{width:100%;border:1px solid #e8c9d8;border-radius:10px;padding:9px;font:inherit;margin-top:3px}
-.sp i.tt{font-style:normal;outline:none}.sp .tx{display:none}.editing .sp .tx{display:inline;margin-left:6px;color:#c33;font-weight:900;cursor:pointer}
+.sp i.tt{font-style:normal;outline:none}.sp .tgx{display:none}.editing .sp .tgx{display:inline;margin-left:6px;color:#c33;font-weight:900;cursor:pointer}
 .tadd{display:none!important}.editing .tadd{display:inline-block!important;border:1.5px dashed var(--pk)!important;background:#fff!important;color:var(--pk)!important;font-weight:800;cursor:pointer}
+.fmt{position:fixed;right:14px;top:84px;z-index:98;width:248px;background:#2b2b2b;color:#e8e8e8;border-radius:10px;padding:10px 12px 12px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-size:13px}
+.fmt .fh{position:relative}.fmt .fh b{font-size:14px}.fmt .fmin{position:absolute;right:-4px;top:-4px;width:26px;height:24px;border:0;background:#3a3a3a;color:#fff;border-radius:6px;cursor:pointer}.fmt.min>*:not(.fh),.fmt.min .fh span{display:none}.fmt.min{width:auto;padding:8px 40px 8px 12px}.fmt .fh span{display:block;font-size:11px;color:#a8a8a8;margin-top:2px}
+.fmt label{display:block;margin-top:8px;font-size:12px;color:#bdbdbd}.fmt select{width:100%;margin-top:3px;background:#3a3a3a;color:#fff;border:1px solid #555;border-radius:6px;padding:6px;font-size:14px}
+.fmt .fr{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}.fmt .fl{margin-top:9px;font-size:12px;color:#bdbdbd}
+.fmt .fr button{min-width:36px;height:32px;border:1px solid #555;background:#3a3a3a;color:#fff;border-radius:6px;font-size:14px;cursor:pointer}.fmt .fr button:hover{border-color:#fee500}
+.fmt .fr button small{font-size:10px}.fmt .fr button.wide{flex:1}
+.fmt .sw button{min-width:0;width:22px;height:22px;border-radius:50%;border:2px solid #666}.fmt .sw .nohl{background:#3a3a3a;color:#ccc;font-size:11px}
+.fmt input[type=color]{width:26px;height:24px;border:0;background:none;padding:0;cursor:pointer}
+@media(max-width:700px){.fmt{left:8px;right:8px;width:auto;top:8px}}
 </style>
 </head>
 <body>
@@ -339,8 +348,8 @@ const TSEL='.hero .badge,.hero h1,.hero .tx>p,.nc .l2,.nc .l3,.dia a span,sectio
 const tEls=()=>[...[...document.querySelectorAll(TSEL)].filter(e=>!e.closest('#ls,#aptChips,#heroChips,#deal,#aptInfo,.ask .f,.go,#out,.ed-bar,.adm-m,.bt')&&!e.querySelector('input,select,button,#ls')&&e.textContent.trim())].concat([...document.querySelectorAll('header .lg1,header .brand small,header nav a')]);
 const iEls=()=>[...document.querySelectorAll('.hero img,section img')];
 const bEl=()=>document.querySelector('.hero .ph');
-let E={t:{},i:{},bg:''},ed=null,pick=null,CI={};
-function apply(x){if(!x)return;E=Object.assign({t:{},i:{},bg:''},x);const T=tEls(),I=iEls();Object.entries(E.t).forEach(([i,h])=>{if(T[i])T[i].innerHTML=h});Object.entries(E.i).forEach(([i,src])=>{if(I[i])I[i].src=src});if(E.bg)document.documentElement.style.setProperty('--herobg',`url(${E.bg})`)}
+let E={t:{},i:{},bg:'',s:{}},ed=null,pick=null,CI={};
+function apply(x){if(!x)return;E=Object.assign({t:{},i:{},bg:'',s:{}},x);const T=tEls(),I=iEls();Object.entries(E.s||{}).forEach(([i,v])=>{if(T[i]&&v)T[i].setAttribute('style',v)});Object.entries(E.t).forEach(([i,h])=>{if(T[i])T[i].innerHTML=h});Object.entries(E.i).forEach(([i,src])=>{if(I[i])I[i].src=src});if(E.bg)document.documentElement.style.setProperty('--herobg',`url(${E.bg})`)}
 (()=>{let lc;try{lc=JSON.parse(localStorage.getItem('hbk-local'))}catch(x){}if(lc){apply(lc.edits);return}fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>apply(d.edits)).catch(()=>{})})();
 async function hh(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('hobak:'+s));return [...new Uint8Array(b)].slice(0,4).map(x=>x.toString(16).padStart(2,'0')).join('')}
 function modal(html){const m=document.createElement('div');m.className='adm-m';m.innerHTML='<div>'+html+'</div>';document.body.appendChild(m);m.addEventListener('click',e=>{if(e.target===m||e.target.classList.contains('x'))m.remove()});return m}
@@ -350,7 +359,7 @@ let SEL=null;
 const parseP=t=>{t=t.replace(/\s/g,'');const ek=t.match(/(\d+)억/),mn=t.match(/([\d,]+)만/);return (ek?+ek[1]*10000:0)+(mn?+mn[1].replace(/,/g,''):0)};
 window.edCards=()=>{if(!document.body.classList.contains('editing'))return;
  document.querySelectorAll('#ls .card[data-li]').forEach(c=>{c.querySelectorAll('.pr').forEach(e=>e.contentEditable='true');
-  const sp=c.querySelector('.sp');if(sp&&!sp.dataset.ed){sp.dataset.ed=1;sp.querySelectorAll('span:not(.fill)').forEach(t=>{const v=t.textContent;t.innerHTML='';const i=document.createElement('i');i.className='tt';i.contentEditable='true';i.textContent=v;t.appendChild(i);t.insertAdjacentHTML('beforeend','<b class="tx" title="빼기">×</b>')});
+  const sp=c.querySelector('.sp');if(sp&&!sp.dataset.ed){sp.dataset.ed=1;sp.querySelectorAll('span:not(.fill)').forEach(t=>{const v=t.textContent;t.innerHTML='';const i=document.createElement('i');i.className='tt';i.contentEditable='true';i.textContent=v;t.appendChild(i);t.insertAdjacentHTML('beforeend','<b class="tgx" title="빼기">×</b>')});
    if(sp.querySelectorAll('span:not(.fill)').length<3)sp.insertAdjacentHTML('beforeend','<span class="tadd">＋ 추가</span>')}const im=c.querySelector('.im');if(!im)return;im.dataset.ci=c.dataset.li;
   if(!im.querySelector('.cx')){im.insertAdjacentHTML('beforeend','<button class="cx" title="삭제">✕</button><button class="cm" title="자리 바꾸기">⇄ 자리 바꾸기</button>')}
   if(SEL!==null&&+c.dataset.li===SEL)c.classList.add('sel')});
@@ -362,7 +371,29 @@ function addForm(){const m=modal(`<b style="font-size:18px">＋ 매물 추가</b
   if(!$('nDong').value.trim()){alert('동을 넣어 주세요');return}
   window.RAW.push({id:'palpan3',deal:d,dong:$('nDong').value.replace(/동/,'').trim(),floor:+$('nF').value||1,top:15,price:+$('nP').value||0,deposit:d==='월세'?dep:0,rent:d==='월세'?rent:0,size:$('nS').value,memo:$('nM').value,img:'img/living.jpg'});
   m.remove();window.hbSet(window.RAW);setTimeout(()=>{const l=document.querySelectorAll('#ls .card[data-li]');l[l.length-1].scrollIntoView({block:'center'})},50)}}
-function on(){document.body.classList.add('editing');tEls().forEach((e,i)=>{e.contentEditable='true';e.dataset.ti=i});iEls().forEach((e,i)=>e.dataset.ii=i);const b0=bEl();if(b0)b0.dataset.bi=1;
+const FONTS=[['기본 고딕','"Noto Sans KR",sans-serif'],['고운바탕 (명조)','"Gowun Batang",serif'],['나눔명조','"Nanum Myeongjo",serif'],['고운돋움','"Gowun Dodum",sans-serif'],['검은고딕 (굵게)','"Black Han Sans",sans-serif'],['도현','"Do Hyeon",sans-serif'],['주아 (둥글게)','"Jua",sans-serif'],['나눔손글씨','"Nanum Pen Script",cursive']];
+const SW=['#1f1f1f','#ffffff','#e4087e','#b3005f','#ff5fae','#ffe600','#f4a259','#2e7d32','#1565c0','#7a5868'];
+let cur=null,rng=null;
+function fmtPanel(){if($('fmt'))return;const d=document.createElement('div');d.id='fmt';d.className='fmt';d.hidden=true;
+ d.innerHTML=`<div class="fh"><b>문자</b><button class="fmin" title="접기/펼치기">–</button><span>글자를 드래그해 고르면 그 부분만 · 안 고르면 칸 전체</span></div>
+ <label>글꼴<select id="fFont"><option value="">글꼴 고르기</option>${FONTS.map(([n,v])=>`<option value='${v}' style='font-family:${v}'>${n}</option>`).join('')}</select></label>
+ <div class="fr"><button data-f="sz-" title="작게">가<small>-</small></button><button data-f="sz+" title="크게">가<small>+</small></button><button data-f="bold" title="굵게"><b>B</b></button><button data-f="italic" title="기울임"><i>I</i></button><button data-f="underline" title="밑줄"><u>U</u></button></div>
+ <div class="fl">글자 색</div><div class="fr sw">${SW.map(c=>`<button data-c="${c}" style="background:${c}"></button>`).join('')}<input type="color" id="fCol" title="다른 색"></div>
+ <div class="fl">형광펜</div><div class="fr sw">${['#fff3a8','#ffd6ea','#d7f5d0','#d6ecff'].map(c=>`<button data-h="${c}" style="background:${c}"></button>`).join('')}<button data-h="transparent" class="nohl" title="형광펜 지우기">✕</button></div>
+ <div class="fr"><button data-f="justifyLeft" title="왼쪽 정렬">⇤</button><button data-f="justifyCenter" title="가운데">↔</button><button data-f="justifyRight" title="오른쪽">⇥</button><button data-f="clear" class="wide" title="꾸밈 지우기">원래대로</button></div>`;
+ document.body.appendChild(d);
+ d.addEventListener('mousedown',e=>{if(!e.target.closest('select,input'))e.preventDefault()});
+ d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();e.stopPropagation();if(b.classList.contains('fmin')){d.classList.toggle('min');b.textContent=d.classList.contains('min')?'+':'–';return}
+  if(b.dataset.c)run('foreColor',b.dataset.c);else if(b.dataset.h)run('hiliteColor',b.dataset.h);else if(b.dataset.f==='sz+')size(2);else if(b.dataset.f==='sz-')size(-2);else if(b.dataset.f==='clear')run('removeFormat');else run(b.dataset.f)});
+ $('fFont').onchange=e=>{if(e.target.value)run('fontName',e.target.value);e.target.value=''};
+ $('fCol').oninput=e=>run('foreColor',e.target.value)}
+document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.closest('[data-ti][contenteditable]');if(el&&document.body.classList.contains('editing')){cur=el;$('fmt').hidden=false}});
+document.addEventListener('selectionchange',()=>{const s=getSelection();if(s.rangeCount&&cur&&cur.contains(s.anchorNode))rng=s.getRangeAt(0).cloneRange()});
+function prep(){if(!cur)return false;cur.focus();const s=getSelection();s.removeAllRanges();if(rng&&!rng.collapsed&&cur.contains(rng.commonAncestorContainer))s.addRange(rng);else{const r=document.createRange();r.selectNodeContents(cur);s.addRange(r)}document.execCommand('styleWithCSS',false,true);return true}
+function done(){if(!cur||!ed)return;ed.t[cur.dataset.ti]=cur.innerHTML;ed.s=ed.s||{};ed.s[cur.dataset.ti]=cur.getAttribute('style')||''}
+function run(cmd,v){if(!prep())return;document.execCommand(cmd,false,v);if(cmd==='removeFormat'){cur.querySelectorAll('span[style],font').forEach(x=>x.replaceWith(...x.childNodes))}done()}
+function size(dl){if(!prep())return;const s=getSelection(),n=s.anchorNode,el=n&&(n.nodeType===1?n:n.parentElement);const px=parseFloat(getComputedStyle(el||cur).fontSize)||16;document.execCommand('fontSize',false,'7');cur.querySelectorAll('span[style*="xxx-large"],font[size="7"]').forEach(x=>{if(x.tagName==='FONT'){const sp=document.createElement('span');sp.append(...x.childNodes);x.replaceWith(sp);x=sp}x.style.fontSize=Math.max(10,px+dl)+'px'});done()}
+function on(){document.body.classList.add('editing');fmtPanel();tEls().forEach((e,i)=>{e.contentEditable='true';e.dataset.ti=i});iEls().forEach((e,i)=>e.dataset.ii=i);const b0=bEl();if(b0)b0.dataset.bi=1;
  window.edCards();
  ed=JSON.parse(JSON.stringify(E));let b=document.createElement('div');b.className='ed-bar';
  b.innerHTML='<b>✏️ 편집 중</b><button id="edBg">🖼 메인 배경</button><a href="admin.html" target="_blank">🏠 매물·사무소</a><a href="https://pf.kakao.com/_bRxaDX/chat" target="_blank" rel="noopener" style="background:#fee500;color:#191919">💬 수정 요청</a><button id="edSave" class="sv">💾 저장</button><button id="edOff">나가기</button>';document.body.appendChild(b)}
@@ -392,7 +423,7 @@ document.addEventListener('input',e=>{const c=e.target.closest('#ls .card[data-l
 document.addEventListener('click',e=>{if(e.target.id==='admOpen'||e.target.closest('.admBtn')){e.preventDefault();let s;try{s=sessionStorage.getItem('hbk')}catch(x){}s?on():login();return}
  if(!document.body.classList.contains('editing'))return;
  if(e.target.id==='edSave'){e.preventDefault();save();return}if(e.target.id==='edOff'){off();return}if(e.target.id==='edBg'){pick='bg';$('edFile').click();return}
- const tx=e.target.closest('.tx');if(tx){e.preventDefault();e.stopPropagation();const c=tx.closest('.card'),x=window.RAW[+c.dataset.li];const k=[...c.querySelectorAll('.sp span:not(.tadd):not(.fill)')].indexOf(tx.closest('span'));const l=(x.memo||'').split(/[,，]/).map(t=>t.trim()).filter(Boolean);l.splice(k,1);x.memo=l.join(', ');window.hbSet(window.RAW);return}
+ const tx=e.target.closest('.tgx');if(tx){e.preventDefault();e.stopPropagation();const c=tx.closest('.card'),x=window.RAW[+c.dataset.li];const k=[...c.querySelectorAll('.sp span:not(.tadd):not(.fill)')].indexOf(tx.closest('span'));const l=(x.memo||'').split(/[,，]/).map(t=>t.trim()).filter(Boolean);l.splice(k,1);x.memo=l.join(', ');window.hbSet(window.RAW);return}
  const ta=e.target.closest('.tadd');if(ta){e.preventDefault();e.stopPropagation();const c=ta.closest('.card'),x=window.RAW[+c.dataset.li];const v=(prompt('추가할 꼬리표 (예: 남향, 즉시 입주)')||'').trim();if(!v)return;const n=c.querySelectorAll('.sp span:not(.tadd):not(.fill)').length;const l=(x.memo||'').split(/[,，]/).map(t=>t.trim()).filter(Boolean);l.splice(n,0,v);x.memo=l.join(', ');window.hbSet(window.RAW);return}
  const cx=e.target.closest('.cx');if(cx){e.preventDefault();e.stopPropagation();const i=+cx.closest('.card').dataset.li,x=window.RAW[i];if(confirm('정말 삭제할까요?\n'+x.dong+'동 '+x.floor+'층 · '+x.deal+' '+(x.price||'')+'만')){window.RAW.splice(i,1);SEL=null;window.hbSet(window.RAW)}return}
  const cm=e.target.closest('.cm');if(cm){e.preventDefault();e.stopPropagation();const i=+cm.closest('.card').dataset.li;
