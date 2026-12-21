@@ -50,22 +50,28 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 .af2{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin-top:10px}.af2 label{font-size:14px}.adm-m select,.adm-m input{width:100%;border:1px solid #e8c9d8;border-radius:10px;padding:9px;font:inherit;margin-top:3px}
 .sp i.tt{font-style:normal;outline:none}.sp .tgx{display:none}.editing .sp .tgx{display:inline;margin-left:6px;color:#c33;font-weight:900;cursor:pointer}
 .tadd{display:none!important}.editing .tadd{display:inline-block!important;border:1.5px dashed var(--pk)!important;background:#fff!important;color:var(--pk)!important;font-weight:800;cursor:pointer}
-.rib{display:none}.editing .rib{display:flex;position:fixed;left:0;right:0;top:0;z-index:99;background:#f3f3f3;border-bottom:1px solid #cfcfcf;padding:6px 10px 2px;gap:0;overflow-x:auto;font-size:12px;color:#333;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.rib .rg{display:flex;flex-direction:column;padding:0 10px;border-right:1px solid #d8d8d8;flex:none}.rib .rb{display:flex;flex-direction:column;gap:4px;justify-content:center;min-height:64px}.rib .rl{text-align:center;color:#777;font-size:11px;padding:2px 0}
-.rib .row{display:flex;gap:3px;align-items:center}.rib select{height:28px;border:1px solid #bbb;border-radius:4px;background:#fff;font-size:13px;width:150px}
-.rib button{height:28px;min-width:30px;border:1px solid transparent;background:transparent;border-radius:4px;font-size:14px;cursor:pointer;color:#222}.rib button:hover{background:#e2e2e2;border-color:#c8c8c8}
-.rib #fSize{width:46px;height:28px;border:1px solid #bbb;border-radius:4px;text-align:center;font-size:13px}
-.rib .sw{display:grid;grid-template-columns:repeat(6,18px);gap:4px;align-items:center}.rib .sw button{min-width:0;width:18px;height:18px;border-radius:3px;border:1px solid #999;padding:0}.rib .sw .nohl{background:#fff;font-size:10px}.rib input[type=color]{width:18px;height:18px;border:0;padding:0;background:none}
-.rib .shp-b button{font-size:18px;min-width:32px}.rib .wide{font-size:12px!important;border:1px solid #c8c8c8!important;background:#fff!important;padding:0 8px}
-.rib.min{height:auto}.rib.min .rg:not(:last-child){display:none}.rib.min .rg:last-child .wide:first-child{display:none}
-body.editing{padding-top:96px}body.editing.ribmin{padding-top:44px}.editing header{top:96px}.editing.ribmin header{top:44px}.editing .demo{display:none}
+.rib{display:none}.editing .rib{display:block;position:fixed;left:0;right:0;top:0;z-index:99;background:#f3f2f1;border-bottom:1px solid #c8c6c4;font-size:12px;color:#252423;box-shadow:0 2px 6px rgba(0,0,0,.1);font-family:"Malgun Gothic","Noto Sans KR",sans-serif}
+.rtabs{display:flex;align-items:center;gap:2px;background:#1e7145;padding:0 10px;height:30px}.rt{color:#fff;padding:5px 14px;cursor:pointer;font-size:13px;border-radius:4px 4px 0 0}.rt.on{background:#f3f2f1;color:#1e7145;font-weight:700}
+.rname{margin-left:auto;color:#d8eadf;font-size:12px}.fmin{margin-left:12px;background:transparent;border:0;color:#fff;cursor:pointer;font-size:12px}
+.rbody{display:flex;overflow-x:auto;padding:4px 6px 0;min-height:86px}.rpane{display:flex}.rpane[hidden]{display:none}
+.rib .rg{display:flex;flex-direction:column;padding:0 10px;border-right:1px solid #d6d4d2;flex:none}.rib .rb{display:flex;flex-direction:column;gap:5px;justify-content:center;min-height:62px}.rib .rl{text-align:center;color:#605e5c;font-size:11px;padding:3px 0 4px}
+.rib .row{display:flex;gap:2px;align-items:center}.rib select{height:24px;border:1px solid #8a8886;border-radius:2px;background:#fff;font-size:12px}#fFont{width:140px}#fSize{width:58px}
+.rib button{height:26px;min-width:26px;border:1px solid transparent;background:transparent;border-radius:3px;font-size:14px;cursor:pointer;color:#252423;padding:0 4px;position:relative}.rib button:hover{background:#e1dfdd;border-color:#c8c6c4}
+.rib .ic sup,.rib .ic sub,.rib .ic small{font-size:9px}.rib .sep{width:1px;height:20px;background:#c8c6c4;margin:0 4px}
+.rib .dd{position:relative;display:inline-flex}.rib .cbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;padding-bottom:2px}.rib .cbtn i{display:block;width:16px;height:4px;margin-top:2px}.rib .ar{min-width:12px;font-size:9px;padding:0 1px}
+.rib .pal{display:none;position:fixed;z-index:120;background:#fff;border:1px solid #c8c6c4;box-shadow:0 6px 18px rgba(0,0,0,.18);padding:8px;grid-template-columns:repeat(6,20px);gap:4px;width:max-content}.rib .pal.on{display:grid}
+.rib .pal button{width:20px;height:20px;min-width:0;padding:0;border:1px solid #c8c6c4;border-radius:2px}.rib .pal .nohl,.rib .pal .more{grid-column:1/-1;width:auto;height:24px;font-size:12px;background:#fff;display:flex;align-items:center;gap:6px;cursor:pointer}.rib .pal input[type=color]{width:24px;height:20px;border:0;padding:0}
+.rib .wide{font-size:12px;border:1px solid #c8c6c4;background:#fff}.rib .row.big button{height:56px;width:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.rib .row.big span{font-size:22px;line-height:1}.rib .row.big small{font-size:11px;color:#444}
+.rib .tip{font-size:11px;color:#605e5c;margin-left:8px;max-width:220px;line-height:1.35}
+.rib.min .rbody{display:none}
+body.editing{padding-top:122px}body.editing.ribmin{padding-top:32px}.editing header{top:122px}.editing.ribmin header{top:32px}.editing .demo{display:none}
 #shapes{position:absolute;left:0;top:0;width:100%;height:0;z-index:40}.shp{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;font-weight:800;font-size:22px;line-height:1.25;padding:6px 10px;box-sizing:border-box;pointer-events:none}
 .shp-rect{border-radius:2px}.shp-round{border-radius:18px}.shp-circle{border-radius:50%}.shp-star{clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}.shp-arrow{clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%)}.shp-line{padding:0}
 .shp .st{outline:none;max-width:100%}.shp .sh-m,.shp .sh-x{display:none}
 .editing .shp{pointer-events:auto;resize:both;outline:1.5px dashed rgba(0,0,0,.35);outline-offset:2px;clip-path:none}.editing .shp.on{outline:2px solid #1565c0}
 .editing .shp .sh-m,.editing .shp .sh-x{display:flex;position:absolute;top:2px;width:22px;height:22px;align-items:center;justify-content:center;background:#fff;color:#333;border-radius:50%;font-size:12px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 .editing .shp .sh-m{left:2px;cursor:move}.editing .shp .sh-x{right:2px;color:#c33;cursor:pointer}
-@media(max-width:700px){body.editing{padding-top:96px}}
+
 .mk{display:flex;align-items:center;gap:14px;max-width:1100px;margin:30px auto 0;padding:16px 20px;border-radius:16px;background:#191919;color:#fff;text-decoration:none}
 .mk-i{font-size:30px}.mk-t{flex:1;display:flex;flex-direction:column;gap:3px}.mk-t b{font-size:16px}.mk-t small{font-size:13px;color:#bbb}
 .mk-b{background:#fee500;color:#191919;font-weight:800;border-radius:10px;padding:10px 14px;white-space:nowrap}
@@ -389,24 +395,35 @@ let cur=null,rng=null;
 const SHT=[['rect','▭','네모'],['round','▢','둥근 네모'],['circle','◯','동그라미'],['star','★','별 배지'],['arrow','➜','화살표'],['line','―','선']];
 function fmtPanel(){if($('fmt'))return;const d=document.createElement('div');d.id='fmt';d.className='rib';
  const g=(t,h)=>`<div class="rg"><div class="rb">${h}</div><div class="rl">${t}</div></div>`;
- d.innerHTML=g('글꼴',`<select id="fFont"><option value="">글꼴</option>${FONTS.map(([n,v])=>`<option value='${v}' style='font-family:${v}'>${n}</option>`).join('')}</select><div class="row"><button data-f="sz-" title="작게">가<sub>−</sub></button><input id="fSize" type="number" min="10" max="96" title="글자 크기(px)"><button data-f="sz+" title="크게">가<sup>+</sup></button></div>`)
- +g('모양',`<div class="row"><button data-f="bold" title="굵게"><b>B</b></button><button data-f="italic" title="기울임"><i>I</i></button><button data-f="underline" title="밑줄"><u>U</u></button></div><div class="row"><button data-f="justifyLeft" title="왼쪽">⇤</button><button data-f="justifyCenter" title="가운데">↔</button><button data-f="justifyRight" title="오른쪽">⇥</button></div>`)
- +g('글자 색',`<div class="sw">${SW.map(c=>`<button data-c="${c}" style="background:${c}"></button>`).join('')}<input type="color" id="fCol" title="다른 색"></div>`)
- +g('형광펜',`<div class="sw">${['#fff3a8','#ffd6ea','#d7f5d0','#d6ecff'].map(c=>`<button data-h="${c}" style="background:${c}"></button>`).join('')}<button data-h="transparent" class="nohl" title="지우기">✕</button></div>`)
- +g('도형 넣기',`<div class="row shp-b">${SHT.map(([t,i,n])=>`<button data-sh="${t}" title="${n}">${i}</button>`).join('')}</div>`)
- +g('도형 색',`<div class="sw">${SW.map(c=>`<button data-sc="${c}" style="background:${c}"></button>`).join('')}<input type="color" id="sCol" title="다른 색"></div>`)
- +`<div class="rg"><div class="rb"><button data-f="clear" class="wide">원래대로</button><button class="fmin wide" title="접기">▲ 접기</button></div><div class="rl">&nbsp;</div></div>`;
+ const pal=(id,list,extra)=>`<div class="pal" id="${id}">${list.map(c=>`<button data-v="${c}" style="background:${c}" title="${c}"></button>`).join('')}${extra||''}</div>`;
+ const COL=['#000000','#ffffff','#7f7f7f','#e4087e','#b3005f','#ff5fae','#c00000','#ff0000','#ffc000','#ffe600','#92d050','#00b050','#00b0f0','#0070c0','#002060','#7030a0','#f4a259','#7a5868'];
+ const SIZES=[10,11,12,14,16,18,20,22,24,28,32,36,40,48,56,64,72];
+ const home=g('글꼴',`<div class="row"><select id="fFont" title="글꼴"><option value="">글꼴</option>${FONTS.map(([n,v])=>`<option value='${v}' style='font-family:${v}'>${n}</option>`).join('')}</select><select id="fSize" title="글자 크기"><option value="">크기</option>${SIZES.map(z=>`<option>${z}</option>`).join('')}</select><button data-f="sz+" title="글꼴 크기 크게" class="ic">가<sup>↑</sup></button><button data-f="sz-" title="글꼴 크기 작게" class="ic">가<sub>↓</sub></button></div>
+   <div class="row"><button data-f="bold" title="굵게" class="ic"><b>가</b></button><button data-f="italic" title="기울임꼴" class="ic"><i>가</i></button><button data-f="underline" title="밑줄" class="ic"><u>가</u></button><span class="sep"></span>
+   <span class="dd"><button data-f="hl" title="형광펜" class="ic cbtn">🖍<i id="hlBar" style="background:#ffe600"></i></button><button data-p="pH" class="ar" title="형광펜 색">▾</button>${pal('pH',['#ffe600','#fff3a8','#ffd6ea','#d7f5d0','#d6ecff','#ffc000'],'<button data-v="transparent" class="nohl">없음</button>')}</span>
+   <span class="dd"><button data-f="fc" title="글꼴 색" class="ic cbtn"><b>가</b><i id="fcBar" style="background:#e4087e"></i></button><button data-p="pC" class="ar" title="글꼴 색 고르기">▾</button>${pal('pC',COL,'<label class="more">다른 색… <input type="color" id="fCol"></label>')}</span></div>`)
+ +g('맞춤',`<div class="row"><button data-f="justifyLeft" title="왼쪽 맞춤" class="ic">☰<small>L</small></button><button data-f="justifyCenter" title="가운데 맞춤" class="ic">☰<small>C</small></button><button data-f="justifyRight" title="오른쪽 맞춤" class="ic">☰<small>R</small></button></div><div class="row"><button data-f="clear" class="wide" title="서식 지우기">🧽 서식 지우기</button></div>`);
+ const ins=g('도형',`<div class="row big">${SHT.map(([t,i,n])=>`<button data-sh="${t}" title="${n}"><span>${i}</span><small>${n}</small></button>`).join('')}</div>`)
+ +g('도형 서식',`<div class="row"><span class="dd"><button title="도형 채우기" class="ic cbtn" data-f="sfill">🪣<i id="scBar" style="background:#e4087e"></i></button><button data-p="pS" class="ar" title="채우기 색">▾</button>${pal('pS',COL,'<label class="more">다른 색… <input type="color" id="sCol"></label>')}</span><span class="tip">도형을 누른 뒤 색을 고르세요 · ✥ 끌어서 이동 · 모서리 끌어 크기</span></div>`);
+ d.innerHTML=`<div class="rtabs"><span class="rt on" data-t="h">홈</span><span class="rt" data-t="i">삽입</span><span class="rname">호박부동산 · 편집</span><button class="fmin" title="리본 접기">▲</button></div><div class="rbody"><div class="rpane" data-p="h">${home}</div><div class="rpane" data-p="i" hidden>${ins}</div></div>`;
  document.body.appendChild(d);
- d.addEventListener('mousedown',e=>{if(!e.target.closest('select,input'))e.preventDefault()});
- d.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;e.preventDefault();e.stopPropagation();
-  if(b.classList.contains('fmin')){d.classList.toggle('min');document.body.classList.toggle('ribmin');b.textContent=d.classList.contains('min')?'▼ 툴박스':'▲ 접기';return}
+ let fc='#e4087e',hc='#ffe600',sc='#e4087e';
+ const closeP=()=>d.querySelectorAll('.pal.on').forEach(x=>x.classList.remove('on'));
+ d.addEventListener('mousedown',e=>{if(!e.target.closest('select,input,label'))e.preventDefault()});
+ d.addEventListener('click',e=>{const t=e.target.closest('.rt');if(t){d.querySelectorAll('.rt').forEach(x=>x.classList.toggle('on',x===t));d.querySelectorAll('.rpane').forEach(x=>x.hidden=x.dataset.p!==t.dataset.t);return}
+  const b=e.target.closest('button');if(!b)return;e.preventDefault();e.stopPropagation();
+  if(b.classList.contains('fmin')){d.classList.toggle('min');document.body.classList.toggle('ribmin');b.textContent=d.classList.contains('min')?'▼':'▲';return}
+  if(b.dataset.p){const p=$(b.dataset.p),on=p.classList.contains('on');closeP();if(!on){const r=b.closest('.dd').getBoundingClientRect();p.style.left=Math.min(r.left,innerWidth-200)+'px';p.style.top=(r.bottom+2)+'px';p.classList.add('on')}return}
+  const pl=b.closest('.pal');if(pl&&b.dataset.v){const v=b.dataset.v;closeP();
+   if(pl.id==='pC'){fc=v;$('fcBar').style.background=v;run('foreColor',v)}else if(pl.id==='pH'){hc=v;$('hlBar').style.background=v==='transparent'?'#fff':v;run('hiliteColor',v)}else{sc=v;$('scBar').style.background=v;shapeColor(v)}return}
+  closeP();
   if(b.dataset.sh){addShape(b.dataset.sh);return}
-  if(b.dataset.sc){shapeColor(b.dataset.sc);return}
-  if(b.dataset.c)run('foreColor',b.dataset.c);else if(b.dataset.h)run('hiliteColor',b.dataset.h);else if(b.dataset.f==='sz+')size(2);else if(b.dataset.f==='sz-')size(-2);else if(b.dataset.f==='clear')run('removeFormat');else run(b.dataset.f)});
+  const f=b.dataset.f;if(f==='fc')run('foreColor',fc);else if(f==='hl')run('hiliteColor',hc);else if(f==='sfill')shapeColor(sc);else if(f==='sz+')size(2);else if(f==='sz-')size(-2);else if(f==='clear')run('removeFormat');else if(f)run(f)});
+ document.addEventListener('click',e=>{if(!e.target.closest('.rib'))closeP()});
  $('fFont').onchange=e=>{if(e.target.value)run('fontName',e.target.value);e.target.value=''};
- $('fCol').oninput=e=>run('foreColor',e.target.value);
- $('sCol').oninput=e=>shapeColor(e.target.value);
- $('fSize').onchange=e=>{const v=+e.target.value;if(v)size(0,v)}}
+ $('fSize').onchange=e=>{const v=+e.target.value;if(v)size(0,v)};
+ $('fCol').oninput=e=>{fc=e.target.value;$('fcBar').style.background=fc;run('foreColor',fc)};
+ $('sCol').oninput=e=>{sc=e.target.value;$('scBar').style.background=sc;shapeColor(sc)}}
 function shapeColor(c){if(!selShape)return alert('먼저 색을 바꿀 도형을 눌러 주세요');const o=(ed.shapes||[]).find(x=>x.id===selShape.dataset.sid);if(!o)return;if(o.type==='line')o.bg=c;else{o.bg=c;o.fg=(c==='#ffffff'||c==='#ffe600'||c==='#fff3a8')?'#1f1f1f':'#ffffff'}drawShapes()}
 function shapeBox(){let b=$('shapes');if(!b){b=document.createElement('div');b.id='shapes';document.body.appendChild(b)}return b}
 function drawShapes(){const box=shapeBox(),list=(document.body.classList.contains('editing')?ed&&ed.shapes:E.shapes)||[];
@@ -423,7 +440,7 @@ document.addEventListener('pointerdown',e=>{if(!document.body.classList.contains
  const x=e.target.closest('.sh-x');if(x){e.preventDefault();if(confirm('이 도형을 지울까요?')){ed.shapes=ed.shapes.filter(y=>y.id!==sh.dataset.sid);selShape=null;drawShapes()}}});
 document.addEventListener('pointermove',e=>{if(!drag)return;drag.o.x=drag.ox+e.clientX-drag.sx;drag.o.y=drag.oy+e.clientY-drag.sy;drag.sh.style.left=`calc(50% + ${drag.o.x}px)`;drag.sh.style.top=drag.o.y+'px'});
 document.addEventListener('pointerup',()=>{drag=null;if(!ed||!ed.shapes)return;document.querySelectorAll('#shapes .shp').forEach(el=>{const o=ed.shapes.find(x=>x.id===el.dataset.sid);if(o){o.w=el.offsetWidth;o.h=el.offsetHeight;const t=el.querySelector('.st');if(t)o.text=t.innerHTML}})});
-document.addEventListener('selectionchange',()=>{const s=getSelection();if(!s.rangeCount||!cur||!cur.contains(s.anchorNode)||!$('fSize'))return;const n=s.anchorNode,el=n.nodeType===1?n:n.parentElement;$('fSize').value=Math.round(parseFloat(getComputedStyle(el).fontSize))});
+document.addEventListener('selectionchange',()=>{const s=getSelection();if(!s.rangeCount||!cur||!cur.contains(s.anchorNode)||!$('fSize'))return;const n=s.anchorNode,el=n.nodeType===1?n:n.parentElement;{const z=Math.round(parseFloat(getComputedStyle(el).fontSize));const sel=$('fSize');if(![...sel.options].some(o=>o.value==z)){const o=document.createElement('option');o.textContent=z;sel.appendChild(o)}sel.value=z}});
 document.addEventListener('focusin',e=>{const el=e.target.closest&&e.target.closest('[data-ti][contenteditable],.shp .st[contenteditable]');if(el&&document.body.classList.contains('editing'))cur=el});
 document.addEventListener('selectionchange',()=>{const s=getSelection();if(s.rangeCount&&cur&&cur.contains(s.anchorNode))rng=s.getRangeAt(0).cloneRange()});
 function prep(){if(!cur)return false;cur.focus();const s=getSelection();s.removeAllRanges();if(rng&&!rng.collapsed&&cur.contains(rng.commonAncestorContainer))s.addRange(rng);else{const r=document.createRange();r.selectNodeContents(cur);s.addRange(r)}document.execCommand('styleWithCSS',false,true);return true}
