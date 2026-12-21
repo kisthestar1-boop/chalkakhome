@@ -21,7 +21,13 @@
    "size": "32평(공급 105㎡)",
    "memo": "화이트톤 올수리, 거실·주방 확장, 남향",
    "img": "img/l-palpan1-104.jpg",
-   "apt": "팔판마을 1단지 부영e그린타운"
+   "apt": "팔판마을 1단지 부영e그린타운",
+   "imgs": [
+    "img/l-palpan1-104.jpg",
+    "img/l-palpan1-104-1.jpg",
+    "img/l-palpan1-104-2.jpg",
+    "img/l-palpan1-104-3.jpg"
+   ]
   },
   {
    "id": "palpan3",
@@ -34,7 +40,13 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "올인테리어 첫 입주, 입주청소 완료, 즉시 입주",
-   "img": "img/l-palpan3-303.jpg"
+   "img": "img/l-palpan3-303.jpg",
+   "imgs": [
+    "img/l-palpan3-303.jpg",
+    "img/l-palpan3-303-1.jpg",
+    "img/l-palpan3-303-2.jpg",
+    "img/l-palpan3-303-3.jpg"
+   ]
   },
   {
    "id": "palpan3",
@@ -60,7 +72,13 @@
    "rent": 0,
    "size": "23평(공급 76㎡)",
    "memo": "올인테리어, 폴딩도어, 고층",
-   "img": "img/l-palpan3-310.jpg"
+   "img": "img/l-palpan3-310.jpg",
+   "imgs": [
+    "img/l-palpan3-310.jpg",
+    "img/l-palpan3-310-1.jpg",
+    "img/l-palpan3-310-2.jpg",
+    "img/l-palpan3-310-3.jpg"
+   ]
   },
   {
    "id": "gabo6",
@@ -74,7 +92,14 @@
    "size": "31평(공급 102㎡)",
    "memo": "올수리, 깨끗한 관리, 남향 고층",
    "img": "img/l-gabo6-603.jpg",
-   "apt": "갑오마을 6단지 부영"
+   "apt": "갑오마을 6단지 부영",
+   "imgs": [
+    "img/l-gabo6-603.jpg",
+    "img/l-gabo6-603-1.jpg",
+    "img/l-gabo6-603-2.jpg",
+    "img/l-gabo6-603-3.jpg",
+    "img/l-gabo6-603-4.jpg"
+   ]
   },
   {
    "id": "palpan3",
