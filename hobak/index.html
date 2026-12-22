@@ -83,7 +83,10 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 .mk-b{background:#fee500;color:#191919;font-weight:800;border-radius:10px;padding:10px 14px;white-space:nowrap}
 @media(max-width:700px){.mk{margin:24px 12px 0;flex-wrap:wrap}.mk-b{width:100%;text-align:center}}
 </style>
-<style>.vcnt{position:fixed;right:14px;top:120px;z-index:40;font-size:13px;color:#8a6a7c;background:rgba(255,244,249,.95);border:1px solid #f6cfe2;border-radius:99px;padding:5px 12px;white-space:nowrap;box-shadow:0 4px 12px rgba(228,8,126,.12)}.vcnt[hidden]{display:none}.vcnt b{color:#e4087e}.editing .vcnt{display:none}@media(max-width:700px){.vcnt{font-size:11px;padding:3px 9px;top:auto;bottom:84px;right:10px}}</style>
+<style>.vcnt{position:fixed;right:14px;top:122px;z-index:40;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:#fff;background:linear-gradient(135deg,#ff5fa8,#e4087e);border-radius:99px;padding:7px 16px;white-space:nowrap;box-shadow:0 6px 18px rgba(228,8,126,.35)}.vcnt[hidden]{display:none}.vcnt b{font-size:17px;color:#fff59d}.vcnt i{font-style:normal;opacity:.55}.vcnt small{font-size:12px;font-weight:600;opacity:.9}
+.vcnt.live{animation:vglow 2.6s ease-in-out infinite}.vcnt .dot{width:8px;height:8px;border-radius:50%;background:#fff59d;box-shadow:0 0 8px #fff59d}
+@keyframes vglow{0%,100%{box-shadow:0 6px 18px rgba(228,8,126,.35)}50%{box-shadow:0 6px 26px rgba(255,95,168,.85),0 0 0 6px rgba(255,95,168,.18)}}
+.editing .vcnt{display:none}@media(max-width:700px){.vcnt{font-size:12px;padding:5px 12px;gap:7px;top:auto;bottom:86px;right:10px}.vcnt b{font-size:15px}}</style>
 <style>.im .gc{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:12px;border-radius:99px;padding:3px 9px;cursor:pointer}.im[data-g]{cursor:pointer}</style>
 <style>#ls .card{position:relative}#ls .card.hot{border:2px solid #ffc400;box-shadow:0 8px 22px rgba(255,196,0,.28)}#ls .hotb{position:absolute;left:12px;top:48px;z-index:3;background:#ffd400;color:#5a3d00;font-size:12px;font-weight:800;border-radius:99px;padding:3px 12px;box-shadow:0 2px 6px rgba(0,0,0,.12)}</style>
 <style>#lb{position:fixed;inset:0;z-index:300;background:rgba(20,10,16,.72);display:flex;align-items:center;justify-content:center;padding:16px}#lb[hidden]{display:none}
@@ -122,7 +125,7 @@ header nav a:hover{color:var(--pkd)}
  <nav><a href="#apt">단지별 매물</a><a href="#ask">조건 남기기</a><a href="#why">호박부동산은</a><a href="#town">율하 생활</a><a href="#contact">오시는 길</a></nav>
  <a href="#" class="admBtn" title="관리" style="font-size:14px;color:#9a7a8a;text-decoration:none;margin-right:10px;white-space:nowrap">⚙ 관리</a><a class="call" href="tel:0553130811">📞 <span class="cn">055-313-0811</span><span class="cs">전화</span></a>
 </div></header>
-<div class="vcnt" id="vcnt" hidden>👀 방문 <b id="vcntN">0</b></div>
+<div class="vcnt" id="vcnt" hidden><span class="dot"></span><span><small>오늘</small> <b id="vcntT">0</b></span><i>|</i><span><small>전체</small> <b id="vcntN">0</b></span></div>
 
 <style>
 .hero{position:relative;background:#fff0f7;overflow:hidden}
@@ -559,7 +562,8 @@ if(me)return;var s=document.createElement('script');s.async=true;s.src='https://
 s.onload=function(){try{window.goatcounter.count({path:'/hobak/',title:'호박부동산'});var o=false;try{o=!!localStorage.getItem('hbk-local')||!!localStorage.getItem('hbk-tok')||document.body.classList.contains('editing')}catch(e){}if(o)window.goatcounter.count({path:'hobak-owner',title:'누님 방문',event:true})}catch(e){}};document.head.appendChild(s)})();
 </script>
 <script>
-(function(){function show(){fetch('https://chalkakhome.goatcounter.com/counter/'+encodeURIComponent('/hobak/')+'.json').then(function(r){return r.ok?r.json():{count:'0'}}).then(function(j){var n=String(j.count||'0').replace(/\s/g,'');document.getElementById('vcntN').textContent=n;document.getElementById('vcnt').hidden=false}).catch(function(){})}
+(function(){var U='https://chalkakhome.goatcounter.com/counter/'+encodeURIComponent('/hobak/')+'.json';function g(q){return fetch(U+q).then(function(r){return r.ok?r.json():{count:'0'}}).then(function(j){return parseInt(String(j.count||'0').replace(/\D/g,''))||0}).catch(function(){return 0})}
+function show(){var d=new Date(),t=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);Promise.all([g('?start='+t),g('')]).then(function(r){var e=document.getElementById('vcnt');document.getElementById('vcntT').textContent=r[0];document.getElementById('vcntN').textContent=Math.max(r[0],r[1]);e.classList.toggle('live',r[0]>0);e.hidden=false})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',show);else show()})();
 </script>
 <script>try{var L0=window.getL?window.getL():[],n3=L0.filter(function(x){return x.id.indexOf("palpan3")===0}).length;document.getElementById("lsCnt3").textContent=n3+"건";document.getElementById("lsCntO").textContent=(L0.length-n3)+"건"}catch(e){}</script>
