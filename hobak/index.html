@@ -100,7 +100,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 #lb .dm{background:#faf6f2;border-radius:12px;padding:6px;cursor:zoom-in}#lb .dm svg{width:100%;display:block}#lb .dmb{position:absolute;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:10px;z-index:1}#lb .dmb svg{width:100%;max-height:100%}
 @media(max-width:700px){#lb .bx{grid-template-columns:1fr}#lb .ph{min-height:56vh}#lb .ph img{height:56vh}}
 .im{cursor:zoom-in}</style>
-<style>[hidden]{display:none!important}</style><script>window.HB_BUILD='1797922515';(function(){try{fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/HB_BUILD='(\d+)'/);if(m&&m[1]!==window.HB_BUILD&&sessionStorage.getItem('hbRl')!==m[1]){sessionStorage.setItem('hbRl',m[1]);location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<style>[hidden]{display:none!important}</style><script>window.HB_BUILD='1797926633';(function(){try{fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/HB_BUILD='(\d+)'/);if(m&&m[1]!==window.HB_BUILD&&sessionStorage.getItem('hbRl')!==m[1]){sessionStorage.setItem('hbRl',m[1]);location.reload()}}).catch(function(){})}catch(e){}})();</script>
 <script>(function(){var m=location.hash.match(/^#k=([A-Za-z0-9_]{20,})$/);if(!m)return;try{localStorage.setItem('hbk-tok',m[1])}catch(e){}history.replaceState(null,'',location.pathname);setTimeout(function(){alert('✅ 저장 열쇠가 연결됐어요!\n이제 관리 화면에서 저장을 누르면 손님 화면에도 바로 바뀌어요.')},300)})();</script>
 <script>window.HB_SV='https://chalkak-save.kisthestar1.workers.dev/hobak';window.HBD=fetch(window.HB_SV+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});</script>
 </head>
@@ -140,7 +140,7 @@ header nav a:hover{color:var(--pkd)}
 .dia a{position:absolute;width:118px;height:118px;transform:rotate(45deg);border-radius:14px;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 10px 24px rgba(120,0,60,.25);transition:filter .2s}
 .dia a:hover{filter:brightness(1.08)}
 .dia a span{transform:rotate(-45deg);text-align:center;font-weight:800;font-size:16px;line-height:1.3}
-.dia a span i{display:block;font-style:normal;font-size:26px;margin-bottom:2px}
+.dia a span i{display:block;font-style:normal;font-size:26px;margin-bottom:2px}.dia a span i.lgo{font-size:12px;font-weight:800;color:#111;margin-bottom:4px;white-space:nowrap}.dia a span i.lgo b{background:#ffe600;padding:0 2px}.dia a.d3 span i.lgo b{background:#fff}
 .dia .d1{left:106px;top:0;background:var(--pk);color:#fff}
 .dia .d2{left:22px;top:84px;background:#fff;color:var(--pkd)}
 .dia .d3{left:190px;top:84px;background:var(--yl);color:#222}
@@ -408,7 +408,7 @@ const iEls=()=>[...document.querySelectorAll('.hero img,section img')];
 const bEl=()=>document.querySelector('.hero .ph');
 let selShape=null,E={t:{},i:{},bg:'',s:{}},ed=null,pick=null,CI={};
 const okKey=e=>(e.textContent||'').replace(/\s+/g,'').slice(0,40);
-window.diaIc=diaIc;function diaIc(){const M={'신뢰':'🏠','정직':'📊','책임':'🤝','믿음':'💗'};document.querySelectorAll('.dia a span').forEach(sp=>{if(sp.querySelector('i'))return;const w=sp.textContent.replace(/\s/g,'');const k=Object.keys(M).find(x=>w.indexOf(x)>-1);if(!k)return;const i=document.createElement('i');i.textContent=M[k];sp.prepend(i)})}
+window.diaIc=diaIc;function diaIc(){const M={'신뢰':'🏠','정직':'📊'},LG=['책임','믿음'];document.querySelectorAll('.dia a span').forEach(sp=>{const w=sp.textContent.replace(/\s/g,'');const old=sp.querySelector('i');if(LG.some(x=>w.indexOf(x)>-1)){if(old&&old.classList.contains('lgo'))return;if(old&&!/🤝|💗/.test(old.textContent))old.remove();else if(old)old.remove();const i=document.createElement('i');i.className='lgo';i.innerHTML='<b>호박</b>부동산';sp.prepend(i);return}if(old)return;const k=Object.keys(M).find(x=>w.indexOf(x)>-1);if(!k)return;const i=document.createElement('i');i.textContent=M[k];sp.prepend(i)})}
 function stampOk(){tEls().forEach(e=>{if(e.dataset.ok===undefined)e.dataset.ok=okKey(e)});iEls().forEach(e=>{if(e.dataset.ok===undefined)e.dataset.ok=e.getAttribute('src')||''})}
 function resolveEl(i,km,arr){const k=km&&km[i];if(k===undefined||k===null)return arr[i];if(arr[i]&&arr[i].dataset.ok===k)return arr[i];return arr.find(e=>e.dataset.ok===k)||null}
 window.hbKeys=function(ed){const T=tEls(),I=iEls();ed.tk={};ed.ik={};new Set([...Object.keys(ed.t||{}),...Object.keys(ed.s||{})]).forEach(k=>{if(T[k])ed.tk[k]=T[k].dataset.ok});Object.keys(ed.i||{}).forEach(k=>{if(I[k])ed.ik[k]=I[k].dataset.ok});return ed};
