@@ -493,12 +493,20 @@ async function gh(path,contentB64,msg){const tk=(localStorage.getItem('hbk-tok')
  let sha;const g=await fetch(u+'?ref=main&t='+Date.now(),{headers:H});if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw g.status;
  const r=await fetch(u,{method:'PUT',headers:H,body:JSON.stringify({message:msg,content:contentB64,branch:'main',...(sha?{sha}:{})})});if(!r.ok)throw r.status}
 function okMsg(t){const o=document.createElement('div');o.className='ed-ok';o.textContent=t;document.body.appendChild(o);setTimeout(()=>{o.remove();document.body.classList.remove('editing');document.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));const eb=document.querySelector('.ed-bar');if(eb)eb.remove()},2200)}
+async function sendBox(d){let base=[];try{base=(await (await fetch('data.json?t='+Date.now(),{cache:'no-store'})).json()).listings||[]}catch(x){}
+ let pic=0;const cl=v=>{if(typeof v==='string'&&v.startsWith('data:')){pic++;return '(사진)'}return v};
+ const e=JSON.parse(JSON.stringify(d.edits||{}));if(e.i)for(const k in e.i)e.i[k]=cl(e.i[k]);if(e.bg)e.bg=cl(e.bg);
+ const L=[];(d.listings||[]).forEach((x,i)=>{const y=Object.assign({},x);y.img=cl(y.img);if(JSON.stringify(y)!==JSON.stringify(base[i]))L.push([i,y])});
+ const code='[호박 홈페이지 수정]\n'+JSON.stringify({e,L,n:(d.listings||[]).length,at:new Date().toLocaleString('ko-KR')});
+ const m=modal('<b style="font-size:18px">✅ 이 폰에 저장됐어요</b><p style="font-size:15px;color:#5a3a48;margin:10px 0">손님 화면에도 바뀌게 하려면<br>아래 버튼을 누르고, 열리는 <b>찰칵부동산 카톡</b>에 <b>붙여넣기 → 전송</b>만 해 주세요.<br>바로 반영해 드릴게요^^</p>'+(pic?'<p style="font-size:14px;color:#c0367a">바꾸신 사진 '+pic+'장은 카톡으로 사진도 같이 보내 주세요</p>':'')+'<button id="sbGo" style="background:#fee500;color:#191919">📋 복사하고 카톡 열기</button><button class="x">닫기</button>');
+ m.querySelector('#sbGo').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText(code)}catch(x){ok=false;const t=document.createElement('textarea');t.value=code;document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(_){}t.remove()}
+  m.querySelector('#sbGo').textContent=ok?'복사됐어요 ✓ 카톡에서 붙여넣기 해 주세요':'복사가 안 됐어요 · 화면 캡처로 보내 주세요';setTimeout(()=>{location.href='https://pf.kakao.com/_bRxaDX/chat'},900)}}
 async function save(){const bt=$('edSave');bt.textContent='저장 중…';
  let d;try{d=JSON.parse(localStorage.getItem('hbk-local'))}catch(x){}if(!d)d=await (await fetch('data.json?t='+Date.now(),{cache:'no-store'})).json();
  d.edits=window.hbKeys(ed);
  d.listings=JSON.parse(JSON.stringify(window.RAW));
  const tk=(localStorage.getItem('hbk-tok')||'').trim();
- if(!tk){try{localStorage.setItem('hbk-local',JSON.stringify(d));okMsg('✅ 이 기기에 저장됐어요 · 손님 화면 반영은 저장 열쇠 연결 후')}catch(x){alert('사진이 커서 이 기기에 다 저장되지 않았어요')}bt.textContent='💾 저장';return}
+ if(!tk){try{d.savedAt=Date.now();localStorage.setItem('hbk-local',JSON.stringify(d))}catch(x){alert('사진이 커서 이 기기에 다 저장되지 않았어요')}bt.textContent='💾 저장';sendBox(d);return}
  try{const up=async v=>{if(!v||!v.startsWith('data:'))return v;const p='hobak/img/u'+Date.now()+Math.floor(Math.random()*999)+'.jpg';await gh(p,v.split(',')[1],'호박 사진 올림');return p.replace('hobak/','')};
   for(const k in d.edits.i)d.edits.i[k]=await up(d.edits.i[k]);for(const x of d.listings)if(x.img&&x.img.startsWith('data:'))x.img=await up(x.img);d.edits.bg=await up(d.edits.bg);
   await gh('hobak/data.json',b64b(new TextEncoder().encode(JSON.stringify(d,null,1))),'호박 홈페이지 글·사진 수정');
