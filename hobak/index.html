@@ -100,7 +100,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 #lb .dm{background:#faf6f2;border-radius:12px;padding:6px;cursor:zoom-in}#lb .dm svg{width:100%;display:block}#lb .dmb{position:absolute;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:10px;z-index:1}#lb .dmb svg{width:100%;max-height:100%}
 @media(max-width:700px){#lb .bx{grid-template-columns:1fr}#lb .ph{min-height:56vh}#lb .ph img{height:56vh}}
 .im{cursor:zoom-in}</style>
-<style>[hidden]{display:none!important}</style><script>window.HB_BUILD='1797928859';(function(){try{fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/HB_BUILD='(\d+)'/);if(m&&m[1]!==window.HB_BUILD&&sessionStorage.getItem('hbRl')!==m[1]){sessionStorage.setItem('hbRl',m[1]);location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<style>[hidden]{display:none!important}</style><script>window.HB_BUILD='1797945243';(function(){try{fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/HB_BUILD='(\d+)'/);if(m&&m[1]!==window.HB_BUILD&&sessionStorage.getItem('hbRl')!==m[1]){sessionStorage.setItem('hbRl',m[1]);location.reload()}}).catch(function(){})}catch(e){}})();</script>
 <script>(function(){var m=location.hash.match(/^#k=([A-Za-z0-9_]{20,})$/);if(!m)return;try{localStorage.setItem('hbk-tok',m[1])}catch(e){}history.replaceState(null,'',location.pathname);setTimeout(function(){alert('✅ 저장 열쇠가 연결됐어요!\n이제 관리 화면에서 저장을 누르면 손님 화면에도 바로 바뀌어요.')},300)})();</script>
 <script>window.HB_SV='https://chalkak-save.kisthestar1.workers.dev/hobak';window.HBD=fetch(window.HB_SV+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});</script>
 </head>
@@ -336,12 +336,12 @@ footer b{color:var(--ink)}
  <div class="bt"><a class="b1" href="tel:0553130811" id="tel">📞 사무소 055-313-0811</a><a class="b2" href="sms:01065511591">💬 문자로 매물 물어보기</a><a class="b3" href="https://map.naver.com/p/search/%ED%98%B8%EB%B0%95%EB%B6%80%EB%8F%99%EC%82%B0%EA%B3%B5%EC%9D%B8%EC%A4%91%EA%B0%9C%EC%82%AC%EC%82%AC%EB%AC%B4%EC%86%8C" target="_blank" rel="noopener">📍 네이버 지도에서 보기</a></div>
 </div></div></section>
 
-<a class="mk" href="https://pf.kakao.com/_bRxaDX/chat" target="_blank" rel="noopener"><span class="mk-i">📸</span><span class="mk-t"><b>이 홈페이지는 찰칵부동산이 만들었어요</b><small>공인중개사 사무소 전용 · 단지별 매물 홈페이지 + 네이버 플레이스 정리 · 사진만 보내 주시면 매물 홍보까지</small></span><span class="mk-b">💬 우리 사무소도 문의하기</span></a>
+<a class="mk" href="#mkq" onclick="mkAsk();return false"><span class="mk-i">📸</span><span class="mk-t"><b>이 홈페이지는 찰칵부동산이 만들었어요</b><small>공인중개사 사무소 전용 · 단지별 매물 홈페이지 + 네이버 플레이스 정리 · 사진만 보내 주시면 매물 홍보까지</small></span><span class="mk-b">💬 우리 사무소도 문의하기</span></a>
 <footer><div class="in">
  <b id="fName">호박부동산공인중개사사무소</b><br>
  공인중개사·소장 <span id="fCeo">박선경</span> · 중개사무소 등록번호 <span id="fReg">(입력 예정)</span><br>
  <span id="fAddr">경남 김해시 덕정로 70 (관동동, 팔판마을 부영e그린3차 상가동)</span> · 전화 <span id="fTel">055-313-0811</span> · 팩스 <span id="fFax">055-311-0822</span><br>
- <span style="font-size:13px">홈페이지 제작 <a href="https://pf.kakao.com/_bRxaDX/chat" target="_blank" rel="noopener" style="color:inherit">찰칵부동산 (카톡 문의)</a> · <a href="#" id="admOpen" style="color:inherit;opacity:.6">관리자</a></span>
+ <span style="font-size:13px">홈페이지 제작 <a href="#mkq" onclick="mkAsk();return false" style="color:inherit">찰칵부동산 (제작 문의)</a> · <a href="#" id="admOpen" style="color:inherit;opacity:.6">관리자</a></span>
 </div></footer>
 <div class="bar"><a href="tel:0553130811" style="background:var(--pk);color:#fff">📞 055-313-0811</a><a href="#ask" style="background:var(--cream)">📝 조건 남기기</a></div>
 
@@ -604,5 +604,6 @@ document.addEventListener('keydown',function(e){if(box.hidden)return;if(e.key===
 document.addEventListener('click',function(e){if(document.body.classList.contains('editing'))return;var im=e.target.closest('#ls .im');if(!im)return;var c=im.closest('.card');if(!c)return;e.preventDefault();open(+c.dataset.li)});
 })();
 </script>
+<script>function mkAsk(){var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px';var sub=encodeURIComponent('[홈페이지 제작 문의] 호박부동산 홈페이지 보고 연락드려요'),bd=encodeURIComponent('사무소 이름:\n연락처:\n문의 내용:\n');o.innerHTML='<div style="background:#fff;color:#222;border-radius:16px;max-width:340px;width:100%;padding:20px;text-align:center;font-size:15px"><b style="font-size:17px">우리 사무소도 만들고 싶으세요?</b><p style="color:#666;margin:8px 0 14px;font-size:14px">편하신 쪽으로 남겨 주시면 바로 연락드려요</p><a href="https://pf.kakao.com/_bRxaDX/chat" target="_blank" rel="noopener" style="display:block;background:#fee500;color:#191919;border-radius:10px;padding:12px;font-weight:700;text-decoration:none;margin-bottom:8px">💬 카톡으로 문의 (친구추가 없이)</a><a href="mailto:kisthestar1@gmail.com?subject='+sub+'&body='+bd+'" style="display:block;background:#f2f2f2;color:#222;border-radius:10px;padding:12px;font-weight:700;text-decoration:none;margin-bottom:10px">✉️ 메일로 문의</a><div style="font-size:12px;color:#999">kisthestar1@gmail.com</div><button style="margin-top:12px;border:0;background:none;color:#888;font-size:14px">닫기</button></div>';o.onclick=function(e){if(e.target===o||e.target.tagName==='BUTTON')o.remove()};document.body.appendChild(o)}</script>
 </body>
 </html>
