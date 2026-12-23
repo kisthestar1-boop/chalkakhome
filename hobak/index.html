@@ -100,7 +100,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 #lb .dm{background:#faf6f2;border-radius:12px;padding:6px;cursor:zoom-in}#lb .dm svg{width:100%;display:block}#lb .dmb{position:absolute;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:10px;z-index:1}#lb .dmb svg{width:100%;max-height:100%}
 @media(max-width:700px){#lb .bx{grid-template-columns:1fr}#lb .ph{min-height:56vh}#lb .ph img{height:56vh}}
 .im{cursor:zoom-in}</style>
-<style>[hidden]{display:none!important}</style><script>window.HB_BUILD='1797977886';(function(){try{fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/HB_BUILD='(\d+)'/);if(m&&m[1]!==window.HB_BUILD&&sessionStorage.getItem('hbRl')!==m[1]){sessionStorage.setItem('hbRl',m[1]);location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<style>[hidden]{display:none!important}</style><script>window.HB_BUILD='1797992064';(function(){try{fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/HB_BUILD='(\d+)'/);if(m&&m[1]!==window.HB_BUILD&&sessionStorage.getItem('hbRl')!==m[1]){sessionStorage.setItem('hbRl',m[1]);location.reload()}}).catch(function(){})}catch(e){}})();</script>
 <script>(function(){var m=location.hash.match(/^#k=([A-Za-z0-9_]{20,})$/);if(!m)return;try{localStorage.setItem('hbk-tok',m[1])}catch(e){}history.replaceState(null,'',location.pathname);setTimeout(function(){alert('✅ 저장 열쇠가 연결됐어요!\n이제 관리 화면에서 저장을 누르면 손님 화면에도 바로 바뀌어요.')},300)})();</script>
 <script>window.HB_SV='https://chalkak-save.kisthestar1.workers.dev/hobak';window.HBD=fetch(window.HB_SV+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});</script>
 </head>
@@ -169,8 +169,8 @@ header nav a:hover{color:var(--pkd)}
  <div class="ph"><div class="dia">
   <a class="d1" href="#apt" data-g="팔판마을"><span><i>🏠</i>신뢰</span></a>
   <a class="d2" href="#apt" data-g="갑오마을"><span><i>📊</i>정직</span></a>
-  <a class="d3" href="#apt" data-g="율하1지구"><span><i class="lgo"><b>호박</b>부동산</i>책임</span></a>
-  <a class="d4" href="#ask"><span><i class="lgo"><b>호박</b>부동산</i>믿음</span></a>
+  <a class="d3" href="#apt" data-g="율하1지구"><span><i>🤝</i>책임</span></a>
+  <a class="d4" href="#ask"><span><i>💗</i>믿음</span></a>
   <a class="d5" href="#contact"><span style="font-size:14px"><i style="font-size:20px">📍</i>오시는 길</span></a>
  </div></div>
  <div class="tx">
@@ -408,7 +408,7 @@ const iEls=()=>[...document.querySelectorAll('.hero img,section img')];
 const bEl=()=>document.querySelector('.hero .ph');
 let selShape=null,E={t:{},i:{},bg:'',s:{}},ed=null,pick=null,CI={};
 const okKey=e=>(e.textContent||'').replace(/\s+/g,'').slice(0,40);
-window.diaIc=diaIc;function diaIc(){const M={'신뢰':'🏠','정직':'📊'},LG=['책임','믿음'];document.querySelectorAll('.dia a span').forEach(sp=>{const w=sp.textContent.replace(/\s/g,'');const old=sp.querySelector('i');if(LG.some(x=>w.indexOf(x)>-1)){if(old&&old.classList.contains('lgo'))return;if(old&&!/🤝|💗/.test(old.textContent))old.remove();else if(old)old.remove();const i=document.createElement('i');i.className='lgo';i.innerHTML='<b>호박</b>부동산';sp.prepend(i);return}if(old)return;const k=Object.keys(M).find(x=>w.indexOf(x)>-1);if(!k)return;const i=document.createElement('i');i.textContent=M[k];sp.prepend(i)})}
+window.diaIc=diaIc;function diaIc(){const W={d1:['신뢰','🏠'],d2:['정직','📊'],d3:['책임','🤝'],d4:['믿음','💗']};document.querySelectorAll('.dia>a').forEach(a=>{const c=Object.keys(W).find(k=>a.classList.contains(k));if(!c)return;const w=W[c][0],ic=W[c][1];const sp=a.querySelector(':scope>span');if(!sp)return;sp.querySelectorAll('a').forEach(n=>n.remove());const el=[...sp.querySelectorAll('span,b,font')].find(e=>!e.closest('i')&&e.textContent.replace(/\s/g,'')===w);const st=el?(el.getAttribute('style')||'').replace(/"/g,''):'';const cl=sp.textContent.replace(/호박\s*부동산|박\s*부동산/g,'').replace(/[🏠📊🤝💗]/gu,'').replace(/\s+/g,' ').trim();const tx=!cl||cl.indexOf(w)>-1?w:cl;sp.innerHTML='<i>'+ic+'</i>'+(st?'<b style="'+st+'">'+tx+'</b>':tx)})}
 function stampOk(){tEls().forEach(e=>{if(e.dataset.ok===undefined)e.dataset.ok=okKey(e)});iEls().forEach(e=>{if(e.dataset.ok===undefined)e.dataset.ok=e.getAttribute('src')||''})}
 function resolveEl(i,km,arr){const k=km&&km[i];if(k===undefined||k===null)return arr[i];if(arr[i]&&arr[i].dataset.ok===k)return arr[i];return arr.find(e=>e.dataset.ok===k)||null}
 window.hbKeys=function(ed){const T=tEls(),I=iEls();ed.tk={};ed.ik={};new Set([...Object.keys(ed.t||{}),...Object.keys(ed.s||{})]).forEach(k=>{if(T[k])ed.tk[k]=T[k].dataset.ok});Object.keys(ed.i||{}).forEach(k=>{if(I[k])ed.ik[k]=I[k].dataset.ok});return ed};
