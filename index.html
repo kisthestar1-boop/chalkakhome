@@ -738,6 +738,7 @@ $("pf").onsubmit=async e=>{e.preventDefault();const ty=document.querySelector('i
 const open=e=>{e.preventDefault();m.hidden=false;document.body.style.overflow="hidden";setTimeout(()=>document.getElementById("q1").focus(),50)};
 const close=()=>{m.hidden=true;document.body.style.overflow=""};
 document.querySelectorAll('a[href="#contact"]').forEach(a=>a.addEventListener("click",open));
+{const qq=new URLSearchParams(location.search).get("quote");if(qq){setTimeout(()=>{m.hidden=false;document.body.style.overflow="hidden";const q4=document.getElementById("q4");if(q4&&!q4.value)q4.value=qq==="academy"?"학원 홈페이지 안내 보고 신청해요.":"";const q1=document.getElementById("q1");if(q1){q1.placeholder="예: 진영 ○○학원";q1.focus()}},300)}}
 const mo=document.getElementById("qmore");if(mo)mo.onclick=()=>{document.getElementById("qopt").hidden=false;mo.remove()};
 document.querySelectorAll(".ck-s,.ck-card").forEach(c=>c.addEventListener("click",e=>{if(e.target.closest("a"))return;open(e);const t=c.querySelector(".ck-pt,.ck-card-t");const q=document.getElementById("q4");if(t&&q&&!q.value)q.value="관심 있는 부분: "+t.textContent}));
 m.addEventListener("click",e=>{if(e.target===m||e.target.closest(".qx"))close()});
