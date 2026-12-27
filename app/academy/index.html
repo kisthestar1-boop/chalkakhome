@@ -477,7 +477,7 @@ function viewAdminLogin(){return `<div class="login card" style="padding:28px 22
  <div class="big">원장님 로그인</div>
  <p>${esc($('#acName').textContent)} 관리 화면이에요</p>
  <div class="form" style="text-align:left">
-  <label style="font-size:13px;font-weight:700">이메일</label><input id="aEmail" type="email" placeholder="director@weston.kr" autocomplete="username">
+  <label style="font-size:13px;font-weight:700">이메일</label><input id="aEmail" type="email" placeholder="director@academy.kr" autocomplete="username">
   <label style="font-size:13px;font-weight:700">비밀번호</label><input id="aPw" type="password" placeholder="비밀번호" autocomplete="current-password">
   <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mu)"><input type="checkbox" id="aKeep" style="width:auto" checked> 이 기기에서 로그인 유지</label>
   <button class="btn main" data-alogin="1">로그인</button>
@@ -581,7 +581,7 @@ document.addEventListener('click',e=>{
  if(d.nperm){Notification.requestPermission().then(()=>render());return}
  if(d.back){if(history.state&&history.state.k)history.back();else{goBack();render()}scrollTo(0,0);return}
  if(d.tpick){ttPick=ttPick===d.tpick?null:d.tpick;render();setTimeout(()=>{const e=$('#kR');e&&e.scrollIntoView({behavior:'smooth',block:'center'})},30);return}
- if(d.refshare){const u='https://chalkakhome.com/p/weston/?ref='+d.refshare+'#test';const txt=`${$('#acName').textContent} 다니는데 아이가 정말 좋아해요 ^^ 레벨테스트 한번 받아 보세요. 이 링크로 신청하면 원비 1/3 할인돼요!\n${u}`;if(navigator.share)navigator.share({text:txt}).catch(()=>{});else copy(txt);return}
+ if(d.refshare){const u='https://chalkakhome.com/academy/?ref='+d.refshare+'#test';const txt=`${$('#acName').textContent} 다니는데 아이가 정말 좋아해요 ^^ 레벨테스트 한번 받아 보세요. 이 링크로 신청하면 원비 1/3 할인돼요!\n${u}`;if(navigator.share)navigator.share({text:txt}).catch(()=>{});else copy(txt);return}
  if(d.refok){const r=D.refs.find(x=>x.id===d.refok);r.ok=true;save();toast('등록 완료 · 두 집 모두 할인 적용했어요');render();return}
  if(d.ssave){const st=D.students.find(x=>x.id===d.ssave);const n=$('#eName').value.trim();if(!n){toast('이름을 적어 주세요');return}st.name=n;st.cls=$('#eCls').value;st.parent=$('#ePar').value.trim()||'-';sEdit=null;save();toast('고쳤어요');render();return}
  if(d.scancel){sEdit=null;render();return}
