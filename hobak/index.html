@@ -53,7 +53,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 .editing .im .cpa{position:absolute;right:10px;bottom:10px;border:0;border-radius:10px;background:#fff;color:#b3005f;font:inherit;font-weight:800;font-size:13px;padding:7px 10px;cursor:pointer;z-index:3;box-shadow:0 2px 8px rgba(0,0,0,.25)}
 .im .cx,.im .cm,.im .cpa{display:none}.editing .im .cx,.editing .im .cm,.editing .im .cpa{display:block}.editing .im .gc{display:none}
 .editing .card.sel{outline:4px solid var(--yl);outline-offset:3px}.editing .card.sel .cm{background:var(--pk)}
-.cadd{display:none}.editing .cadd{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px;border:3px dashed #f3a6cd!important;background:#fff6fa!important;color:var(--pk);cursor:pointer;gap:6px}.cadd b{font-size:56px;line-height:1}.cadd span{font-weight:900;font-size:20px}
+.cadd{display:none}.editing .cadd{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:300px;border:3px dashed #f3a6cd!important;background:#fff6fa!important;color:var(--pk);cursor:pointer;gap:6px}.cadd b{font-size:56px;line-height:1}.cadd span{font-weight:900;font-size:20px}.cadd small{color:var(--sub);font-size:14px}.adm-m>div{max-height:92vh;overflow:auto}.adm-m .nPh{display:block;border:2px dashed #f3a6cd;border-radius:10px;padding:11px;margin-top:4px;text-align:center;font-weight:800;color:var(--pkd);cursor:pointer}
 .af2{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin-top:10px}.af2 label{font-size:14px}.adm-m select,.adm-m input{width:100%;border:1px solid #e8c9d8;border-radius:10px;padding:9px;font:inherit;margin-top:3px}
 .sp i.tt{font-style:normal;outline:none}.sp .tgx{display:none}.editing .sp .tgx{display:inline;margin-left:6px;color:#c33;font-weight:900;cursor:pointer}
 .tadd{display:none!important}.editing .tadd{display:inline-block!important;border:1.5px dashed var(--pk)!important;background:#fff!important;color:var(--pk)!important;font-weight:800;cursor:pointer}
@@ -101,7 +101,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 #lb .dm{background:#faf6f2;border-radius:12px;padding:6px;cursor:zoom-in}#lb .dm svg{width:100%;display:block}#lb .dmb{position:absolute;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:10px;z-index:1}#lb .dmb svg{width:100%;max-height:100%}
 @media(max-width:700px){#lb .bx{grid-template-columns:1fr}#lb .ph{min-height:56vh}#lb .ph img{height:56vh}}
 .im{cursor:zoom-in}</style>
-<style>[hidden]{display:none!important}</style><script>window.HB_BUILD='1798444346';(function(){try{fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/HB_BUILD='(\d+)'/);if(m&&m[1]!==window.HB_BUILD&&sessionStorage.getItem('hbRl')!==m[1]){sessionStorage.setItem('hbRl',m[1]);location.reload()}}).catch(function(){})}catch(e){}})();</script>
+<style>[hidden]{display:none!important}</style><script>window.HB_BUILD='1798449147';(function(){try{fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/HB_BUILD='(\d+)'/);if(m&&m[1]!==window.HB_BUILD&&sessionStorage.getItem('hbRl')!==m[1]){sessionStorage.setItem('hbRl',m[1]);location.reload()}}).catch(function(){})}catch(e){}})();</script>
 <script>(function(){var m=location.hash.match(/^#k=([A-Za-z0-9_]{20,})$/);if(!m)return;try{localStorage.setItem('hbk-tok',m[1])}catch(e){}history.replaceState(null,'',location.pathname);setTimeout(function(){alert('✅ 저장 열쇠가 연결됐어요!\n이제 관리 화면에서 저장을 누르면 손님 화면에도 바로 바뀌어요.')},300)})();</script>
 <script>window.HB_SV='https://chalkak-save.kisthestar1.workers.dev/hobak';window.HBD=fetch(window.HB_SV+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});</script>
 </head>
@@ -369,7 +369,7 @@ const APTS=GR.flatMap(g=>g[1]);
 const grpOf=id=>(GR.find(g=>g[1].some(a=>a[0]===id))||[""])[0];
 const INFO={palpan3:"부영e그린타운 3차 · 1,304세대 · 2004년 사용승인 · 김해시 덕정로 68"};
 const cls={매매:"",전세:"j",월세:"w"};
-let A="all",D="all";
+let A="all",D="all";window.HBG={GR,APTS,cur:()=>A};
 const $=i=>document.getElementById(i);
 const btn=(id,n)=>`<button data-a="${id}" class="${id===A?'on':''}">${n}</button>`;
 function chips(){
@@ -429,14 +429,28 @@ window.edCards=()=>{if(!document.body.classList.contains('editing'))return;
    if(sp.querySelectorAll('span:not(.fill)').length<3)sp.insertAdjacentHTML('beforeend','<span class="tadd">＋ 추가</span>')}const im=c.querySelector('.im');if(!im)return;im.dataset.ci=c.dataset.li;
   if(!im.querySelector('.cx')){im.insertAdjacentHTML('beforeend','<button class="cx" title="삭제">✕</button><button class="cm" title="자리 바꾸기">⇄ 자리 바꾸기</button><button class="cpa" title="사진 더 올리기">📷 사진 추가</button>')}const _x=window.RAW&&window.RAW[+c.dataset.li];const _n=_x?((_x.imgs&&_x.imgs.length)||(_x.img?1:0)):0;const _b=im.querySelector('.cpa');if(_b)_b.textContent='📷 사진 추가 ('+_n+'장)';
   if(SEL!==null&&+c.dataset.li===SEL)c.classList.add('sel')});
- const ls=$('ls');if(ls&&!ls.querySelector('.cadd'))ls.insertAdjacentHTML('beforeend','<div class="card cadd"><b>＋</b><span>매물 추가</span></div>')};
-function addForm(){const m=modal(`<b style="font-size:18px">＋ 매물 추가</b>
- <div class="af2"><label>거래<select id="nD"><option>매매</option><option>전세</option><option>월세</option></select></label><label>동<input id="nDong" placeholder="301"></label><label>층<input id="nF" type="number" placeholder="6"></label><label>가격 (만원)<input id="nP" type="number" placeholder="16500"></label><label>보증금·월세 (월세만)<input id="nR" placeholder="1000/50"></label><label>면적<input id="nS" value="23평(공급 76㎡)"></label></div>
- <label style="display:block;margin-top:6px;font-size:14px">메모 (쉼표로)<input id="nM" placeholder="올수리, 남향, 즉시 입주"></label><button id="nOk">추가하기</button><button class="x">닫기</button>`);
- $('nOk').onclick=()=>{const d=$('nD').value,[dep,rent]=($('nR').value||'').split('/').map(v=>+v||0);
-  if(!$('nDong').value.trim()){alert('동을 넣어 주세요');return}
-  window.RAW.push({id:'palpan3',deal:d,dong:$('nDong').value.replace(/동/,'').trim(),floor:+$('nF').value||1,top:15,price:+$('nP').value||0,deposit:d==='월세'?dep:0,rent:d==='월세'?rent:0,size:$('nS').value,memo:$('nM').value,img:'img/living.jpg'});
-  m.remove();window.hbSet(window.RAW);setTimeout(()=>{const l=document.querySelectorAll('#ls .card[data-li]');l[l.length-1].scrollIntoView({block:'center'})},50)}}
+ const ls=$('ls');if(ls&&!ls.querySelector('.cadd')){const cad=(id,t)=>'<div class="card cadd" data-nid="'+id+'"><b>＋</b><span>'+t+'</span><small>눌러서 새 매물 넣기</small></div>';
+  const hd=ls.querySelector('.lsh'),fc=ls.querySelector('.card[data-li]'),fx=fc&&window.RAW[+fc.dataset.li];
+  if(hd){hd.insertAdjacentHTML('beforebegin',cad('palpan3','3단지 매물 추가'));ls.insertAdjacentHTML('beforeend',cad('palpan1','주변 단지 매물 추가'))}
+  else ls.insertAdjacentHTML('beforeend',cad((fx&&fx.id)||(window.HBG.APTS.some(a=>a[0]===window.HBG.cur())?window.HBG.cur():'palpan3'),'매물 추가'))}};
+const parseM=t=>{t=(t||'').replace(/[\s,]/g,'');const m=t.match(/^(?:(\d+(?:\.\d+)?)억)?(?:(\d+)만?원?)?$/);return m?Math.round((+m[1]||0)*10000)+(+m[2]||0):0};
+function addForm(nid){const {GR,APTS}=window.HBG;const m=modal(`<b style="font-size:18px">＋ 매물 추가</b>
+ <label style="display:block;margin-top:8px;font-size:14px">단지<select id="nA">${GR.filter(g=>g[1].length).map(g=>`<optgroup label="${g[0]}">${g[1].map(a=>`<option value="${a[0]}">${a[1]}</option>`).join('')}</optgroup>`).join('')}</select></label>
+ <div class="af2"><label>거래<select id="nD"><option>매매</option><option>전세</option><option>월세</option></select></label><label>동<input id="nDong" inputmode="numeric" placeholder="307"></label><label>층<input id="nF" type="number" placeholder="12"></label><label>총 층<input id="nT" type="number" placeholder="15"></label><label id="nPl">가격<input id="nP" placeholder="1억 3,900만"></label><label id="nRl" hidden>보증금 / 월세 (만원)<input id="nR" placeholder="1000/50"></label><label>면적<input id="nS" placeholder="23평"></label></div>
+ <label style="display:block;margin-top:6px;font-size:14px">특징 (쉼표로)<input id="nM" placeholder="올수리, 남향, 즉시 입주"></label>
+ <label class="nPh">📷 <span id="nPt">사진 고르기 (여러 장 가능)</span><input type="file" id="nI" accept="image/*" multiple hidden></label>
+ <button id="nOk">추가하기</button><button class="x">닫기</button>`);
+ let dflt='';const setA=()=>{const p3=$('nA').value==='palpan3';if(!$('nS').value||$('nS').value===dflt){dflt=p3?'23평(공급 76㎡)':'';$('nS').value=dflt}if(p3&&!$('nT').value)$('nT').value=15;else if(!p3&&$('nT').value==='15')$('nT').value=''};
+ $('nA').value=APTS.some(a=>a[0]===nid)?nid:'palpan3';setA();$('nA').onchange=setA;
+ $('nD').onchange=()=>{const w=$('nD').value==='월세';$('nPl').hidden=w;$('nRl').hidden=!w};
+ $('nI').onchange=()=>{const n=Math.min(10,$('nI').files.length);$('nPt').textContent=n?'사진 '+n+'장 골랐어요':'사진 고르기 (여러 장 가능)'};
+ $('nOk').onclick=async()=>{const d=$('nD').value,w=d==='월세',[dep,rent]=($('nR').value||'').split('/').map(parseM),price=w?0:parseM($('nP').value),dong=$('nDong').value.replace(/동/,'').trim(),f=+$('nF').value||0,top=+$('nT').value||0;
+  if(!dong){alert('동을 넣어 주세요');return}if(!f){alert('층을 넣어 주세요');return}if(!top||top<f){alert('총 층을 확인해 주세요');return}
+  if(w?!rent:!price){alert(w?'보증금/월세를 넣어 주세요 (예: 1000/50)':'가격을 넣어 주세요 (예: 1억 3,900만)');return}
+  const bt=$('nOk');bt.disabled=true;bt.textContent='넣는 중…';
+  const ph=(await Promise.all([...$('nI').files].slice(0,10).map(x=>new Promise(r=>{const t=setTimeout(()=>r(null),15000);shrink(x,u=>{clearTimeout(t);r(u)})})))).filter(Boolean);
+  const x={id:$('nA').value,apt:APTS.find(a=>a[0]===$('nA').value)[1],deal:d,dong,floor:f,top,price,deposit:w?dep||0:0,rent:w?rent:0,size:$('nS').value.trim(),memo:$('nM').value.trim(),img:ph[0]||'img/basic-apt3.jpg'};if(ph.length)x.imgs=ph;
+  SEL=null;window.RAW.push(x);const i=window.RAW.length-1;m.remove();window.hbSet(window.RAW);setTimeout(()=>{window.edCards();const c=document.querySelector('#ls .card[data-li="'+i+'"]');if(c)c.scrollIntoView({block:'center'});alert('매물을 넣었어요. 저장을 눌러야 손님 화면에 올라가요^^')},80)}}
 const FONTS=[['기본 고딕','"Noto Sans KR",sans-serif'],['고운바탕 (명조)','"Gowun Batang",serif'],['나눔명조','"Nanum Myeongjo",serif'],['고운돋움','"Gowun Dodum",sans-serif'],['검은고딕 (굵게)','"Black Han Sans",sans-serif'],['도현','"Do Hyeon",sans-serif'],['주아 (둥글게)','"Jua",sans-serif'],['나눔손글씨','"Nanum Pen Script",cursive']];
 const SW=['#1f1f1f','#ffffff','#e4087e','#b3005f','#ff5fae','#ffe600','#f4a259','#2e7d32','#1565c0','#7a5868'];
 let cur=null,rng=null;
@@ -547,7 +561,7 @@ document.addEventListener('click',e=>{if(e.target.id==='admOpen'||e.target.close
  const cm=e.target.closest('.cm');if(cm){e.preventDefault();e.stopPropagation();const i=+cm.closest('.card').dataset.li;
   if(SEL===null){SEL=i;cm.closest('.card').classList.add('sel');document.querySelectorAll('#ls .cm').forEach(b=>{if(b!==cm)b.textContent='⇄ 여기로'});cm.textContent='✓ 선택됨 (다시 누르면 취소)'}
   else{if(SEL!==i){const t=window.RAW[SEL];window.RAW[SEL]=window.RAW[i];window.RAW[i]=t}SEL=null;window.hbSet(window.RAW)}return}
- if(e.target.closest('.cadd')){e.preventDefault();addForm();return}
+ const cad=e.target.closest('.cadd');if(cad){e.preventDefault();addForm(cad.dataset.nid);return}
  const cpa=e.target.closest('.cpa');if(cpa){e.preventDefault();e.stopPropagation();addPick=+cpa.closest('.card').dataset.li;$('edFiles').click();return}
  const ci=e.target.closest('.im[data-ci]');if(ci&&!e.target.closest('[contenteditable]')){e.preventDefault();pick=ci;$('edFile').click();return}
  const im=e.target.closest('img[data-ii]');if(im){e.preventDefault();pick=im;$('edFile').click();return}
